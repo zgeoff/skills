@@ -99,15 +99,15 @@ Name one of these checks when it covers the line:
 - the review of the pull request, for a line about how the code reads;
 - a cold read and deslop, for a line about prose.
 
-When a CI check covers the line, name that check alone. Leave out the commands that a repo's
-AGENTS.md says to run locally, because the agent that does the work follows them already.
+When a CI check covers the line, name that check, and leave out the local commands from the repo's
+AGENTS.md, because the agent that does the work runs those already.
 
 When no check above covers the line, name what proves it instead:
 
 - for a change to what a person sees on screen, such as a page or a button, a screenshot or a
   recording;
-- for anything else, the command to run and the result it shows, such as the version the lockfile
-  resolves.
+- for anything else, the command to run and the result it should show, such as the version the
+  lockfile resolves.
 
 Then check each line against these:
 
