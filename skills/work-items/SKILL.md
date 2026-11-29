@@ -88,7 +88,8 @@ Leave the Sketch and Constraints sections to whoever designs the work, as the
 ## Acceptance
 
 Write each line as one thing that someone observes, and name the check that will prove it. Leave out
-whether the check passed, because the agent that does the work runs the check and records that.
+whether the check passed, because the agent that does the work runs the check and records the
+outcome.
 
 Name one of these checks when it covers the line:
 
@@ -99,8 +100,8 @@ Name one of these checks when it covers the line:
 - the review of the pull request, for a line about how the code reads;
 - a cold read and deslop, for a line about prose.
 
-When a check above covers the line, name it, and leave out the local commands from the repo's
-AGENTS.md, because the agent that does the work runs those already.
+When a check above covers the line, leave out the local commands from the repo's AGENTS.md, because
+the agent that does the work runs them already.
 
 When no check above covers the line, name what proves it instead:
 
@@ -111,9 +112,11 @@ When no check above covers the line, name what proves it instead:
 
 Then check each line against these:
 
-- Make each line for new behaviour fail today and pass when the work is done. A line for behaviour
-  the work must keep, such as the newsletter line in the template, passes today too.
-- Leave out a line that you can prove only after a release. The work ends before the release.
+- Write each line for new behaviour so that its check fails today and passes when the work is done.
+  The check for behaviour the work must keep, such as the newsletter line in the template, passes
+  today too.
+- Leave out a line that you can prove only after a release, because the work ends before the
+  release.
 - When a line needs something that this item doesn't build, such as a fixture or an API, list the
   item that builds it under Depends on.
 
