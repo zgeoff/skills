@@ -87,8 +87,8 @@ Leave the Sketch and Constraints sections to whoever designs the work, as the
 
 ## Acceptance
 
-Write each line as one thing that someone observes, and name the check that will prove it. Leave its
-result out, because the agent that does the work runs the check and records the result.
+Write each line as one thing that someone observes, and name the check that will prove it. Leave out
+whether the check passed, because the agent that does the work runs the check and records that.
 
 Name one of these checks when it covers the line:
 
@@ -99,7 +99,7 @@ Name one of these checks when it covers the line:
 - the review of the pull request, for a line about how the code reads;
 - a cold read and deslop, for a line about prose.
 
-When a CI check covers the line, name that check, and leave out the local commands from the repo's
+When a check above covers the line, name it, and leave out the local commands from the repo's
 AGENTS.md, because the agent that does the work runs those already.
 
 When no check above covers the line, name what proves it instead:
