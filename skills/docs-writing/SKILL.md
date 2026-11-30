@@ -105,9 +105,9 @@ grows a paragraph per fix turns into a changelog.
 one task. Explain each fact, with its reason, in one doc, and link to that doc from the others. When
 two docs disagree, check the owning doc against the code, and replace the other copy with a link.
 
-**In a code comment,** write why the code is the way it is. The rules in this section and the house
-rules apply to it, with one exception: give a comment on an exemption from a check the PR's link,
-and an expiry when the exemption can end, as the [correct](../correct/SKILL.md) skill says.
+**In a code comment,** write why the code is the way it is, and follow the rules in this section and
+the house rules. In a comment on an exemption from a check, also give the PR's link, and an expiry
+when the exemption can end, such as the 90 days that the [correct](../correct/SKILL.md) skill sets.
 
 ## House rules
 

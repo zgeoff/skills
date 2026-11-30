@@ -496,11 +496,13 @@ default-filter = "test(/^e2e::/)"
 slow-timeout = { period = "15s", terminate-after = 1 }
 
 # 48 s on CI; floor: two VM boots plus a restic restore
+# https://github.com/<owner>/<repo>/pull/<number>
 [[profile.e2e.overrides]]
 filter = "test(=e2e::restores_a_volume_from_its_oldest_snapshot)"
 slow-timeout = { period = "60s", terminate-after = 1 }
 
 # 22 s on CI; floor: one VM boot plus a kernel module load
+# https://github.com/<owner>/<repo>/pull/<number>
 [[profile.e2e.overrides]]
 filter = "test(=e2e::loads_the_driver_after_a_cold_boot)"
 slow-timeout = { period = "30s", terminate-after = 1 }
@@ -512,6 +514,6 @@ slow-timeout = { period = "30s", terminate-after = 1 }
 - Give each other profile its prefix in `default-filter` and its timeout in `slow-timeout`. A
   profile takes every setting it doesn't set from `default`. Run it with
   `cargo nextest run --profile <profile>`, such as `cargo nextest run --profile e2e`.
-- Give a test over its timeout an override in its profile, with a comment that gives the time it
-  takes on CI, then `floor:` and the evidence that the time can't drop, as
-  [A test over its limit](./slow-tests.md#a-test-over-its-limit) says.
+- Give a test over its timeout an override in its profile. In a comment above the override, write
+  the time the test takes on CI, then `floor:` and the evidence that the time can't drop, and the
+  PR's link, as [A test over its limit](./slow-tests.md#a-test-over-its-limit) says.

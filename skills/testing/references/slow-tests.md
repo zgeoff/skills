@@ -55,9 +55,9 @@ Make each fix this way:
   pass a short one, and wait on the event the delay causes. For a timer that a library, Bun, Node or
   the kernel sets, follow
   [Native timers and scenario delays](./system-tests.md#native-timers-and-scenario-delays). When
-  that test still takes longer than 5 s, keep it in `bun run test`, with the override from
-  [A test over its limit](#a-test-over-its-limit), and give its comment `floor:` and the delay that
-  nothing can set.
+  that test still takes longer than 5 s, keep it in `bun run test`, and give it the override from
+  [A test over its limit](#a-test-over-its-limit). In the override's comment, after `floor:`, name
+  the delay that nothing can set.
 - When the code has nothing to wait on, add an event, a log marker or a state flag, and wait on
   that.
 - To prove that something does not happen, wait for an event that comes only after it could have
@@ -201,10 +201,10 @@ When a test is slow and [Causes and fixes](#causes-and-fixes) has a fix for it, 
 pull request where you find the test slow, even when your change doesn't touch its file. When the
 fix belongs in another repo, such as a library option for a delay, make that fix first.
 
-When a test still can't finish within the timeout of its command, because nothing can drop its time,
-turn `zgeoff/max-test-timeout` off for its file in the repo's `.oxlintrc.json`. Put a comment
-directly above the setting with the time the test takes on CI, then `floor:` and the evidence that
-the time can't drop. Add the PR's link, and no expiry: nothing can drop the time. Set the test's
+When a test still can't finish within the timeout of its command, and nothing can drop its time,
+turn `zgeoff/max-test-timeout` off for its file in the repo's `.oxlintrc.json`. Directly above the
+setting, write a comment with the time the test takes on CI, then `floor:` and the evidence that the
+time can't drop. Add the PR's link. Leave out an expiry, because the time can't drop. Set the test's
 timeout about a quarter above the time on CI, as in this made-up example:
 
 ```jsonc
@@ -237,7 +237,7 @@ Pass the options object after the callback. Bun's types accept no other order.
 Never disable `zgeoff/max-test-timeout` inline: `zgeoff/no-rule-disable` refuses the comment. The
 `test-timeouts` check of [`@zgeoff/chex`](https://github.com/zgeoff/tools/tree/main/packages/chex)
 fails an oxlint config that turns `zgeoff/max-test-timeout` off or down to a warning, unless a
-comment on that setting, or directly above it or its override, gives `floor:`.
+comment on that setting, or directly above it or its override, holds `floor:`.
 
 ## The run mode and workers
 
