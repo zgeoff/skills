@@ -7,9 +7,9 @@ in the `## Checks` section of the PR description, as [Skill pull requests](#skil
 says.
 
 Never open a pull request in another repo to deliver your change: this rule covers each agent that
-works in this repo. No repo keeps a copy of these skills. The owner installs them on each machine,
-and boxxy installs the skills each job needs, at the commit that its rules pin. Anyone else installs
-them with `npx skills add zgeoff/skills`.
+works in this repo. No repo of the owner keeps a copy of these skills. The owner installs them on
+each machine, and boxxy installs the skills each job needs, at the commit that its rules pin. Anyone
+else installs them with `npx skills add zgeoff/skills`.
 
 ## Required reading
 

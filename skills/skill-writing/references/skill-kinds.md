@@ -1,9 +1,9 @@
 # Kinds of skill
 
 Pick the kind before you write. The kind depends on whether a shared rule set covers the skill's
-topic, so first look in the repo's `.agents/skills/` for the shared skills: the skills the repo
-installs and never edits, such as testing. A shared rule set is a shared skill marked as
-[a rule set](#a-rule-set). When the repo installs none, no shared rule set covers the topic.
+topic, so first look at the shared skills your agent has installed: the skills no repo edits, such
+as testing. A shared rule set is a shared skill marked as [a rule set](#a-rule-set). When none is
+installed, no shared rule set covers the topic.
 
 - When the skill covers one repo's tools, such as its migrations or its deploy scripts, and no
   shared rule set covers that topic, write [a machinery skill](#a-machinery-skill).

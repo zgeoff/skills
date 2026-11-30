@@ -174,7 +174,7 @@ Check: the command's output shows each setting.
    [GitHub](./references/github.md#repo-sync-secrets). In the `include` list of `repo-sync.yml`, opt
    in to `workflow-bun-pr`, `workflow-audit-fix`, `knip-runner` and `hook-start`. The sync pull
    request brings `pr.yml`, the PR template, `socket.yml` and `.editorconfig`. Repo-sync copies no
-   shared skill into the repo, because each agent has them installed already.
+   shared skill into the repo, because each agent has them installed.
 2. Opt in to the agent hooks and the knip runner with the two sections that follow it in the
    runbook.
 3. Add `renovate.json` with only `{ "extends": ["github>zgeoff/tools"] }`, and ask the owner to
