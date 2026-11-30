@@ -170,7 +170,7 @@ a test that starts a container itself, and `bun run test:e2e` skips a file that 
 - Never start a shared service in the `[test] preload` of `bunfig.toml`. `bun run test` loads that
   file too, and would start the service for nothing, or fail on a machine without it. Wire
   everything else a test needs in each file's own `setupTest`, as [setupTest](../SKILL.md#setuptest)
-  says. A test whose only need is the program it starts with `await using` needs no `setupTest`.
+  says. Skip `setupTest` in a test that needs only a program it starts with `await using`.
 - Reset the shared service to its starting state in each file's `setupTest`, through one reset
   helper in `src/test-utils/`. When the service has no reset, make the helper rebuild its state,
   such as by recreating the database.
@@ -364,9 +364,9 @@ fixed list of cases, use `test.each`. Await an async `fc.assert`, so a failed pr
 test.
 
 Inside the property runner and the function that applies each generated operation, you may loop over
-operations, branch on the expected outcome, and check invariants after each operation. Every other
-test still follows the testing skill's rules on loops and branches, and on one act per test outside
-the chained acts that an `e2e/` test may make.
+operations, branch on the expected outcome, and check invariants after each operation. In every
+other test, follow the testing skill's rules on loops and branches. Write one act per test, except
+in an `e2e/` test, where you may chain acts.
 
 - Check the transitions that matter, as well as the final state. Let an unexpected error fail the
   property. Never catch it in a branch for an expected outcome.
