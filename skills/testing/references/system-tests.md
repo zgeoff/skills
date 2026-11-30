@@ -57,6 +57,7 @@ packages' tests import them.
 | scores a corpus                                                                                                                 | in `evals/<name>/` of the package whose code it scores, as [Evaluation suites](#evaluation-suites) shows           |
 | measures a running program                                                                                                      | in `bench/` of the package that builds the program, as [Benchmarks](#benchmarks) shows                             |
 | needs a real system, such as a browser or a container                                                                           | where [Where each test runs](./slow-tests.md#where-each-test-runs) says, with the command it names                 |
+| calls code from several packages                                                                                                | beside the module that wires those packages together, never in an `integration/` folder                            |
 | does anything else                                                                                                              | beside the module or script it tests                                                                               |
 
 ## End-to-end suites
