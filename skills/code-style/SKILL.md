@@ -53,8 +53,9 @@ metadata:
 
 - Use a type guard, an annotation, `satisfies` or a schema parse in place of a type assertion,
   except `as const`.
-- When none of those works, get the maintainer's approval in the PR, and add a lint disable comment
-  that gives the reason. In review, flag every new assertion.
+- When none of those works inside a generic function, write an overload: give the exported signature
+  the exact type, and let the implementation signature take and return `unknown`. Get the
+  maintainer's approval in the PR. In review, flag every such overload.
 - Never let `any` reach a typed value. Make it `unknown` and narrow it, or parse it. `JSON.parse`
   returns `any`.
 
@@ -106,12 +107,18 @@ export function collectDueReminders(tasks: readonly Task[], nowMs: number): Task
 
 ## Comments
 
-- Write a `//` comment only to give a lint disable's reason, or to say why the obvious alternative
-  is wrong when the cause sits outside the file: a library bug, a runtime quirk, a measured number.
-  Put it beside the code it explains, in three lines at most.
+- Never disable a `zgeoff/*` rule or a type check inline: the shared lint config refuses it. Fix the
+  code, or follow the rule's message. When the message names a config option, add the case to that
+  option. For a rule with no option, add the case to a file override in the repo's `.oxlintrc.json`,
+  with a comment that gives the reason.
+- Write a `//` comment only to give the reason for a lint disable or a config exemption, or to say
+  why the obvious alternative is wrong when the cause sits outside the file: a library bug, a
+  runtime quirk, a measured number. Put it beside the code it explains, in three lines at most.
 - Never restate what the code or a test shows.
 - Never write history or project state in a comment, such as "previously", an issue number or "not
-  wired yet". Put it in the commit.
+  wired yet". Put it in the commit. In a comment on an exemption in a check's config, give the PR's
+  link, and an expiry when the exemption can end, such as the 90 days that the
+  [correct](../correct/SKILL.md) skill sets.
 - Put what callers rely on in a test name, such as `it returns null for an unknown ID`. When code in
   another package depends on an invariant of yours, also state it in the doc under `docs/` for that
   part of the system.

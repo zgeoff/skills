@@ -36,8 +36,8 @@ the Seen once list. The user reviews and merges each PR. Hand back what the **Re
 - [Pick the fix](#pick-the-fix): architecture, then types, then a lint rule, then a test, then a
   written rule.
 - [Prove it](#prove-it): run each new check on a real past mistake, and see it fail.
-- [Open the PRs](#open-the-prs): one PR per repeated mistake, and an exception only on the line that
-  breaks the check.
+- [Open the PRs](#open-the-prs): one PR per repeated mistake, and an exception in the check's config
+  only for the case that breaks the check.
 - [When the user corrects you](#when-the-user-corrects-you): the same steps, for one mistake.
 - [Reply](#reply): each repeated mistake and its PR, Not fixed, and Seen once.
 
@@ -127,10 +127,14 @@ you didn't fix under Not fixed, with the reason.
 
 A baseline file holds existing mistakes, to fix later. An existing line can also be right as it is,
 because the check's rule can't apply there. For such a line, ask the user for an exception. When no
-user is in the session, open the PR without the check, and list the check under Not fixed. With the
-user's approval, mark the exception on that line with the check's disable comment. The comment holds
-the reason, an expiry date 90 days out (`YYYY-MM-DD`) and the PR's link. Never turn a check off for
-a whole file to fit one case: the rest of the file stops being checked.
+user is in the session, open the PR without the check, and list the check under Not fixed.
+
+With the user's approval, add the case to a config option of the check. When a check you own has no
+such option, add one. For a shared check with no option, follow its error message. Never mark the
+exception with an inline disable comment: the next agent copies it to a case that needs a fix.
+Beside the case in the config, write a comment with the reason, an expiry date 90 days out
+(`YYYY-MM-DD`) and the PR's link. Never turn a check you own off for a whole file to fit one case:
+the rest of the file stops being checked.
 
 ## When the user corrects you
 

@@ -55,12 +55,9 @@ Make each fix this way:
   pass a short one, and wait on the event the delay causes. For a timer that a library, Bun, Node or
   the kernel sets, follow
   [Native timers and scenario delays](./system-tests.md#native-timers-and-scenario-delays). When
-  that test still takes longer than 5 s, keep it in `bun run test`, with the disable comment from
-  [A test over its limit](#a-test-over-its-limit). When the library could take a fix, such as an
-  option for the delay, give the comment the ID of a ticket in the repo's tracker.
-  `zgeoff/test-timeout-exception-ticket` accepts only a capital letter, then capitals or digits, a
-  hyphen and digits, such as `OPS-212`. Otherwise, give it `floor:` and the delay that nothing can
-  set.
+  that test still takes longer than 5 s, keep it in `bun run test`, and give it the override from
+  [A test over its limit](#a-test-over-its-limit). In the override's comment, after `floor:`, name
+  the delay that nothing can set.
 - When the code has nothing to wait on, add an event, a log marker or a state flag, and wait on
   that.
 - To prove that something does not happen, wait for an event that comes only after it could have
@@ -201,21 +198,30 @@ the slowest, as [A test over its limit](#a-test-over-its-limit) does for one tes
 ## A test over its limit
 
 When a test is slow and [Causes and fixes](#causes-and-fixes) has a fix for it, make the fix in the
-pull request where you find the test slow, even when your change doesn't touch its file. Leave the
-fix for a ticket only when it can't land in this pull request, such as a fix in another repo.
+pull request where you find the test slow, even when your change doesn't touch its file. When the
+fix belongs in another repo, such as a library option for a delay, make that fix first.
 
-When a test still can't finish within the timeout of its command, give it a disable comment with the
-time it takes on CI and one of these reasons:
+When a test still can't finish within the timeout of its command, and nothing can drop its time,
+turn `zgeoff/max-test-timeout` off for its file in the repo's `.oxlintrc.json`. Above the setting,
+write two comment lines. In the first, put the PR's link. In the second, directly above the setting,
+put the time the test takes on CI, then `floor:` and the evidence that the time can't drop. Leave
+out an expiry, because the time can't drop. Set the test's timeout about a quarter above the time on
+CI, as in this made-up example:
 
-- the ticket that tracks the fix, when the fix can't land in this pull request, such as a fix in
-  another repo: `48 s on CI, OPS-212`;
-- `floor:` and the evidence that the time can't drop:
-  `48 s on CI; floor: two VM boots plus a restic restore`.
-
-Separate the time from the reason with a comma or a semicolon.
-`zgeoff/test-timeout-exception-ticket` checks only for the ticket or `floor:`.
-
-Set the timeout about a quarter above the time on CI, as in this made-up example:
+```jsonc
+{
+  "overrides": [
+    {
+      "files": ["e2e/restore-volume.test.ts"],
+      "rules": {
+        // https://github.com/<owner>/<repo>/pull/<number>
+        // 48 s on CI; floor: two VM boots plus a restic restore
+        "zgeoff/max-test-timeout": "off",
+      },
+    },
+  ],
+}
+```
 
 ```ts
 test(
@@ -223,20 +229,15 @@ test(
   async () => {
     // …
   },
-  // oxlint-disable-next-line zgeoff/max-test-timeout -- 48 s on CI, OPS-212
   { timeout: 60_000 },
 );
 ```
 
-`zgeoff/max-test-timeout` reports on the line of the timeout value, so put the comment on the line
-before the options object. Pass the options object after the callback. Bun's types accept no other
-order. The formatter puts each argument on its own line, so the comment stays next to the object.
-
-`zgeoff/test-timeout-exception-ticket` fails a disable of `zgeoff/max-test-timeout` whose reason
-after `--` holds neither a ticket nor `floor:` with text. The `test-timeouts` check of
-[`@zgeoff/chex`](https://github.com/zgeoff/tools/tree/main/packages/chex) fails an oxlint config
-that turns `zgeoff/max-test-timeout` or `zgeoff/test-timeout-exception-ticket` off or down to a
-warning, unless a comment on that setting holds a ticket or `floor:`.
+Never disable `zgeoff/max-test-timeout` inline: `zgeoff/no-rule-disable` refuses the comment. The
+`test-timeouts` check of [`@zgeoff/chex`](https://github.com/zgeoff/tools/tree/main/packages/chex)
+fails an oxlint config that turns `zgeoff/max-test-timeout` off or down to a warning, unless a
+comment on that setting, or directly above it or its override, holds `floor:` and the evidence after
+it.
 
 ## The run mode and workers
 

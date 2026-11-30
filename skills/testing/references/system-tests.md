@@ -290,7 +290,7 @@ the type checker and the linter check it.
 ### Time and helpers
 
 - Keep every browser test under the 10 s timeout of `bun run test:browser`. Never give a browser
-  test the disable comment from [A test over its limit](./slow-tests.md#a-test-over-its-limit).
+  test the override from [A test over its limit](./slow-tests.md#a-test-over-its-limit).
 - When a browser test runs longer, find its cause in
   [the cause table](./slow-tests.md#causes-and-fixes). Move a build out of the test and into the
   `build:browser` script, which rig runs once each time `bun run test:browser` runs. Replace a fixed
@@ -317,7 +317,7 @@ Find which kind of timer your test waits on, then follow the rules under its hea
   the timeout then ends the operation.
 - Test the default value in its own test. Wait out the real default only when the runtime has no
   shorter setting that behaves the same. Wait for the timeout's event with `waitFor` from
-  `@zgeoff/testing`, and keep the test in `bun run test` with the disable comment from
+  `@zgeoff/testing`. When the test runs past the limit of its command, give it the override from
   [A test over its limit](./slow-tests.md#a-test-over-its-limit).
 
 ### A timer inside a library
@@ -495,12 +495,14 @@ default-filter = "not (test(/^e2e::/) | test(/^host::/))"
 default-filter = "test(/^e2e::/)"
 slow-timeout = { period = "15s", terminate-after = 1 }
 
-# 48 s on CI, OPS-212
+# 48 s on CI; floor: two VM boots plus a restic restore
+# https://github.com/<owner>/<repo>/pull/<number>
 [[profile.e2e.overrides]]
 filter = "test(=e2e::restores_a_volume_from_its_oldest_snapshot)"
 slow-timeout = { period = "60s", terminate-after = 1 }
 
 # 22 s on CI; floor: one VM boot plus a kernel module load
+# https://github.com/<owner>/<repo>/pull/<number>
 [[profile.e2e.overrides]]
 filter = "test(=e2e::loads_the_driver_after_a_cold_boot)"
 slow-timeout = { period = "30s", terminate-after = 1 }
@@ -512,6 +514,7 @@ slow-timeout = { period = "30s", terminate-after = 1 }
 - Give each other profile its prefix in `default-filter` and its timeout in `slow-timeout`. A
   profile takes every setting it doesn't set from `default`. Run it with
   `cargo nextest run --profile <profile>`, such as `cargo nextest run --profile e2e`.
-- Give a test over its timeout an override in its profile, with a comment that gives the time it
-  takes on CI and a ticket, or `floor:` and the evidence that the time can't drop, as
-  [A test over its limit](./slow-tests.md#a-test-over-its-limit) says.
+- Give a test over its timeout an override in its profile. In a comment above the override, write
+  the time the test takes on CI, then `floor:` and the evidence that the time can't drop. Add the
+  PR's link on the next line, as [A test over its limit](./slow-tests.md#a-test-over-its-limit)
+  says.
