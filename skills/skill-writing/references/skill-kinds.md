@@ -116,11 +116,12 @@ order:
    rule that replaces a shared rule a bullet too. Open each bullet with what the repo does, link the
    shared rule's section, and give the reason. Write "None." when the repo follows every rule. Put a
    stricter rule that replaces no shared rule in a topic section from step 3. In project-code-style,
-   keep `## Departures` in this format, and add these limits:
+   keep `## Departures` in this format, with two changes:
    - List a departure only for code whose shape another tool sets, such as a plugin whose shape a
      host's API decides.
-   - Put every stricter rule in a topic section from step 3, even one that replaces a shared rule. A
-     repo may add stricter rules, as the [code-style](../../code-style/SKILL.md) skill says.
+   - Give a stricter rule no Departures bullet, even one that replaces a shared rule. Put it in a
+     topic section from step 3. A repo may add stricter rules, as the
+     [code-style](../../code-style/SKILL.md) skill says.
 3. Then add one `##` section for each topic of the repo that the shared rule set can't know, such as
    a test harness or a test helper.
 
