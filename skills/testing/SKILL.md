@@ -53,9 +53,9 @@ metadata:
 Here a module is one source file, and the unit is the code a test calls.
 
 - Put a test beside the module or script it tests: `src/record-payment.test.ts`.
-- Put a test that spans packages beside the module that wires them together, where it imports what
-  it needs. `chex test-layout` refuses an `integration/` folder, which would need a dependency rule
-  of its own.
+- Put a test that calls code from several packages beside the module that wires those packages
+  together, so the test can import each one from there. `chex test-layout` refuses an `integration/`
+  folder, which would need a dependency rule of its own.
 - Look for a shared helper in
   [`@zgeoff/testing`](https://github.com/zgeoff/tools/tree/main/packages/testing) first. Put a new
   one, with its own test, in `src/test-utils/` of the package that owns what it starts, builds or
