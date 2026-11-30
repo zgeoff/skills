@@ -101,10 +101,10 @@ Name a check that the agent who does the work runs itself, before it hands the w
   the `password-reset` verdict (new feature)";
 - a cold read and deslop, for a line about prose.
 
-Name the test, never a suite: a line that names a script such as `bun run check` makes the agent run
-every test in the repo. Never name CI or the review of the pull request. Both run on every pull
-request after the agent hands the work back, so a line that names them makes the agent wait and
-proves nothing more.
+Name a test or its file, never a script that runs a suite: a line that names a script such as
+`bun run check` makes the agent run every test in the repo. Never name CI or the review of the pull
+request. Both run on every pull request after the agent hands the work back, so a line that names
+them makes the agent wait and proves nothing more.
 
 When no check above covers the line, name what proves it instead:
 
