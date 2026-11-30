@@ -203,10 +203,10 @@ fix belongs in another repo, such as a library option for a delay, make that fix
 
 When a test still can't finish within the timeout of its command, and nothing can drop its time,
 turn `zgeoff/max-test-timeout` off for its file in the repo's `.oxlintrc.json`. Above the setting,
-write a comment line with the PR's link. Below it, directly above the setting, write a line with the
-time the test takes on CI, then `floor:` and the evidence that the time can't drop. Leave out an
-expiry, because the time can't drop. Set the test's timeout about a quarter above the time on CI, as
-in this made-up example:
+write two comment lines. In the first, put the PR's link. In the second, directly above the setting,
+put the time the test takes on CI, then `floor:` and the evidence that the time can't drop. Leave
+out an expiry, because the time can't drop. Set the test's timeout about a quarter above the time on
+CI, as in this made-up example:
 
 ```jsonc
 {
@@ -236,7 +236,8 @@ test(
 Never disable `zgeoff/max-test-timeout` inline: `zgeoff/no-rule-disable` refuses the comment. The
 `test-timeouts` check of [`@zgeoff/chex`](https://github.com/zgeoff/tools/tree/main/packages/chex)
 fails an oxlint config that turns `zgeoff/max-test-timeout` off or down to a warning, unless a
-comment on that setting, or directly above it or its override, holds `floor:` and its evidence.
+comment on that setting, or directly above it or its override, holds `floor:` and the evidence after
+it.
 
 ## The run mode and workers
 
