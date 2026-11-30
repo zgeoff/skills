@@ -203,10 +203,10 @@ fix belongs in another repo, such as a library option for a delay, make that fix
 
 When a test still can't finish within the timeout of its command, and nothing can drop its time,
 turn `zgeoff/max-test-timeout` off for its file in the repo's `.oxlintrc.json`. Above the setting,
-write a comment with the PR's link, then a line directly above the setting with the time the test
-takes on CI, `floor:` and the evidence that the time can't drop. Leave out an expiry, because the
-time can't drop. Set the test's timeout about a quarter above the time on CI, as in this made-up
-example:
+write a comment line with the PR's link. Below it, directly above the setting, write a line with the
+time the test takes on CI, then `floor:` and the evidence that the time can't drop. Leave out an
+expiry, because the time can't drop. Set the test's timeout about a quarter above the time on CI, as
+in this made-up example:
 
 ```jsonc
 {

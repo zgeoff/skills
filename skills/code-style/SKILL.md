@@ -108,8 +108,9 @@ export function collectDueReminders(tasks: readonly Task[], nowMs: number): Task
 ## Comments
 
 - Never disable a `zgeoff/*` rule or a type check inline: the shared lint config refuses it. Fix the
-  code, or follow the rule's message: add the case to the config option it names, or, for a rule
-  with no option, to a file override in the repo's `.oxlintrc.json` with the reason.
+  code, or follow the rule's message. When the message names a config option, add the case to that
+  option. For a rule with no option, add the case to a file override in the repo's `.oxlintrc.json`,
+  with the reason.
 - Write a `//` comment only to give the reason for a lint disable or a config exemption, or to say
   why the obvious alternative is wrong when the cause sits outside the file: a library bug, a
   runtime quirk, a measured number. Put it beside the code it explains, in three lines at most.
