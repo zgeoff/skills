@@ -73,8 +73,8 @@ guess when to use the tool.
 ```
 
 Explain how the tool works only when that would change how the model calls it. Say when another
-model wrote the answer, because the model trusts such a summary less. Leave out the transport,
-because the model calls a tool the same way over any transport.
+model wrote the answer, so the model knows the answer may leave details out. Leave out the
+transport, because the model calls a tool the same way over any transport.
 
 ```diff
 - Fetches the page over HTTPS through the proxy and converts it to Markdown.
@@ -82,8 +82,8 @@ because the model calls a tool the same way over any transport.
 ```
 
 When you tell the model never or only to do something, give the reason. With no reason, the model
-over-applies the rule, and "NEVER" or "IMPORTANT" in capitals makes that worse. A limit of the tool,
-such as "it never returns prices", is a fact and needs no reason.
+over-applies the rule, and "NEVER" or "IMPORTANT" in capitals makes that worse. State a limit of the
+tool, such as "it never returns prices", as a fact, with no reason.
 
 ```diff
 - NEVER call this tool repeatedly.
@@ -118,8 +118,8 @@ Return only the fields the model needs for its next step. Return a name in place
 because the model picks the right record more often from a name. Add the ID only when a later call
 needs it.
 
-When a call fails, say what was wrong and what to change. A bare code or a stack trace leaves the
-model to guess.
+When a call fails, say what was wrong and what to change. Given only a code or a stack trace, the
+model has to guess what went wrong.
 
 ```diff
 - Error: ITEM_NOT_FOUND
