@@ -515,5 +515,6 @@ slow-timeout = { period = "30s", terminate-after = 1 }
   profile takes every setting it doesn't set from `default`. Run it with
   `cargo nextest run --profile <profile>`, such as `cargo nextest run --profile e2e`.
 - Give a test over its timeout an override in its profile. In a comment above the override, write
-  the time the test takes on CI, then `floor:` and the evidence that the time can't drop, and the
-  PR's link, as [A test over its limit](./slow-tests.md#a-test-over-its-limit) says.
+  the time the test takes on CI, then `floor:` and the evidence that the time can't drop. Add the
+  PR's link on the next line, as [A test over its limit](./slow-tests.md#a-test-over-its-limit)
+  says.
