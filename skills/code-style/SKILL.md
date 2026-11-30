@@ -55,9 +55,10 @@ metadata:
 
 ## Types
 
-- Never write a type assertion, except `as const`. Use a type guard, an annotation, `satisfies` or a
-  schema parse. When none of those works, call or add a helper in `@zgeoff/std`, the one package
-  whose lint config allows an assertion.
+- Never write a type assertion, except `as const`: it claims a type the compiler can't check. Use a
+  type guard, an annotation, `satisfies` or a schema parse. When none of those works, call or add a
+  helper in `@zgeoff/std`. The shared lint config refuses an assertion everywhere else, and no repo
+  config can allow one.
 - Never let `any` reach a typed value. Make it `unknown` and narrow it, or parse it. `JSON.parse`
   returns `any`.
 
@@ -111,10 +112,12 @@ export function collectDueReminders(tasks: readonly Task[], nowMs: number): Task
 
 - Never disable a `zgeoff/*` rule or a type check inline: the shared lint config refuses it. Fix the
   code, or add the case to the config option that the rule's message names. A repo config that turns
-  a house rule off or down to a warning fails the `lint-overrides` check of `@zgeoff/chex`.
-- Write a `//` comment only to give the reason for a lint disable or a config exemption, or to say
-  why the obvious alternative is wrong when the cause sits outside the file: a library bug, a
-  runtime quirk, a measured number. Put it beside the code it explains, in three lines at most.
+  a house rule or the type-assertion rule off or down to a warning fails the `lint-overrides` check
+  of `@zgeoff/chex`.
+- Write a `//` comment only to give the reason for a disable of a rule outside `zgeoff/*`, or for a
+  config exemption, or to say why the obvious alternative is wrong when the cause sits outside the
+  file: a library bug, a runtime quirk, a measured number. Put it beside the code it explains, in
+  three lines at most.
 - Never restate what the code or a test shows.
 - Never write history or project state in a comment, such as "previously", an issue number or "not
   wired yet". Put it in the commit. In a comment on an exemption in a check's config, give the PR's

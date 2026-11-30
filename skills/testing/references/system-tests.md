@@ -290,7 +290,7 @@ the type checker and the linter check it.
 ### Time and helpers
 
 - Keep every browser test under the 10 s timeout of `bun run test:browser`. Never move a browser
-  test to another command because it is slow.
+  test to another command because it is slow: fix its cause, as the next bullet says.
 - When a browser test runs longer, find its cause in
   [the cause table](./slow-tests.md#causes-and-fixes). Move a build out of the test and into the
   `build:browser` script, which rig runs once each time `bun run test:browser` runs. Replace a fixed
@@ -502,6 +502,6 @@ slow-timeout = { period = "15s", terminate-after = 1 }
 - Give each other profile its prefix in `default-filter` and its timeout in `slow-timeout`. A
   profile takes every setting it doesn't set from `default`. Run it with
   `cargo nextest run --profile <profile>`, such as `cargo nextest run --profile e2e`.
-- Never give one test a longer `slow-timeout` in an override. Move a test over its profile's timeout
-  to the profile of the real system it needs, as
+- Never give one test a longer `slow-timeout` in an override, because it hides the test's cost. Move
+  a test over its profile's timeout to the profile of the real system it needs, as
   [A test over its limit](./slow-tests.md#a-test-over-its-limit) says for Bun.

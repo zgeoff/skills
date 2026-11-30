@@ -209,5 +209,5 @@ directly only where [Seeding](./references/seeding.md) allows.
 ## Speed
 
 - Keep each test of `bun run test` under 5 s on CI. Fix a slower one from
-  [Causes and fixes](./references/slow-tests.md#causes-and-fixes). Raise a timeout only as
-  [A test over its limit](./references/slow-tests.md#a-test-over-its-limit) allows.
+  [Causes and fixes](./references/slow-tests.md#causes-and-fixes). When no fix makes it fast enough,
+  move it as [A test over its limit](./references/slow-tests.md#a-test-over-its-limit) says.
