@@ -6,9 +6,10 @@ test again in every later run. Never raise the timeout or add a sleep to hide th
 rules in `@zgeoff/oxlint-config` enforce this: `zgeoff/max-test-timeout` refuses a timeout above the
 one for the file's command, and `zgeoff/no-test-sleep` refuses a fixed sleep.
 
-When a test is slow, find its cause in [Causes and fixes](#causes-and-fixes) and make that fix.
-Raise a timeout only as [A test over its limit](#a-test-over-its-limit) allows. Never move a test to
-another command only because it is slow.
+When a test is slow, find its cause in [Causes and fixes](#causes-and-fixes) and make that fix. When
+no fix there brings it under its command's timeout, split it or rewrite it, as
+[A test over its limit](#a-test-over-its-limit) says. Never move a test to another command only
+because it is slow.
 
 - [Causes and fixes](#causes-and-fixes)
 - [Tests that need a real system](#tests-that-need-a-real-system)
@@ -55,9 +56,8 @@ Make each fix this way:
   pass a short one, and wait on the event the delay causes. For a timer that a library, Bun, Node or
   the kernel sets, follow
   [Native timers and scenario delays](./system-tests.md#native-timers-and-scenario-delays). When
-  that test still takes longer than 5 s, keep it in `bun run test`, and give it the override from
-  [A test over its limit](#a-test-over-its-limit). In the override's comment, after `floor:`, name
-  the delay that nothing can set.
+  that test still takes longer than 5 s, split it or rewrite it, as
+  [A test over its limit](#a-test-over-its-limit) says.
 - When the code has nothing to wait on, add an event, a log marker or a state flag, and wait on
   that.
 - To prove that something does not happen, wait for an event that comes only after it could have
@@ -192,8 +192,8 @@ For a Rust crate, run these tests through cargo-nextest, as
 [Rust tests that need a real system](./system-tests.md#rust-tests-that-need-a-real-system)
 describes.
 
-When a repo adds a lane, measure its tests on CI and set the lane's timeout about a quarter above
-the slowest, as [A test over its limit](#a-test-over-its-limit) does for one test.
+When you add a lane, measure its tests on CI and set the lane's limit about a quarter above the
+slowest.
 
 ## A test over its limit
 
@@ -201,43 +201,24 @@ When a test is slow and [Causes and fixes](#causes-and-fixes) has a fix for it, 
 pull request where you find the test slow, even when your change doesn't touch its file. When the
 fix belongs in another repo, such as a library option for a delay, make that fix first.
 
-When a test still can't finish within the timeout of its command, and nothing can drop its time,
-turn `zgeoff/max-test-timeout` off for its file in the repo's `.oxlintrc.json`. Above the setting,
-write two comment lines. In the first, put the PR's link. In the second, directly above the setting,
-put the time the test takes on CI, then `floor:` and the evidence that the time can't drop. Leave
-out an expiry, because the time can't drop. Set the test's timeout about a quarter above the time on
-CI, as in this made-up example:
+When a test still can't finish within the timeout of its command, rewrite it, or split it into tests
+that each finish within that timeout. Never move it to another command, and never add a lane to hold
+it. Each lane holds the tests that need one real system, and its limit applies to every test in it.
 
-```jsonc
-{
-  "overrides": [
-    {
-      "files": ["e2e/restore-volume.test.ts"],
-      "rules": {
-        // https://github.com/<owner>/<repo>/pull/<number>
-        // 48 s on CI; floor: two VM boots plus a restic restore
-        "zgeoff/max-test-timeout": "off",
-      },
-    },
-  ],
-}
-```
+Never decide to raise a lane's limit yourself: the decision is the owner's. Ask for a raise only
+when the lane's real system gets slower, such as a VM image that now takes 18 s to boot on CI. When
+you think a lane needs a higher limit:
 
-```ts
-test(
-  'it restores a volume from its oldest snapshot',
-  async () => {
-    // …
-  },
-  { timeout: 60_000 },
-);
-```
+1. Stop, and ask the owner to decide, with the measured CI times of the lane's slowest tests. Leave
+   the task blocked until the owner answers, because a blocked task costs less than a limit raised
+   without the owner.
+2. When the owner approves, set `limit` in `rig.config.ts` about a quarter above the slowest time.
+3. In the PR description, add a line that names the lane and both limits, such as
+   `Lane limit: e2e 15 s to 20 s`, so the reviewer sees the raise.
 
-Never disable `zgeoff/max-test-timeout` inline: `zgeoff/no-rule-disable` refuses the comment. The
-`test-timeouts` check of [`@zgeoff/chex`](https://github.com/zgeoff/tools/tree/main/packages/chex)
-fails an oxlint config that turns `zgeoff/max-test-timeout` off or down to a warning, unless a
-comment on that setting, or directly above it or its override, holds `floor:` and the evidence after
-it.
+The `zgeoff/max-test-timeout` rule refuses a test timeout above its command's, and the
+`lint-overrides` check of [`@zgeoff/chex`](https://github.com/zgeoff/tools/tree/main/packages/chex)
+refuses an oxlint config that turns that rule off or down to a warning.
 
 ## The run mode and workers
 
