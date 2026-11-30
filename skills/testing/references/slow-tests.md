@@ -7,8 +7,7 @@ rules in `@zgeoff/oxlint-config` enforce this: `zgeoff/max-test-timeout` refuses
 one for the file's command, and `zgeoff/no-test-sleep` refuses a fixed sleep.
 
 When a test is slow, find its cause in [Causes and fixes](#causes-and-fixes) and make that fix. When
-no fix there drops its time, move it as [A test over its limit](#a-test-over-its-limit) says. Never
-raise one test's timeout above its command's.
+no fix there drops its time, move it as [A test over its limit](#a-test-over-its-limit) says.
 
 - [Causes and fixes](#causes-and-fixes)
 - [Tests that need a real system](#tests-that-need-a-real-system)
@@ -204,8 +203,8 @@ When a test still can't finish within the timeout of its command, and nothing ca
 move it to a command whose timeout fits. Pick the command of the real system the test needs, from
 [Where each test runs](#where-each-test-runs), or add a suffix for that system as
 [Tests that need a real system](#tests-that-need-a-real-system) says, with a limit about a quarter
-above the test's time on CI. Never raise the test's own timeout above its command's: the
-`zgeoff/max-test-timeout` rule refuses it, and the `lint-overrides` check of
+above the test's time on CI. The `zgeoff/max-test-timeout` rule refuses a test timeout above its
+command's, and the `lint-overrides` check of
 [`@zgeoff/chex`](https://github.com/zgeoff/tools/tree/main/packages/chex) refuses an oxlint config
 that turns the rule off or down to a warning.
 
