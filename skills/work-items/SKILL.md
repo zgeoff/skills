@@ -62,9 +62,10 @@ hour.
 
 <!-- One line for each thing someone observes, with the check that proves it. -->
 
-- [ ] A reset email arrives within 1 minute while a newsletter goes out. Evidence: a test that
-      queues 10,000 newsletter emails first.
-- [ ] The newsletter still reaches everyone on the list. Evidence: the newsletter tests.
+- [ ] A reset email arrives within 1 minute while a newsletter goes out. Evidence: a test in
+      `email/send-queue.test.ts` that queues 10,000 newsletter emails first.
+- [ ] The newsletter still reaches everyone on the list. Evidence: the tests in
+      `newsletter/send.test.ts`.
 
 ## Out of scope
 
@@ -91,17 +92,18 @@ Write each line as one thing that someone observes, and name the check that will
 whether the check passed, because the agent that does the work runs the check and records the
 outcome.
 
-Name one of these checks when it covers the line:
+Good evidence is something the agent doing the work can run itself, before it hands the work back:
 
-- a CI check, such as the tests, the lint or `chex`;
+- a test that the agent adds or changes, by its file and what it asserts;
+- an existing test that covers behaviour the work must keep, by its file;
 - a feature's verdict from the repo's `bun verify` CLI. Run `bun verify features` to list the
-  features. When the work adds the feature or changes its journey, say so in the line: "Evidence:
+  features. When the agent adds the feature or changes its journey, say so in the line: "Evidence:
   the `password-reset` verdict (new feature)";
-- the review of the pull request, for a line about how the code reads;
 - a cold read and deslop, for a line about prose.
 
-When a check above covers the line, leave out the local commands from the repo's AGENTS.md, because
-the agent that does the work runs them already.
+Point at a specific test or test file. A script like `bun run check` runs every test in the repo, so
+leave it out. Leave out CI and the pull request review too. They run after the agent hands the work
+back, so citing them just leaves the agent waiting.
 
 When no check above covers the line, name what proves it instead:
 
@@ -117,8 +119,8 @@ Then check each line against these:
   today too.
 - Leave out a line that you can prove only after a release, because the work ends before the
   release.
-- When a line needs something that this item doesn't build, such as a fixture or an API, list the
-  item that builds it under Depends on.
+- When a line needs something outside this item's work, such as a fixture or an API, list the item
+  for that work under Depends on.
 
 ## Keep the owner's words
 
