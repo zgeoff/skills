@@ -4,6 +4,12 @@ Write a tool's name, description, fields and errors for the model that calls it.
 tool by its name and description, fills in each field from the field's description, and knows
 nothing else about your code. These rules hold in every language.
 
+- [Names](#names)
+- [The description](#the-description)
+- [Fields](#fields)
+- [Results and errors](#results-and-errors)
+- [Loaded and deferred tools](#loaded-and-deferred-tools)
+
 Copy the shape of this tool, which meets every rule on this page:
 
 ```json
@@ -50,7 +56,8 @@ Name each field for what it holds.
 
 ## The description
 
-Speak to the model as "you". Write 3 to 6 sentences, in this order:
+Speak to the model as "you". Write 3 to 6 sentences, in this order. With fewer, the model has to
+guess when to use the tool.
 
 1. Say what the tool does and what it returns.
 2. Say when to use it.
@@ -74,16 +81,18 @@ because the model calls a tool the same way over any transport.
 + Fetches the page, and another model answers your prompt from it. The answer may leave details out.
 ```
 
-Give the reason with each "never" or "only". With no reason, the model over-applies the rule, and
-"NEVER" or "IMPORTANT" in capitals makes that worse.
+When you tell the model never or only to do something, give the reason. With no reason, the model
+over-applies the rule, and "NEVER" or "IMPORTANT" in capitals makes that worse. A limit of the tool,
+such as "it never returns prices", is a fact and needs no reason.
 
 ```diff
 - NEVER call this tool repeatedly.
 + Never call it to check on a job. You are woken when the job ends.
 ```
 
-Put a fixed set of values in the field's `enum`, and say what each value means in the field's
-description. Keep the list out of the tool's description, where it repeats the schema.
+Put a fixed set of values in the field's `enum`. In the field's description, explain each value
+whose name doesn't say what it does. Keep the list out of the tool's description, where it repeats
+the schema.
 
 Leave out who built the tool, its history and its internal names. The model can't act on them.
 
@@ -106,7 +115,8 @@ field for examples, such as `input_examples` in the Claude API, when it has one.
 ## Results and errors
 
 Return only the fields the model needs for its next step. Return a name in place of an opaque ID,
-and add the ID only when a later call needs it.
+because the model picks the right record more often from a name. Add the ID only when a later call
+needs it.
 
 When a call fails, say what was wrong and what to change. A bare code or a stack trace leaves the
 model to guess.
