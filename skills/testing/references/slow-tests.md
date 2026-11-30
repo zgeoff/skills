@@ -4,7 +4,8 @@ Keep each test that `bun run test` runs under 5 s on CI. Keep each test that ano
 under that command's timeout in [Where each test runs](#where-each-test-runs). You pay for a slow
 test again in every later run. Never raise the timeout or add a sleep to hide that cost. The oxlint
 rules in `@zgeoff/oxlint-config` enforce this: `zgeoff/max-test-timeout` refuses a timeout above the
-one for the file's command, and `zgeoff/no-test-sleep` refuses a fixed sleep.
+one for the file's command, and `zgeoff/no-test-sleep` refuses a fixed sleep outside the
+[scenario delays](./system-tests.md#delays-in-a-scenario) of an end-to-end test.
 
 When a test is slow, find its cause in [Causes and fixes](#causes-and-fixes) and make that fix. When
 no fix there brings it under its command's timeout, split it or rewrite it, as
