@@ -1,68 +1,144 @@
 # Tool descriptions
 
-A model picks a tool from its name and description, and fills in each field from the field's
-description. It has none of your context. Write all of this text for that model, in any language the
-tool is built in.
+Write a tool's name, description, fields and errors for the model that calls it. The model picks a
+tool by its name and description, fills in each field from the field's description, and knows
+nothing else about your code. These rules hold in every language.
+
+This tool follows every rule on the page:
+
+```json
+{
+  "name": "pantry_search",
+  "description": "Searches the pantry for items by name, and returns each match with its amount and expiry date. Use it before you plan a meal, to see what is on hand. To see only what expires this week, use pantry_expiring. It never returns prices, and it returns at most 20 matches.",
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "query": {
+        "type": "string",
+        "description": "Part of an item's name, such as 'rice' or 'tomato'. Leave it out to list every item."
+      },
+      "shelf": {
+        "type": "string",
+        "enum": ["fridge", "freezer", "cupboard"],
+        "description": "The shelf to search. Leave it out to search every shelf."
+      }
+    }
+  }
+}
+```
 
 ## Names
 
-- Put the service or area first, then the action: `pantry.search`, `pantry.add_item`. With many
-  servers loaded, the prefix keeps similar tools apart, and tool search finds them by it.
-- Give each tool one purpose. When two tools overlap, merge them, or say in each one when to pick
-  the other.
-- Name a field for what it holds: `recipe_id`, never `id` or `recipe`.
+Put the service first, then the action, such as `pantry_search` and `pantry_add_item`. When many
+servers are loaded, the prefix keeps the tools of one service together, and tool search finds them
+by it.
+
+```diff
+- search
++ pantry_search
+```
+
+Give each tool one purpose. When two tools overlap, merge them, or say in each description when to
+use the other.
+
+Name each field for what it holds.
+
+```diff
+- "id": { "type": "string" }
++ "item_id": { "type": "string", "description": "The ID that pantry_search returns for the item." }
+```
 
 ## The description
 
 Speak to the model as "you". Write 3 to 6 sentences, in this order:
 
-1. What the tool does, and what it returns.
-2. When to use it.
-3. When not to use it, and which tool to use instead.
-4. Each limit that changes how the model calls it, such as data the tool never returns, a state
+1. Say what the tool does and what it returns.
+2. Say when to use it.
+3. Say when not to use it, and name the tool to use instead.
+4. Name each limit that changes how the model calls it, such as data the tool never returns, a state
    where it fails, a cap or a cost.
 
-```text
-Searches the pantry for items by name, and returns each match with its amount and expiry date. Use it before you plan a meal, to see what is on hand. To see only what expires soon, use pantry.expiring. It never returns prices, and it caps the results at 20 matches.
+```diff
+- Gets pantry items.
++ Searches the pantry for items by name, and returns each match with its amount and expiry date.
++ Use it before you plan a meal, to see what is on hand. To see only what expires this week, use
++ pantry_expiring. It never returns prices, and it returns at most 20 matches.
 ```
 
-- Explain how the tool works only when that changes how the model uses it. "Another model summarises
-  the page, so the summary may leave details out" changes what the model trusts. "The call goes over
-  HTTP" changes nothing.
-- Give the reason beside each "never" or "only": "Never call it to check on a job. You are woken
-  when the job ends." A bare "NEVER" or "IMPORTANT" gives the model no reason to work from, and it
-  over-applies the rule.
-- Put a fixed set of values in the field's schema as an enum, and their meanings in the field's
-  description. A list in the tool's description repeats the schema.
-- Leave out who built the tool, its history and its internal names. The model can't act on them.
+Explain how the tool works only when the model would call it differently once it knows. The model
+trusts a summary less once it knows another model wrote it. It calls a tool the same way whatever
+transport the call uses.
+
+```diff
+- Fetches the page over HTTPS through the proxy and converts it to Markdown.
++ Fetches the page, and another model answers your prompt from it. The answer may leave details out.
+```
+
+Give the reason with each "never" or "only". With no reason, the model over-applies the rule, and
+"NEVER" or "IMPORTANT" in capitals makes that worse.
+
+```diff
+- NEVER call this tool repeatedly.
++ Never call it to check on a job. You are woken when the job ends.
+```
+
+Put a fixed set of values in the field's `enum`, and say what each value means in the field's
+description. Keep the list out of the tool's description, where it repeats the schema.
+
+Leave out who built the tool, its history and its internal names. The model can't act on them.
 
 ## Fields
 
-- Describe each field: what it means, its format, and an example value. Write "the date the item
-  expires, as YYYY-MM-DD, such as 2027-03-14".
-- Say what the tool does when the model leaves out an optional field.
-- When the input is nested or the format is strict, add whole example inputs, if the tool's API
-  takes them, such as `input_examples` in the Claude API.
+Describe each field with its meaning, its format and an example value. Say what the tool does when
+the model leaves out an optional field.
+
+```diff
+- "expires": { "type": "string", "description": "Expiry." }
++ "expires": {
++   "type": "string",
++   "description": "The date the item expires, as YYYY-MM-DD, such as 2027-03-14. Leave it out for an item that keeps."
++ }
+```
+
+When the input is nested or its format is strict, add whole example inputs, if the tool's API takes
+them, such as `input_examples` in the Claude API.
 
 ## Results and errors
 
-- Return only the fields the model needs for its next step. Prefer a name to an opaque ID, and keep
-  an ID only when a later call needs it.
-- When a call fails, say what was wrong and what to change: "No item is named 'basil'. Search with
-  pantry.search first, and pass the name it returns." A bare code or a stack trace leaves the model
-  to guess.
-- When you cut a long result short, say how much was left out and how to get the rest.
+Return only the fields the model needs for its next step. Return a name in place of an opaque ID,
+and add the ID only when a later call needs it.
+
+When a call fails, say what was wrong and what to change. A bare code or a stack trace leaves the
+model to guess.
+
+```diff
+- Error: ITEM_NOT_FOUND
++ No item is named 'basil'. Call pantry_search first, and pass the item_id it returns.
+```
+
+When you cut a long result short, say how much you left out and how to get the rest.
+
+```diff
+- [results truncated]
++ Showing 20 of 85 items. Pass shelf to narrow the search.
+```
 
 ## Loaded and deferred tools
 
-Every loaded tool's description goes into each request, so a large tool set fills the context. When
-the client supports tool search, as Claude Code and the Claude Agent SDK do, the model sees only a
-deferred tool's name until it searches for that tool.
+The model's client sends the description of every loaded tool with each request, so each tool you
+load costs context in every session. Clients with tool search, such as Claude Code and the Claude
+Agent SDK, show the model only the name of a deferred tool, and load its description when the model
+searches for it.
 
-- Keep loaded only the few tools the model needs in most sessions, and defer the rest. In the Agent
-  SDK, set `alwaysLoad` on the server or on each tool.
-- Name each deferred tool for its purpose, and give it a search hint when the client takes one, such
-  as `searchHint` in the Agent SDK. Write the hint as when to load the tool: "When the user asks
-  what is in the pantry."
-- Write a deferred tool's description in full. Deferral removes its cost from the sessions that
-  never load it.
+Load only the few tools that most sessions use, and defer the rest. In the Agent SDK, set
+`alwaysLoad` on the server or on one tool.
+
+Give a deferred tool a search hint when the client takes one, such as `searchHint` in the Agent SDK.
+Write the hint as the moment to load the tool.
+
+```text
+When the user asks what food is in the house.
+```
+
+Write a deferred tool's description in full. The model reads it only in the sessions that load the
+tool.
