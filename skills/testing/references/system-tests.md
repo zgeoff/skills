@@ -365,7 +365,8 @@ test.
 
 Inside the property runner and the function that applies each generated operation, you may loop over
 operations, branch on the expected outcome, and check invariants after each operation. Every other
-test still follows the testing skill's rules on loops, branches and one act per test.
+test still follows the testing skill's rules on loops and branches, and on one act per test outside
+the chained acts that an `e2e/` test may make.
 
 - Check the transitions that matter, as well as the final state. Let an unexpected error fail the
   property. Never catch it in a branch for an expected outcome.
