@@ -90,7 +90,8 @@ Move a test out of `bun run test` only when it needs:
 
 - a real system that `bun run test` can't host, such as a VM, the kernel or root, a browser, a
   container image, the Claude Agent SDK subprocess or a live API;
-- the product's own process, to test its start-up, signals or exit codes.
+- the product's own process, to test its start-up, signals or exit codes;
+- a real delay that no setting can shorten, such as a timer that a library or the runtime fixes.
 
 Put such a test in the folder, or give it the file suffix, that
 [Where each test runs](#where-each-test-runs) names for what it needs.
@@ -203,8 +204,9 @@ When a test still can't finish within the timeout of its command, and nothing ca
 move it to a command whose timeout fits. Pick the command of the real system the test needs, from
 [Where each test runs](#where-each-test-runs), or add a suffix for that system as
 [Tests that need a real system](#tests-that-need-a-real-system) says, with a limit about a quarter
-above the test's time on CI. The `zgeoff/max-test-timeout` rule refuses a test timeout above its
-command's, and the `lint-overrides` check of
+above the test's time on CI. For a real delay that no setting can shorten, use the host's command,
+`bun run test:host`. The `zgeoff/max-test-timeout` rule refuses a test timeout above its command's,
+and the `lint-overrides` check of
 [`@zgeoff/chex`](https://github.com/zgeoff/tools/tree/main/packages/chex) refuses an oxlint config
 that turns the rule off or down to a warning.
 
