@@ -62,9 +62,10 @@ hour.
 
 <!-- One line for each thing someone observes, with the check that proves it. -->
 
-- [ ] A reset email arrives within 1 minute while a newsletter goes out. Evidence: a test that
-      queues 10,000 newsletter emails first.
-- [ ] The newsletter still reaches everyone on the list. Evidence: the newsletter tests.
+- [ ] A reset email arrives within 1 minute while a newsletter goes out. Evidence: a test in
+      `email/send-queue.test.ts` that queues 10,000 newsletter emails first.
+- [ ] The newsletter still reaches everyone on the list. Evidence: the tests in
+      `newsletter/send.test.ts`.
 
 ## Out of scope
 
