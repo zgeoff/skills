@@ -4,7 +4,7 @@ Write a tool's name, description, fields and errors for the model that calls it.
 tool by its name and description, fills in each field from the field's description, and knows
 nothing else about your code. These rules hold in every language.
 
-This tool follows every rule on the page:
+Copy the shape of this tool, which meets every rule on this page:
 
 ```json
 {
@@ -30,8 +30,8 @@ This tool follows every rule on the page:
 ## Names
 
 Put the service first, then the action, such as `pantry_search` and `pantry_add_item`. When many
-servers are loaded, the prefix keeps the tools of one service together, and tool search finds them
-by it.
+servers are loaded, the prefix keeps one service's tools together, and tool search finds them by the
+prefix.
 
 ```diff
 - search
@@ -65,9 +65,9 @@ Speak to the model as "you". Write 3 to 6 sentences, in this order:
 + pantry_expiring. It never returns prices, and it returns at most 20 matches.
 ```
 
-Explain how the tool works only when the model would call it differently once it knows. The model
-trusts a summary less once it knows another model wrote it. It calls a tool the same way whatever
-transport the call uses.
+Explain how the tool works only when that would change how the model calls it. Say when another
+model wrote the answer, because the model trusts such a summary less. Leave out the transport,
+because the model calls a tool the same way over any transport.
 
 ```diff
 - Fetches the page over HTTPS through the proxy and converts it to Markdown.
@@ -100,8 +100,8 @@ the model leaves out an optional field.
 + }
 ```
 
-When the input is nested or its format is strict, add whole example inputs, if the tool's API takes
-them, such as `input_examples` in the Claude API.
+When the input is nested or its format is strict, add whole example inputs. Put them in the API's
+field for examples, such as `input_examples` in the Claude API, when it has one.
 
 ## Results and errors
 
@@ -130,15 +130,15 @@ load costs context in every session. Clients with tool search, such as Claude Co
 Agent SDK, show the model only the name of a deferred tool, and load its description when the model
 searches for it.
 
-Load only the few tools that most sessions use, and defer the rest. In the Agent SDK, set
-`alwaysLoad` on the server or on one tool.
+Load only the few tools that most sessions use, and defer the rest. To load a tool in the Agent SDK,
+set `alwaysLoad` on its server or on the tool.
 
 Give a deferred tool a search hint when the client takes one, such as `searchHint` in the Agent SDK.
-Write the hint as the moment to load the tool.
+In the hint, say when the model should load the tool.
 
 ```text
 When the user asks what food is in the house.
 ```
 
-Write a deferred tool's description in full. The model reads it only in the sessions that load the
-tool.
+Write a deferred tool's description in full, because it costs context only in the sessions that load
+the tool.
