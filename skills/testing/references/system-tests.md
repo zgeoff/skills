@@ -347,11 +347,13 @@ the time in as an argument or an injected clock, in the order
 ### Delays in a scenario
 
 You may use a real delay to set the rate of an end-to-end workload or the offset of a seeded fault.
-Name the rate or the fault in a comment. When a random seed picks the fault's offset, keep that seed
-in the code. To claim that a fault lands in the middle of an operation, assert the order of the
-operation's start, the fault and the operation's end, from events the code emits. Check both the
-fault and the recovery. Outside these delays, use a fixed wait only when the elapsed time is part of
-the contract.
+Name the rate or the fault in a `// rate: …` or `// fault: …` comment on the line directly above the
+statement that holds the delay. In a test under `e2e/` or in a package whose folder ends in `-e2e`,
+`zgeoff/no-test-sleep` passes a delay with that comment. When a random seed picks the fault's
+offset, keep that seed in the code. To claim that a fault lands in the middle of an operation,
+assert the order of the operation's start, the fault and the operation's end, from events the code
+emits. Check both the fault and the recovery. Outside these delays, use a fixed wait only when the
+elapsed time is part of the contract.
 
 ## Property tests
 
