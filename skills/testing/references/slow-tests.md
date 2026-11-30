@@ -202,19 +202,20 @@ pull request where you find the test slow, even when your change doesn't touch i
 fix belongs in another repo, such as a library option for a delay, make that fix first.
 
 When a test still can't finish within the timeout of its command, and nothing can drop its time,
-turn `zgeoff/max-test-timeout` off for its file in the repo's `.oxlintrc.json`. Directly above the
-setting, write a comment with the time the test takes on CI, then `floor:` and the evidence that the
-time can't drop. Add the PR's link. Leave out an expiry, because the time can't drop. Set the test's
-timeout about a quarter above the time on CI, as in this made-up example:
+turn `zgeoff/max-test-timeout` off for its file in the repo's `.oxlintrc.json`. Above the setting,
+write a comment with the PR's link, then a line directly above the setting with the time the test
+takes on CI, `floor:` and the evidence that the time can't drop. Leave out an expiry, because the
+time can't drop. Set the test's timeout about a quarter above the time on CI, as in this made-up
+example:
 
 ```jsonc
 {
   "overrides": [
     {
-      "files": ["src/restore/restore-volume.test.ts"],
+      "files": ["e2e/restore-volume.test.ts"],
       "rules": {
-        // 48 s on CI; floor: two VM boots plus a restic restore
         // https://github.com/<owner>/<repo>/pull/<number>
+        // 48 s on CI; floor: two VM boots plus a restic restore
         "zgeoff/max-test-timeout": "off",
       },
     },
@@ -232,12 +233,10 @@ test(
 );
 ```
 
-Pass the options object after the callback. Bun's types accept no other order.
-
 Never disable `zgeoff/max-test-timeout` inline: `zgeoff/no-rule-disable` refuses the comment. The
 `test-timeouts` check of [`@zgeoff/chex`](https://github.com/zgeoff/tools/tree/main/packages/chex)
 fails an oxlint config that turns `zgeoff/max-test-timeout` off or down to a warning, unless a
-comment on that setting, or directly above it or its override, holds `floor:`.
+comment on that setting, or directly above it or its override, holds `floor:` and its evidence.
 
 ## The run mode and workers
 
