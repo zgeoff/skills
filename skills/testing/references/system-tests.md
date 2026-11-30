@@ -57,6 +57,7 @@ packages' tests import them.
 | scores a corpus                                                                                                                 | in `evals/<name>/` of the package whose code it scores, as [Evaluation suites](#evaluation-suites) shows           |
 | measures a running program                                                                                                      | in `bench/` of the package that builds the program, as [Benchmarks](#benchmarks) shows                             |
 | needs a real system, such as a browser or a container                                                                           | where [Where each test runs](./slow-tests.md#where-each-test-runs) says, with the command it names                 |
+| imports several packages                                                                                                        | beside the module it tests, in the package that wires them together, never in `integration/`                       |
 | does anything else                                                                                                              | beside the module or script it tests                                                                               |
 
 ## End-to-end suites
@@ -169,7 +170,7 @@ a test that starts a container itself, and `bun run test:e2e` skips a file that 
 - Never start a shared service in the `[test] preload` of `bunfig.toml`. `bun run test` loads that
   file too, and would start the service for nothing, or fail on a machine without it. Wire
   everything else a test needs in each file's own `setupTest`, as [setupTest](../SKILL.md#setuptest)
-  says.
+  says. Skip `setupTest` in a test that needs only a program it starts with `await using`.
 - Reset the shared service to its starting state in each file's `setupTest`, through one reset
   helper in `src/test-utils/`. When the service has no reset, make the helper rebuild its state,
   such as by recreating the database.
@@ -184,8 +185,10 @@ a test that starts a container itself, and `bun run test:e2e` skips a file that 
 
 Test a client that the repo ships, such as a CLI or an SDK, against the real service from the same
 repo. Give each test its own data. Use a stand-in only for a system that the test can't run, such as
-a remote service. Never run a VM or change a setting of the host's kernel in a test that
-`bun run test` runs. An `e2e/` test can use a VM that
+a remote service, or for a program that the repo's code starts in another process and drives over
+the program's own protocol. Run that program in its own suite, as
+[Stateful stand-ins](#stateful-stand-ins) says. Never run a VM or change a setting of the host's
+kernel in a test that `bun run test` runs. An `e2e/` test can use a VM that
 [Files and shared hosts](#files-and-shared-hosts) shares.
 
 In a test that `bun run test` runs, call the service in the test's process, such as through its
@@ -347,7 +350,8 @@ You may use a real delay to set the rate of an end-to-end workload or the offset
 Name the rate or the fault in a comment. When a random seed picks the fault's offset, keep that seed
 in the code. To claim that a fault lands in the middle of an operation, assert the order of the
 operation's start, the fault and the operation's end, from events the code emits. Check both the
-fault and the recovery. Use a fixed wait only when the elapsed time is part of the contract.
+fault and the recovery. Outside these delays, use a fixed wait only when the elapsed time is part of
+the contract.
 
 ## Property tests
 
@@ -361,8 +365,9 @@ fixed list of cases, use `test.each`. Await an async `fc.assert`, so a failed pr
 test.
 
 Inside the property runner and the function that applies each generated operation, you may loop over
-operations, branch on the expected outcome, and check invariants after each operation. Every other
-test still follows the testing skill's rules on loops, branches and one act per test.
+operations, branch on the expected outcome, and check invariants after each operation. In every
+other test, follow the testing skill's rules on loops and branches. Write one act per test, except
+in an `e2e/` test, where you may chain acts.
 
 - Check the transitions that matter, as well as the final state. Let an unexpected error fail the
   property. Never catch it in a branch for an expected outcome.
