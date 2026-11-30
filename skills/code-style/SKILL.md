@@ -111,8 +111,8 @@ export function collectDueReminders(tasks: readonly Task[], nowMs: number): Task
 
 - Never disable a `zgeoff/*` rule or a type check inline: the shared lint config refuses it. Fix the
   code, or add the case to the config option that the rule's message names. Never turn a `zgeoff/*`
-  rule or the type-assertion rule off, or down to a warning, in a repo config: the `lint-overrides`
-  check of `@zgeoff/chex` fails it.
+  rule or `typescript/consistent-type-assertions` off, or down to a warning, in a repo config: the
+  `lint-overrides` check of `@zgeoff/chex` fails it.
 - Write a `//` comment only to give the reason for an inline disable of a rule outside `zgeoff/*` or
   for a config exemption, or to say why the obvious alternative is wrong when the cause sits outside
   the file: a library bug, a runtime quirk, a measured number. Put it beside the code it explains,

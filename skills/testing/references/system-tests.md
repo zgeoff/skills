@@ -290,7 +290,7 @@ the type checker and the linter check it.
 ### Time and helpers
 
 - Keep every browser test under the 10 s timeout of `bun run test:browser`. Never move a browser
-  test to another command because it is slow: fix its cause, as the next bullet says.
+  test to another command because it is slow.
 - When a browser test runs longer, find its cause in
   [the cause table](./slow-tests.md#causes-and-fixes). Move a build out of the test and into the
   `build:browser` script, which rig runs once each time `bun run test:browser` runs. Replace a fixed

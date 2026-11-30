@@ -203,12 +203,11 @@ fix belongs in another repo, such as a library option for a delay, make that fix
 When a test still can't finish within the timeout of its command, and nothing can drop its time,
 move it to a command whose timeout fits. Pick the command of the real system the test needs from
 [Where each test runs](#where-each-test-runs). When the repo has no command for that system, add a
-suffix for it as [Tests that need a real system](#tests-that-need-a-real-system) says, and set its
-timeout about a quarter above the test's time on CI. For a real delay that no setting can shorten,
-use the host's command, `bun run test:host`. The `zgeoff/max-test-timeout` rule refuses a test
-timeout above its command's, and the `lint-overrides` check of
+suffix for it as [Tests that need a real system](#tests-that-need-a-real-system) says, and set the
+new command's timeout about a quarter above the test's time on CI. For a real delay that no setting
+can shorten, use the host's command, `bun run test:host`. The `lint-overrides` check of
 [`@zgeoff/chex`](https://github.com/zgeoff/tools/tree/main/packages/chex) refuses an oxlint config
-that turns the rule off or down to a warning.
+that turns `zgeoff/max-test-timeout` off or down to a warning.
 
 ## The run mode and workers
 
