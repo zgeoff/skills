@@ -201,16 +201,18 @@ When a test is slow and [Causes and fixes](#causes-and-fixes) has a fix for it, 
 pull request where you find the test slow, even when your change doesn't touch its file. When the
 fix belongs in another repo, such as a library option for a delay, make that fix first.
 
-When a test still can't finish within the timeout of its command, split it or rewrite it until each
-part does. Never move it to another command, and never add a lane to hold it. Each lane holds the
-tests that need one real system, and its limit applies to every test in it.
+When a test still can't finish within the timeout of its command, rewrite it, or split it into tests
+that each finish within that timeout. Never move it to another command, and never add a lane to hold
+it. Each lane holds the tests that need one real system, and its limit applies to every test in it.
 
-Raise a lane's limit only when its real system gets slower, such as a VM image that now takes 18 s
-to boot on CI, and only with the owner's approval:
+Raising a lane's limit is the owner's decision, never yours. It fits only when the lane's real
+system gets slower, such as a VM image that now takes 18 s to boot on CI. When you think a lane
+needs a higher limit:
 
-1. Ask the owner in chat to approve the raise, and give the measured CI times of the lane's slowest
-   tests.
-2. Set `limit` in `rig.config.ts` about a quarter above the slowest time.
+1. Stop, and hand the owner the decision with the measured CI times of the lane's slowest tests.
+   Leave that work blocked until the owner answers: a blocked task costs less than a limit raised
+   without them.
+2. When the owner approves, set `limit` in `rig.config.ts` about a quarter above the slowest time.
 3. In the PR description, add a line that names the lane and both limits, such as
    `Lane limit: e2e 15 s to 20 s`, so the reviewer sees the raise.
 
