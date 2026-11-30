@@ -131,13 +131,12 @@ shared lint rule, use only its own config option. When no user is in the session
 without the check, and list the check under Not fixed.
 
 With the user's approval, add the case to a config option of the check. When a check you own has no
-such option, add one. For a shared check with no option, follow its error message. A shared lint
-rule takes no exception beyond its own config option, because the shared config refuses every
-switch-off: fix the code, or add the case to the option that the rule's message names. Never mark
-the exception with an inline disable comment: the next agent copies it to a case that needs a fix.
-Beside the case in the config, write a comment with the reason, an expiry date 90 days out
-(`YYYY-MM-DD`) and the PR's link. Never turn a check you own off for a whole file to fit one case:
-the rest of the file stops being checked.
+such option, add one. For a shared check with no option, follow its error message. For a shared lint
+rule, fix the code, or add the case to the option that the rule's message names, because the shared
+config refuses every switch-off. Never mark the exception with an inline disable comment: the next
+agent copies it to a case that needs a fix. Beside the case in the config, write a comment with the
+reason, an expiry date 90 days out (`YYYY-MM-DD`) and the PR's link. Never turn a check you own off
+for a whole file to fit one case: the rest of the file stops being checked.
 
 ## When the user corrects you
 

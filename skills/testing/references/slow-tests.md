@@ -205,13 +205,13 @@ When a test still can't finish within the timeout of its command, rewrite it, or
 that each finish within that timeout. Never move it to another command, and never add a lane to hold
 it. Each lane holds the tests that need one real system, and its limit applies to every test in it.
 
-Raising a lane's limit is the owner's decision, never yours. It fits only when the lane's real
-system gets slower, such as a VM image that now takes 18 s to boot on CI. When you think a lane
-needs a higher limit:
+Never decide to raise a lane's limit yourself: the decision is the owner's. Ask for a raise only
+when the lane's real system gets slower, such as a VM image that now takes 18 s to boot on CI. When
+you think a lane needs a higher limit:
 
-1. Stop, and hand the owner the decision with the measured CI times of the lane's slowest tests.
-   Leave that work blocked until the owner answers: a blocked task costs less than a limit raised
-   without them.
+1. Stop, and ask the owner to decide, with the measured CI times of the lane's slowest tests. Leave
+   the task blocked until the owner answers, because a blocked task costs less than a limit raised
+   without the owner.
 2. When the owner approves, set `limit` in `rig.config.ts` about a quarter above the slowest time.
 3. In the PR description, add a line that names the lane and both limits, such as
    `Lane limit: e2e 15 s to 20 s`, so the reviewer sees the raise.
