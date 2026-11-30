@@ -180,8 +180,9 @@ commit-msg:
 
 ## Tool configs
 
-Write `oxfmt.config.ts`. oxfmt rewraps Markdown, so keep it off the synced copies and off the design
-docs and decision records, which keep the wrapping their authors gave them:
+Write `oxfmt.config.ts`. Keep oxfmt off the hook stub that repo-sync delivers, which each sync
+overwrites. oxfmt rewraps Markdown, so keep it off the design docs and decision records too, which
+keep the wrapping their authors gave them:
 
 ```ts
 import config from '@zgeoff/oxfmt-config';
@@ -191,8 +192,7 @@ export default defineConfig({
   ...config,
   ignorePatterns: [
     ...config.ignorePatterns,
-    // copies that repo-sync delivers; one line per synced skill
-    '.agents/skills/testing/**',
+    // the hook stub that repo-sync delivers
     '.claude/hooks/**',
     'docs/decisions/**',
     'docs/design/**',

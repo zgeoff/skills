@@ -34,24 +34,9 @@ metadata:
 - [Shell scripts](./references/shell.md): a script's test.
 - [Workflows](./references/workflows.md): a GitHub Actions step's logic, or a config file check.
 - [Claude Code mod checks](./references/claude-code-mods.md): a mod's hooks.
-
-<!-- repo-sync needs ./references/frontend.md -->
-
 - [Frontend](./references/frontend.md): React and TanStack clients in a web app.
-
-<!-- repo-sync end -->
-
-<!-- repo-sync needs ./references/go.md -->
-
 - [Go testing](./references/go.md): Go tests.
-
-<!-- repo-sync end -->
-
-<!-- repo-sync needs ./references/nixos.md -->
-
 - [NixOS testing](./references/nixos.md): Nix evaluation and VM tests.
-
-<!-- repo-sync end -->
 
 ## Principles
 

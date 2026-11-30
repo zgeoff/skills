@@ -93,18 +93,16 @@ Follow these rules in its SKILL.md. Write each file in its `references/` as
 ## A project skill
 
 Write a project skill in the repo it describes, at `.agents/skills/project-<name>/SKILL.md`, where
-`<name>` is the shared rule set it sits beside, such as `project-testing` beside testing. The shared
-skills and the project skills sit side by side in `.agents/skills/`, and `.claude/skills` links to
-that folder, so Claude Code finds them. The agent loads both, and where they disagree, the project
-skill wins. Read the shared rule set before you write, so you know which rules the repo replaces and
-which it follows.
+`<name>` is the shared rule set it sits beside, such as `project-testing` beside testing.
+`.claude/skills` links to `.agents/skills/`, so Claude Code finds the project skills there, beside
+the shared skills the agent has installed. The agent loads both, and where they disagree, the
+project skill wins. Read the shared rule set before you write, so you know which rules the repo
+replaces and which it follows.
 
 Put the repo's own rules in the `project-` folder, and never edit a shared skill's folder. The next
-update of the shared skills overwrites that folder. In the zgeoff repos,
-[repo-sync](https://github.com/zgeoff/tools/blob/main/docs/architecture/repo-sync.md) makes that
-update, and never touches a `project-` folder. The repo's setup creates the `.claude/skills` link.
-Never create the link while you write a project skill, and never tell the skill's agent to create
-it.
+update of the shared skills overwrites that folder. The repo's setup creates the `.claude/skills`
+link. Never create the link while you write a project skill, and never tell the skill's agent to
+create it.
 
 Write it as a rule set: `kind: rule-set` under `metadata`, the `#` title, `## References` when it
 has any, and the bullet rules in [A rule set](#a-rule-set). Then write these sections, in this
