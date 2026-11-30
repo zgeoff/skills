@@ -15,7 +15,7 @@ Copy the shape of this tool, which meets every rule on this page:
 ```json
 {
   "name": "pantry_search",
-  "description": "Searches the pantry for items by name, and returns each match with its amount and expiry date. Use it before you plan a meal, to see what is on hand. To see only what expires this week, use pantry_expiring. It never returns prices, and it returns at most 20 matches.",
+  "description": "Searches the pantry for items by name, and returns each match with its item_id, amount and expiry date. Use it before you plan a meal, to see what is on hand. To see only what expires this week, use pantry_expiring. It never returns prices, and it returns at most 20 matches.",
   "input_schema": {
     "type": "object",
     "properties": {
@@ -67,7 +67,7 @@ guess when to use the tool.
 
 ```diff
 - Gets pantry items.
-+ Searches the pantry for items by name, and returns each match with its amount and expiry date.
++ Searches the pantry for items by name, and returns each match with its item_id, amount and expiry date.
 + Use it before you plan a meal, to see what is on hand. To see only what expires this week, use
 + pantry_expiring. It never returns prices, and it returns at most 20 matches.
 ```
@@ -98,8 +98,8 @@ Leave out who built the tool, its history and its internal names. The model can'
 
 ## Fields
 
-Describe each field with its meaning, its format and an example value. Say what the tool does when
-the model leaves out an optional field.
+Describe each field with its meaning, its format and an example value. Skip the example when an
+`enum` lists the values. Say what the tool does when the model leaves out an optional field.
 
 ```diff
 - "expires": { "type": "string", "description": "Expiry." }
