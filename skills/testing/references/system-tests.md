@@ -290,7 +290,7 @@ the type checker and the linter check it.
 ### Time and helpers
 
 - Keep every browser test under the 10 s timeout of `bun run test:browser`. Never give a browser
-  test the disable comment from [A test over its limit](./slow-tests.md#a-test-over-its-limit).
+  test the override from [A test over its limit](./slow-tests.md#a-test-over-its-limit).
 - When a browser test runs longer, find its cause in
   [the cause table](./slow-tests.md#causes-and-fixes). Move a build out of the test and into the
   `build:browser` script, which rig runs once each time `bun run test:browser` runs. Replace a fixed
@@ -317,7 +317,7 @@ Find which kind of timer your test waits on, then follow the rules under its hea
   the timeout then ends the operation.
 - Test the default value in its own test. Wait out the real default only when the runtime has no
   shorter setting that behaves the same. Wait for the timeout's event with `waitFor` from
-  `@zgeoff/testing`, and keep the test in `bun run test` with the disable comment from
+  `@zgeoff/testing`, and keep the test in `bun run test` with the override from
   [A test over its limit](./slow-tests.md#a-test-over-its-limit).
 
 ### A timer inside a library
@@ -495,7 +495,7 @@ default-filter = "not (test(/^e2e::/) | test(/^host::/))"
 default-filter = "test(/^e2e::/)"
 slow-timeout = { period = "15s", terminate-after = 1 }
 
-# 48 s on CI, OPS-212
+# 48 s on CI; floor: two VM boots plus a restic restore
 [[profile.e2e.overrides]]
 filter = "test(=e2e::restores_a_volume_from_its_oldest_snapshot)"
 slow-timeout = { period = "60s", terminate-after = 1 }
@@ -513,5 +513,5 @@ slow-timeout = { period = "30s", terminate-after = 1 }
   profile takes every setting it doesn't set from `default`. Run it with
   `cargo nextest run --profile <profile>`, such as `cargo nextest run --profile e2e`.
 - Give a test over its timeout an override in its profile, with a comment that gives the time it
-  takes on CI and a ticket, or `floor:` and the evidence that the time can't drop, as
+  takes on CI, then `floor:` and the evidence that the time can't drop, as
   [A test over its limit](./slow-tests.md#a-test-over-its-limit) says.

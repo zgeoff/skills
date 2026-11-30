@@ -156,6 +156,8 @@ directly only where [Seeding](./references/seeding.md) allows.
 - Assert the return value and the read-back state in separate `expect` calls.
 - Assert the parts of one result in one `expect`, such as a command's exit code, stdout and stderr.
 - Derive the expected value from the contract, never with the unit's own calculation.
+- Test that a type refuses a value with `expectTypeOf` from `bun:test`, such as
+  `expectTypeOf<Draft>().not.toExtend<Order>()`. The shared lint config refuses `@ts-expect-error`.
 - Use a [jest-extended matcher](./references/matchers.md) over a hand-written check: it prints the
   received value.
 
