@@ -53,9 +53,9 @@ metadata:
 Here a module is one source file, and the unit is the code a test calls.
 
 - Put a test beside the module or script it tests: `src/record-payment.test.ts`.
-- Put a test that calls code from several packages beside the module that wires those packages
-  together, so the test can import each one from there. `chex test-layout` refuses an `integration/`
-  folder, which would need a dependency rule of its own.
+- Put a test that imports several packages beside the module it tests, in the package that wires
+  those packages together, which already depends on each one. `chex test-layout` refuses an
+  `integration/` folder: it belongs to no package, so nothing says what its tests may import.
 - Look for a shared helper in
   [`@zgeoff/testing`](https://github.com/zgeoff/tools/tree/main/packages/testing) first. Put a new
   one, with its own test, in `src/test-utils/` of the package that owns what it starts, builds or
@@ -73,8 +73,9 @@ Here a module is one source file, and the unit is the code a test calls.
 - Name the behaviour a caller sees in each title, as verb, outcome, condition:
   `it rejects a title longer than 120 characters`. In a file that tests several units, write `#` and
   the unit's name in place of `it`: `#archiveNote rejects …`.
-- Arrange, act, assert, with no phase comments. Write one act per test. Treat an earlier act the
-  test depends on, such as saving the note it archives, as arrangement, and don't assert on it.
+- Arrange, act, assert, with no phase comments. Write one act per test, except in an `e2e/` test, as
+  [System tests](./references/system-tests.md) says. Treat an earlier act the test depends on, such
+  as saving the note it archives, as arrangement, and don't assert on it.
 - Use `test.each` only for cases that differ in values, with rows of plain data or
   [seed functions](./references/seeding.md#table-driven-tests). Put the value that varies in the
   title.
@@ -85,7 +86,8 @@ Here a module is one source file, and the unit is the code a test calls.
 ## setupTest
 
 - Put per-test setup in one local `setupTest()` that each test calls, never a hook such as
-  `beforeEach`.
+  `beforeEach`. Skip it only in a test that needs nothing but a program it starts with
+  `await using`.
 - In `setupTest()`, wire the unit and what it needs, such as the test's temp folder, the database,
   the clock and the [seeder](./references/seeding.md#buildseeder-and-setuptest). Leave the MSW
   network to the [test preload](./references/http.md#the-test-network).

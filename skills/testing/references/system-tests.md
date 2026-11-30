@@ -57,7 +57,7 @@ packages' tests import them.
 | scores a corpus                                                                                                                 | in `evals/<name>/` of the package whose code it scores, as [Evaluation suites](#evaluation-suites) shows           |
 | measures a running program                                                                                                      | in `bench/` of the package that builds the program, as [Benchmarks](#benchmarks) shows                             |
 | needs a real system, such as a browser or a container                                                                           | where [Where each test runs](./slow-tests.md#where-each-test-runs) says, with the command it names                 |
-| calls code from several packages                                                                                                | beside the module that wires those packages together, never in an `integration/` folder                            |
+| imports several packages                                                                                                        | beside the module it tests, in the package that wires them together, never in `integration/`                       |
 | does anything else                                                                                                              | beside the module or script it tests                                                                               |
 
 ## End-to-end suites
@@ -185,10 +185,10 @@ a test that starts a container itself, and `bun run test:e2e` skips a file that 
 
 Test a client that the repo ships, such as a CLI or an SDK, against the real service from the same
 repo. Give each test its own data. Use a stand-in only for a system that the test can't run, such as
-a remote service, or for a program that the repo's code starts in another process and drives, whose
-own suite runs it, as [Stateful stand-ins](#stateful-stand-ins) says. Never run a VM or change a
-setting of the host's kernel in a test that `bun run test` runs. An `e2e/` test can use a VM that
-[Files and shared hosts](#files-and-shared-hosts) shares.
+a remote service, or for a program that the repo's code starts in another process and drives over
+the program's own protocol, whose own suite runs it, as [Stateful stand-ins](#stateful-stand-ins)
+says. Never run a VM or change a setting of the host's kernel in a test that `bun run test` runs. An
+`e2e/` test can use a VM that [Files and shared hosts](#files-and-shared-hosts) shares.
 
 In a test that `bun run test` runs, call the service in the test's process, such as through its
 request handler or an in-memory RPC link, as [the cause table](./slow-tests.md#causes-and-fixes)
