@@ -170,7 +170,7 @@ a test that starts a container itself, and `bun run test:e2e` skips a file that 
 - Never start a shared service in the `[test] preload` of `bunfig.toml`. `bun run test` loads that
   file too, and would start the service for nothing, or fail on a machine without it. Wire
   everything else a test needs in each file's own `setupTest`, as [setupTest](../SKILL.md#setuptest)
-  says.
+  says. A test whose only need is the program it starts with `await using` needs no `setupTest`.
 - Reset the shared service to its starting state in each file's `setupTest`, through one reset
   helper in `src/test-utils/`. When the service has no reset, make the helper rebuild its state,
   such as by recreating the database.
@@ -349,7 +349,8 @@ You may use a real delay to set the rate of an end-to-end workload or the offset
 Name the rate or the fault in a comment. When a random seed picks the fault's offset, keep that seed
 in the code. To claim that a fault lands in the middle of an operation, assert the order of the
 operation's start, the fault and the operation's end, from events the code emits. Check both the
-fault and the recovery. Use a fixed wait only when the elapsed time is part of the contract.
+fault and the recovery. Outside these delays, use a fixed wait only when the elapsed time is part of
+the contract.
 
 ## Property tests
 
