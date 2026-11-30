@@ -57,8 +57,7 @@ metadata:
 
 - Never write a type assertion, except `as const`: it claims a type the compiler can't check. Use a
   type guard, an annotation, `satisfies` or a schema parse. When none of those works, call or add a
-  helper in `@zgeoff/std`. The shared lint config refuses an assertion everywhere else, and no repo
-  config can allow one.
+  helper in `@zgeoff/std`. The shared lint config refuses an assertion everywhere else.
 - Never let `any` reach a typed value. Make it `unknown` and narrow it, or parse it. `JSON.parse`
   returns `any`.
 
