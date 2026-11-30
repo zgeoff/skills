@@ -204,8 +204,8 @@ fix belongs in another repo, such as a library option for a delay, make that fix
 When a test still can't finish within the timeout of its command, because nothing can drop its time,
 turn `zgeoff/max-test-timeout` off for its file in the repo's `.oxlintrc.json`. Put a comment
 directly above the setting with the time the test takes on CI, then `floor:` and the evidence that
-the time can't drop. Give it no expiry: nothing can drop the time. Set the test's timeout about a
-quarter above the time on CI, as in this made-up example:
+the time can't drop. Add the PR's link, and no expiry: nothing can drop the time. Set the test's
+timeout about a quarter above the time on CI, as in this made-up example:
 
 ```jsonc
 {
@@ -214,6 +214,7 @@ quarter above the time on CI, as in this made-up example:
       "files": ["src/restore/restore-volume.test.ts"],
       "rules": {
         // 48 s on CI; floor: two VM boots plus a restic restore
+        // https://github.com/<owner>/<repo>/pull/<number>
         "zgeoff/max-test-timeout": "off",
       },
     },
