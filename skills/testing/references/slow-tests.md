@@ -91,7 +91,7 @@ Move a test out of `bun run test` only when it needs:
 - a real system that `bun run test` can't host, such as a VM, the kernel or root, a browser, a
   container image, the Claude Agent SDK subprocess or a live API;
 - the product's own process, to test its start-up, signals or exit codes;
-- a real delay that no setting can shorten, such as a timer that a library or the runtime fixes.
+- a real delay that no setting can shorten, such as a timer that a library or the runtime sets.
 
 Put such a test in the folder, or give it the file suffix, that
 [Where each test runs](#where-each-test-runs) names for what it needs.
@@ -142,7 +142,7 @@ it tests, or in `e2e/` when it drives the program from outside. The rig command 
 | e2e         | `e2e/` in the package that builds the program                              | 15 s    | the program, run as a process and driven from outside                               | `bun run test:e2e`       |
 | browser     | `<name>.browser.test.ts`                                                   | 10 s    | a real browser                                                                      | `bun run test:browser`   |
 | docker      | `<name>.docker.test.ts`                                                    | 15 s    | a container engine                                                                  | `bun run test:docker`    |
-| host        | `<name>.host.test.ts`                                                      | 15 s    | the host kernel, root or the network stack                                          | `bun run test:host`      |
+| host        | `<name>.host.test.ts`                                                      | 15 s    | the host kernel, root, the network stack, or a real delay no setting can shorten    | `bun run test:host`      |
 | agent-sdk   | `<name>.agent-sdk.test.ts`                                                 | 5 s     | the Claude Agent SDK subprocess, against a scripted model                           | `bun run test:agent-sdk` |
 | model-api   | `<name>.model-api.test.ts`                                                 | 120 s   | a live model API                                                                    | `bun run test:model-api` |
 
@@ -201,12 +201,12 @@ pull request where you find the test slow, even when your change doesn't touch i
 fix belongs in another repo, such as a library option for a delay, make that fix first.
 
 When a test still can't finish within the timeout of its command, and nothing can drop its time,
-move it to a command whose timeout fits. Pick the command of the real system the test needs, from
-[Where each test runs](#where-each-test-runs), or add a suffix for that system as
-[Tests that need a real system](#tests-that-need-a-real-system) says, with a limit about a quarter
-above the test's time on CI. For a real delay that no setting can shorten, use the host's command,
-`bun run test:host`. The `zgeoff/max-test-timeout` rule refuses a test timeout above its command's,
-and the `lint-overrides` check of
+move it to a command whose timeout fits. Pick the command of the real system the test needs from
+[Where each test runs](#where-each-test-runs). When the repo has no command for that system, add a
+suffix for it as [Tests that need a real system](#tests-that-need-a-real-system) says, and set its
+timeout about a quarter above the test's time on CI. For a real delay that no setting can shorten,
+use the host's command, `bun run test:host`. The `zgeoff/max-test-timeout` rule refuses a test
+timeout above its command's, and the `lint-overrides` check of
 [`@zgeoff/chex`](https://github.com/zgeoff/tools/tree/main/packages/chex) refuses an oxlint config
 that turns the rule off or down to a warning.
 

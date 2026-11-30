@@ -502,6 +502,6 @@ slow-timeout = { period = "15s", terminate-after = 1 }
 - Give each other profile its prefix in `default-filter` and its timeout in `slow-timeout`. A
   profile takes every setting it doesn't set from `default`. Run it with
   `cargo nextest run --profile <profile>`, such as `cargo nextest run --profile e2e`.
-- Never give one test a longer `slow-timeout` in an override, because it hides the test's cost. Move
-  a test over its profile's timeout to the profile of the real system it needs, as
+- Never give one test a longer `slow-timeout` in an override, because the override hides the test's
+  cost. Move a test over its profile's timeout to the profile of the real system it needs, as
   [A test over its limit](./slow-tests.md#a-test-over-its-limit) says for Bun.
