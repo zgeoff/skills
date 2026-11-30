@@ -7,8 +7,9 @@ rules in `@zgeoff/oxlint-config` enforce this: `zgeoff/max-test-timeout` refuses
 one for the file's command, and `zgeoff/no-test-sleep` refuses a fixed sleep.
 
 When a test is slow, find its cause in [Causes and fixes](#causes-and-fixes) and make that fix. When
-no fix there brings it under its command's timeout, move it as
-[A test over its limit](#a-test-over-its-limit) says.
+no fix there brings it under its command's timeout, split it or rewrite it, as
+[A test over its limit](#a-test-over-its-limit) says. Never move a test to another command only
+because it is slow.
 
 - [Causes and fixes](#causes-and-fixes)
 - [Tests that need a real system](#tests-that-need-a-real-system)
@@ -55,8 +56,8 @@ Make each fix this way:
   pass a short one, and wait on the event the delay causes. For a timer that a library, Bun, Node or
   the kernel sets, follow
   [Native timers and scenario delays](./system-tests.md#native-timers-and-scenario-delays). When
-  that test still takes longer than 5 s, move it as [A test over its limit](#a-test-over-its-limit)
-  says.
+  that test still takes longer than 5 s, split it or rewrite it, as
+  [A test over its limit](#a-test-over-its-limit) says.
 - When the code has nothing to wait on, add an event, a log marker or a state flag, and wait on
   that.
 - To prove that something does not happen, wait for an event that comes only after it could have
@@ -91,8 +92,7 @@ Move a test out of `bun run test` only when it needs:
 
 - a real system that `bun run test` can't host, such as a VM, the kernel or root, a browser, a
   container image, the Claude Agent SDK subprocess or a live API;
-- the product's own process, to test its start-up, signals or exit codes;
-- a real delay that no setting can shorten, such as a timer that a library or the runtime sets.
+- the product's own process, to test its start-up, signals or exit codes.
 
 Put such a test in the folder, or give it the file suffix, that
 [Where each test runs](#where-each-test-runs) names for what it needs.
@@ -143,7 +143,7 @@ it tests, or in `e2e/` when it drives the program from outside. The rig command 
 | e2e         | `e2e/` in the package that builds the program                              | 15 s    | the program, run as a process and driven from outside                               | `bun run test:e2e`       |
 | browser     | `<name>.browser.test.ts`                                                   | 10 s    | a real browser                                                                      | `bun run test:browser`   |
 | docker      | `<name>.docker.test.ts`                                                    | 15 s    | a container engine                                                                  | `bun run test:docker`    |
-| host        | `<name>.host.test.ts`                                                      | 15 s    | the host kernel, root, the network stack, or a real delay no setting can shorten    | `bun run test:host`      |
+| host        | `<name>.host.test.ts`                                                      | 15 s    | the host kernel, root or the network stack                                          | `bun run test:host`      |
 | agent-sdk   | `<name>.agent-sdk.test.ts`                                                 | 5 s     | the Claude Agent SDK subprocess, against a scripted model                           | `bun run test:agent-sdk` |
 | model-api   | `<name>.model-api.test.ts`                                                 | 120 s   | a live model API                                                                    | `bun run test:model-api` |
 
@@ -193,7 +193,7 @@ For a Rust crate, run these tests through cargo-nextest, as
 describes.
 
 When a repo adds a lane, measure its tests on CI and set the lane's timeout about a quarter above
-the slowest, as [A test over its limit](#a-test-over-its-limit) does for one test.
+the slowest.
 
 ## A test over its limit
 
@@ -201,14 +201,22 @@ When a test is slow and [Causes and fixes](#causes-and-fixes) has a fix for it, 
 pull request where you find the test slow, even when your change doesn't touch its file. When the
 fix belongs in another repo, such as a library option for a delay, make that fix first.
 
-When a test still can't finish within the timeout of its command, and nothing can drop its time,
-move it to a command whose timeout fits. Pick the command of the real system the test needs from
-[Where each test runs](#where-each-test-runs). When the repo has no command for that system, add a
-suffix for it as [Tests that need a real system](#tests-that-need-a-real-system) says, and set the
-new command's timeout about a quarter above the test's time on CI. For a real delay that no setting
-can shorten, use the host's command, `bun run test:host`. The `lint-overrides` check of
-[`@zgeoff/chex`](https://github.com/zgeoff/tools/tree/main/packages/chex) refuses an oxlint config
-that turns `zgeoff/max-test-timeout` off or down to a warning.
+When a test still can't finish within the timeout of its command, split it or rewrite it until each
+part does. Never move it to another command, and never add a lane to hold it: a lane names a real
+system, and its limit holds every test in it.
+
+Raise a lane's limit only when its real system takes longer, such as a VM image whose boot now takes
+18 s on CI, and only with the owner's approval:
+
+1. Ask the owner in chat, with the measured CI times of the lane's slowest tests. Never raise a
+   limit on your own.
+2. Set `limit` in `rig.config.ts` about a quarter above the slowest time.
+3. In the PR description, add a line that names the lane and both limits, such as
+   `Lane limit: e2e 15 s to 20 s`, so the raise shows in review.
+
+The `zgeoff/max-test-timeout` rule refuses a test timeout above its command's, and the
+`lint-overrides` check of [`@zgeoff/chex`](https://github.com/zgeoff/tools/tree/main/packages/chex)
+refuses an oxlint config that turns that rule off or down to a warning.
 
 ## The run mode and workers
 

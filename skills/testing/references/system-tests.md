@@ -318,8 +318,8 @@ Find which kind of timer your test waits on, then follow the rules under its hea
 - Test the default value in its own test. Wait out the real default only when the runtime has no
   shorter setting that behaves the same. Wait for the timeout's event with `waitFor` from
   `@zgeoff/testing`, with a `timeoutMs` above the default's length. When the test runs past the
-  limit of its command, move it as [A test over its limit](./slow-tests.md#a-test-over-its-limit)
-  says.
+  limit of its command, split it or rewrite it, as
+  [A test over its limit](./slow-tests.md#a-test-over-its-limit) says.
 
 ### A timer inside a library
 
@@ -504,5 +504,5 @@ slow-timeout = { period = "15s", terminate-after = 1 }
   profile takes every setting it doesn't set from `default`. Run it with
   `cargo nextest run --profile <profile>`, such as `cargo nextest run --profile e2e`.
 - Never give one test a longer `slow-timeout` in an override, because the override hides the test's
-  cost. Move a test over its profile's timeout to the profile of the real system it needs, as
-  [A test over its limit](./slow-tests.md#a-test-over-its-limit) says for Bun.
+  cost. Split or rewrite a test over its profile's timeout, and raise a profile's timeout only as
+  [A test over its limit](./slow-tests.md#a-test-over-its-limit) says for a lane.
