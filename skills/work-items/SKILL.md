@@ -92,7 +92,7 @@ Write each line as one thing that someone observes, and name the check that will
 whether the check passed, because the agent that does the work runs the check and records the
 outcome.
 
-Name a check that the agent that does the work runs itself, before it hands the work back:
+Good evidence is something the agent doing the work can run itself, before it hands the work back:
 
 - a test that the agent adds or changes, by its file and what it asserts;
 - an existing test that covers behaviour the work must keep, by its file;
@@ -101,10 +101,9 @@ Name a check that the agent that does the work runs itself, before it hands the 
   the `password-reset` verdict (new feature)";
 - a cold read and deslop, for a line about prose.
 
-Name a test or its file, never a script that runs a suite, such as `bun run check`, because the
-agent then runs every test in the repo. Never name CI or the review of the pull request. Both run on
-every pull request after the agent hands the work back. When you name them in a line, the agent
-waits for them, and they prove nothing more.
+Point at a specific test or test file. A script like `bun run check` runs every test in the repo, so
+leave it out. Leave out CI and the pull request review too. They run after the agent hands the work
+back, so citing them just leaves the agent waiting.
 
 When no check above covers the line, name what proves it instead:
 
