@@ -92,12 +92,12 @@ Write each line as one thing that someone observes, and name the check that will
 whether the check passed, because the agent that does the work runs the check and records the
 outcome.
 
-Name a check that the agent who does the work runs itself, before it hands the work back:
+Name a check that the agent that does the work runs itself, before it hands the work back:
 
-- a test that the work adds or changes, by its file and what it asserts;
+- a test that the agent adds or changes, by its file and what it asserts;
 - an existing test that covers behaviour the work must keep, by its file;
 - a feature's verdict from the repo's `bun verify` CLI. Run `bun verify features` to list the
-  features. When the work adds the feature or changes its journey, say so in the line: "Evidence:
+  features. When the agent adds the feature or changes its journey, say so in the line: "Evidence:
   the `password-reset` verdict (new feature)";
 - a cold read and deslop, for a line about prose.
 
@@ -120,8 +120,8 @@ Then check each line against these:
   today too.
 - Leave out a line that you can prove only after a release, because the work ends before the
   release.
-- When a line needs something that this item doesn't build, such as a fixture or an API, list the
-  item that builds it under Depends on.
+- When a line needs something outside this item's work, such as a fixture or an API, list the item
+  for that work under Depends on.
 
 ## Keep the owner's words
 
