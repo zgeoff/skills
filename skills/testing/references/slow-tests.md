@@ -213,8 +213,6 @@ you think a lane needs a higher limit:
    the task blocked until the owner answers, because a blocked task costs less than a limit raised
    without the owner.
 2. When the owner approves, set `limit` in `rig.config.ts` about a quarter above the slowest time.
-3. In the PR description, add a line that names the lane and both limits, such as
-   `Lane limit: e2e 15 s to 20 s`, so the reviewer sees the raise.
 
 The `zgeoff/max-test-timeout` rule refuses a test timeout above its command's, and the
 `lint-overrides` check of [`@zgeoff/chex`](https://github.com/zgeoff/tools/tree/main/packages/chex)
