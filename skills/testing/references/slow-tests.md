@@ -7,7 +7,8 @@ rules in `@zgeoff/oxlint-config` enforce this: `zgeoff/max-test-timeout` refuses
 one for the file's command, and `zgeoff/no-test-sleep` refuses a fixed sleep.
 
 When a test is slow, find its cause in [Causes and fixes](#causes-and-fixes) and make that fix. When
-no fix there drops its time, move it as [A test over its limit](#a-test-over-its-limit) says.
+no fix there brings it under its command's timeout, move it as
+[A test over its limit](#a-test-over-its-limit) says.
 
 - [Causes and fixes](#causes-and-fixes)
 - [Tests that need a real system](#tests-that-need-a-real-system)

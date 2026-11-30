@@ -130,7 +130,8 @@ because the check's rule can't apply there. For such a line, ask the user for an
 user is in the session, open the PR without the check, and list the check under Not fixed.
 
 With the user's approval, add the case to a config option of the check. When a check you own has no
-such option, add one. For a shared check with no option, follow its error message. Never mark the
+such option, add one. For a shared check with no option, follow its error message, and never ask for
+an exception to a shared lint rule: the shared config refuses every switch-off. Never mark the
 exception with an inline disable comment: the next agent copies it to a case that needs a fix.
 Beside the case in the config, write a comment with the reason, an expiry date 90 days out
 (`YYYY-MM-DD`) and the PR's link. Never turn a check you own off for a whole file to fit one case:

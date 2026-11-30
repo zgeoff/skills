@@ -317,8 +317,9 @@ Find which kind of timer your test waits on, then follow the rules under its hea
   the timeout then ends the operation.
 - Test the default value in its own test. Wait out the real default only when the runtime has no
   shorter setting that behaves the same. Wait for the timeout's event with `waitFor` from
-  `@zgeoff/testing`. When the test runs past the limit of its command, move it as
-  [A test over its limit](./slow-tests.md#a-test-over-its-limit) says.
+  `@zgeoff/testing`, with a `timeoutMs` above the default's length. When the test runs past the
+  limit of its command, move it as [A test over its limit](./slow-tests.md#a-test-over-its-limit)
+  says.
 
 ### A timer inside a library
 

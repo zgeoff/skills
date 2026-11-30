@@ -57,7 +57,8 @@ metadata:
 
 - Never write a type assertion, except `as const`: it claims a type the compiler can't check. Use a
   type guard, an annotation, `satisfies` or a schema parse. When none of those works, call or add a
-  helper in `@zgeoff/std`. The shared lint config refuses an assertion outside `@zgeoff/std`.
+  helper in `@zgeoff/std`, in a folder whose lint config allows an assertion. The shared lint config
+  refuses an assertion everywhere else.
 - Never let `any` reach a typed value. Make it `unknown` and narrow it, or parse it. `JSON.parse`
   returns `any`.
 
@@ -109,14 +110,14 @@ export function collectDueReminders(tasks: readonly Task[], nowMs: number): Task
 
 ## Comments
 
-- Never disable a `zgeoff/*` rule or a type check inline: the shared lint config refuses it. Fix the
-  code, or add the case to the config option that the rule's message names. Never turn a `zgeoff/*`
-  rule or `typescript/consistent-type-assertions` off, or down to a warning, in a repo config: the
-  `lint-overrides` check of `@zgeoff/chex` fails it.
-- Write a `//` comment only to give the reason for an inline disable of a rule outside `zgeoff/*` or
-  for a config exemption, or to say why the obvious alternative is wrong when the cause sits outside
-  the file: a library bug, a runtime quirk, a measured number. Put it beside the code it explains,
-  in three lines at most.
+- Never disable a `zgeoff/*` rule, `typescript/consistent-type-assertions` or
+  `typescript/ban-ts-comment`, inline or in a repo config: the shared lint config refuses the inline
+  comment, and the `lint-overrides` check of `@zgeoff/chex` fails the config. Fix the code, or add
+  the case to the config option that the rule's message names.
+- Write a `//` comment only to give the reason for an inline disable of any other rule or for a
+  config exemption, or to say why the obvious alternative is wrong when the cause sits outside the
+  file: a library bug, a runtime quirk, a measured number. Put it beside the code it explains, in
+  three lines at most.
 - Never restate what the code or a test shows.
 - Never write history or project state in a comment, such as "previously", an issue number or "not
   wired yet". Put it in the commit. In a comment on an exemption in a check's config, give the PR's
