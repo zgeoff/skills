@@ -3,8 +3,9 @@ name: code-style
 description:
   "Code style for zgeoff TypeScript repos: file layout, names, state, unions, types, structure,
   errors, comments, and the function-name verb table. Load it before you write, review or rename
-  TypeScript. Load the repo's project-code-style skill beside it, for that repo's stricter rules and
-  its departures."
+  TypeScript, and before you write the name, description or fields of a tool that a model calls, in
+  any language. Load the repo's project-code-style skill beside it, for that repo's stricter rules
+  and its departures."
 metadata:
   kind: rule-set
 ---
@@ -16,6 +17,9 @@ metadata:
 - [State, waiting and processes](./references/state-and-processes.md): code that saves or sends a
   status, keeps states in a long-lived object, waits, locks a file, or sends data to another process
   or package.
+- [Tool descriptions](./references/tool-descriptions.md): writing or reviewing the name,
+  description, fields, results or errors of a tool that a model calls, such as an MCP tool, in any
+  language.
 
 ## Files and modules
 
