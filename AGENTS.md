@@ -7,12 +7,9 @@ in the `## Checks` section of the PR description, as [Skill pull requests](#skil
 says.
 
 Never open a pull request in another repo to deliver your change: this rule covers each agent that
-works in this repo. The `zgeoff/tools` change that moves its pin to your merged commit is a separate
-change, made in `zgeoff/tools`.
-[repo-sync](https://github.com/zgeoff/tools/blob/main/docs/architecture/repo-sync.md) in
-`zgeoff/tools` copies the skills each repo takes, from the commit of this repo that `zgeoff/tools`
-pins, and opens those pull requests itself. Anyone outside the zgeoff repos installs the skills with
-`npx skills add zgeoff/skills`.
+works in this repo. No repo of the owner keeps a copy of these skills. The owner installs them on
+each machine, and boxxy installs the skills each job needs, at the commit that its rules pin. Anyone
+else installs them with `npx skills add zgeoff/skills`.
 
 ## Required reading
 

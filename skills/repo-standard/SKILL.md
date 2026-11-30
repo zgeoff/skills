@@ -69,7 +69,7 @@ next step.
 An empty repo has no `main` to branch from and no ruleset yet, so build the first commit in the
 clone and push it straight to `main`. Every later change goes through a pull request.
 
-To bring an existing repo up to the standard, skip this step and
+To bring an existing repo up to the standard, skip both Start the repo and
 [Push the first commit](#push-the-first-commit). Run each other step's check, and fix what fails in
 a pull request.
 
@@ -148,8 +148,8 @@ Check: `bun run check:docs` passes, and `bun x @zgeoff/chex prose AGENTS.md` pas
 Commit the scaffold as `chore: set up the workspace`. The commit-msg hook runs commitlint.
 
 The pre-push hook can't pass on an empty remote: `chex commits` and `chex local-paths` find no
-branch on the remote to compare with. Run each check from the last two steps by hand, then push with
-the hooks off:
+branch on the remote to compare with. Run each check from [Checks and hooks](#checks-and-hooks) and
+[Agent files and docs](#agent-files-and-docs) by hand, then push with the hooks off:
 
 ```bash
 LEFTHOOK=0 git push -u origin main
@@ -172,11 +172,9 @@ Check: the command's output shows each setting.
    [Wiring up a downstream repo](https://github.com/zgeoff/tools/blob/main/docs/runbooks/downstream-repo-setup.md#wiring-up-a-downstream-repo)
    in the tools runbook. Set its two secrets with the guarded commands in
    [GitHub](./references/github.md#repo-sync-secrets). In the `include` list of `repo-sync.yml`, opt
-   in to `workflow-bun-pr`, `workflow-audit-fix`, `knip-runner`, `hook-start` and an entry for each
-   skill the repo uses, such as `skill-testing`, `skill-code-style`, `skill-docs-writing`,
-   `skill-skill-writing` and `skill-ci-design`. The sync pull request brings `pr.yml`, the PR
-   template, `socket.yml` and `.editorconfig`. Sync copies no design-docs skill, so the AGENTS.md
-   template points at zgeoff/skills for it.
+   in to `workflow-bun-pr`, `workflow-audit-fix`, `knip-runner` and `hook-start`. The sync pull
+   request brings `pr.yml`, the PR template, `socket.yml` and `.editorconfig`. Repo-sync copies no
+   shared skill into the repo, because each agent has them installed.
 2. Opt in to the agent hooks and the knip runner with the two sections that follow it in the
    runbook.
 3. Add `renovate.json` with only `{ "extends": ["github>zgeoff/tools"] }`, and ask the owner to
