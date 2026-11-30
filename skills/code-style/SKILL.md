@@ -114,7 +114,8 @@ export function collectDueReminders(tasks: readonly Task[], nowMs: number): Task
   Put it beside the code it explains, in three lines at most.
 - Never restate what the code or a test shows.
 - Never write history or project state in a comment, such as "previously", an issue number or "not
-  wired yet". Put it in the commit.
+  wired yet". Put it in the commit. A comment on an exemption in a check's config is the exception:
+  give it an expiry and the PR's link, as the [correct](../correct/SKILL.md) skill says.
 - Put what callers rely on in a test name, such as `it returns null for an unknown ID`. When code in
   another package depends on an invariant of yours, also state it in the doc under `docs/` for that
   part of the system.

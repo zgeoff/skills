@@ -36,8 +36,8 @@ the Seen once list. The user reviews and merges each PR. Hand back what the **Re
 - [Pick the fix](#pick-the-fix): architecture, then types, then a lint rule, then a test, then a
   written rule.
 - [Prove it](#prove-it): run each new check on a real past mistake, and see it fail.
-- [Open the PRs](#open-the-prs): one PR per repeated mistake, and an exception only on the line that
-  breaks the check.
+- [Open the PRs](#open-the-prs): one PR per repeated mistake, and an exception only for the case
+  that breaks the check, in the check's config option.
 - [When the user corrects you](#when-the-user-corrects-you): the same steps, for one mistake.
 - [Reply](#reply): each repeated mistake and its PR, Not fixed, and Seen once.
 

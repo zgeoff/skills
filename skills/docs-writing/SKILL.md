@@ -106,8 +106,8 @@ one task. Explain each fact, with its reason, in one doc, and link to that doc f
 two docs disagree, check the owning doc against the code, and replace the other copy with a link.
 
 **In a code comment,** write why the code is the way it is. The rules in this section and the house
-rules apply to it. When a comment exempts a case from a check, give it an expiry and the PR's link,
-as the [correct](../correct/SKILL.md) skill says.
+rules apply to it, with one exception: give a comment on an exemption from a check an expiry and the
+PR's link, as the [correct](../correct/SKILL.md) skill says.
 
 ## House rules
 

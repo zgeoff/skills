@@ -202,17 +202,20 @@ pull request where you find the test slow, even when your change doesn't touch i
 fix belongs in another repo, such as a library option for a delay, make that fix first.
 
 When a test still can't finish within the timeout of its command, because nothing can drop its time,
-turn `zgeoff/max-test-timeout` off for its file in the repo's `.oxlintrc.json`. Give the override a
-comment with the time the test takes on CI, then `floor:` and the evidence that the time can't drop.
-Set the test's timeout about a quarter above the time on CI, as in this made-up example:
+turn `zgeoff/max-test-timeout` off for its file in the repo's `.oxlintrc.json`. Put a comment
+directly above the setting with the time the test takes on CI, then `floor:` and the evidence that
+the time can't drop. Give it no expiry: nothing can drop the time. Set the test's timeout about a
+quarter above the time on CI, as in this made-up example:
 
 ```jsonc
 {
   "overrides": [
     {
-      // 48 s on CI; floor: two VM boots plus a restic restore
       "files": ["src/restore/restore-volume.test.ts"],
-      "rules": { "zgeoff/max-test-timeout": "off" },
+      "rules": {
+        // 48 s on CI; floor: two VM boots plus a restic restore
+        "zgeoff/max-test-timeout": "off",
+      },
     },
   ],
 }
