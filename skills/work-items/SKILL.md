@@ -91,17 +91,19 @@ Write each line as one thing that someone observes, and name the check that will
 whether the check passed, because the agent that does the work runs the check and records the
 outcome.
 
-Name one of these checks when it covers the line:
+Name a check that the agent who does the work runs itself, before it hands the work back:
 
-- a CI check, such as the tests, the lint or `chex`;
+- a test that the work adds or changes, by its file and what it asserts;
+- an existing test that covers behaviour the work must keep, by its file;
 - a feature's verdict from the repo's `bun verify` CLI. Run `bun verify features` to list the
   features. When the work adds the feature or changes its journey, say so in the line: "Evidence:
   the `password-reset` verdict (new feature)";
-- the review of the pull request, for a line about how the code reads;
 - a cold read and deslop, for a line about prose.
 
-When a check above covers the line, leave out the local commands from the repo's AGENTS.md, because
-the agent that does the work runs them already.
+Name the test, never a suite: a line that names a script such as `bun run check` makes the agent run
+every test in the repo. Never name CI or the review of the pull request. Both run on every pull
+request after the agent hands the work back, so a line that names them makes the agent wait and
+proves nothing more.
 
 When no check above covers the line, name what proves it instead:
 
