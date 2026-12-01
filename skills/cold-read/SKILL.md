@@ -17,8 +17,8 @@ and compare its answers with yours. Fix each place they differ.
 
 Give a change one cold read: one read across every doc and skill file the change touches, at one
 commit. Fix everything it finds, then go on to deslop without reading again. A fresh reader always
-finds something, so a second read would never end. Never read one file on its own, and never read
-again after the fixes, even when a later commit changes a file.
+finds something, so a second read would never end. Read the files together, never one on its own,
+and never read again after the fixes, even when a later commit changes a file.
 
 Hand back:
 
