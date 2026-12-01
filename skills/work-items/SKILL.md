@@ -62,8 +62,8 @@ hour. Best effort is enough: when the email provider loses an email, the person 
 
 <!-- One line for each thing someone observes, with the check that proves it. -->
 
-- [ ] A reset email leaves the queue before the newsletter emails that wait. Evidence: a test in
-      `email/send-queue.test.ts` that queues 10,000 newsletter emails first.
+- [ ] A reset email reaches the email provider within 1 minute while a newsletter goes out.
+      Evidence: a test in `email/send-queue.test.ts` that queues 10,000 newsletter emails first.
 - [ ] The reset page tells the person to expect the email within a minute. Evidence: a screenshot of
       the page.
 
@@ -117,13 +117,14 @@ This evidence usually passes both tests:
 This evidence usually fails a test:
 
 - an existing test, or the verdict of a feature whose journey the work leaves as it is. The repo
-  runs its tests anyway, and its verify gate fails without that verdict whether or not a line names
-  it.
-- a script that runs every test, such as `bun run check`. It is slow, and CI runs it.
-- an end-to-end test, or any test that needs a browser, a container or a running service. The agent
-  may write one, but CI runs it, so leave it out of the lines.
-- a CI check, the verify gate or the review. Each runs after the agent hands the work back, so the
-  agent would wait for it.
+  runs its tests on every change anyway. When the work changes a feature's files, the verify gate
+  asks for its verdict with no line to ask for it. When the work leaves the feature alone, its
+  verdict proves nothing new.
+- a script that runs a whole test suite. It is slow, and CI runs the suite anyway.
+- an end-to-end test, or any test that needs a browser, a container or a running service. Each is
+  slow to set up on a small machine, and CI runs it. The agent may still write one.
+- a CI check, the verify gate or the pull request review. The agent can't produce any of them on its
+  own machine in minutes, and each one runs on every change anyway.
 - a check that you can run only after a release, because the work ends before the release.
 
 For evidence that neither list covers, apply the two tests.
