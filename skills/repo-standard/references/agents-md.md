@@ -76,10 +76,10 @@ When you write or edit a skill of this repo's own, such as a project skill:
   Leave folders, lanes and whole suites to CI, because on a small host they are slow and can time
   out tests your change didn't break. A related run takes seconds to a minute or two, so stop a
   longer one and report it as friction.
-- Before you push, run `bun run typecheck`, `bun run lint` and `bun run check:docs`, and fix every
-  failure.
 - `bun run format` fixes formatting.
-- lefthook fixes the staged files before a commit, and runs the chex baseline before a push.
+- lefthook fixes the staged files before a commit. Before a push, it runs the chex baseline, which
+  includes typecheck, lint and the docs checks. Fix what it reports, and don't run those checks by
+  hand first: the push runs them anyway.
 - Leave `bun run lint:full`, the type-aware lint, to CI. It can run out of memory on a small host.
 
 ## Commits and pull requests
