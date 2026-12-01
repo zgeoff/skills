@@ -26,7 +26,7 @@ the work-items skill says, and check each line against its two tests. When no ev
 passes both tests, rewrite the line as a behaviour that such evidence can prove, or move the line to
 a follow-up item.
 
-Run a [wringer](https://github.com/zgeoff/wringer) verify CLI as `bun verify <command>`. The CLI
+A [wringer](https://github.com/zgeoff/wringer) verify CLI runs as `bun verify <command>`. The CLI
 uses these terms as wringer's
 [terms page](https://github.com/zgeoff/wringer/blob/main/docs/reference/terms.md) defines them:
 

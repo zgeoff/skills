@@ -107,16 +107,17 @@ This evidence usually passes both tests:
 
 - a test that the agent adds or changes, named by its file and what it asserts;
 - a feature's verdict from the repo's `bun verify` CLI, when the work adds the feature or changes
-  its journey to cover the new behaviour. Say so in the line: "Evidence: the `password-reset`
-  verdict (journey changed)". Run `bun verify features` to list the features;
+  its journey to cover the new behaviour. The new or changed journey proves something no earlier run
+  did. Say so in the line: "Evidence: the `password-reset` verdict (journey changed)". Run
+  `bun verify features` to list the features;
 - a screenshot or a recording, for a change to what a person sees on screen;
 - the command to run and the result it should show, such as the version the lockfile resolves;
 - the change's one cold read and deslop, for a line about prose.
 
 This evidence usually fails a test:
 
-- an existing test, or the verdict of a journey that the work doesn't change. The repo runs them
-  anyway: its verify gate asks for a verdict on each changed feature, with no line to ask for it.
+- an existing test, or the verdict of a feature whose journey the work leaves as it is. The repo
+  runs its tests anyway, and its verify gate asks for that verdict whether or not a line names it.
 - a script that runs every test, such as `bun run check`. It is slow, and CI runs it.
 - an end-to-end test, or any test that needs a browser, a container or a running service. The agent
   may write one, but CI runs it, so no line names it.
@@ -128,7 +129,8 @@ For evidence that neither list covers, apply the two tests.
 
 Then check the lines as a whole:
 
-- Write each line so that its check fails today and passes when the work is done.
+- When a line's evidence is a test or a verdict, write the line so that its check fails today and
+  passes when the work is done.
 - Keep to about 6 lines. More lines usually mean more than one outcome, or edge cases. Split the
   outcomes, as [One item, one outcome](#one-item-one-outcome) says. Move each edge case that the
   outcome's bar doesn't need to Out of scope, with a follow-up item for it.

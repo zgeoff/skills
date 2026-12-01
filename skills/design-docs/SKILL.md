@@ -126,7 +126,7 @@ Write in the present tense, about the system that the design builds.
   passes about 400 lines with its code, split it into one doc per part, as the
   [design doc template](./references/design-doc.md#split-a-long-design) says.
 - Give a design doc one mermaid diagram of the main path, with 10 nodes or fewer, under its summary.
-  A work item needs none.
+  Leave it out when the design is one function or one type. A work item needs none.
 - Keep open questions under about 10. More means the design isn't ready to build.
 
 ## Write a decision record
