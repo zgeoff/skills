@@ -16,6 +16,7 @@ because it is slow.
 - [Tests that need a real system](#tests-that-need-a-real-system)
 - [Per-run templates](#per-run-templates)
 - [Where each test runs](#where-each-test-runs)
+- [The tests for a change](#the-tests-for-a-change)
 - [A test over its limit](#a-test-over-its-limit)
 - [The run mode and workers](#the-run-mode-and-workers)
 
@@ -196,6 +197,30 @@ describes.
 When you add a lane, measure its tests on CI and set the lane's limit about a quarter above the
 slowest.
 
+## The tests for a change
+
+Run the tests for your change with the repo's related-tests command, from its project-testing skill
+and `AGENTS.md`. In a repo that `rig init` set up, it is `bun run test:related`, which runs
+`rig related`. Pass it each file your branch adds or changes, committed or not:
+
+```bash
+bun run test:related $(git diff --name-only --diff-filter=d --merge-base origin/main) \
+  $(git ls-files --others --exclude-standard)
+```
+
+rig runs the unit test beside each file you pass, and only that. With no files, it runs no test and
+passes.
+
+- When rig skips the run because your change touches a shared test helper or a bunfig, or reaches
+  more than 50 test files, run `bun run test <folder>` for each folder your change reaches.
+- Run the unit tests of one file or folder with `bun run test <path>`, which runs `rig unit <path>`.
+  rig keeps only the unit tests under the path.
+- For a file of another lane, pass its path to that lane's script, such as
+  `bun run test:browser <path>`. rig keeps only that lane's files.
+
+Leave every whole suite to CI. A bare `bun test` on a folder runs every lane's files there under the
+unit tests' settings, and the other lanes' files fail.
+
 ## A test over its limit
 
 When a test is slow and [Causes and fixes](#causes-and-fixes) has a fix for it, make the fix in the
@@ -221,10 +246,10 @@ refuses an oxlint config that turns that rule off or down to a warning.
 
 ## The run mode and workers
 
-- Run the tests with `bun run test`, which runs `rig unit`. It runs the files in random order, with
-  no isolation between them. To set the worker count, set `TEST_WORKERS`. Otherwise rig picks it
-  from the host's cores and memory.
-- When you call `bun test` yourself, pass `--randomize`. Pass `--no-isolate` with every
+- `bun run test` runs `rig unit`, which runs the files in random order, with no isolation between
+  them. To set the worker count, set `TEST_WORKERS`. Otherwise rig picks it from the host's cores
+  and memory.
+- When a script calls `bun test` without rig, pass `--randomize`. Pass `--no-isolate` with every
   `--parallel=<N>`. `--parallel` implies `--isolate`, which runs each test file in a fresh global
   object. With isolation on, the suite runs slower, and a leak between files never fails a test.
   With isolation off, the resets in the [test preload](./cleanup.md#the-test-preload) and

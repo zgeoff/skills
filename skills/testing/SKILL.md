@@ -3,12 +3,12 @@ name: testing
 description:
   Testing rules for zgeoff repos, covering where a test lives, test shape, setupTest and cleanup,
   test data, stored state seeded and read through the module that creates it, schemas, assertions,
-  matchers, time, boundaries and speed. References cover seeding, slow tests and the command that
-  runs each kind of test, factories, databases, HTTP mocking, cleanup, observability, system tests,
-  shell scripts, workflows and Claude Code mods, plus frontend, Go and NixOS where a repo uses them.
-  Load it before you write or review a test. Load the repo's project-testing skill beside it, for
-  the test commands and utils in its Facts table, and for its stand-ins; where they disagree, the
-  project skill wins.
+  matchers, time, boundaries, speed and which tests to run for a change. References cover seeding,
+  slow tests and the command that runs each kind of test, factories, databases, HTTP mocking,
+  cleanup, observability, system tests, shell scripts, workflows and Claude Code mods, plus
+  frontend, Go and NixOS where a repo uses them. Load it before you write or review a test. Load the
+  repo's project-testing skill beside it, for the test commands and utils in its Facts table, and
+  for its stand-ins; where they disagree, the project skill wins.
 metadata:
   kind: rule-set
 ---
@@ -67,6 +67,16 @@ Here a module is one source file, and the unit is the code a test calls.
   [Where each test runs](./references/slow-tests.md#where-each-test-runs).
 - Run [`bun x @zgeoff/chex test-layout`](https://github.com/zgeoff/tools/tree/main/packages/chex)
   after you add a test file.
+
+## Running tests
+
+- Run the tests your change reaches with the repo's related-tests command, which the repo's
+  project-testing skill and `AGENTS.md` name. Leave every whole suite to CI.
+- Pass that command each file your change adds or changes, as
+  [The tests for a change](./references/slow-tests.md#the-tests-for-a-change) shows. With no files,
+  it runs no test and passes.
+- Never pass a folder or a list of found files to a bare `bun test`. It runs every lane's files
+  there under the unit tests' settings, and the other lanes' files fail.
 
 ## Test shape
 

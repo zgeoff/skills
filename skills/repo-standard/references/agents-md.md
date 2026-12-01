@@ -13,6 +13,7 @@ agent finds the same rule in the same place in each repo.
 | `<shared-skill>`  | the shared skill that the project skill sits beside, such as `testing`                                     |
 | `<adds>`          | what the project skill adds or replaces, such as "the repo's test lanes and stand-ins"                     |
 | `<folder>`        | each folder at the top two levels, with a line on what it holds                                            |
+| `<related-tests>` | the command that runs the tests for a change, with its file list, as the `testing` skill gives it          |
 
 When the repo has no `docs/` yet, delete the sentence that names `<overview>`. Put a rule of the
 repo's own about code, tests, docs or CI in a `project-<name>` skill beside the shared skill on that
@@ -71,8 +72,10 @@ When you write or edit a skill of this repo's own, such as a project skill:
 
 ## Commands
 
-- Before you push, run `bun run typecheck`, `bun run lint`, `bun run test` and `bun run check:docs`,
-  and fix every failure.
+- Run the tests for your change with `<related-tests>`. For one folder or one lane's file, run the
+  command the `testing` skill gives for it. Leave each whole test suite to CI.
+- Before you push, run `bun run typecheck`, `bun run lint` and `bun run check:docs`, and fix every
+  failure.
 - `bun run format` fixes formatting.
 - lefthook fixes the staged files before a commit, and runs the chex baseline before a push.
 - Leave `bun run lint:full`, the type-aware lint, to CI. It can run out of memory on a small host.
