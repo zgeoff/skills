@@ -72,10 +72,9 @@ When you write or edit a skill of this repo's own, such as a project skill:
 
 ## Commands
 
-- Run the tests for your change with `<related-tests>`, or name the test files you're working on.
-  Leave folders, lanes and whole suites to CI, because on a small host they are slow and can time
-  out tests your change didn't break. A related run takes seconds to a minute or two, so stop a
-  longer one and report it as friction.
+- Rerun the test files you're working on by naming them. The pre-push hook runs `<related-tests>` on
+  your changed files, so don't run it by hand first. Leave folders, lanes and whole suites to CI,
+  because on a small host they are slow and can time out tests your change didn't break.
 - `bun run format` fixes formatting.
 - lefthook fixes the staged files before a commit. Before a push, it runs the chex baseline, which
   includes typecheck, lint and the docs checks. Fix what it reports, and don't run those checks by

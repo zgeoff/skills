@@ -97,7 +97,7 @@ proof that fits: a test, a journey, a command and its output, or a CI check.
 Write a criterion for each result this work changes, and for behaviour it must keep that nothing in
 the repo proves yet. Leave out what every change must pass anyway: the existing tests, lint and
 typecheck, CI, and the review. Leave out a result that shows only after a release, because the work
-ends before the release, unless the release is part of the work.
+ends before the release.
 
 Good criteria:
 
