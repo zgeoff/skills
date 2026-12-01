@@ -73,8 +73,8 @@ When you write or edit a skill of this repo's own, such as a project skill:
 ## Commands
 
 - Run the tests for your change with `<related-tests>`. For one folder or one lane's file, run the
-  command the `testing` skill gives for it. Leave each whole test suite to CI: it runs long, and
-  some of its tests need a real system, such as a browser or a VM, that your host may lack.
+  command for it in the `testing` skill. Leave each whole test suite to CI: it runs long, and some
+  of its tests need a real system, such as a browser or a VM, that your host may lack.
 - Before you push, run `bun run typecheck`, `bun run lint` and `bun run check:docs`, and fix every
   failure.
 - `bun run format` fixes formatting.
