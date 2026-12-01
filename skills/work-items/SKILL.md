@@ -127,7 +127,8 @@ This evidence usually fails a test:
   own machine in minutes, and each one runs on every change anyway.
 - a check that you can run only after a release, because the work ends before the release.
 
-For evidence that neither list covers, apply the two tests.
+The lists show the usual case. Judge any evidence by the two tests, whichever list it sits in or
+when neither list has it: a browser test that runs in seconds and proves something new passes both.
 
 Then check the lines as a whole:
 
