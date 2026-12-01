@@ -13,7 +13,7 @@ agent finds the same rule in the same place in each repo.
 | `<shared-skill>`  | the shared skill that the project skill sits beside, such as `testing`                                     |
 | `<adds>`          | what the project skill adds or replaces, such as "the repo's test lanes and stand-ins"                     |
 | `<folder>`        | each folder at the top two levels, with a line on what it holds                                            |
-| `<related-tests>` | the repo's one command for the tests of a change, such as `bun run test:related`                           |
+| `<related-tests>` | the repo's command that runs the tests of a change, such as `bun run test:related`                         |
 
 When the repo has no `docs/` yet, delete the sentence that names `<overview>`. Put a rule of the
 repo's own about code, tests, docs or CI in a `project-<name>` skill beside the shared skill on that
@@ -73,8 +73,8 @@ When you write or edit a skill of this repo's own, such as a project skill:
 ## Commands
 
 - Run the tests for your change with `<related-tests>`, and rerun the test files you're working on
-  by naming them. Leave folders, lanes and whole suites to CI, which runs them on every push. When a
-  related run takes over a minute or two, stop it and report it as friction.
+  by naming them. Leave folders, lanes and whole suites to CI, which runs them on every push. A
+  related run takes seconds to a minute or two, so stop a longer one and report it as friction.
 - Before you push, run `bun run typecheck`, `bun run lint` and `bun run check:docs`, and fix every
   failure.
 - `bun run format` fixes formatting.

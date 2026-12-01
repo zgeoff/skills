@@ -213,9 +213,9 @@ what your change reaches:
   it as friction. Don't wait for it.
 
 Outside CI, rig refuses `rig unit` and each lane command unless every path names a test file, and
-its message says why. Leave `RIG_ALLOW_WIDE_RUN=1`, which lifts the refusal, to a person who means a
-wide run. Never run a bare `bun test` over a folder: it runs every lane's files there under the unit
-tests' settings, and the other lanes' files fail.
+says why. Leave `RIG_ALLOW_WIDE_RUN=1`, which lifts the refusal, to a person who means a wide run.
+Never run a bare `bun test` over a folder: it runs every lane's files there under the unit tests'
+settings, and the other lanes' files fail.
 
 ## A test over its limit
 
