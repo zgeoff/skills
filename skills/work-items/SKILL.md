@@ -65,7 +65,6 @@ hour.
 
 - [ ] Someone who asks for a password reset gets the email within 1 minute, even while a newsletter
       is sending.
-- [ ] The reset page tells the person to expect the email within a minute.
 
 ## Out of scope
 
@@ -95,14 +94,16 @@ one result per criterion.
 Leave how to prove it to whoever does the work. They read the code before they choose, and pick the
 proof that fits: a test, a journey, a command and its output, or a CI check.
 
-Write a criterion only for what this work changes. Leave out what every change must pass anyway: the
-existing tests, lint and typecheck, CI, and the review. Leave out a result that shows only after a
-release, because the work ends before the release.
+Write a criterion for each result this work changes, and for behaviour it must keep that nothing in
+the repo proves yet. Leave out what every change must pass anyway: the existing tests, lint and
+typecheck, CI, and the review. Leave out a result that shows only after a release, because the work
+ends before the release, unless the release is part of the work.
 
 Good criteria:
 
 - The lockfile resolves zod to 4.1.x.
-- Lint flags a promise that is called and never awaited, and the repo passes lint with the rule on.
+- Lint flags a promise that is called and never awaited.
+- The repo passes lint with the rule on.
 - Someone who asks for a password reset gets the email within a minute, even while a newsletter is
   sending.
 - A VM that sleeps and wakes still has the files written before it slept.
@@ -115,7 +116,8 @@ Criteria to rewrite:
 
 - "A unit test in `reset-queue.test.ts` asserts the reset email sends first." That's a test plan.
   Write the result: "A reset email goes out before the newsletter emails already waiting."
-- "All tests pass in CI." Nothing merges without that, so leave the criterion out.
+- "All tests pass in CI." When CI already gates every merge, leave the criterion out. When the work
+  is to make CI run the tests, write that result: "CI runs the unit tests on every pull request."
 - "The call feels right." Nobody can see that. Name something that can be seen or counted, or leave
   the criterion out.
 
