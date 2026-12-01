@@ -22,9 +22,9 @@ line whose evidence no longer holds, and give the reason in a comment on the iss
 ## Prove acceptance
 
 Write each Acceptance line and its evidence as [Acceptance](../../work-items/SKILL.md#acceptance) in
-the work-items skill says. When the repo has a wringer verify CLI, prove each behaviour a user sees
-with its feature's verdict, and name the feature in the line. When you can name no evidence for a
-line, rewrite the line as a behaviour that one of the checks in that Acceptance section can prove.
+the work-items skill says, and check each line against its two tests. When no evidence for a line
+passes both tests, rewrite the line as a behaviour that such evidence can prove, or move the line to
+a follow-up item.
 
 Run a [wringer](https://github.com/zgeoff/wringer) verify CLI as `bun verify <command>`. The CLI
 uses these terms as wringer's
@@ -49,10 +49,10 @@ then runs `bun verify done`.
 ````markdown
 ## Outcome
 
-<!-- 1 or 2 sentences: what is true when the work is done. -->
+<!-- 1 or 2 sentences: what is true when the work is done, and how complete and how reliable it must be. -->
 
 Someone who asks for a password reset gets the email within 1 minute, even while a newsletter goes
-out.
+out. Best effort is enough: when the email provider loses an email, the person asks again.
 
 ## Depends on
 
@@ -85,15 +85,14 @@ function send(input: SendEmail): Promise<QueuedEmail | UnknownTemplate>; // the 
 <!-- Each line: what someone observes, and its evidence. -->
 
 - [ ] Someone gets the reset email within 1 minute while a newsletter goes out. Evidence: the
-      `password-reset` feature's verdict from `bun verify done`.
+      `password-reset` feature's verdict from `bun verify done` (journey changed).
 - [ ] An urgent email leaves the queue before 10,000 bulk emails that wait. Evidence: a test of the
       queue's order.
-- [ ] The newsletter still reaches everyone on the list. Evidence: the `newsletter` feature's
-      verdict from `bun verify done`.
 
 ## Out of scope
 
-<!-- What a reader might expect this work to do, and it doesn't. -->
+<!-- What a reader might expect this work to do, and it doesn't, including each edge case left to a follow-up item. -->
 
 - The wording of the reset email.
+- A resend when the email provider is down ([follow-up](<link to the issue>)).
 ````

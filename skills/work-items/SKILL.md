@@ -18,8 +18,8 @@ the owner. You're done when each item is filed and checked against [Ready](#read
 - [One item, one outcome](#one-item-one-outcome): split by outcome, never by size.
 - [Write it to the template](#write-it-to-the-template): Outcome, Context, Depends on, Acceptance,
   Out of scope and Permissions.
-- [Acceptance](#acceptance): one line for each thing someone observes, with the check that proves
-  it.
+- [Acceptance](#acceptance): a few lines, each one proving what this change adds, with evidence the
+  agent produces on its own machine in minutes.
 - [Keep the owner's words](#keep-the-owners-words): copy the words that decide something, and ask
   the owner before you change what the item asks for.
 - [Ready](#ready): the test an item passes before work starts.
@@ -40,10 +40,10 @@ Paste the block, and replace its example values, which describe an invented app.
 ```markdown
 ## Outcome
 
-<!-- 1 to 3 sentences: what is true when the work is done. For a bug, what happens now too. Give the end state. The next agent picks the steps. -->
+<!-- 1 to 3 sentences: what is true when the work is done, and how complete and how reliable it must be. Best effort is a valid answer. For a bug, what happens now too. Give the end state. The next agent picks the steps. -->
 
 Someone who asks for a password reset gets the email within 1 minute. Today the email can take an
-hour.
+hour. Best effort is enough: when the email provider loses an email, the person asks again.
 
 ## Context
 
@@ -62,16 +62,17 @@ hour.
 
 <!-- One line for each thing someone observes, with the check that proves it. -->
 
-- [ ] A reset email arrives within 1 minute while a newsletter goes out. Evidence: a test in
+- [ ] A reset email leaves the queue before the newsletter emails that wait. Evidence: a test in
       `email/send-queue.test.ts` that queues 10,000 newsletter emails first.
-- [ ] The newsletter still reaches everyone on the list. Evidence: the tests in
-      `newsletter/send.test.ts`.
+- [ ] The reset page tells the person to expect the email within a minute. Evidence: a screenshot of
+      the page.
 
 ## Out of scope
 
-<!-- Only what the owner or the request excludes. Invent no limit. -->
+<!-- What the owner or the request excludes, and each edge case that the outcome's bar doesn't need, with a link to the follow-up item that holds it. Invent no other limit. -->
 
 - The wording of the reset email.
+- A resend when the email provider is down ([follow-up](<link to the item>)).
 
 ## Permissions
 
@@ -88,37 +89,49 @@ Leave the Sketch and Constraints sections to whoever designs the work, as the
 
 ## Acceptance
 
-Write each line as one thing that someone observes, and name the check that will prove it. Leave out
-whether the check passed, because the agent that does the work runs the check and records the
-outcome.
+Write a line only for what this change adds. The agent that does the work produces the evidence for
+every line before it hands the work back, so keep the lines few and the evidence cheap. Check each
+line against two tests:
 
-Good evidence is something the agent doing the work can run itself, before it hands the work back:
+1. **It proves something this change adds.** The repo runs its existing tests, its CI, its hooks and
+   its review on every change anyway. A line that one of them already proves makes the agent prove
+   it twice.
+2. **The agent can produce its evidence on its own machine, in minutes.** The agent often works on a
+   small machine, and a slow run there can stall the work. CI runs the heavy checks after the agent
+   hands the work back.
 
-- a test that the agent adds or changes, by its file and what it asserts;
-- an existing test that covers behaviour the work must keep, by its file;
-- a feature's verdict from the repo's `bun verify` CLI. Run `bun verify features` to list the
-  features. When the agent adds the feature or changes its journey, say so in the line: "Evidence:
-  the `password-reset` verdict (new feature)";
+Write each line as one thing that someone observes, and name the check that proves it. Leave out
+whether the check passed: the agent runs the check and records the outcome.
+
+This evidence usually passes both tests:
+
+- a test that the agent adds or changes, named by its file and what it asserts;
+- a feature's verdict from the repo's `bun verify` CLI, when the work adds the feature or changes
+  its journey to cover the new behaviour. Say so in the line: "Evidence: the `password-reset`
+  verdict (journey changed)". Run `bun verify features` to list the features;
+- a screenshot or a recording, for a change to what a person sees on screen;
+- the command to run and the result it should show, such as the version the lockfile resolves;
 - the change's one cold read and deslop, for a line about prose.
 
-Point at a specific test or test file. A script like `bun run check` runs every test in the repo, so
-leave it out. Leave out CI and the pull request review too. They run after the agent hands the work
-back, so citing them just leaves the agent waiting.
+This evidence usually fails a test:
 
-When no check above covers the line, name what proves it instead:
+- an existing test, or the verdict of a journey that the work doesn't change. The repo runs them
+  anyway: its verify gate asks for a verdict on each changed feature, with no line to ask for it.
+- a script that runs every test, such as `bun run check`. It is slow, and CI runs it.
+- an end-to-end test, or any test that needs a browser, a container or a running service. The agent
+  may write one, but CI runs it, so no line names it.
+- a CI check, the verify gate or the review. Each runs after the agent hands the work back, so a
+  line that names one leaves the agent waiting.
+- a check that you can run only after a release, because the work ends before the release.
 
-- for a change to what a person sees on screen, such as a page or a button, a screenshot or a
-  recording;
-- for anything else, the command to run and the result it should show, such as the version the
-  lockfile resolves.
+For evidence that neither list covers, apply the two tests.
 
-Then check each line against these:
+Then check the lines as a whole:
 
-- Write each line for new behaviour so that its check fails today and passes when the work is done.
-  The check for behaviour the work must keep, such as the newsletter line in the template, passes
-  today too.
-- Leave out a line that you can prove only after a release, because the work ends before the
-  release.
+- Write each line so that its check fails today and passes when the work is done.
+- Keep to about 6 lines. More lines usually mean more than one outcome, or edge cases. Split the
+  outcomes, as [One item, one outcome](#one-item-one-outcome) says. Move each edge case that the
+  outcome's bar doesn't need to Out of scope, with a follow-up item for it.
 - When a line needs something outside this item's work, such as a fixture or an API, list the item
   for that work under Depends on.
 

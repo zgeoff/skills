@@ -93,6 +93,9 @@ limit, a failure and what happens on it, or something that must never happen.
 
 ## Leave the details to the builder
 
+Design to the bar the work item states, such as best effort. Leave out each edge case that the bar
+doesn't need, and put it in a follow-up item.
+
 Settle the contracts, the boundaries between parts, the invariants and the failure behaviour. List
 the choices you leave to the builder under "Builder decides", such as internal names, file layout,
 helper functions, error wording and test layout.
