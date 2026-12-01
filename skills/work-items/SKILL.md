@@ -40,7 +40,7 @@ Paste the block, and replace its example values, which describe an invented app.
 ```markdown
 ## Outcome
 
-<!-- 1 to 3 sentences: what is true when the work is done, and how complete and how reliable it must be. Best effort is a valid answer. For a bug, what happens now too. Give the end state. The next agent picks the steps. -->
+<!-- 1 to 3 sentences: what is true when the work is done, and how complete and how reliable it must be. Best effort is a valid answer. For a bug, also say what happens now. Give the end state. The next agent picks the steps. -->
 
 Someone who asks for a password reset gets the email within 1 minute. Today the email can take an
 hour. Best effort is enough: when the email provider loses an email, the person asks again.
@@ -94,8 +94,8 @@ every line before it hands the work back, so keep the lines few and the evidence
 line against two tests:
 
 1. **It proves something this change adds.** The repo runs its existing tests, its CI, its hooks and
-   its review on every change anyway. A line that one of them already proves makes the agent prove
-   it twice.
+   its review on every change anyway. Leave out a line that one of them already proves: the agent
+   would prove it twice.
 2. **The agent can produce its evidence on its own machine, in minutes.** The agent often works on a
    small machine, and a slow run there can stall the work. CI runs the heavy checks after the agent
    hands the work back.
@@ -117,12 +117,13 @@ This evidence usually passes both tests:
 This evidence usually fails a test:
 
 - an existing test, or the verdict of a feature whose journey the work leaves as it is. The repo
-  runs its tests anyway, and its verify gate asks for that verdict whether or not a line names it.
+  runs its tests anyway, and its verify gate fails without that verdict whether or not a line names
+  it.
 - a script that runs every test, such as `bun run check`. It is slow, and CI runs it.
 - an end-to-end test, or any test that needs a browser, a container or a running service. The agent
-  may write one, but CI runs it, so no line names it.
-- a CI check, the verify gate or the review. Each runs after the agent hands the work back, so a
-  line that names one leaves the agent waiting.
+  may write one, but CI runs it, so leave it out of the lines.
+- a CI check, the verify gate or the review. Each runs after the agent hands the work back, so the
+  agent would wait for it.
 - a check that you can run only after a release, because the work ends before the release.
 
 For evidence that neither list covers, apply the two tests.

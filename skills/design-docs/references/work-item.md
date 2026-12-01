@@ -33,7 +33,7 @@ uses these terms as wringer's
 - A **feature** is a named part of the repo that has its own verdict. Its `paths` are the globs of
   the files whose change can alter its behaviour.
 - A **journey** is the commands that use one feature, and the end state that shows it works. The
-  repo's `verify` skill gives one journey for each feature.
+  journey of each feature is in the repo's `verify` skill.
 - A **verdict** is the record that `bun verify done` writes. It states that a feature works at its
   current fingerprint, on one target. A verdict goes stale once its feature's fingerprint changes.
 
@@ -91,7 +91,7 @@ function send(input: SendEmail): Promise<QueuedEmail | UnknownTemplate>; // the 
 
 ## Out of scope
 
-<!-- What a reader might expect this work to do, and it doesn't, including each edge case left to a follow-up item. -->
+<!-- Each thing a reader might expect this work to do that it leaves out, including each edge case left to a follow-up item. -->
 
 - The wording of the reset email.
 - A resend when the email provider is down ([follow-up](<link to the issue>)).
