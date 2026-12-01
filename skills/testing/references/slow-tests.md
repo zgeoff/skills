@@ -135,9 +135,9 @@ For each engine's template, see the Postgres isolation and SQLite isolation sect
 ## Where each test runs
 
 Find the row for what the test needs. Put the test where the row says, and run it with the row's
-command. A test that runs past the row's timeout fails. Put a file with a suffix beside the module
-it tests, or in `e2e/` when it drives the program from outside. The rig command column names the
-`rig` command that each `bun run` script calls.
+command and the test's path. A test that runs past the row's timeout fails. Put a file with a suffix
+beside the module it tests, or in `e2e/` when it drives the program from outside. The rig command
+column names the `rig` command that each `bun run` script calls.
 
 | rig command | Put it in                                                                  | Timeout | The test needs                                                                      | Run it with              |
 | ----------- | -------------------------------------------------------------------------- | ------- | ----------------------------------------------------------------------------------- | ------------------------ |
@@ -205,8 +205,8 @@ those runs to CI.
 
 - Run the repo's related-tests command from the repo root, such as `bun run test:related`. When the
   script runs `rig related` with no paths, rig compares your branch with its merge base on
-  `origin/main`, takes committed, staged, unstaged and untracked files, and runs up to 50 unit tests
-  they reach. When `origin/main` is missing, rig exits 2 and prints the fetch command to run.
+  `origin/main`, takes committed, staged, unstaged and untracked files, and runs up to 50 unit test
+  files they reach. When `origin/main` is missing, rig exits 2 and prints the fetch command to run.
 - To rerun the test files you're working on, name each one: `bun run test <file>` for a unit test,
   or the lane's script for a lane file, such as `bun run test:browser <file>`. `rig unit` and each
   lane command select only the files git tracks, so `git add` a new test file first.
@@ -214,7 +214,7 @@ those runs to CI.
   it as friction.
 
 Outside CI, rig exits 2 on `rig unit` or a lane command unless it names at least one test file and
-every path names a test file, and says why. It never refuses `rig related`. Leave
+every path names a test file, and says why. This check never applies to `rig related`. Leave
 `RIG_ALLOW_WIDE_RUN=1`, which lifts the refusal, to a person who means a wide run. Never run a bare
 `bun test` over a folder: it runs every lane's files there under the unit tests' settings, and the
 other lanes' files fail.
