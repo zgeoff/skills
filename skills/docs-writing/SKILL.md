@@ -18,11 +18,11 @@ Check for these on purpose:
 - padding, such as a paragraph that defends a decision nobody attacked;
 - prose that keeps every rule and still reads like a machine wrote it.
 
-When you write, run [the checks](#check-it) and a [cold read](../cold-read/SKILL.md) of each doc you
-changed, and hand back the files you changed, the check output and what the cold read found. When
-you review, run the chex command from [Check it](#check-it), with no cold read. Read each changed
-file against every section below, and hand back each finding with its line and the quoted rule, for
-the author to fix.
+When you write, run [the checks](#check-it), then one [cold read](../cold-read/SKILL.md) and one
+deslop across every doc you changed, and hand back the files you changed, the check output and what
+the cold read found. When you review, run the chex command from [Check it](#check-it), with no cold
+read. Read each changed file against every section below, and hand back each finding with its line
+and the quoted rule, for the author to fix.
 
 When the `skill-writing` skill disagrees with this one about a skill, or `design-docs` about a
 design or a decision record, follow that skill. When a repo's `project-docs-writing` skill disagrees
@@ -40,7 +40,8 @@ style you use in chat.
 - [House rules](#house-rules): lead with what the reader does, name the actor, use plain names, and
   cut the tells of machine-written prose.
 - [Shape the doc](#shape-the-doc): a list, a table or numbered steps where each fits.
-- [Check it](#check-it): the chex checks, then a cold read of each doc.
+- [Check it](#check-it): the chex checks, then one cold read and one deslop across every doc in the
+  change.
 
 ## References
 
@@ -189,10 +190,10 @@ real fault, and hand back the failures and the candidates you fixed. To check pr
 files it covers, such as AGENTS.md, run `bun x @zgeoff/chex prose <path>`. `chex length` skips each
 `docs/` file inside a spike's folder.
 
-Then run the `cold-read` skill on each doc you changed, and act on what it finds, as that skill
-says. Skip the cold read for a code comment. You're done when the checks pass for the files you
-changed and the cold read has ended. For a skill, follow skill-writing for the cold read and for
-when you're done.
+Then run the `cold-read` skill once, across every doc and skill file the change touches, and fix
+everything it finds. Then run the `deslop` skill once, across the same files, and run neither again.
+Skip both for a code comment. You're done when the checks pass for the files you changed and the
+deslop has ended. When the change touches a skill, follow skill-writing for when you're done.
 
 **Reply:** for writing, the files you changed, the check output and what the cold read found; for a
 review, each finding with its line and the quoted rule.

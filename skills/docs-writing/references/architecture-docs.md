@@ -26,11 +26,12 @@ After reading the doc, the reader knows:
 To test the doc:
 
 1. Pick a case it doesn't describe outright, such as a process that dies halfway through a write.
-2. Predict from the doc alone what the system does. Run the cold read that the docs-writing skill
-   asks for, and give its reader the case: that reader hasn't seen the code, so it predicts better
-   than you can.
+2. Predict from the doc alone what the system does, and write the prediction down.
 3. Check the code. When the prediction was wrong, add the fact that would have made it right, and go
    back to step 1 with a new case. Stop when a prediction holds.
+
+Test the doc before the change's one cold read, which the docs-writing skill asks for. The cold
+reader checks your fixes along with the rest of the doc.
 
 ## Open with the concept
 

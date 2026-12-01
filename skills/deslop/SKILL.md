@@ -30,13 +30,12 @@ you've reread each rewrite, and the prose check passes, or you skipped it as
 changes as [Show the changes](#show-the-changes) says. For text outside a file, such as a PR
 description, hand back the changes and leave the source alone.
 
-When the text is yours, hand it to two fresh subagents in turn, as [Text you wrote](#text-you-wrote)
-says.
+When the text is yours, hand it to one fresh subagent, as [Text you wrote](#text-you-wrote) says.
 
 ## Key rules
 
-- [Text you wrote](#text-you-wrote): two fresh subagents deslop it in turn, and you check each one's
-  changes and the faults it kept.
+- [Text you wrote](#text-you-wrote): one fresh subagent, one pass over the whole change, and you
+  check its work.
 - [What to fix](#what-to-fix): in every file, make the reader the subject, use plain names, turn
   lead-ins and described processes into instructions, fix a "so" that doesn't follow, and do the
   cleanup.
@@ -44,7 +43,6 @@ says.
   that already work.
 - [Check each rewrite](#check-each-rewrite): read it on its own, and run the prose check.
 - [Show the changes](#show-the-changes): a count to a person; a `diff` block per change to an agent.
-- [After a cold read](#after-a-cold-read): deslop again each section you redrafted.
 
 ## References
 
@@ -52,15 +50,15 @@ says.
 
 ## Text you wrote
 
-Text you just wrote reads as plain to you, so you miss its faults. Deslop it with a fresh
+Text you just wrote reads as plain to you, so you miss its faults. Give a change one deslop, across
+every doc and skill file it touches, after you fix what the cold read found. Use one fresh
 `general-purpose` subagent, never a fork: a fork inherits your context. Give it this prompt and
 nothing else. `<skill_dir>` is the absolute path of the folder this SKILL.md is in.
 
 ```text
 Read <skill_dir>/SKILL.md and follow it as your instructions.
-The text: <absolute path>
-It is a: <skill | doc>
-Deslop these sections: <each heading you wrote or changed>
+Deslop these files, each with its kind and the sections to deslop:
+- <absolute path> (<skill | doc>): <each heading you wrote or changed>
 ```
 
 Read each change it hands back. Revert any that changes a fact, breaks a format, cuts a rule's
@@ -68,9 +66,9 @@ reason, or renames a term a check or script depends on. Read each rewrite on its
 yourself when it still has a fault from What to fix. Then read each fault it kept, with its reason,
 and fix each one whose reason doesn't hold.
 
-Then give the same sections to a second fresh subagent, with the same prompt, and check its work the
-same way. A subagent misses what it talked itself into keeping. Stop after the second pass, and run
-the prose check.
+Then run the prose check, and move on with no second pass. When a later commit changes a doc or a
+skill, such as a review fix, deslop only its lines yourself, and put its hash on the Deslop line:
+the PR-body check fails an older hash.
 
 ## What to fix
 
@@ -215,11 +213,6 @@ The check also prints candidates from a search. Judge each one, and fix the real
 To a person, give the number of edits and the kinds of fault, in a line or two, and show the changes
 only when asked. For text outside a file, also give the edited text. To an agent, show each change
 as [Agent hand-back](./references/agent-hand-back.md) says.
-
-## After a cold read
-
-After you redraft a section for a cold read, deslop it again. Your fixes tend to add long sentences
-and lines that explain the line before.
 
 **Reply:** to a person, the number of edits and the kinds of fault, plus the edited text for text
 outside a file; to an agent, the changes as [Agent hand-back](./references/agent-hand-back.md) says.
