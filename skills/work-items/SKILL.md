@@ -125,7 +125,8 @@ item for that work under Depends on.
 ## Keep the owner's words
 
 Copy the owner's words into the item where they decide something: a name, a value, an example.
-Sharpen the wording of the outcome and the acceptance lines yourself.
+Sharpen the wording of the outcome and the acceptance criteria yourself, as long as they still ask
+for the same thing.
 
 Keep each open question in Context, marked "For the owner", until the owner answers. Ask the owner,
 with the options and your recommendation, before you make:

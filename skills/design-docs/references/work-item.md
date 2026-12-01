@@ -67,7 +67,7 @@ function send(input: SendEmail): Promise<QueuedEmail | UnknownTemplate>; // the 
 <!-- Each line: what done looks like, as someone would see it. -->
 
 - [ ] Someone gets the reset email within 1 minute while a newsletter goes out.
-- [ ] An urgent email leaves the queue before 10,000 bulk emails that wait.
+- [ ] The reset page tells the person to expect the email within a minute.
 
 ## Out of scope
 
