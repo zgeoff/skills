@@ -158,8 +158,8 @@ handoff doc, write each lesson as the instruction to follow, with its reason.
    change, and leave it: it belongs to another change. Outside a repo, or when chex can't run, skip
    the checks and say so.
 
-2. Run the `cold-read` skill once, across every doc and skill file the change touches, and fix
-   everything it finds.
+2. Commit the draft. Run the `cold-read` skill once, on that commit, across every doc and skill file
+   the change touches, and fix everything it finds.
 3. Run the `deslop` skill once, across every section you wrote or changed in those files, the
    cold-read fixes included. A cold-read fix adds words, and the checks in step 4 don't catch
    padding.

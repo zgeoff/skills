@@ -58,7 +58,7 @@ nothing else. `<skill_dir>` is the absolute path of the folder this SKILL.md is 
 ```text
 Read <skill_dir>/SKILL.md and follow it as your instructions.
 Deslop these files, each with its kind and the sections to deslop:
-- <absolute path> (<skill | doc>): <each heading you wrote or changed, or "the whole file">
+- <absolute path> (<skill | doc>): <each heading you wrote or changed, or the lines you changed outside a heading>
 ```
 
 Read each change it hands back. Revert any that changes a fact, breaks a format, cuts a rule's

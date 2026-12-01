@@ -135,10 +135,10 @@ isn't a finding.
 ## After the read
 
 Give each pull request one cold read, or each task when there's no pull request. When you've acted
-on every finding, the change's one deslop comes next. When you write a skill or a doc, step 3 of
-"Check it" in [skill-writing](../skill-writing/SKILL.md) runs it; otherwise run
-[deslop](../deslop/SKILL.md) once yourself. Then run the scripted checks from [Run it](#run-it).
-Spawn no second reader, for a fix or for a later commit.
+on every finding, the change's one deslop comes next. When you write a skill or a doc, run it as
+"Check it" in [skill-writing](../skill-writing/SKILL.md) or [docs-writing](../docs-writing/SKILL.md)
+says; otherwise run [deslop](../deslop/SKILL.md) once yourself. Then run the scripted checks from
+[Run it](#run-it). Spawn no second reader, for a fix or for a later commit.
 
 **Reply:** each answer that differed and its fix; each rule you added to close a gap; each question
 for the user; each check you skipped, and each failure in a file you didn't change.
