@@ -165,15 +165,16 @@ handoff doc, write each lesson as the instruction to follow, with its reason.
    padding.
 4. Run the checks again, and commit. Run no second cold read or deslop. Build the PR description
    from the repo's `PULL_REQUEST_TEMPLATE.md` in `.github/`. Tick two lines in its `## Checks`
-   section, both with the short hash of that commit:
-   - `- [x] Deslop (<commit>)`
-   - `- [x] Cold read (<commit>)`
+   section, each with the short hash of the commit it checked:
+   - `- [x] Deslop (<commit>)`, the commit that holds the deslop;
+   - `- [x] Cold read (<commit>)`, the commit the cold reader read.
 
    Leave `- [ ] chex` as it is: CI ticks it when the checks clear. When the repo has no template,
-   add a `## Checks` section with those three lines yourself. When a later commit changes a skill, a
-   README or a file under `docs/`, deslop the lines it changed as the `deslop` skill says for a
-   later commit, and put that commit's hash on the Deslop line. Leave the Cold read hash where it
-   is.
+   add a `## Checks` section with those three lines yourself. When a later commit changes a doc or a
+   skill file, deslop the lines it changes as the `deslop` skill says for a later commit, and put
+   its hash on the Deslop line. Leave the Cold read hash where it is. After a rebase, put the hash
+   of each checked commit's rewritten copy on its line: the PR-body check fails a hash that isn't on
+   the branch.
 
 **Reply:** for a skill you wrote or edited, its path, its proof, the PR link, each rule you added to
 close a gap and each question for the user; for a review, each finding with its line and the quoted

@@ -4,9 +4,10 @@ Show an agent each change, so it can check each one and revert what it rejects.
 
 Give each kind of fault you fixed one `###` heading, named in a few words, such as "Cut drama
 words". Under it, write one line on why it's a fault. Then give each place you changed its own
-`diff` block, with `-` before and `+` after. A `diff` block shows the lines in colour. For a
-prose-check failure outside the faults in What to fix, use the heading "Prose check". For a section
-you rebuilt, use "Structure". Never show the whole file: the agent has it.
+`diff` block, under a line that names its file, with `-` before and `+` after. A `diff` block shows
+the lines in colour. For a prose-check failure outside the faults in What to fix, use the heading
+"Prose check". For a section you rebuilt, use "Structure". Never show the whole file: the agent has
+it.
 
 End with one bulleted list, each item with its reason:
 

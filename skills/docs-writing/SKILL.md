@@ -19,8 +19,8 @@ Check for these on purpose:
 - prose that keeps every rule and still reads like a machine wrote it.
 
 When you write, run [the checks](#check-it), then one [cold read](../cold-read/SKILL.md) and one
-deslop across every doc you changed, and hand back the files you changed, the check output and what
-the cold read found. When you review, run the chex command from [Check it](#check-it), with no cold
+deslop across every doc you changed. Hand back the files you changed, the check output and what the
+cold read found. When you review, run the chex command from [Check it](#check-it), with no cold
 read. Read each changed file against every section below, and hand back each finding with its line
 and the quoted rule, for the author to fix.
 
@@ -191,9 +191,10 @@ files it covers, such as AGENTS.md, run `bun x @zgeoff/chex prose <path>`. `chex
 `docs/` file inside a spike's folder.
 
 Then run the `cold-read` skill once, across every doc and skill file the change touches, and fix
-everything it finds. Then run the `deslop` skill once, across the same files, and run neither again.
-Skip both for a code comment. You're done when the checks pass for the files you changed and the
-deslop has ended. When the change touches a skill, follow skill-writing for when you're done.
+everything it finds. Then run the `deslop` skill once, across the same files. Run no second pass of
+either, except the deslop of a later commit's lines that the `deslop` skill asks for. Skip both for
+a code comment. You're done when the checks pass for the files you changed and the deslop has ended.
+When the change touches a skill, follow skill-writing for when you're done.
 
 **Reply:** for writing, the files you changed, the check output and what the cold read found; for a
 review, each finding with its line and the quoted rule.

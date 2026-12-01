@@ -75,8 +75,9 @@ the rest.
 
 ## Contradictions
 
-Report each pair of sentences that can't both be true. Take each sentence from the file you read or
-from a rules file. Quote both, word for word, with the file and line, or the rules file and heading.
+Report each pair of sentences that can't both be true. Take each sentence from a file in your prompt
+or from a rules file. Quote both, word for word, with the file and line, or the rules file and
+heading.
 
 Report nothing else from the rules files. Skip a sentence that breaks a rule without contradicting
 it, and skip wording, voice and style. Other checks cover them.

@@ -76,9 +76,10 @@ step in the "Check it" section of [skill-writing](skills/skill-writing/SKILL.md)
 [the PR template](.github/PULL_REQUEST_TEMPLATE.md), and fill in its Checks section as step 4 of
 "Check it" says.
 
-When it changes a README or a file under `docs/`, run the checks, the cold read and the deslop that
-[docs-writing](skills/docs-writing/SKILL.md) asks for, and fill in the Checks section the same way.
 Give the whole pull request one cold read and one deslop, across every skill and doc it changes.
+When it changes a skill, the steps of "Check it" cover its READMEs and docs too. When it changes a
+README or a file under `docs/` and no skill, run the checks, the cold read and the deslop that
+[docs-writing](skills/docs-writing/SKILL.md) asks for, and fill in the Checks section the same way.
 
 A pull request that changes no skill, no README and no file under `docs/` needs only green CI:
 delete the template's Checks section.

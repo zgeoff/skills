@@ -30,8 +30,8 @@ To test the doc:
 3. Check the code. When the prediction was wrong, add the fact that would have made it right, and go
    back to step 1 with a new case. Stop when a prediction holds.
 
-Test the doc before the change's one cold read, which the docs-writing skill asks for. The cold
-reader checks your fixes along with the rest of the doc.
+Test the doc before you run the change's one cold read, as [Check it](../SKILL.md#check-it) says.
+The cold reader then reads your fixes along with the rest of the doc.
 
 ## Open with the concept
 

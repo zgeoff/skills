@@ -58,7 +58,7 @@ nothing else. `<skill_dir>` is the absolute path of the folder this SKILL.md is 
 ```text
 Read <skill_dir>/SKILL.md and follow it as your instructions.
 Deslop these files, each with its kind and the sections to deslop:
-- <absolute path> (<skill | doc>): <each heading you wrote or changed>
+- <absolute path> (<skill | doc>): <each heading you wrote or changed, or "the whole file">
 ```
 
 Read each change it hands back. Revert any that changes a fact, breaks a format, cuts a rule's
@@ -67,8 +67,8 @@ yourself when it still has a fault from What to fix. Then read each fault it kep
 and fix each one whose reason doesn't hold.
 
 Then run the prose check, and move on with no second pass. When a later commit changes a doc or a
-skill, such as a review fix, deslop only its lines yourself, and put its hash on the Deslop line:
-the PR-body check fails an older hash.
+skill, such as a review fix, deslop only the lines it changes yourself, before you commit it. Put
+its hash on the Deslop line: the PR-body check fails an older hash.
 
 ## What to fix
 

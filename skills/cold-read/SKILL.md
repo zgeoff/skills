@@ -17,8 +17,8 @@ and compare its answers with yours. Fix each place they differ.
 
 Give a change one cold read: one read across every doc and skill file the change touches, at one
 commit. Fix everything it finds, then go on to deslop without reading again. A fresh reader always
-finds something, so a second read would never end. Read the files together, never one on its own,
-and never read again after the fixes, even when a later commit changes a file.
+finds something, so a second read would never end. Give that one reader every file, and never read
+again after the fixes, even when a later commit changes a file.
 
 Hand back:
 
@@ -30,8 +30,8 @@ Hand back:
 
 ## Key rules
 
-- [Run it](#run-it): your answers first, then one fresh subagent for every file in the change, told
-  nothing about the change.
+- [Run it](#run-it): your answers first, then one fresh subagent that gets every file in the change,
+  told nothing about the change.
 - [Act on it](#act-on-it): turn each finding into a change in the repo: a fix to the file or the
   rules file, or a rule that closes a gap. When another session or a person owns the file, hand the
   finding to them.
@@ -71,8 +71,8 @@ Hand back:
    without your context. When the rules have a reference for the file's kind, such as READMEs, write
    "doesn't apply" for each question outside that reference. When a question applies and you can't
    answer it, note it as a gap in the file or in the rules.
-5. Spawn one `general-purpose` subagent, the cold reader, for every doc and skill file the change
-   touches. A skill's SKILL.md and each of its references are separate files. When the change
+5. Spawn one `general-purpose` subagent, the cold reader, and give it every doc and skill file the
+   change touches. A skill's SKILL.md and each of its references are separate files. When the change
    touches more than 20 files, split them across several subagents of 20 files or fewer, and spawn
    them together: past 20 files, one reader's context grows too large. Never use a fork: a fork
    inherits your conversation.
@@ -135,8 +135,10 @@ isn't a finding.
 ## After the read
 
 Give each pull request one cold read, or each task when there's no pull request. When you've acted
-on every finding, run the change's one deslop, as [deslop](../deslop/SKILL.md) says, then the
-scripted checks from [Run it](#run-it). Spawn no second reader, for a fix or for a later commit.
+on every finding, the change's one deslop comes next. When you write a skill or a doc, step 3 of
+"Check it" in [skill-writing](../skill-writing/SKILL.md) runs it; otherwise run
+[deslop](../deslop/SKILL.md) once yourself. Then run the scripted checks from [Run it](#run-it).
+Spawn no second reader, for a fix or for a later commit.
 
 **Reply:** each answer that differed and its fix; each rule you added to close a gap; each question
 for the user; each check you skipped, and each failure in a file you didn't change.
