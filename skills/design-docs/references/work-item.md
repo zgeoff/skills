@@ -12,37 +12,19 @@ To write the description:
 2. Replace the example values. They describe an invented app.
 3. Delete each `<!-- -->` comment.
 4. Keep Outcome and Acceptance, and write the Acceptance lines as
-   [Prove acceptance](#prove-acceptance) says. Delete each other section that has nothing to say.
+   [Write the acceptance criteria](#write-the-acceptance-criteria) says. Delete each other section
+   that you leave empty.
 5. When a design doc covers some of the work, link the doc's section under each heading of the work
    item that the doc covers. Write only what the doc leaves out, and repeat none of the doc's text.
 
 When the plan for the work changes later, rewrite each section that changed. Untick each Acceptance
-line whose evidence no longer holds, and give the reason in a comment on the issue.
+criterion that no longer holds, and give the reason in a comment on the issue.
 
-## Prove acceptance
+## Write the acceptance criteria
 
-Write each Acceptance line and its evidence as [Acceptance](../../work-items/SKILL.md#acceptance) in
-the work-items skill says. When the repo has a wringer verify CLI, prove each behaviour a user sees
-with its feature's verdict, and name the feature in the line. When you can name no evidence for a
-line, rewrite the line as a behaviour that one of the checks in that Acceptance section can prove.
-
-Run a [wringer](https://github.com/zgeoff/wringer) verify CLI as `bun verify <command>`. The CLI
-uses these terms as wringer's
-[terms page](https://github.com/zgeoff/wringer/blob/main/docs/reference/terms.md) defines them:
-
-- A **feature** is a named part of the repo that has its own verdict. Its `paths` are the globs of
-  the files whose change can alter its behaviour.
-- A **journey** is the commands that use one feature, and the end state that shows it works. The
-  repo's `verify` skill gives one journey for each feature.
-- A **verdict** is the record that `bun verify done` writes. It states that a feature works at its
-  current fingerprint, on one target. A verdict goes stale once its feature's fingerprint changes.
-
-Read the terms page for the other terms, such as fingerprint and target.
-
-In CI, `bun verify gate` fails a PR when a changed feature has no verdict at its current
-fingerprint. When the Acceptance line names the feature, a reviewer finds the line's verdict among
-the ones `bun verify gate` checks. To earn that verdict, the builder drives the feature's journey,
-then runs `bun verify done`.
+Write each acceptance criterion as [Acceptance](../../work-items/SKILL.md#acceptance) in the
+work-items skill says: what done looks like, and never how to prove it. Whoever builds the work
+picks the proof after reading the code.
 
 ## Template
 
@@ -82,14 +64,9 @@ function send(input: SendEmail): Promise<QueuedEmail | UnknownTemplate>; // the 
 
 ## Acceptance
 
-<!-- Each line: what someone observes, and its evidence. -->
+<!-- On each line, write what done looks like, as someone would see it. -->
 
-- [ ] Someone gets the reset email within 1 minute while a newsletter goes out. Evidence: the
-      `password-reset` feature's verdict from `bun verify done`.
-- [ ] An urgent email leaves the queue before 10,000 bulk emails that wait. Evidence: a test of the
-      queue's order.
-- [ ] The newsletter still reaches everyone on the list. Evidence: the `newsletter` feature's
-      verdict from `bun verify done`.
+- [ ] Someone gets the reset email within 1 minute while a newsletter goes out.
 
 ## Out of scope
 

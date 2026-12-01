@@ -203,10 +203,11 @@ Run only what your change reaches, because an agent's host may be a small sandbo
 a folder, a lane or the whole suite is slow and can time out tests the change didn't break. Leave
 those runs to CI.
 
-- Run the repo's related-tests command from the repo root, such as `bun run test:related`. When the
-  script runs `rig related` with no paths, rig compares your branch with its merge base on
-  `origin/main`, takes committed, staged, unstaged and untracked files, and runs up to 50 unit test
-  files they reach. When `origin/main` is missing, rig exits 2 and prints the fetch command to run.
+- When the repo's pre-push hook runs its related-tests command, such as `bun run test:related`,
+  leave that run to the hook. When the script runs `rig related` with no paths, rig compares your
+  branch with its merge base on `origin/main`, takes committed, staged, unstaged and untracked
+  files, and runs up to 50 unit test files they reach. When `origin/main` is missing, rig exits 2
+  and prints the fetch command to run.
 - To rerun the test files you're working on, name each one: `bun run test <file>` for a unit test,
   or the lane's script for a lane file, such as `bun run test:browser <file>`. `rig unit` and each
   lane command select only the files git tracks, so `git add` a new test file first.

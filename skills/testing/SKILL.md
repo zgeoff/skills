@@ -70,9 +70,8 @@ Here a module is one source file, and the unit is the code a test calls.
 
 ## Running tests
 
-- Run only the tests your change reaches, through the related-tests command that the repo's
-  project-testing skill or `AGENTS.md` names, or the test files you name. Without such a command,
-  run only the files you name. Leave folders, lanes and suites to CI.
+- Run only the test files you're working on, by naming them. When the repo's pre-push hook runs its
+  related-tests command, leave that run to the hook. Leave folders, lanes and suites to CI.
 - When a run takes over a minute or two, stop it and report it as friction; see
   [The tests for a change](./references/slow-tests.md#the-tests-for-a-change).
 
