@@ -99,7 +99,7 @@ Good evidence is something the agent doing the work can run itself, before it ha
 - a feature's verdict from the repo's `bun verify` CLI. Run `bun verify features` to list the
   features. When the agent adds the feature or changes its journey, say so in the line: "Evidence:
   the `password-reset` verdict (new feature)";
-- a cold read and deslop, for a line about prose.
+- the change's one cold read and deslop, for a line about prose.
 
 Point at a specific test or test file. A script like `bun run check` runs every test in the repo, so
 leave it out. Leave out CI and the pull request review too. They run after the agent hands the work

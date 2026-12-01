@@ -14,10 +14,10 @@ You're done when you hand back one report for each file, in the format under
 
 ## What to read
 
-In your prompt, find the file, what it is (a doc or a skill), and the rules files. When one of these
-is missing, name it in a one-line hand-back, and stop. Answers without it would mislead the author.
-When there are several files, answer for each file from that file alone, and hand back one report
-per file. When you can't read a file, say so in one line in place of that file's report.
+In your prompt, find the files, what each one is (a doc or a skill), and the rules files. When one
+of these is missing, name it in a one-line hand-back, and stop. Answers without it would mislead the
+author. Answer for each file from that file alone, and hand back one report per file. When you can't
+read a file, say so in one line in place of that file's report.
 
 Read the file. For a skill, also read each file in its `references/` folder that you need for an
 answer, as an agent doing the work would. For a file in a skill's `references/`, also read each
@@ -75,8 +75,9 @@ the rest.
 
 ## Contradictions
 
-Report each pair of sentences that can't both be true. Take each sentence from the file you read or
-from a rules file. Quote both, word for word, with the file and line, or the rules file and heading.
+Report each pair of sentences that can't both be true. Take each sentence from a file in your prompt
+or from a rules file. Quote both, word for word, with the file and line, or the rules file and
+heading.
 
 Report nothing else from the rules files. Skip a sentence that breaks a rule without contradicting
 it, and skip wording, voice and style. Other checks cover them.

@@ -39,8 +39,8 @@ hand back each finding with its line and the rule it breaks, quoted.
   incidents.
 - [When an agent gets it wrong](#when-an-agent-gets-it-wrong): remove the cause, or rewrite the
   step.
-- [Check it](#check-it): the `@zgeoff/chex` checks, a cold read, then deslop, with the proof in the
-  PR.
+- [Check it](#check-it): the `@zgeoff/chex` checks, then one cold read and one deslop across the
+  whole change, with the proof in the PR.
 
 ## References
 
@@ -158,21 +158,23 @@ handoff doc, write each lesson as the instruction to follow, with its reason.
    change, and leave it: it belongs to another change. Outside a repo, or when chex can't run, skip
    the checks and say so.
 
-2. Run the `cold-read` skill on each file of the skill you wrote or changed. It sets how many reads
-   each file gets.
-3. Run the `deslop` skill on each section you wrote or changed, the cold-read fixes included. A
-   cold-read fix adds words, and the checks in step 4 don't catch padding.
-4. Run the checks again, and commit. Build the PR description from the repo's
-   `PULL_REQUEST_TEMPLATE.md` in `.github/`. Tick two lines in its `## Checks` section, both with
-   the short hash of that commit:
-   - `- [x] Deslop (<commit>)`
-   - `- [x] Cold read (<commit>)`
+2. Commit the draft. Run the `cold-read` skill once, on that commit, across every doc and skill file
+   the change touches, and fix everything it finds.
+3. Run the `deslop` skill once, across every section you wrote or changed in those files, the
+   cold-read fixes included. A cold-read fix adds words, and the checks in step 4 don't catch
+   padding.
+4. Run the checks again, and commit. Run no second cold read or deslop. Build the PR description
+   from the repo's `PULL_REQUEST_TEMPLATE.md` in `.github/`. Tick two lines in its `## Checks`
+   section, each with the short hash of the commit it checked:
+   - `- [x] Deslop (<commit>)`, the commit that holds the deslop;
+   - `- [x] Cold read (<commit>)`, the commit the cold reader read.
 
    Leave `- [ ] chex` as it is: CI ticks it when the checks clear. When the repo has no template,
-   add a `## Checks` section with those three lines yourself. When a later commit changes a skill, a
-   README or a file under `docs/`, run step 3 on what it changed, and put that commit's hash on the
-   Deslop line. The PR-body check fails a Deslop hash older than the last such commit. Move the Cold
-   read hash only after you give the file another cold read.
+   add a `## Checks` section with those three lines yourself. When a later commit changes a doc or a
+   skill file, deslop the lines it changes as the `deslop` skill says for a later commit, and put
+   its hash on the Deslop line. Leave the Cold read hash where it is. After a rebase, put the hash
+   of each checked commit's rewritten copy on its line: the PR-body check fails a hash that isn't on
+   the branch.
 
 **Reply:** for a skill you wrote or edited, its path, its proof, the PR link, each rule you added to
 close a gap and each question for the user; for a review, each finding with its line and the quoted

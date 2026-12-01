@@ -12,18 +12,17 @@ description:
 
 You read a file with your own context in your head: the conversation, the ticket and the diff when
 you wrote it, the repo when you didn't. So you can't tell how it reads to someone without them.
-Write down what the file should tell a reader, hand the file to a fresh subagent, the cold reader,
-and compare its answers with yours. Fix each place they differ, then deslop what you changed.
+Write down what each file should tell a reader, hand the files to a fresh subagent, the cold reader,
+and compare its answers with yours. Fix each place they differ.
 
-Each cold reader answers the same questions, so expect a second read to confirm your fixes and find
-little new. A read is clean when every answer matches yours and the cold reader finds no
-contradiction. Stop at a clean read. Read again only when a later commit changes what one of your
-answers says.
+Give a change one cold read: one read across every doc and skill file the change touches, at one
+commit. Fix everything it finds, then go on to deslop without reading again. A fresh reader always
+finds something, so a second read would never end. Give that one reader every file, and never read
+again after the fixes, even when a later commit changes a file.
 
 Hand back:
 
-- "clean", or each answer that still differs after the last read;
-- each fix you made after the third read, marked unread;
+- each answer that differed, and the fix you made for it;
 - each rule you added to close a gap;
 - each question for the user;
 - each check you skipped, such as the scripted checks outside a repo, and each failure in a file you
@@ -31,13 +30,12 @@ Hand back:
 
 ## Key rules
 
-- [Run it](#run-it): your answers first, then one fresh subagent per file, or one for several short
-  files, told nothing about the change.
+- [Run it](#run-it): your answers first, then one fresh subagent that gets every file in the change,
+  told nothing about the change.
 - [Act on it](#act-on-it): turn each finding into a change in the repo: a fix to the file or the
   rules file, or a rule that closes a gap. When another session or a person owns the file, hand the
   finding to them.
-- [Read it again](#read-it-again): at most 3 reads of a file in a pull request, stopping at a clean
-  read, then deslop what you changed.
+- [After the read](#after-the-read): one read for each change, then one deslop, with no second read.
 
 ## References
 
@@ -73,17 +71,18 @@ Hand back:
    without your context. When the rules have a reference for the file's kind, such as READMEs, write
    "doesn't apply" for each question outside that reference. When a question applies and you can't
    answer it, note it as a gap in the file or in the rules.
-5. Spawn one `general-purpose` subagent for each file you check, in parallel. A skill's SKILL.md and
-   each of its references are separate files. Give files of 10 lines or fewer, such as package
-   READMEs, to one subagent together, and list each on the prompt's file line. Never use a fork: a
-   fork inherits your conversation.
+5. Spawn one `general-purpose` subagent, the cold reader, and give it every doc and skill file the
+   change touches. A skill's SKILL.md and each of its references are separate files. When the change
+   touches more than 20 files, split them across several subagents of 20 files or fewer, and spawn
+   them together: past 20 files, one reader's context grows too large. Never use a fork: a fork
+   inherits your conversation.
 6. Give each subagent this prompt and nothing else. `<skill_dir>` is the absolute path of the folder
    this SKILL.md is in.
 
    ```text
    Read <skill_dir>/references/cold-reader.md and follow it as your instructions.
-   The file: <absolute path>
-   It is a: <doc | skill>
+   The files, each with its kind:
+   - <absolute path> (<doc | skill>)
    The rules: <absolute path to each rules file, one per line>
    ```
 
@@ -133,22 +132,13 @@ If you start from the sentences the cold reader quoted, you keep the shape that 
 Leave the rest of the file alone. A sentence that led to no differing answer and contradicts nothing
 isn't a finding.
 
-## Read it again
+## After the read
 
-Give each file at most 3 reads in one pull request, or in one task when there's no pull request.
+Give each pull request one cold read, or each task when there's no pull request. When you've acted
+on every finding, the change's one deslop comes next. When you write a skill or a doc, run it as
+"Check it" in [skill-writing](../skill-writing/SKILL.md) or [docs-writing](../docs-writing/SKILL.md)
+says; otherwise run [deslop](../deslop/SKILL.md) once yourself. Then run the scripted checks from
+[Run it](#run-it). Spawn no second reader, for a fix or for a later commit.
 
-1. When a read is clean, go to step 4.
-2. Otherwise read the file again, whole, with a fresh subagent and the same prompt. Keep your
-   answers, unless you changed what the file is meant to say.
-3. Act on each read as [Act on it](#act-on-it) says. After the third read, go to step 4, and hand
-   back each answer that still differs. Hand back each fix you make after the third read as unread:
-   no reader has seen it.
-4. Run the [deslop](../deslop/SKILL.md) skill on each section you changed, then the scripted checks
-   from [Run it](#run-it).
-
-When a later commit in the same pull request changes a file you read, run deslop on what it changed.
-When the change alters what one of your answers says, and the file has reads left, read it again.
-
-**Reply:** "clean", or each answer that still differs; each fix made after the third read; each rule
-you added to close a gap; each question for the user; each check you skipped, and each failure in a
-file you didn't change.
+**Reply:** each answer that differed and its fix; each rule you added to close a gap; each question
+for the user; each check you skipped, and each failure in a file you didn't change.
