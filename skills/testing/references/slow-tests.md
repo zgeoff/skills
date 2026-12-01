@@ -198,13 +198,13 @@ slowest.
 
 ## The tests for a change
 
-Run the tests for your change with the repo's related-tests command, from its project-testing skill
-and `AGENTS.md`. When the repo's `test:related` script runs `rig related`, pass it each file your
-branch adds, changes or deletes, committed or not. Run it from the repo root, after
+To test your change, run the related-tests command in the repo's project-testing skill and
+`AGENTS.md`. When the repo's `test:related` script runs `rig related`, pass it each file your branch
+adds, changes or deletes, committed or not. Run it from the repo root, after
 `git fetch origin main`:
 
 ```bash
-{ git diff -z --name-only --merge-base origin/main; git ls-files -z --others --exclude-standard; } |
+{ git diff -z --name-only --no-renames --merge-base origin/main; git ls-files -z --others --exclude-standard; } |
   xargs -0 -r bun run test:related
 ```
 
@@ -216,13 +216,13 @@ passes.
   code you changed. rig skips these to keep the pre-push hook fast, and leaves the full suite to CI.
 - Run the unit tests of one file or folder with `bun run test <path>`, which runs `rig unit <path>`.
   rig keeps only the unit tests under the path.
-- For a file of another lane, pass its path to that lane's script, such as
-  `bun run test:browser <path>`. rig keeps only that lane's files.
-- Run `git add` on a new test file before you run it by path. `rig unit` and each lane select only
-  the files git tracks.
+- For a file that another command runs, pass its path to that command's script, such as
+  `bun run test:browser <path>`. rig keeps only that command's files.
+- Run `git add` on a new test file before you run it by path. `rig unit` and each other command
+  select only the files git tracks.
 
-Leave every whole suite to CI. A bare `bun test` on a folder runs every lane's files there under the
-unit tests' settings, and the other lanes' files fail.
+Leave every whole suite to CI. A bare `bun test` on a folder runs the files of every command there
+under the unit tests' settings, and the files of the other commands fail.
 
 ## A test over its limit
 

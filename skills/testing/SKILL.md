@@ -72,7 +72,7 @@ Here a module is one source file, and the unit is the code a test calls.
 
 - Run the tests your change reaches with the repo's related-tests command, which you find in the
   repo's project-testing skill and `AGENTS.md`. Leave every whole suite to CI.
-- Pass that command each file your change adds or changes, as
+- Pass that command each file your change adds, changes or deletes, as
   [The tests for a change](./references/slow-tests.md#the-tests-for-a-change) shows. With no files,
   it runs no test and passes.
 - Never pass a folder or a list of found files to a bare `bun test`. It runs every lane's files
