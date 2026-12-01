@@ -212,7 +212,8 @@ rig runs the unit test beside each file you pass, and only that. With no files, 
 passes.
 
 - When rig skips the run because your change touches a shared test helper or a bunfig, or reaches
-  more than 50 test files, run `bun run test <folder>` for each folder your change reaches.
+  more than 50 test files, run `bun run test <folder>` for each folder your change reaches. rig
+  skips these to keep the pre-push hook fast, and leaves the full suite to CI.
 - Run the unit tests of one file or folder with `bun run test <path>`, which runs `rig unit <path>`.
   rig keeps only the unit tests under the path.
 - For a file of another lane, pass its path to that lane's script, such as
