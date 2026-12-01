@@ -154,8 +154,7 @@ it tests, or in `e2e/` when it drives the program from outside. The rig command 
 [`@zgeoff/rig`](https://github.com/zgeoff/tools/tree/main/packages/rig) runs each command.
 `rig init` writes the `test:<name>` scripts into `package.json`, and `bun run test` runs `rig unit`,
 which leaves out every file that another command runs. The pre-push hook runs only the
-`bun run test` files beside the files a branch changes, so every other command runs only in CI, as
-the
+`bun run test` files beside the files a branch changes, and leaves every other command to CI, as the
 [pre-push baseline](https://github.com/zgeoff/tools/blob/main/docs/architecture/pre-push-baseline.md#the-related-tests)
 describes. For the CI job that runs each command, see the ci-design skill.
 
@@ -200,24 +199,27 @@ slowest.
 ## The tests for a change
 
 Run the tests for your change with the repo's related-tests command, from its project-testing skill
-and `AGENTS.md`. In a repo that `rig init` set up, it is `bun run test:related`, which runs
-`rig related`. Pass it each file your branch adds or changes, committed or not:
+and `AGENTS.md`. When the repo's `test:related` script runs `rig related`, pass it each file your
+branch adds, changes or deletes, committed or not. Run it from the repo root, after
+`git fetch origin main`:
 
 ```bash
-bun run test:related $(git diff --name-only --diff-filter=d --merge-base origin/main) \
-  $(git ls-files --others --exclude-standard)
+{ git diff -z --name-only --merge-base origin/main; git ls-files -z --others --exclude-standard; } |
+  xargs -0 -r bun run test:related
 ```
 
 rig runs the unit test beside each file you pass, and only that. With no files, it runs no test and
 passes.
 
-- When rig skips the run because your change touches a shared test helper or a bunfig, or reaches
-  more than 50 test files, run `bun run test <folder>` for each folder your change reaches. rig
-  skips these to keep the pre-push hook fast, and leaves the full suite to CI.
+- When rig finds no related test, or skips the run because your change touches a shared test helper
+  or a bunfig, or reaches more than 50 test files, run `bun run test <folder>` for each folder of
+  code you changed. rig skips these to keep the pre-push hook fast, and leaves the full suite to CI.
 - Run the unit tests of one file or folder with `bun run test <path>`, which runs `rig unit <path>`.
   rig keeps only the unit tests under the path.
 - For a file of another lane, pass its path to that lane's script, such as
   `bun run test:browser <path>`. rig keeps only that lane's files.
+- Run `git add` on a new test file before you run it by path. `rig unit` and each lane select only
+  the files git tracks.
 
 Leave every whole suite to CI. A bare `bun test` on a folder runs every lane's files there under the
 unit tests' settings, and the other lanes' files fail.
