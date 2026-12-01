@@ -40,10 +40,10 @@ Paste the block, and replace its example values, which describe an invented app.
 ```markdown
 ## Outcome
 
-<!-- 1 to 3 sentences: what is true when the work is done, and how complete and how reliable it must be. Best effort is a valid answer. For a bug, also say what happens now. Give the end state. The next agent picks the steps. -->
+<!-- 1 to 3 sentences: what is true when the work is done. For a bug, what happens now too. Give the end state. The next agent picks the steps. -->
 
 Someone who asks for a password reset gets the email within 1 minute. Today the email can take an
-hour. Best effort is enough: when the email provider loses an email, the person asks again.
+hour.
 
 ## Context
 
@@ -69,10 +69,9 @@ hour. Best effort is enough: when the email provider loses an email, the person 
 
 ## Out of scope
 
-<!-- What the owner or the request excludes, and each edge case that the outcome's bar doesn't need, with a link to the follow-up item that holds it. Invent no other limit. -->
+<!-- Only what the owner or the request excludes. Invent no limit. -->
 
 - The wording of the reset email.
-- A resend when the email provider is down ([follow-up](<link to the item>)).
 
 ## Permissions
 
@@ -134,9 +133,6 @@ Then check the lines as a whole:
 
 - When a line's evidence is a test or a verdict, write the line so that its check fails today and
   passes when the work is done.
-- Keep to about 6 lines. More lines usually mean more than one outcome, or edge cases. Split the
-  outcomes, as [One item, one outcome](#one-item-one-outcome) says. Move each edge case that the
-  outcome's bar doesn't need to Out of scope, with a follow-up item for it.
 - When a line needs something outside this item's work, such as a fixture or an API, list the item
   for that work under Depends on.
 

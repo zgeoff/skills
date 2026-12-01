@@ -23,9 +23,7 @@ line whose evidence no longer holds, and give the reason in a comment on the iss
 
 Write each Acceptance line and its evidence as [Acceptance](../../work-items/SKILL.md#acceptance) in
 the work-items skill says, and check each line against its two tests. When no evidence for a line
-passes both tests, rewrite the line as a behaviour that such evidence can prove. Move a line to a
-follow-up item only when it holds an edge case that the outcome's bar doesn't need. Dropping a line
-that the outcome needs changes the outcome, so ask the owner first.
+passes both tests, rewrite the line as a behaviour that such evidence can prove.
 
 A [wringer](https://github.com/zgeoff/wringer) verify CLI runs as `bun verify <command>`. The CLI
 uses these terms as wringer's
@@ -50,10 +48,10 @@ then runs `bun verify done`.
 ````markdown
 ## Outcome
 
-<!-- 1 or 2 sentences: what is true when the work is done, and how complete and how reliable it must be. -->
+<!-- 1 or 2 sentences: what is true when the work is done. -->
 
 Someone who asks for a password reset gets the email within 1 minute, even while a newsletter goes
-out. Best effort is enough: when the email provider loses an email, the person asks again.
+out.
 
 ## Depends on
 
@@ -92,8 +90,7 @@ function send(input: SendEmail): Promise<QueuedEmail | UnknownTemplate>; // the 
 
 ## Out of scope
 
-<!-- Each thing a reader might expect this work to do that it leaves out, including each edge case left to a follow-up item. -->
+<!-- What a reader might expect this work to do, and it doesn't. -->
 
 - The wording of the reset email.
-- A resend when the email provider is down ([follow-up](<link to the issue>)).
 ````
