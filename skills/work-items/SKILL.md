@@ -2,9 +2,10 @@
 name: work-items
 description:
   Writes a work item that an agent can design or build from alone, in any tracker - one outcome, the
-  facts the next agent can't find, what is out of scope, acceptance lines with their evidence, and
-  the owner's open decisions kept as questions. Load it before you file, rewrite, split or triage a
-  work item, an issue or a ticket, and before you judge whether one is ready to start.
+  facts the next agent can't find, what is out of scope, acceptance criteria that say what done
+  looks like, and the owner's open decisions kept as questions. Load it before you file, rewrite,
+  split or triage a work item, an issue or a ticket, and before you judge whether one is ready to
+  start.
 ---
 
 # Work items
@@ -18,8 +19,8 @@ the owner. You're done when each item is filed and checked against [Ready](#read
 - [One item, one outcome](#one-item-one-outcome): split by outcome, never by size.
 - [Write it to the template](#write-it-to-the-template): Outcome, Context, Depends on, Acceptance,
   Out of scope and Permissions.
-- [Acceptance](#acceptance): one line for each thing someone observes, with the check that proves
-  it.
+- [Acceptance](#acceptance): one criterion for each result, saying what done looks like, with the
+  proof left to whoever does the work.
 - [Keep the owner's words](#keep-the-owners-words): copy the words that decide something, and ask
   the owner before you change what the item asks for.
 - [Ready](#ready): the test an item passes before work starts.
@@ -60,12 +61,11 @@ hour.
 
 ## Acceptance
 
-<!-- One line for each thing someone observes, with the check that proves it. -->
+<!-- One criterion per line: what done looks like, as someone would see it. Leave out how to prove it. -->
 
-- [ ] A reset email arrives within 1 minute while a newsletter goes out. Evidence: a test in
-      `email/send-queue.test.ts` that queues 10,000 newsletter emails first.
-- [ ] The newsletter still reaches everyone on the list. Evidence: the tests in
-      `newsletter/send.test.ts`.
+- [ ] Someone who asks for a password reset gets the email within 1 minute, even while a newsletter
+      is sending.
+- [ ] The reset page tells the person to expect the email within a minute.
 
 ## Out of scope
 
@@ -88,39 +88,39 @@ Leave the Sketch and Constraints sections to whoever designs the work, as the
 
 ## Acceptance
 
-Write each line as one thing that someone observes, and name the check that will prove it. Leave out
-whether the check passed, because the agent that does the work runs the check and records the
-outcome.
+Write each acceptance criterion as one sentence that says what done looks like, in plain words, as
+someone would see it. That someone may be a person using the product, a developer calling the code,
+or the repo's own checks. Write one result per criterion.
 
-Good evidence is something the agent doing the work can run itself, before it hands the work back:
+Leave how to prove it to whoever does the work. They read the code before they choose, and pick the
+proof that fits: a test, a journey, a command and its output, or a CI check.
 
-- a test that the agent adds or changes, by its file and what it asserts;
-- an existing test that covers behaviour the work must keep, by its file;
-- a feature's verdict from the repo's `bun verify` CLI. Run `bun verify features` to list the
-  features. When the agent adds the feature or changes its journey, say so in the line: "Evidence:
-  the `password-reset` verdict (new feature)";
-- the change's one cold read and deslop, for a line about prose.
+Write a criterion only for what this work changes. Leave out what the repo proves on every change
+anyway: its existing tests, lint and typecheck, CI passing, and the review. Leave out a criterion
+that only a release can show, because the work ends before the release.
 
-Point at a specific test or test file. A script like `bun run check` runs every test in the repo, so
-leave it out. Leave out CI and the pull request review too. They run after the agent hands the work
-back, so citing them just leaves the agent waiting.
+Good criteria:
 
-When no check above covers the line, name what proves it instead:
+- The lockfile resolves zod to 4.1.x.
+- Lint flags a promise that is called and never awaited, and the repo passes lint with the rule on.
+- Someone who asks for a password reset gets the email within a minute, even while a newsletter is
+  sending.
+- A VM that sleeps and wakes still has the files written before it slept.
+- The test-layout check passes a `tests/` folder next to a `Cargo.toml`, and still fails one without
+  it.
+- `kite deploy` with no region says which flag to pass, and exits with code 2.
+- The retry helper is gone, and nothing calls it.
 
-- for a change to what a person sees on screen, such as a page or a button, a screenshot or a
-  recording;
-- for anything else, the command to run and the result it should show, such as the version the
-  lockfile resolves.
+Criteria to rewrite:
 
-Then check each line against these:
+- "A unit test in `reset-queue.test.ts` asserts the reset email sends first." That's a test plan.
+  Write the result: "A reset email goes out before the newsletter emails already waiting."
+- "All tests pass in CI." Nothing merges without that, so leave the criterion out.
+- "The call feels right." Nobody can see that. Name something that can be seen or counted, or leave
+  the criterion out.
 
-- Write each line for new behaviour so that its check fails today and passes when the work is done.
-  The check for behaviour the work must keep, such as the newsletter line in the template, passes
-  today too.
-- Leave out a line that you can prove only after a release, because the work ends before the
-  release.
-- When a line needs something outside this item's work, such as a fixture or an API, list the item
-  for that work under Depends on.
+When a criterion needs something outside this item's work, such as a fixture or an API, list the
+item for that work under Depends on.
 
 ## Keep the owner's words
 
@@ -143,7 +143,7 @@ When an item isn't ready, file it anyway, and say in your reply what it lacks. A
 all of these hold:
 
 - An agent that reads only the item can say what done looks like.
-- Acceptance has at least one line, with its evidence.
+- Acceptance has at least one criterion.
 - Each item it depends on is done.
 - Context holds no "For the owner" question.
 - No merged pull request already does the work.
