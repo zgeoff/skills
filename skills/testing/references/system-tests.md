@@ -87,12 +87,12 @@ program from outside. Start each file name with a prefix from [E2e prefixes](#e2
      its handle signals the program's whole process group and returns the exit code.
    - `spawnCLI` from `@zgeoff/testing/cli`, for a program that a person types into. It runs the
      program in a pseudo-terminal.
-4. Run the tests with `bun run test:e2e`, the script that runs `rig e2e`. When `package.json` lacks
-   the script, `git add` your first `e2e/` test file, then run `bun x rig init`. It adds the script
-   only once git tracks a test file for it. `rig e2e` builds each program once, and `resolveProgram`
-   gives the command that runs the built file. When you run one `e2e/` file with `bun test` on your
-   machine, `resolveProgram` gives the command that runs the source. In CI, `resolveProgram` throws
-   when nothing built the program.
+4. Run the tests with `bun run test:e2e <file>`, the script that runs `rig e2e`. When `package.json`
+   lacks the script, `git add` your first `e2e/` test file, then run `bun x rig init`. It adds the
+   script only once git tracks a test file for it. `rig e2e` builds each program once, and
+   `resolveProgram` gives the command that runs the built file. When you run one `e2e/` file with
+   `bun test` on your machine, `resolveProgram` gives the command that runs the source. In CI,
+   `resolveProgram` throws when nothing built the program.
 
 This test needs no `setupTest`, because `await using` stops the program when the test ends. After an
 explicit `stop`, the disposal finds no running process and does nothing:
@@ -266,7 +266,7 @@ different outputs.
 ## Browser suites
 
 Name a browser suite `<module>.browser.test.ts`, beside the module it tests, and run it with
-`bun run test:browser`, which
+`bun run test:browser <file>`, which
 [`@zgeoff/rig`](https://github.com/zgeoff/tools/tree/main/packages/rig) runs. rig's preload for
 these files starts Chrome. In `setupTest`, open a view on that Chrome with
 `new Bun.WebView({ backend: 'chrome' })`, and close the view in `onTestFinished`. To set up

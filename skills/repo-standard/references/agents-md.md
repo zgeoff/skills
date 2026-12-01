@@ -72,9 +72,10 @@ When you write or edit a skill of this repo's own, such as a project skill:
 
 ## Commands
 
-- Run the tests for your change with `<related-tests>`, and rerun the test files you're working on
-  by naming them. Leave folders, lanes and whole suites to CI, which runs them on every push. A
-  related run takes seconds to a minute or two, so stop a longer one and report it as friction.
+- Run the tests for your change with `<related-tests>`, or name the test files you're working on.
+  Leave folders, lanes and whole suites to CI, because on a small host they are slow and can time
+  out tests your change didn't break. A related run takes seconds to a minute or two, so stop a
+  longer one and report it as friction.
 - Before you push, run `bun run typecheck`, `bun run lint` and `bun run check:docs`, and fix every
   failure.
 - `bun run format` fixes formatting.

@@ -153,8 +153,9 @@ it tests, or in `e2e/` when it drives the program from outside. The rig command 
 
 [`@zgeoff/rig`](https://github.com/zgeoff/tools/tree/main/packages/rig) runs each command.
 `rig init` writes the `test:<name>` scripts into `package.json`, and `bun run test` runs `rig unit`,
-which leaves out every file that another command runs. The pre-push hook runs only the
-`bun run test` files beside the files a branch changes, and leaves every other command to CI, as the
+which leaves out every file that another command runs. Outside CI, pass each command the test files
+you're working on. The pre-push hook runs only the `bun run test` files that a branch's changes
+reach, and leaves every other command to CI, as the
 [pre-push baseline](https://github.com/zgeoff/tools/blob/main/docs/architecture/pre-push-baseline.md#the-related-tests)
 describes. For the CI job that runs each command, see the ci-design skill.
 
@@ -198,24 +199,25 @@ slowest.
 
 ## The tests for a change
 
-An agent's host may be a small sandbox, where a run over a folder, a lane or the whole suite is slow
-and can time out tests the change didn't break. CI runs the full suite on every push, so run only
-what your change reaches:
+Run only what your change reaches, because an agent's host may be a small sandbox, where a run over
+a folder, a lane or the whole suite is slow and can time out tests the change didn't break. Leave
+those runs to CI.
 
 - Run the repo's related-tests command from the repo root, such as `bun run test:related`. When the
-  script runs `rig related` with no paths, rig reads the files your branch adds, changes, renames or
-  deletes against `origin/main`, committed or not, and runs the unit tests they reach. When it says
-  `origin/main` is missing, run `git fetch origin main`.
+  script runs `rig related` with no paths, rig compares your branch with its merge base on
+  `origin/main`, takes committed, staged, unstaged and untracked files, and runs up to 50 unit tests
+  they reach. When `origin/main` is missing, rig exits 2 and prints the fetch command to run.
 - To rerun the test files you're working on, name each one: `bun run test <file>` for a unit test,
-  or the lane's script for a lane file, such as `bun run test:browser <file>`. rig selects only the
-  files git tracks, so `git add` a new test file first.
+  or the lane's script for a lane file, such as `bun run test:browser <file>`. `rig unit` and each
+  lane command select only the files git tracks, so `git add` a new test file first.
 - Expect a related run to take seconds to a minute or two. When one runs longer, stop it and report
-  it as friction. Don't wait for it.
+  it as friction.
 
-Outside CI, rig refuses `rig unit` and each lane command unless every path names a test file, and
-says why. Leave `RIG_ALLOW_WIDE_RUN=1`, which lifts the refusal, to a person who means a wide run.
-Never run a bare `bun test` over a folder: it runs every lane's files there under the unit tests'
-settings, and the other lanes' files fail.
+Outside CI, rig exits 2 on `rig unit` or a lane command unless it names at least one test file and
+every path names a test file, and says why. It never refuses `rig related`. Leave
+`RIG_ALLOW_WIDE_RUN=1`, which lifts the refusal, to a person who means a wide run. Never run a bare
+`bun test` over a folder: it runs every lane's files there under the unit tests' settings, and the
+other lanes' files fail.
 
 ## A test over its limit
 
