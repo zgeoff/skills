@@ -13,7 +13,7 @@ To write the description:
 3. Delete each `<!-- -->` comment.
 4. Keep Outcome and Acceptance, and write the Acceptance lines as
    [Write the acceptance criteria](#write-the-acceptance-criteria) says. Delete each other section
-   that has nothing to say.
+   that you leave empty.
 5. When a design doc covers some of the work, link the doc's section under each heading of the work
    item that the doc covers. Write only what the doc leaves out, and repeat none of the doc's text.
 
@@ -23,8 +23,8 @@ criterion that no longer holds, and give the reason in a comment on the issue.
 ## Write the acceptance criteria
 
 Write each acceptance criterion as [Acceptance](../../work-items/SKILL.md#acceptance) in the
-work-items skill says: what done looks like, and never how to prove it. The builder picks the proof
-once it has read the code.
+work-items skill says: what done looks like, and never how to prove it. Whoever builds the work
+picks the proof after reading the code.
 
 ## Template
 
@@ -64,7 +64,7 @@ function send(input: SendEmail): Promise<QueuedEmail | UnknownTemplate>; // the 
 
 ## Acceptance
 
-<!-- Each line: what done looks like, as someone would see it. -->
+<!-- On each line, write what done looks like, as someone would see it. -->
 
 - [ ] Someone gets the reset email within 1 minute while a newsletter goes out.
 - [ ] The reset page tells the person to expect the email within a minute.

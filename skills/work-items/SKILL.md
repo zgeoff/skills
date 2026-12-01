@@ -2,7 +2,7 @@
 name: work-items
 description:
   Writes a work item that an agent can design or build from alone, in any tracker - one outcome, the
-  facts the next agent can't find, what is out of scope, acceptance criteria that say what done
+  facts the next agent can't find, what is out of scope, acceptance criteria written as what done
   looks like, and the owner's open decisions kept as questions. Load it before you file, rewrite,
   split or triage a work item, an issue or a ticket, and before you judge whether one is ready to
   start.
@@ -19,8 +19,8 @@ the owner. You're done when each item is filed and checked against [Ready](#read
 - [One item, one outcome](#one-item-one-outcome): split by outcome, never by size.
 - [Write it to the template](#write-it-to-the-template): Outcome, Context, Depends on, Acceptance,
   Out of scope and Permissions.
-- [Acceptance](#acceptance): one criterion for each result, saying what done looks like, with the
-  proof left to whoever does the work.
+- [Acceptance](#acceptance): write one criterion for each result, as what done looks like, and leave
+  the proof to whoever does the work.
 - [Keep the owner's words](#keep-the-owners-words): copy the words that decide something, and ask
   the owner before you change what the item asks for.
 - [Ready](#ready): the test an item passes before work starts.
@@ -61,7 +61,7 @@ hour.
 
 ## Acceptance
 
-<!-- One criterion per line: what done looks like, as someone would see it. Leave out how to prove it. -->
+<!-- On each line, write one criterion: what done looks like, as someone would see it. Leave out how to prove it. -->
 
 - [ ] Someone who asks for a password reset gets the email within 1 minute, even while a newsletter
       is sending.
@@ -88,16 +88,16 @@ Leave the Sketch and Constraints sections to whoever designs the work, as the
 
 ## Acceptance
 
-Write each acceptance criterion as one sentence that says what done looks like, in plain words, as
-someone would see it. That someone may be a person using the product, a developer calling the code,
-or the repo's own checks. Write one result per criterion.
+Write each acceptance criterion as one plain sentence about what done looks like, as someone would
+see it: a person using the product, a developer calling the code, or one of the repo's checks. Write
+one result per criterion.
 
 Leave how to prove it to whoever does the work. They read the code before they choose, and pick the
 proof that fits: a test, a journey, a command and its output, or a CI check.
 
-Write a criterion only for what this work changes. Leave out what the repo proves on every change
-anyway: its existing tests, lint and typecheck, CI passing, and the review. Leave out a criterion
-that only a release can show, because the work ends before the release.
+Write a criterion only for what this work changes. Leave out what every change must pass anyway: the
+existing tests, lint and typecheck, CI, and the review. Leave out a result that shows only after a
+release, because the work ends before the release.
 
 Good criteria:
 
@@ -125,8 +125,8 @@ item for that work under Depends on.
 ## Keep the owner's words
 
 Copy the owner's words into the item where they decide something: a name, a value, an example.
-Sharpen the wording of the outcome and the acceptance criteria yourself, as long as they still ask
-for the same thing.
+Sharpen the wording of the outcome and the acceptance criteria yourself, as long as you keep the
+result the owner asked for.
 
 Keep each open question in Context, marked "For the owner", until the owner answers. Ask the owner,
 with the options and your recommendation, before you make:
