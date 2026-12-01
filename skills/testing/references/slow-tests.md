@@ -198,31 +198,24 @@ slowest.
 
 ## The tests for a change
 
-To test your change, run the related-tests command in the repo's project-testing skill and
-`AGENTS.md`. When the repo's `test:related` script runs `rig related`, pass it each file your branch
-adds, changes or deletes, committed or not. Run it from the repo root, after
-`git fetch origin main`:
+An agent's host may be a small sandbox, where a run over a folder, a lane or the whole suite is slow
+and can time out tests the change didn't break. CI runs the full suite on every push, so run only
+what your change reaches:
 
-```bash
-{ git diff -z --name-only --no-renames --merge-base origin/main; git ls-files -z --others --exclude-standard; } |
-  xargs -0 -r bun run test:related
-```
+- Run the repo's related-tests command from the repo root, such as `bun run test:related`. When the
+  script runs `rig related` with no paths, rig reads the files your branch adds, changes, renames or
+  deletes against `origin/main`, committed or not, and runs the unit tests they reach. When it says
+  `origin/main` is missing, run `git fetch origin main`.
+- To rerun the test files you're working on, name each one: `bun run test <file>` for a unit test,
+  or the lane's script for a lane file, such as `bun run test:browser <file>`. rig selects only the
+  files git tracks, so `git add` a new test file first.
+- Expect a related run to take seconds to a minute or two. When one runs longer, stop it and report
+  it as friction. Don't wait for it.
 
-rig runs the unit test beside each file you pass, and only that. With no files, it runs no test and
-passes.
-
-- When rig finds no related test, or skips the run because your change touches a shared test helper
-  or a bunfig, or reaches more than 50 test files, run `bun run test <folder>` for each folder of
-  code you changed. rig skips these to keep the pre-push hook fast, and leaves the full suite to CI.
-- Run the unit tests of one file or folder with `bun run test <path>`, which runs `rig unit <path>`.
-  rig keeps only the unit tests under the path.
-- For a file that another command runs, pass its path to that command's script, such as
-  `bun run test:browser <path>`. rig keeps only that command's files.
-- Run `git add` on a new test file before you run it by path. `rig unit` and each other command
-  select only the files git tracks.
-
-Leave every whole suite to CI. A bare `bun test` on a folder runs the files of every command there
-under the unit tests' settings, and the files of the other commands fail.
+Outside CI, rig refuses `rig unit` and each lane command unless every path names a test file, and
+its message says why. Leave `RIG_ALLOW_WIDE_RUN=1`, which lifts the refusal, to a person who means a
+wide run. Never run a bare `bun test` over a folder: it runs every lane's files there under the unit
+tests' settings, and the other lanes' files fail.
 
 ## A test over its limit
 

@@ -130,8 +130,8 @@ Then:
 3. Set up the tests with `bun x rig init`, as the [testing](../testing/SKILL.md) skill says. Load
    testing before you write the first test.
 
-Check: `bun run format:check`, `bun run lint`, `bun run typecheck`, `bun run test` and
-`bun run deadcode` pass.
+Check: `bun run format:check`, `bun run lint`, `bun run typecheck` and `bun run deadcode` pass, and
+so does `bun run test` in CI.
 
 ## Agent files and docs
 
