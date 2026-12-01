@@ -3,9 +3,9 @@
 Write Go tests with the standard `testing` runner. Follow these sections of the testing skill in Go:
 [Principles](../SKILL.md#principles), [Test data](../SKILL.md#test-data),
 [Assertions](../SKILL.md#assertions), [Errors](../SKILL.md#errors),
-[Access rules](./schemas-and-access.md#access-rules) and [Narrowing](../SKILL.md#narrowing). From
-[Test shape](../SKILL.md#test-shape), keep the rule on how to name a test, and the rule of one act
-per test.
+[Access rules](./schemas-and-access.md#access-rules), [Narrowing](../SKILL.md#narrowing) and
+[Running tests](../SKILL.md#running-tests). From [Test shape](../SKILL.md#test-shape), keep the rule
+on how to name a test, and the rule of one act per test.
 
 Where this file gives a Go rule on the same point, follow this file. This file replaces:
 

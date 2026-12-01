@@ -16,6 +16,7 @@ because it is slow.
 - [Tests that need a real system](#tests-that-need-a-real-system)
 - [Per-run templates](#per-run-templates)
 - [Where each test runs](#where-each-test-runs)
+- [The tests for a change](#the-tests-for-a-change)
 - [A test over its limit](#a-test-over-its-limit)
 - [The run mode and workers](#the-run-mode-and-workers)
 
@@ -134,9 +135,9 @@ For each engine's template, see the Postgres isolation and SQLite isolation sect
 ## Where each test runs
 
 Find the row for what the test needs. Put the test where the row says, and run it with the row's
-command. A test that runs past the row's timeout fails. Put a file with a suffix beside the module
-it tests, or in `e2e/` when it drives the program from outside. The rig command column names the
-`rig` command that each `bun run` script calls.
+command and the test's path. A test that runs past the row's timeout fails. Put a file with a suffix
+beside the module it tests, or in `e2e/` when it drives the program from outside. The rig command
+column names the `rig` command that each `bun run` script calls.
 
 | rig command | Put it in                                                                  | Timeout | The test needs                                                                      | Run it with              |
 | ----------- | -------------------------------------------------------------------------- | ------- | ----------------------------------------------------------------------------------- | ------------------------ |
@@ -152,9 +153,9 @@ it tests, or in `e2e/` when it drives the program from outside. The rig command 
 
 [`@zgeoff/rig`](https://github.com/zgeoff/tools/tree/main/packages/rig) runs each command.
 `rig init` writes the `test:<name>` scripts into `package.json`, and `bun run test` runs `rig unit`,
-which leaves out every file that another command runs. The pre-push hook runs only the
-`bun run test` files beside the files a branch changes, so every other command runs only in CI, as
-the
+which leaves out every file that another command runs. Outside CI, pass each command the test files
+you're working on. The pre-push hook runs only the `bun run test` files that a branch's changes
+reach, and leaves every other command to CI, as the
 [pre-push baseline](https://github.com/zgeoff/tools/blob/main/docs/architecture/pre-push-baseline.md#the-related-tests)
 describes. For the CI job that runs each command, see the ci-design skill.
 
@@ -196,6 +197,28 @@ describes.
 When you add a lane, measure its tests on CI and set the lane's limit about a quarter above the
 slowest.
 
+## The tests for a change
+
+Run only what your change reaches, because an agent's host may be a small sandbox, where a run over
+a folder, a lane or the whole suite is slow and can time out tests the change didn't break. Leave
+those runs to CI.
+
+- Run the repo's related-tests command from the repo root, such as `bun run test:related`. When the
+  script runs `rig related` with no paths, rig compares your branch with its merge base on
+  `origin/main`, takes committed, staged, unstaged and untracked files, and runs up to 50 unit test
+  files they reach. When `origin/main` is missing, rig exits 2 and prints the fetch command to run.
+- To rerun the test files you're working on, name each one: `bun run test <file>` for a unit test,
+  or the lane's script for a lane file, such as `bun run test:browser <file>`. `rig unit` and each
+  lane command select only the files git tracks, so `git add` a new test file first.
+- Expect a related run to take seconds to a minute or two. When one runs longer, stop it and report
+  it as friction.
+
+Outside CI, rig exits 2 on `rig unit` or a lane command unless it names at least one test file and
+every path names a test file, and says why. This check never applies to `rig related`. Leave
+`RIG_ALLOW_WIDE_RUN=1`, which lifts the refusal, to a person who means a wide run. Never run a bare
+`bun test` over a folder: it runs every lane's files there under the unit tests' settings, and the
+other lanes' files fail.
+
 ## A test over its limit
 
 When a test is slow and [Causes and fixes](#causes-and-fixes) has a fix for it, make the fix in the
@@ -221,10 +244,10 @@ refuses an oxlint config that turns that rule off or down to a warning.
 
 ## The run mode and workers
 
-- Run the tests with `bun run test`, which runs `rig unit`. It runs the files in random order, with
-  no isolation between them. To set the worker count, set `TEST_WORKERS`. Otherwise rig picks it
-  from the host's cores and memory.
-- When you call `bun test` yourself, pass `--randomize`. Pass `--no-isolate` with every
+- `bun run test` runs `rig unit`, which runs the files in random order, with no isolation between
+  them. To set the worker count, set `TEST_WORKERS`. Otherwise rig picks it from the host's cores
+  and memory.
+- When a script calls `bun test` without rig, pass `--randomize`. Pass `--no-isolate` with every
   `--parallel=<N>`. `--parallel` implies `--isolate`, which runs each test file in a fresh global
   object. With isolation on, the suite runs slower, and a leak between files never fails a test.
   With isolation off, the resets in the [test preload](./cleanup.md#the-test-preload) and
