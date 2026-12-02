@@ -48,7 +48,7 @@ hour.
 
 ## Context
 
-<!-- Each fact the next agent can't find alone: links, the files involved, earlier pull requests, the owner's decisions. For a bug, the steps that reproduce it, with their output. -->
+<!-- Each fact the next agent can't find alone: links, earlier pull requests, the owner's decisions. For a bug, the steps that reproduce it, with their output. -->
 
 - Reset emails wait in the same queue as the weekly newsletter, so a large newsletter delays them.
 - The owner wants reset emails sent first, and doesn't want a second email provider.
