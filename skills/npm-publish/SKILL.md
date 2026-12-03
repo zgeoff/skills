@@ -12,8 +12,9 @@ description:
 The publisher publishes each package's first version from their own machine, and CI publishes the
 rest through OIDC. npm adds a trusted publisher only to a package already on the registry. The
 publisher is the user, or another person the user names, with 2FA on npm. You do the prep. The
-publisher runs `npm-first-publish` and answers npm's prompts. To add the trusted publisher later,
-they run `npm-first-publish trust`. You never see a token or a one-time code.
+publisher runs `npm-first-publish` and answers npm's prompts. To add the trusted publisher later, or
+to move it to another workflow file or environment, they run `npm-first-publish trust`. You never
+see a token or a one-time code.
 
 You're done when `npm view` finds each package, or you've said which ones still 404, and you've
 cleaned up.
@@ -29,6 +30,8 @@ used it.
 - [Scope and org](#scope-and-org): the publisher creates a free org for a scope nobody holds.
 - [Trusted publishing](#trusted-publishing): pass `--trust` only when the first CI release is less
   than 2 days away.
+- [Move a publisher](#move-a-publisher): give the publisher one `trust --replace` line; never run it
+  yourself.
 - [Provenance](#provenance): publish a placeholder first, and let CI publish the first real version.
 - [Check the publish](#check-the-publish): the `+ <name>@<version>` line proves the publish; never
   publish that package again.
@@ -41,14 +44,15 @@ used it.
 from `~/.local/bin`. If the link is missing:
 `ln -s <skill_dir>/scripts/first-publish.sh ~/.local/bin/npm-first-publish`.
 
-| Command                                                     | Who runs it                 | What it does                                             |
-| ----------------------------------------------------------- | --------------------------- | -------------------------------------------------------- |
-| `npm-first-publish check <pkg-dir>... [workflow] [--trust]` | you, at the repo root       | Checks, builds, packs, dry-runs. No login. Saves a plan. |
-| `npm-first-publish`                                         | publisher, in a terminal    | Shows the plan, asks once, logs in, publishes, verifies. |
-| `npm-first-publish trust <pkg-dir>... [workflow]`           | publisher, at the repo root | Adds the trusted publisher to packages already on npm.   |
+| Command                                                                    | Who runs it                 | What it does                                             |
+| -------------------------------------------------------------------------- | --------------------------- | -------------------------------------------------------- |
+| `npm-first-publish check <pkg-dir>... [workflow] [--trust] [--env name]`   | you, at the repo root       | Checks, builds, packs, dry-runs. No login. Saves a plan. |
+| `npm-first-publish`                                                        | publisher, in a terminal    | Shows the plan, asks once, logs in, publishes, verifies. |
+| `npm-first-publish trust <pkg-dir>... [workflow] [--env name] [--replace]` | publisher, at the repo root | Adds the trusted publisher to packages already on npm.   |
 
 `workflow` is the file in `.github/workflows/` whose run starts the publish (for a reusable
-workflow, the caller's file); it defaults to `main.yml`. Pass `--trust` only when the first CI
+workflow, the caller's file); it defaults to `main.yml`. `--env` names the GitHub environment that
+the publish job runs in; `check --trust` saves it in the plan. Pass `--trust` only when the first CI
 release is less than 2 days away; ask the user when that is.
 
 1. Find each package: every `package.json` under the workspaces without `"private": true`, and the
@@ -81,6 +85,22 @@ publish needs `"publishConfig": { "access": "public" }`.
 - `npm trust` needs npm 11.15.0 or later; the script runs it through `npx`. If it fails, add the
   publisher by hand at `https://www.npmjs.com/package/<name>/access`.
 
+## Move a publisher
+
+A package has one GitHub publisher, set to one workflow file and, optionally, one environment. When
+the release job moves to another file or into an environment, the old publisher no longer matches
+and CI fails with ENEEDAUTH. Ask the publisher to run this at the repo root, with the new file and
+environment:
+
+```bash
+npm-first-publish trust packages/* main.yml --env release --replace
+```
+
+For each package, the script revokes its other GitHub publishers, then adds the new one, so a
+failure leaves at most one package without a publisher. The error names that package and the command
+to run again. Without `--replace`, the script stops and names the publisher that differs. A
+publisher that already matches is left alone. Publishers for other providers are not touched.
+
 ## Provenance
 
 npm adds provenance to an OIDC publish from a public repo on GitHub-hosted runners. The manual first
@@ -106,9 +126,10 @@ only the packages that aren't on npm yet. After the last publish (and `trust`, i
 
 ## What goes wrong
 
-- **`ENEEDAUTH` in CI:** the trusted publisher is set to another file or repo, lacks
-  `--allow-publish`, or expired. The publisher runs `npx -y npm@latest trust list <name>`, revokes
-  it with `npx -y npm@latest trust revoke`, and runs `npm-first-publish trust`.
+- **`ENEEDAUTH` in CI:** the trusted publisher is set to another file, environment or repo, lacks
+  `--allow-publish`, or expired. The publisher runs
+  `npm-first-publish trust <pkg-dir>... <workflow> --replace`, with `--env <name>` when the job uses
+  an environment.
 - **`E404` or `E403` on the first CI publish:** `npm view <name>`. A 404 means the manual publish
   never happened; otherwise no trusted publisher exists, so run `trust`.
 - **`E402 Payment Required`:** a scoped publish without public access; add `publishConfig` through a
