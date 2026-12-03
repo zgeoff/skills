@@ -43,7 +43,24 @@ async function setupTest() {
     return { exitCode, stderr };
   };
 
-  return { binDirectory, directory, planPath, run, runWithInput };
+  // script gives the publisher a pseudo-terminal for stdin, so its run gets past the terminal check.
+  const runInTerminal = async (input: string) => {
+    const result = await $`script -qec ${`bash '${scriptPath}'`} /dev/null < ${new Response(input)}`
+      .cwd(directory)
+      .env({
+        ...process.env,
+        PATH: `${binDirectory}:${process.env.PATH}`,
+        NPM_FIRST_PUBLISH_PLAN: planPath,
+      })
+      .nothrow()
+      .quiet();
+
+    return { exitCode: result.exitCode, stdout: result.stdout.toString() };
+  };
+
+  const trustCommand = ['-y', 'npm@>=11.15.0', 'trust'];
+
+  return { binDirectory, directory, planPath, run, runInTerminal, runWithInput, trustCommand };
 }
 
 test('it stops the publisher when no check saved a plan', async () => {
@@ -172,7 +189,62 @@ fi
   });
 });
 
-const trustCommand = ['-y', 'npm@>=11.15.0', 'trust'];
+test('it adds the publisher with the environment saved in the plan', async () => {
+  const ctx = await setupTest();
+  const head = (await $`git rev-parse --short HEAD`.cwd(ctx.directory).text()).trim();
+  await writeTreeFiles(ctx.directory, {
+    'packages/kettle/package.json': JSON.stringify({
+      name: 'kettle',
+      version: '1.0.0',
+      repository: { url: 'git+https://github.com/acme/kettle.git' },
+    }),
+    '.github/workflows/main.yml': 'permissions:\n  id-token: write\n',
+  });
+  await writeFile(
+    ctx.planPath,
+    JSON.stringify({
+      repo: ctx.directory,
+      slug: 'acme/kettle',
+      ref: head,
+      workflow: 'main.yml',
+      env: 'release',
+      trust: true,
+      packages: [{ dir: 'packages/kettle', name: 'kettle', version: '1.0.0' }],
+    }),
+  );
+  createStubBin(ctx.binDirectory, 'bun', {
+    script: `#!/usr/bin/env bash
+if [[ $1 == pm ]]; then
+  mkdir -p "$4.src" && echo hi > "$4.src/index.js"
+  tar czf "$4/kettle-1.0.0.tgz" -C "$4.src" index.js
+fi
+`,
+  });
+  createStubBin(ctx.binDirectory, 'npm', {
+    answers: [
+      { args: ['whoami'], stdout: 'acme\n' },
+      { args: ['view'], exitCode: 1 },
+      { args: ['publish'], exitCode: 0 },
+    ],
+  });
+  const npx = createStubBin(ctx.binDirectory, 'npx', {
+    answers: [{ args: [...ctx.trustCommand, 'github'] }],
+  });
+
+  const result = await ctx.runInTerminal('y\n');
+
+  expect({
+    exitCode: result.exitCode,
+    step: result.stdout.includes('trusted publishing for main.yml (environment release)'),
+    argv: npx.readCalls().map((call) => call.argv.slice(2).join(' ')),
+  }).toStrictEqual({
+    exitCode: 0,
+    step: true,
+    argv: [
+      'trust github kettle --repo acme/kettle --file main.yml --env release --allow-publish --yes',
+    ],
+  });
+});
 
 test('it adds the publisher with the environment when none exists', async () => {
   const ctx = await setupTest();
@@ -182,8 +254,8 @@ test('it adds the publisher with the environment when none exists', async () => 
   createStubBin(ctx.binDirectory, 'npm', { answers: [{ args: ['whoami'], stdout: 'acme\n' }] });
   const npx = createStubBin(ctx.binDirectory, 'npx', {
     answers: [
-      { args: [...trustCommand, 'list'], stdout: '' },
-      { args: [...trustCommand, 'github'] },
+      { args: [...ctx.trustCommand, 'list'], stdout: '' },
+      { args: [...ctx.trustCommand, 'github'] },
     ],
   });
 
@@ -219,7 +291,7 @@ test('it refuses to touch a different publisher without --replace', async () => 
   const npx = createStubBin(ctx.binDirectory, 'npx', {
     answers: [
       {
-        args: [...trustCommand, 'list'],
+        args: [...ctx.trustCommand, 'list'],
         stdout: JSON.stringify(
           {
             id: 'id-old',
@@ -276,9 +348,9 @@ test('it revokes the old publisher, then adds the new one, with --replace', asyn
   );
   const npx = createStubBin(ctx.binDirectory, 'npx', {
     answers: [
-      { args: [...trustCommand, 'list'], stdout: `${oldPublisher}\n\n` },
-      { args: [...trustCommand, 'revoke'] },
-      { args: [...trustCommand, 'github'] },
+      { args: [...ctx.trustCommand, 'list'], stdout: `${oldPublisher}\n\n` },
+      { args: [...ctx.trustCommand, 'revoke'] },
+      { args: [...ctx.trustCommand, 'github'] },
     ],
   });
 
@@ -319,7 +391,7 @@ test('it skips a publisher that already matches and can publish', async () => {
   const npx = createStubBin(ctx.binDirectory, 'npx', {
     answers: [
       {
-        args: [...trustCommand, 'list'],
+        args: [...ctx.trustCommand, 'list'],
         stdout: JSON.stringify({
           id: 'id-same',
           type: 'github',
@@ -362,7 +434,7 @@ test('it replaces a matching publisher that cannot publish', async () => {
   const npx = createStubBin(ctx.binDirectory, 'npx', {
     answers: [
       {
-        args: [...trustCommand, 'list'],
+        args: [...ctx.trustCommand, 'list'],
         stdout: JSON.stringify({
           id: 'id-staged',
           type: 'github',
@@ -372,8 +444,8 @@ test('it replaces a matching publisher that cannot publish', async () => {
           permissions: ['createStagedPackage'],
         }),
       },
-      { args: [...trustCommand, 'revoke'] },
-      { args: [...trustCommand, 'github'] },
+      { args: [...ctx.trustCommand, 'revoke'] },
+      { args: [...ctx.trustCommand, 'github'] },
     ],
   });
 
@@ -408,9 +480,9 @@ test('it asks for a one-time password when the list needs one, then lists again 
   createStubBin(ctx.binDirectory, 'npm', { answers: [{ args: ['whoami'], stdout: 'acme\n' }] });
   const npx = createStubBin(ctx.binDirectory, 'npx', {
     answers: [
-      { args: [...trustCommand, 'list'], exitCode: 1, stderr: 'npm error code EOTP\n' },
-      { args: [...trustCommand, 'list'], stdout: '' },
-      { args: [...trustCommand, 'github'] },
+      { args: [...ctx.trustCommand, 'list'], exitCode: 1, stderr: 'npm error code EOTP\n' },
+      { args: [...ctx.trustCommand, 'list'], stdout: '' },
+      { args: [...ctx.trustCommand, 'github'] },
     ],
     recordEnv: ['NPM_CONFIG_OTP'],
   });
@@ -433,7 +505,7 @@ test('it names the package and the rerun command when the add fails after a revo
   const npx = createStubBin(ctx.binDirectory, 'npx', {
     answers: [
       {
-        args: [...trustCommand, 'list'],
+        args: [...ctx.trustCommand, 'list'],
         stdout: JSON.stringify({
           id: 'id-old',
           type: 'github',
@@ -442,8 +514,8 @@ test('it names the package and the rerun command when the add fails after a revo
           permissions: ['createPackage'],
         }),
       },
-      { args: [...trustCommand, 'revoke'] },
-      { args: [...trustCommand, 'github'], exitCode: 1 },
+      { args: [...ctx.trustCommand, 'revoke'] },
+      { args: [...ctx.trustCommand, 'github'], exitCode: 1 },
     ],
   });
 
