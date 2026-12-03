@@ -167,9 +167,9 @@ describes. For the CI job that runs each command, see the ci-design skill.
   `ANTHROPIC_BASE_URL` in the SDK's `env` option. `@zgeoff/testing` has no scripted model. Look for
   one in `src/test-utils/` and in the repo's project-testing skill. When none exists, write one in
   `src/test-utils/` of the package whose tests use it, with its own test beside it.
-- Run `bun run test:model-api` nightly, on `workflow_dispatch`, and on a pull request that bumps the
-  Agent SDK. Never run it on every pull request. Set up the workflow as the
-  [ci-design](../../ci-design/SKILL.md) skill says.
+- Run `bun run test:model-api` as a `daily` slow test in `main.yml`, and dispatch `main.yml` on the
+  branch of a pull request that bumps the Agent SDK. Never run it on every pull request. Set up the
+  job as the [ci-design](../../ci-design/SKILL.md) skill says.
 - Give each test that calls a live model the `.model-api` suffix, wherever it lives.
 - Give a test that calls another live API a suffix and a command named for that API, such as a
   made-up `.payments` that `bun run test:payments` runs.

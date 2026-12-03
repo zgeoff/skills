@@ -174,6 +174,6 @@ Fix each ShellCheck finding in the script. Disable one only when the fix would c
 script does. Name its code and give the reason on the same line, as in
 `# shellcheck disable=SC2053 # the pattern is a glob on purpose`.
 
-When the repo calls `bun-checks.yml` from zgeoff/tools, CI runs ShellCheck and shfmt over every
-`.sh` file that git tracks. The pre-push hook that zgeoff/tools syncs into the repo runs both over
-the `.sh` files a branch changes. To check one script sooner, run `shellcheck <script>`.
+When the repo calls `checks.yml` from zgeoff/tools, CI runs ShellCheck and shfmt over every `.sh`
+file that git tracks. The pre-push hook that zgeoff/tools syncs into the repo runs both over the
+`.sh` files a branch changes. To check one script sooner, run `shellcheck <script>`.
