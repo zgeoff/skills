@@ -2,9 +2,10 @@
 name: npm-publish
 description:
   Gets a package that is new to npm ready for its first publish, hands the publisher one line to
-  run, then sets up trusted publishing (OIDC) so CI publishes every later version with provenance.
-  Load it before the first publish of any package, when a new npm scope or org is needed, and when a
-  CI publish fails with ENEEDAUTH, 404 or 403.
+  run, then sets up trusted publishing (OIDC) so CI publishes every later version with provenance,
+  and moves a trusted publisher to another workflow file or environment. Load it before the first
+  publish of any package, when a new npm scope or org is needed, when the release job moves to
+  another file or environment, and when a CI publish fails with ENEEDAUTH, 404 or 403.
 ---
 
 # First publish to npm
@@ -17,7 +18,8 @@ to move it to another workflow file or environment, they run `npm-first-publish 
 see a token or a one-time code.
 
 You're done when `npm view` finds each package, or you've said which ones still 404, and you've
-cleaned up.
+cleaned up. After a move, you're done when the publisher says `trust --replace` ran without an
+error.
 
 Every local check passes, and the first CI release still fails, when someone else owns the scope,
 the trusted publisher allows only `npm stage publish`, or the trusted publisher expired before CI
@@ -30,8 +32,8 @@ used it.
 - [Scope and org](#scope-and-org): the publisher creates a free org for a scope nobody holds.
 - [Trusted publishing](#trusted-publishing): pass `--trust` only when the first CI release is less
   than 2 days away.
-- [Move a publisher](#move-a-publisher): give the publisher one `trust --replace` line; never run it
-  yourself.
+- [Move a publisher](#move-a-publisher): a package has one GitHub publisher, so give the publisher
+  one `trust --replace` line to swap it; never run it yourself.
 - [Provenance](#provenance): publish a placeholder first, and let CI publish the first real version.
 - [Check the publish](#check-the-publish): the `+ <name>@<version>` line proves the publish; never
   publish that package again.
