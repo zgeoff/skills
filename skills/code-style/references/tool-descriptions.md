@@ -56,8 +56,9 @@ Name each field for what it holds.
 
 ## The description
 
-Speak to the model as "you". Write 3 to 6 sentences, in this order. With fewer, the model has to
-guess when to use the tool.
+Speak to the model as "you". Write at least 3 sentences, in this order. With fewer, the model has to
+guess when to use the tool. When you change a tool, rewrite its whole description, because sentences
+added to the end pile up out of order and repeat what the text already says.
 
 1. Say what the tool does and what it returns.
 2. Say when to use it.
