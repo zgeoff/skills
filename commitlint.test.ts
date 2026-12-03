@@ -32,6 +32,8 @@ test.each([
   ['fix: added a cache', 'imperative'],
   ['fix: adding a cache', 'imperative'],
   ['fix: adds a cache', 'imperative'],
+  ['fix: wrote a cache', 'imperative'],
+  ['fix: built a cache', 'imperative'],
   ['fix(invented): add a cache', 'scope'],
   ['fix: add a cache\n\nCo-authored-by: Pat Doe <pat@example.com>', 'attribution'],
   ['fix: add a cache\n\nGenerated with a tool', 'attribution'],
