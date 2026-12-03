@@ -39,7 +39,8 @@ zgeoff/tools and overwrites your change.
   empty list runs none. A name that `package.json` lacks fails the run.
 - Leave out `audit`, any script that repeats a shared check, such as `prose`, and the slow-test
   scripts `test:e2e`, `test:browser`, `test:docker`, `test:host` and `test:agent-sdk`. `checks.yml`
-  runs the shared checks in every repo, and fails the run on any of these names.
+  runs the shared checks in every repo, `audit` only when the repo has a `package.json`, and fails
+  the run on any of these names.
 - Put a job in `main.yml`, never in `pr.yml`, when it runs on a runner other than a GitHub-hosted
   `ubuntu-*` x64, needs KVM or a VM, builds an image or a binary that ships, runs an end-to-end
   matrix, or would push the pull request past 5 minutes. Keep a job that passes that list on the

@@ -88,7 +88,7 @@ jobs:
 | Push, with a file it names changed                                                             | runs                      | runs                 | skips                |
 | Push, with no file it names changed                                                            | skips                     | runs                 | skips                |
 | Push that changes a lockfile or a toolchain file, or a workflow beyond its `zgeoff/tools` pins | runs                      | runs                 | skips                |
-| Push with no passed push run to compare with                                                   | runs                      | runs                 | skips                |
+| Push with no passed push run to compare with, or one that isn't an ancestor of the commit      | runs                      | runs                 | skips                |
 | Daily schedule                                                                                 | runs                      | runs                 | runs                 |
 | Dispatch with no `tests`                                                                       | runs                      | runs                 | skips                |
 | Dispatch with `tests` set                                                                      | runs only when named      | runs only when named | runs only when named |

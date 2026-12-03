@@ -176,5 +176,5 @@ script does. Name its code and give the reason on the same line, as in
 
 When the repo calls `checks.yml` from zgeoff/tools, CI runs ShellCheck and shfmt over every `.sh`
 file that git tracks. The `@zgeoff/chex` pre-push hook runs both over the `.sh` files a branch
-changes, and skips a tool that isn't installed, so install `shellcheck` and `shfmt` locally. To
-check one script sooner, run `shellcheck <script>`.
+changes, and skips both when either tool isn't installed, so install `shellcheck` and `shfmt`
+locally. To check one script sooner, run `shellcheck <script>`.
