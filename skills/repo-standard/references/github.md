@@ -15,15 +15,6 @@ gh api repos/<owner>/<repo> --jq '[.allow_squash_merge, .allow_merge_commit, .al
 
 Expect: `[true,false,false,true,true]`.
 
-The shared CI runs plain `lint` unless `BUN_CHECK_SCRIPTS` lists its scripts. Set the variable to
-the standard list with `lint:full` in place of `lint`:
-
-```bash
-gh variable set BUN_CHECK_SCRIPTS -R <owner>/<repo> --body 'audit deadcode format:check lint:full typecheck test'
-```
-
-Expect: `gh variable list -R <owner>/<repo>` lists `BUN_CHECK_SCRIPTS`.
-
 Repo-sync and Renovate merge their pull requests with auto-merge. The second command grants the
 Actions permission that the release setup needs; for why, see the
 [GitHub App section](https://github.com/zgeoff/tools/blob/main/RELEASING.md#github-app-required-for-the-automated-chain)

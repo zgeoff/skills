@@ -159,10 +159,9 @@ Check: `git log origin/main --oneline` shows the one commit.
 
 ## GitHub settings
 
-Allow squash merges only, turn on auto-merge, delete each branch on merge, and set the
-`BUN_CHECK_SCRIPTS` variable, with the commands in [GitHub](./references/github.md#repo-settings).
-Allow no other merge type: a squash makes the pull request title the commit subject, and CI checks
-that title as a Conventional Commit.
+Allow squash merges only, turn on auto-merge, and delete each branch on merge, with the commands in
+[GitHub](./references/github.md#repo-settings). Allow no other merge type: a squash makes the pull
+request title the commit subject, and CI checks that title as a Conventional Commit.
 
 Check: the command's output shows each setting.
 
@@ -172,9 +171,10 @@ Check: the command's output shows each setting.
    [Wiring up a downstream repo](https://github.com/zgeoff/tools/blob/main/docs/runbooks/downstream-repo-setup.md#wiring-up-a-downstream-repo)
    in the tools runbook. Set its two secrets with the guarded commands in
    [GitHub](./references/github.md#repo-sync-secrets). In the `include` list of `repo-sync.yml`, opt
-   in to `workflow-bun-pr`, `workflow-audit-fix`, `knip-runner` and `hook-start`. The sync pull
-   request brings `pr.yml`, the PR template, `socket.yml` and `.editorconfig`. Repo-sync copies no
-   shared skill into the repo, because each agent has them installed.
+   in to `workflow-pr`, `workflow-audit-fix`, `knip-runner` and `hook-start`. The sync pull request
+   brings `pr.yml`, the PR template, `socket.yml` and `.editorconfig`. Add `.github/ci.yml` holding
+   `scripts: [deadcode, format:check, lint:full, typecheck, test]`.
+
 2. Opt in to the agent hooks and the knip runner with the two sections that follow it in the
    runbook.
 3. Add `renovate.json` with only `{ "extends": ["github>zgeoff/tools"] }`, and ask the owner to
