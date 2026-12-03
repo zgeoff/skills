@@ -72,6 +72,9 @@ so the ruleset would block every pull request. Write this file to your scratch f
 }
 ```
 
+Add `{ "context": "breaking-change / breaking-change" }` to `required_status_checks` when the repo
+publishes an API, and `{ "context": "verify / gate" }` when it uses feature verdicts.
+
 Then create it:
 
 ```bash

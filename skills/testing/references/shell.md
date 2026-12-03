@@ -175,5 +175,6 @@ script does. Name its code and give the reason on the same line, as in
 `# shellcheck disable=SC2053 # the pattern is a glob on purpose`.
 
 When the repo calls `checks.yml` from zgeoff/tools, CI runs ShellCheck and shfmt over every `.sh`
-file that git tracks. The pre-push hook that zgeoff/tools syncs into the repo runs both over the
-`.sh` files a branch changes. To check one script sooner, run `shellcheck <script>`.
+file that git tracks. The `@zgeoff/chex` pre-push hook runs both over the `.sh` files a branch
+changes, and skips a tool that isn't installed, so install `shellcheck` and `shfmt` locally. To
+check one script sooner, run `shellcheck <script>`.

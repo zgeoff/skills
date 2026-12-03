@@ -96,7 +96,8 @@ of shape. Put the package in `packages/<name>/`.
    `bun install`. The install runs lefthook, which writes a sample `lefthook.yml` when the repo has
    none.
 7. Run `bun install`, then `bun x @zgeoff/chex dependency-gates`, and add each package it lists, as
-   [First-party packages](../ci-design/SKILL.md#first-party-packages) in ci-design says.
+   [First-party packages](../ci-design/references/dependency-exceptions.md#first-party-packages) in
+   ci-design says.
 
 Check: `bun x @zgeoff/chex dependency-gates` passes, and `bun packages/<name>/src/cli.ts --help`
 runs.
@@ -118,10 +119,10 @@ Install each shared config with the line in its README in zgeoff/tools, and writ
 
 Then:
 
-1. Define the six scripts that the shared CI runs: `audit`, `deadcode`, `format:check`, `lint`,
-   `typecheck` and `test`. CI fails before it runs anything when one is missing. Add `lint:full`
-   too, the type-aware lint, which CI runs only once the [GitHub settings](#github-settings) step
-   lists it. [Files](./references/files.md#packagejson) gives each command.
+1. Define the scripts that CI runs: `audit`, `deadcode`, `format:check`, `lint`, `lint:full`,
+   `typecheck` and `test`. `lint:full` is the type-aware lint, which CI runs once `.github/ci.yml`
+   lists it, in the [GitHub settings](#github-settings) step.
+   [Files](./references/files.md#packagejson) gives each command.
 2. Take the pre-push baseline from chex with
    [Taking the baseline from chex](https://github.com/zgeoff/tools/blob/main/docs/runbooks/downstream-repo-setup.md#taking-the-baseline-from-chex)
    in the tools runbook. It adds the baseline to your `lefthook.yml`, and adds `check:docs`. The
@@ -130,8 +131,8 @@ Then:
 3. Set up the tests with `bun x rig init`, as the [testing](../testing/SKILL.md) skill says. Load
    testing before you write the first test.
 
-Check: `bun run format:check`, `bun run lint`, `bun run typecheck` and `bun run deadcode` pass, and
-`bun run test` passes in CI once the repo's CI workflow runs it.
+Check: `bun run format:check`, `bun run lint:full`, `bun run typecheck` and `bun run deadcode` pass,
+and `bun run test` passes in CI once the repo's CI workflow runs it.
 
 ## Agent files and docs
 
@@ -191,8 +192,10 @@ Add the ruleset in [GitHub](./references/github.md#the-ruleset) only after the s
 `main`. A ruleset that requires `pr / checks` before then blocks every pull request, because nothing
 reports that check.
 
-Require a pull request and the one check `pr / checks`. Do not require an up-to-date branch, and
-give nobody a bypass. Load [ci-design](../ci-design/SKILL.md) before you require another check.
+Require a pull request and the check `pr / checks`. Also require `breaking-change / breaking-change`
+when the repo publishes an API, and `verify / gate` when it uses feature verdicts, as
+[ci-design](../ci-design/SKILL.md#jobs) says. Do not require an up-to-date branch, and give nobody a
+bypass.
 
 Check: `gh api repos/<owner>/<repo>/rulesets` lists one active ruleset.
 

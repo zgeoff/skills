@@ -19,6 +19,20 @@ In CI, `chex dependency-gates` fails on each exception that guards nothing, as
 without a removal comment in the form below. Remove each exception it names, or add the missing
 comment.
 
+## First-party packages
+
+When `bunfig.toml` sets `minimumReleaseAge`, give each first-party package an exclude. Renovate
+bumps each one as soon as it publishes, and `bun install` refuses a release younger than that age.
+
+- Run `bun x @zgeoff/chex dependency-gates`, and add each first-party package it lists to
+  `minimumReleaseAgeExcludes`, by its full name, such as `@zgeoff/std`.
+- Never write a scope, such as `@zgeoff/*`. Bun accepts it with no warning and lets nothing through.
+- Never write a [removal comment](#release-age-excludes) for a first-party package. The
+  [audit-fix workflow](https://github.com/zgeoff/tools/blob/main/docs/architecture/dependency-updates.md#the-audit-fix-workflow)
+  deletes the exclude of each package a removal comment names, on its removal date.
+- Add a missing exclude in a pull request of its own into `main`. Renovate drops a commit you push
+  to its branch. Once yours merges, tick the rebase checkbox in each red Renovate pull request.
+
 ## Release-age excludes
 
 1. Add the package's name to `minimumReleaseAgeExcludes`, under `[install]` in `bunfig.toml`.
