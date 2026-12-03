@@ -28,3 +28,8 @@ pre-push:
           exit 1
         fi
         # {files}
+
+commit-msg:
+  jobs:
+    - name: commitlint
+      run: node_modules/.bin/commitlint --edit {1}

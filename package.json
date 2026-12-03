@@ -11,7 +11,9 @@
     "check:docs": "chex prose length links readmes skill"
   },
   "devDependencies": {
+    "@commitlint/cli": "21.2.3",
     "@zgeoff/chex": "0.8.8",
+    "@zgeoff/commitlint-config": "0.1.2",
     "@zgeoff/diet": "0.3.2",
     "@zgeoff/rig": "0.3.2",
     "@zgeoff/skill-gate": "0.2.45",
