@@ -20,6 +20,12 @@ pre-commit:
 
 pre-push:
   jobs:
+    # This repo has no lint config and no typecheck script, and CI runs neither, so the
+    # baseline's chex-lint and chex-typecheck jobs would fail every push that holds a script.
+    - name: chex-lint
+      skip: true
+    - name: chex-typecheck
+      skip: true
     - name: chex-baseline
       files: echo package.json
       run: |
