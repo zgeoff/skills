@@ -37,6 +37,8 @@ zgeoff/tools and overwrites your change.
   [`checks.yml`](https://github.com/zgeoff/tools/blob/main/.github/workflows/checks.yml) runs
   `format:check`, `lint`, `typecheck`, `deadcode` and `test`, each one `package.json` defines. An
   empty list runs none. A name that `package.json` lacks fails the run.
+- List under `scripts` each package script that your pre-push hook runs, unless the script runs only
+  shared checks, so CI catches a push that skipped the hook.
 - Leave out `audit`, any script that repeats a shared check, such as `prose`, and the slow-test
   scripts `test:e2e`, `test:browser`, `test:docker`, `test:host` and `test:agent-sdk`. `checks.yml`
   runs the shared checks in every repo, `audit` only when the repo has a `package.json`, and fails
