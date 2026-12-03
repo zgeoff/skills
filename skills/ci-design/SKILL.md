@@ -36,8 +36,8 @@ zgeoff/tools and overwrites your change.
   A name that `package.json` lacks fails the run.
 - Leave `audit` and the docs checks out of the list: `checks.yml` runs them in every repo.
 - Run each slow test, such as `test:e2e`, `test:browser`, `test:docker`, `test:host` or
-  `test:agent-sdk`, as a job of its own in `main.yml`, never in `pr.yml`.
-  [Where each test runs](../testing/references/slow-tests.md#where-each-test-runs) says what each
+  `test:agent-sdk`, as a job of its own in `main.yml`, never in `pr.yml`. See
+  [Where each test runs](../testing/references/slow-tests.md#where-each-test-runs) for what each
   test script runs.
 - In a repo with jobs of its own, such as a Rust build, write `pr.yml` yourself. Call `checks.yml`,
   add your jobs, and end with a job named `pr` that calls `pr-gate.yml` and needs every other job.
@@ -46,10 +46,10 @@ zgeoff/tools and overwrites your change.
   when a job it needs failed or was cancelled.
 - Never require a branch to be up to date before merge. The main run tests the merged tree.
 
-Find the repo's test budget, the cap on the median time of the scripts step in `checks`, in the
-Facts table of its project-ci-design skill. With none, skip the rules that use it. Measure times as
-[Run times](./references/run-times.md) says. `pr-gate` warns when a pull request's jobs run past 5
-minutes.
+The test budget caps the median time of the scripts step in `checks`. Find it in the Facts table of
+the repo's project-ci-design skill, and skip the rules that use it when there is none. Measure times
+as [Run times](./references/run-times.md) describes. `pr-gate` warns when a pull request's jobs run
+past 5 minutes.
 
 - Move a script out of `.github/ci.yml` into a `pr.yml` job of its own only when it takes over 60 s
   longer than a job's setup, such as the checkout and `bun install`. Shard tests only when the repo
@@ -64,10 +64,10 @@ minutes.
 `checks.yml`, the repo's slow tests, and on a push, the `release` job. Name it `Main`, the name repo
 sync and `audit-fix` look for.
 
-- Give each slow-test job an entry under `slow-tests` in `.github/ci.yml`. Write `run-when-changed:`
-  with every path the test reads, `always`, or `daily`. `pick-tests` runs a `run-when-changed` test
-  only when a file it names changed since the last passed push run, and runs every test after a
-  lockfile, toolchain or workflow change.
+- Give each slow-test job an entry under `slow-tests` in `.github/ci.yml`: `run-when-changed:` with
+  every path the test reads, `always`, or `daily`. `pick-tests` runs a `run-when-changed` test only
+  when a file it names changed since the last passed push run, and every test after a lockfile,
+  toolchain or workflow change.
 - Make each job that builds an image or a binary that ships `always`.
 - Give each slow-test job `needs: [pick-tests, checks]` and
   `if: fromJSON(needs.pick-tests.outputs.runs)['<job>']`.
@@ -107,9 +107,9 @@ slow-tests:
 - Give each slow-test job 20 minutes. Once its tests have stayed within the test budget for a week
   of main runs, give it twice the budget plus the job's median time outside its tests. With no
   budget, keep the 20 minutes.
-- Set `timeout-minutes` in `.github/ci.yml` the same way, for the step that runs the scripts. It is
-  20 minutes when absent.
-- Set twice the median time on a job you write that runs no tests, and never less than 5 minutes.
+- Set `timeout-minutes` in `.github/ci.yml` the same way, for the step that runs the scripts. The
+  default is 20 minutes.
+- On a job you write that runs no tests, set twice its median time, and at least 5 minutes.
 
 ## Reusable workflows
 
@@ -137,9 +137,9 @@ slow-tests:
 ## Path filters
 
 Filter a pull-request job only when you can list every path it reads, shared packages, `bun.lock`
-and the workflow's own file included. Filter it with a `changes` job, and leave `paths` off the
-trigger: a workflow that never starts reports no checks, so a required check in it blocks the merge.
-In `main.yml`, skip a slow test through `slow-tests` instead.
+and the workflow's own file included. Use a `changes` job, and leave `paths` off the trigger: a
+workflow that never starts reports no checks, so a required check in it blocks the merge. In
+`main.yml`, skip a slow test through `slow-tests`.
 
 ```yaml
 jobs:
@@ -160,7 +160,7 @@ jobs:
 
 ## Cancelling runs
 
-- In each pull-request workflow, cancel the older run. Name the workflow in the group, so two
+- In each pull-request workflow, cancel the older run, and name the workflow in the group so two
   workflows never cancel each other:
 
   ```yaml
@@ -169,8 +169,8 @@ jobs:
     cancel-in-progress: true
   ```
 
-- Never cancel a main run: a cancelled run leaves that merged commit untested. Queue the pushes in
-  one group, and give the schedule and each dispatch a group of their own, so neither replaces a
+- Never cancel a main run, because a cancelled run leaves that merged commit untested. Queue the
+  pushes in one group, and give the schedule and each dispatch its own group so neither replaces a
   waiting push run:
 
   ```yaml
@@ -180,8 +180,8 @@ jobs:
     cancel-in-progress: false
   ```
 
-- Never cancel a release, deploy or migrate job: a deploy cut off halfway leaves its target half
-  changed. Give the job its own group, such as `release`, with `queue: max`.
+- Never cancel a release, deploy or migrate job, because a deploy cut off halfway leaves its target
+  half changed. Give it its own group, such as `release`, with `queue: max`.
 
 ## Builds
 

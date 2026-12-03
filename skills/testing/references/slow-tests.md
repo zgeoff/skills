@@ -169,7 +169,7 @@ describes. For the CI job that runs each command, see the ci-design skill.
   `src/test-utils/` of the package whose tests use it, with its own test beside it.
 - Run `bun run test:model-api` as a `daily` slow test in `main.yml`, and dispatch `main.yml` on the
   branch of a pull request that bumps the Agent SDK. Never run it on every pull request. Set up the
-  job as the [ci-design](../../ci-design/SKILL.md) skill says.
+  job as the [ci-design](../../ci-design/SKILL.md) skill describes.
 - Give each test that calls a live model the `.model-api` suffix, wherever it lives.
 - Give a test that calls another live API a suffix and a command named for that API, such as a
   made-up `.payments` that `bun run test:payments` runs.
