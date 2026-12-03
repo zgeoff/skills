@@ -97,5 +97,5 @@ Work on a branch, and open a pull request into `main`.
 
 Write each commit message and each PR title as a Conventional Commit in the imperative mood, such as
 "add X", never "added X". Use the skill's folder name as the scope, or `skills` for a change to
-several skills. For a change outside a skill, such as to CI or AGENTS.md, leave the scope out. For a
-dependency update, write `chore(deps)`. Never add attribution lines.
+several skills. Write `chore(deps)` for a dependency update. For any other change outside a skill,
+such as to CI or AGENTS.md, leave the scope out. Never add attribution lines.
