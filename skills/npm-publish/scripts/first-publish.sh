@@ -11,8 +11,7 @@
 #
 # Run check and trust from the repo root. workflow-file is the file under .github/workflows/
 # that runs `npm publish` (default main.yml); --env names the GitHub environment that job uses.
-# Nothing here reads or prints a token: npm itself
-# prompts for login and 2FA.
+# Nothing here reads or prints a token: npm itself prompts for login and 2FA.
 set -euo pipefail
 
 plan_file=${NPM_FIRST_PUBLISH_PLAN:-${XDG_CACHE_HOME:-$HOME/.cache}/npm-first-publish/plan.json}
@@ -168,11 +167,11 @@ add_trust() {
   slug=$(origin_slug)
   target="$slug → $workflow"
   [[ -z $trust_env ]] || target+=" (environment $trust_env)"
-  rerun="npm-first-publish trust $pkg_dir $workflow"
+  # a rerun skips each package that already matches, so it names every package of this run
+  rerun="npm-first-publish trust ${rerun_dirs:-$pkg_dir} $workflow"
   [[ -z $trust_env ]] || rerun+=" --env $trust_env"
   rerun+=" --replace"
   step "trusted publisher for $b$name$off: $target"
-  note "npm asks for 2FA. The publisher expires if no CI publish uses it within 2 days."
 
   # read into a variable first: a die inside a process substitution would not stop the script
   rows=''
@@ -206,6 +205,7 @@ add_trust() {
   fi
   local gone=''
   ! $revoked || gone=" $name now has no GitHub publisher."
+  note "npm asks for 2FA. The publisher expires if no CI publish uses it within 2 days."
   npm_trust github "$name" --repo "$slug" --file "$workflow" ${trust_env:+--env "$trust_env"} --allow-publish --yes \
     || die "could not add the publisher for $name.$gone Rerun: $rerun"
   ok "trusted publishing on for $name"
@@ -238,6 +238,7 @@ parse_args() {
 cmd_check() {
   parse_args "$@"
   ! $replace || die "--replace works only with trust"
+  [[ -z $trust_env ]] || $want_trust || die "--env works on check only with --trust"
   title "Preflight"
   quiet bun install --frozen-lockfile
   local entries=()
@@ -323,6 +324,7 @@ cmd_run() {
 
 cmd_trust() {
   parse_args "$@"
+  rerun_dirs="${pkg_dirs[*]}"
   title "Trusted publishing"
   login
   for pkg_dir in "${pkg_dirs[@]}"; do

@@ -91,19 +91,22 @@ publish needs `"publishConfig": { "access": "public" }`.
 
 A package has one GitHub publisher, set to one workflow file and, optionally, one environment. When
 the release job moves to another file or into an environment, the old publisher no longer matches
-and CI fails with ENEEDAUTH. Ask the publisher to run this at the repo root, with the new file and
-environment:
+and CI fails with ENEEDAUTH. Hand the publisher this line, to run at the repo root, with the new
+file and environment. Name each package folder that npm holds, and leave out each private or
+unpublished one, because the script stops at a package npm doesn't know:
 
 ```bash
-npm-first-publish trust packages/* main.yml --env release --replace
+npm-first-publish trust packages/core packages/cli main.yml --env release --replace
 ```
 
-For each package, the script revokes its other GitHub publishers, then adds the new one, so a
-failure leaves at most one package without a publisher. The error names that package and the command
-to run again. Without `--replace`, the script stops and names the publisher that differs. A
-publisher that matches and has publish permission is left alone; one that matches but lacks it is
-revoked and added again. Publishers for other providers are not touched. When the registry asks for
-a one-time password to list the publishers, the script asks the publisher to type it.
+For each package, the script revokes its other GitHub publishers, then adds the new one. When a step
+fails, the script stops, names the package, and prints the line to run again. A rerun skips each
+package that already matches, so the line names every package. Without `--replace`, the script stops
+and names the publisher that differs.
+
+The script keeps a publisher that matches and can publish. It revokes and adds again one that
+matches but can't publish, and it leaves publishers for other providers alone. When the registry
+asks for a one-time password to list the publishers, the script asks the publisher to type it.
 
 ## Provenance
 
