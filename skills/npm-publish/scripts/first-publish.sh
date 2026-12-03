@@ -1,15 +1,17 @@
 #!/usr/bin/env bash
 # First publish of packages that are new to npm, then their trusted publishers.
 #
-#   first-publish.sh check <pkg-dir>... [workflow-file] [--trust]
+#   first-publish.sh check <pkg-dir>... [workflow-file] [--trust] [--env <name>]
 #       agent: no login, publishes nothing; on success, saves the plan
 #   first-publish.sh
 #       publisher: shows the saved plan, asks once, then logs in, publishes and verifies each package
-#   first-publish.sh trust <pkg-dir>... [workflow-file]
-#       publisher: adds the trusted publisher to packages already on npm
+#   first-publish.sh trust <pkg-dir>... [workflow-file] [--env <name>] [--replace]
+#       publisher: adds the trusted publisher to packages already on npm; --replace first
+#       revokes the package's other GitHub publishers, to move it to another file or environment
 #
 # Run check and trust from the repo root. workflow-file is the file under .github/workflows/
-# that runs `npm publish` (default main.yml). Nothing here reads or prints a token: npm itself
+# that runs `npm publish` (default main.yml); --env names the GitHub environment that job uses.
+# Nothing here reads or prints a token: npm itself
 # prompts for login and 2FA.
 set -euo pipefail
 
@@ -124,30 +126,94 @@ check_member() {
   ok "$user is a member of @$scope"
 }
 
+# github_publishers prints one tab-separated line per GitHub publisher of $name: id, repository,
+# workflow file, environment ("-" when none). `npm trust list --json` prints one JSON object per
+# publisher (lib/trust-cmd.js in npm/cli: displayResponseBody, then logOptions), each shaped
+# {id, type, file, repository, environment?, permissions?}, and nothing when there are none. The
+# array branch is for an npm that prints a list instead.
+github_publishers() {
+  local out
+  out=$(npm_trust list "$name" --json) || die "npm trust list failed for $name"
+  jq -r 'if type == "array" then .[] else . end
+    | select(.type == "github")
+    | [.id, .repository, .file, (.environment // "-")] | @tsv' <<< "$out" \
+    || die "could not read the output of npm trust list for $name"
+}
+
 add_trust() {
-  local slug
+  local slug target rerun id repo file env_name have_match=false revoked=false
+  local others=() stale=() rows
   slug=$(origin_slug)
-  step "trusted publisher for $b$name$off: $slug → $workflow"
+  target="$slug → $workflow"
+  [[ -z $trust_env ]] || target+=" (environment $trust_env)"
+  rerun="npm-first-publish trust $pkg_dir $workflow"
+  [[ -z $trust_env ]] || rerun+=" --env $trust_env"
+  rerun+=" --replace"
+  step "trusted publisher for $b$name$off: $target"
   note "npm asks for 2FA. The publisher expires if no CI publish uses it within 2 days."
-  npm_trust github "$name" --repo "$slug" --file "$workflow" --allow-publish --yes
+
+  # read into a variable first: a die inside a process substitution would not stop the script
+  rows=$(github_publishers)
+  while IFS=$'\t' read -r id repo file env_name; do
+    [[ -n $id ]] || continue
+    if [[ $repo == "$slug" && $file == "$workflow" && $env_name == "${trust_env:--}" ]]; then
+      have_match=true
+    else
+      others+=("$id")
+      stale+=("$repo → $file$([[ $env_name == - ]] || printf ' (environment %s)' "$env_name")")
+    fi
+  done <<< "$rows"
+
+  if ! $replace && ((${#stale[@]})); then
+    die "$name already trusts ${stale[0]}. To move it to $target, add --replace: $rerun"
+  fi
+  if $replace; then
+    local i
+    for i in "${!others[@]}"; do
+      warn "revoking ${stale[$i]} from $name"
+      npm_trust revoke "$name" --id="${others[$i]}" \
+        || die "could not revoke ${stale[$i]} from $name. Rerun: $rerun"
+      revoked=true
+    done
+  fi
+  if $have_match; then
+    ok "$name already trusts $target"
+    return
+  fi
+  local gone=''
+  ! $revoked || gone=" $name now has no GitHub publisher."
+  npm_trust github "$name" --repo "$slug" --file "$workflow" ${trust_env:+--env "$trust_env"} --allow-publish --yes \
+    || die "could not add the publisher for $name.$gone Rerun: $rerun"
   ok "trusted publishing on for $name"
 }
 
 parse_args() {
-  pkg_dirs=() workflow=main.yml want_trust=false
-  for arg in "$@"; do
-    case $arg in
+  pkg_dirs=() workflow=main.yml want_trust=false trust_env='' replace=false
+  while (($#)); do
+    case $1 in
       --trust) want_trust=true ;;
-      *.yml | *.yaml) workflow=$arg ;;
-      -*) die "unknown flag: $arg" ;;
-      *) pkg_dirs+=("${arg%/}") ;;
+      --replace) replace=true ;;
+      --env=*)
+        trust_env=${1#--env=}
+        [[ -n $trust_env ]] || die "--env needs an environment name, such as --env release"
+        ;;
+      --env)
+        [[ -n ${2:-} && $2 != -* ]] || die "--env needs an environment name, such as --env release"
+        trust_env=$2
+        shift
+        ;;
+      *.yml | *.yaml) workflow=$1 ;;
+      -*) die "unknown flag: $1" ;;
+      *) pkg_dirs+=("${1%/}") ;;
     esac
+    shift
   done
   ((${#pkg_dirs[@]})) || die "name at least one package folder, such as packages/core"
 }
 
 cmd_check() {
   parse_args "$@"
+  ! $replace || die "--replace works only with trust"
   title "Preflight"
   quiet bun install --frozen-lockfile
   local entries=()
@@ -164,8 +230,8 @@ cmd_check() {
   mkdir -p "$(dirname "$plan_file")"
   printf '%s\n' "${entries[@]}" | jq -s \
     --arg repo "$PWD" --arg slug "$(origin_slug)" --arg ref "$(git rev-parse --short HEAD)" \
-    --arg workflow "$workflow" --argjson trust "$want_trust" \
-    '{repo:$repo,slug:$slug,ref:$ref,workflow:$workflow,trust:$trust,packages:.}' > "$plan_file"
+    --arg workflow "$workflow" --argjson trust "$want_trust" --arg env "$trust_env" \
+    '{repo:$repo,slug:$slug,ref:$ref,workflow:$workflow,env:(if $env == "" then null else $env end),trust:$trust,packages:.}' > "$plan_file"
   printf '\n'
   ok "plan saved. The publisher runs: ${b}npm-first-publish$off"
   printf '\n'
@@ -178,6 +244,8 @@ cmd_run() {
   slug=$(jq -r .slug "$plan_file")
   ref=$(jq -r .ref "$plan_file")
   workflow=$(jq -r .workflow "$plan_file")
+  trust_env=$(jq -r '.env // empty' "$plan_file")
+  replace=false
   want_trust=$(jq -r .trust "$plan_file")
   count=$(jq '.packages | length' "$plan_file")
   [[ -t 0 ]] || die "run this in a terminal: npm needs one for login and 2FA"
@@ -191,7 +259,7 @@ cmd_run() {
   done
   printf '\n    %sfrom%s     %s @ %s\n' "$dim" "$off" "$slug" "$ref"
   if $want_trust; then
-    printf '    %sthen%s     trusted publishing for %s\n' "$dim" "$off" "$workflow"
+    printf '    %sthen%s     trusted publishing for %s%s\n' "$dim" "$off" "$workflow" "${trust_env:+ (environment $trust_env)}"
   else
     printf '    %slater%s    trusted publishing, when the first CI release is near\n' "$dim" "$off"
   fi
@@ -245,5 +313,5 @@ case ${1:-} in
   check) cmd_check "${@:2}" ;;
   trust) cmd_trust "${@:2}" ;;
   "") cmd_run ;;
-  *) die "usage: first-publish.sh [check|trust <pkg-dir>... [workflow-file] [--trust]]" ;;
+  *) die "usage: first-publish.sh [check <pkg-dir>... [workflow-file] [--trust] [--env <name>] | trust <pkg-dir>... [workflow-file] [--env <name>] [--replace]]" ;;
 esac
