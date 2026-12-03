@@ -99,7 +99,9 @@ npm-first-publish trust packages/* main.yml --env release --replace
 For each package, the script revokes its other GitHub publishers, then adds the new one, so a
 failure leaves at most one package without a publisher. The error names that package and the command
 to run again. Without `--replace`, the script stops and names the publisher that differs. A
-publisher that already matches is left alone. Publishers for other providers are not touched.
+publisher that matches and has publish permission is left alone; one that matches but lacks it is
+revoked and added again. Publishers for other providers are not touched. When the registry asks for
+a one-time password to list the publishers, the script asks the publisher to type it.
 
 ## Provenance
 
@@ -126,10 +128,12 @@ only the packages that aren't on npm yet. After the last publish (and `trust`, i
 
 ## What goes wrong
 
-- **`ENEEDAUTH` in CI:** the trusted publisher is set to another file, environment or repo, lacks
-  `--allow-publish`, or expired. The publisher runs
-  `npm-first-publish trust <pkg-dir>... <workflow> --replace`, with `--env <name>` when the job uses
-  an environment.
+- **`ENEEDAUTH` in CI:** the trusted publisher is set to another file, environment or repo, or lacks
+  `--allow-publish`. The publisher runs `npm-first-publish trust <pkg-dir>... <workflow> --replace`,
+  with `--env <name>` when the job uses an environment. When the publisher expired, `trust list`
+  shows no expiry, so `trust` finds it matching and leaves it. The publisher runs
+  `npx -y npm@latest trust list <name>`, revokes it with
+  `npx -y npm@latest trust revoke <name> --id=<id>`, and then runs `npm-first-publish trust`.
 - **`E404` or `E403` on the first CI publish:** `npm view <name>`. A 404 means the manual publish
   never happened; otherwise no trusted publisher exists, so run `trust`.
 - **`E402 Payment Required`:** a scoped publish without public access; add `publishConfig` through a

@@ -1,30 +1,49 @@
-import { expect, onTestFinished, test } from 'bun:test';
-import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
-import { tmpdir } from 'node:os';
+import { expect, test } from 'bun:test';
+import { writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createStubBin } from '@zgeoff/testing/bin';
+import { createTempDir, writeTreeFiles } from '@zgeoff/testing/fs';
 import { $ } from 'bun';
 
 async function setupTest() {
-  const directory = await mkdtemp(join(tmpdir(), 'first-publish-'));
-
-  onTestFinished(() => rm(directory, { recursive: true, force: true }));
-
+  const directory = createTempDir('first-publish').path;
+  const binDirectory = join(directory, 'bin');
   const scriptPath = fileURLToPath(new URL('first-publish.sh', import.meta.url));
   const planPath = join(directory, 'plan.json');
 
-  // stdin is a pipe, never a terminal, so the publisher's run stops before it logs in.
-  const run = async (...args: readonly string[]) => {
-    const result = await $`bash ${scriptPath} ${args} < /dev/null`
+  await $`git init -q`.cwd(directory);
+  await $`git remote add origin https://github.com/acme/kettle.git`.cwd(directory);
+  await $`git -c user.name=tester -c user.email=tester@example.com -c commit.gpgsign=false commit -q --allow-empty -m init`.cwd(
+    directory,
+  );
+
+  // stdin is a pipe or a file, never a terminal, so the publisher's run stops before it logs in.
+  const runWithInput = async (input: string, ...args: readonly string[]) => {
+    const result = await $`bash ${scriptPath} ${args} < ${new Response(input)}`
       .cwd(directory)
-      .env({ ...process.env, NPM_FIRST_PUBLISH_PLAN: planPath })
+      .env({
+        ...process.env,
+        PATH: `${binDirectory}:${process.env.PATH}`,
+        NPM_FIRST_PUBLISH_PLAN: planPath,
+      })
       .nothrow()
       .quiet();
 
-    return { exitCode: result.exitCode, stderr: result.stderr.toString().trim() };
+    return {
+      exitCode: result.exitCode,
+      stdout: result.stdout.toString(),
+      stderr: result.stderr.toString().trim(),
+    };
   };
 
-  return { directory, planPath, run, scriptPath };
+  const run = async (...args: readonly string[]) => {
+    const { exitCode, stderr } = await runWithInput('', ...args);
+
+    return { exitCode, stderr };
+  };
+
+  return { binDirectory, directory, planPath, run, runWithInput };
 }
 
 test('it stops the publisher when no check saved a plan', async () => {
@@ -74,27 +93,27 @@ test('it rejects a flag it does not know', async () => {
   });
 });
 
-const usage =
-  '✗ usage: first-publish.sh [check <pkg-dir>... [workflow-file] [--trust] [--env <name>] | trust <pkg-dir>... [workflow-file] [--env <name>] [--replace]]';
-
 test('it prints the usage with --env and --replace for an unknown command', async () => {
   const ctx = await setupTest();
 
-  expect(await ctx.run('publish')).toStrictEqual({ exitCode: 1, stderr: usage });
+  expect(await ctx.run('publish')).toStrictEqual({
+    exitCode: 1,
+    stderr:
+      '✗ usage: first-publish.sh [check <pkg-dir>... [workflow-file] [--trust] [--env <name>] | trust <pkg-dir>... [workflow-file] [--env <name>] [--replace]]',
+  });
 });
 
-test('it stops when --env has no value', async () => {
+test.each([
+  { title: '--env is the last argument', args: ['trust', 'packages/kettle', '--env'] },
+  {
+    title: '--env is followed by a flag',
+    args: ['trust', 'packages/kettle', '--env', '--replace'],
+  },
+  { title: '--env= is empty', args: ['trust', 'packages/kettle', '--env='] },
+])('it stops when $title', async ({ args }) => {
   const ctx = await setupTest();
 
-  expect(await ctx.run('trust', 'packages/kettle', '--env')).toStrictEqual({
-    exitCode: 1,
-    stderr: '✗ --env needs an environment name, such as --env release',
-  });
-  expect(await ctx.run('trust', 'packages/kettle', '--env', '--replace')).toStrictEqual({
-    exitCode: 1,
-    stderr: '✗ --env needs an environment name, such as --env release',
-  });
-  expect(await ctx.run('trust', 'packages/kettle', '--env=')).toStrictEqual({
+  expect(await ctx.run(...args)).toStrictEqual({
     exitCode: 1,
     stderr: '✗ --env needs an environment name, such as --env release',
   });
@@ -109,107 +128,163 @@ test('it refuses --replace on check', async () => {
   });
 });
 
-// A fake npm and npx on PATH record each call and answer `trust list --json` from a canned file.
-async function setupTrust(options: { readonly list: string; readonly failOn?: string }) {
+test.each([
+  { title: 'the environment with --env', args: ['--env', 'release'], env: 'release' },
+  { title: 'null without --env', args: [], env: null },
+])('it saves $title in the plan', async ({ args, env }) => {
   const ctx = await setupTest();
-  const bin = join(ctx.directory, 'bin');
-  const callsPath = join(ctx.directory, 'calls.log');
-  await mkdir(bin);
-  await writeFile(join(ctx.directory, 'list.out'), options.list);
-  await writeFile(
-    join(bin, 'npm'),
-    '#!/usr/bin/env bash\n[[ $1 == whoami ]] && echo acme\nexit 0\n',
-    { mode: 0o755 },
-  );
-  await writeFile(
-    join(bin, 'npx'),
-    `#!/usr/bin/env bash
-# npx -y npm@... trust <sub> <pkg> ...
-shift 2
-printf '%s\\n' "$*" >> "$CALLS"
-case $2 in
-  list) cat "$LIST" ;;
-  *) [[ $2 == "$FAIL_ON" ]] && [[ $3 == "$FAIL_PKG" ]] && exit 1 ;;
-esac
-exit 0
+  await writeTreeFiles(ctx.directory, {
+    'packages/kettle/package.json': JSON.stringify({
+      name: 'kettle',
+      version: '1.0.0',
+      repository: { url: 'git+https://github.com/acme/kettle.git' },
+    }),
+    '.github/workflows/main.yml': 'permissions:\n  id-token: write\n',
+  });
+  createStubBin(ctx.binDirectory, 'bun', {
+    script: `#!/usr/bin/env bash
+if [[ $1 == pm ]]; then
+  mkdir -p "$4.src" && echo hi > "$4.src/index.js"
+  tar czf "$4/kettle-1.0.0.tgz" -C "$4.src" index.js
+fi
 `,
-    { mode: 0o755 },
-  );
-  for (const name of ['kettle', 'teapot']) {
-    await mkdir(join(ctx.directory, 'packages', name), { recursive: true });
-    await writeFile(
-      join(ctx.directory, 'packages', name, 'package.json'),
-      JSON.stringify({ name: `@acme/${name}`, version: '1.0.0' }),
-    );
-  }
-  await $`git init -q && git remote add origin https://github.com/acme/kettle.git`.cwd(
-    ctx.directory,
-  );
+  });
+  createStubBin(ctx.binDirectory, 'npm', {
+    answers: [
+      { args: ['view'], exitCode: 1 },
+      { args: ['publish'], exitCode: 0 },
+    ],
+  });
 
-  const runTrust = async (...args: readonly string[]) => {
-    const result = await $`bash ${ctx.scriptPath} trust ${args} < /dev/null`
-      .cwd(ctx.directory)
-      .env({
-        ...process.env,
-        PATH: `${bin}:${process.env.PATH}`,
-        CALLS: callsPath,
-        LIST: join(ctx.directory, 'list.out'),
-        FAIL_ON: options.failOn ?? '',
-        FAIL_PKG: '@acme/kettle',
-        NPM_FIRST_PUBLISH_PLAN: ctx.planPath,
-      })
-      .nothrow()
-      .quiet();
-    const calls = await Bun.file(callsPath)
-      .text()
-      .catch(() => '');
+  const result = await ctx.run('check', 'packages/kettle', ...args);
 
-    return {
-      exitCode: result.exitCode,
-      stdout: result.stdout.toString(),
-      stderr: result.stderr.toString().trim(),
-      calls: calls.split('\n').filter(Boolean),
-    };
-  };
+  expect({ exitCode: result.exitCode, plan: await Bun.file(ctx.planPath).json() }).toStrictEqual({
+    exitCode: 0,
+    plan: {
+      repo: ctx.directory,
+      slug: 'acme/kettle',
+      ref: expect.any(String),
+      workflow: 'main.yml',
+      env,
+      trust: false,
+      packages: [{ dir: 'packages/kettle', name: 'kettle', version: '1.0.0' }],
+    },
+  });
+});
 
-  return { runTrust };
-}
-
-// npm prints one pretty-printed object per publisher, with a blank line between them.
-const oldPublisher = JSON.stringify(
-  { id: 'id-old', type: 'github', file: 'release.yml', repository: 'acme/kettle' },
-  null,
-  2,
-);
+const trustCommand = ['-y', 'npm@>=11.15.0', 'trust'];
 
 test('it adds the publisher with the environment when none exists', async () => {
-  const ctx = await setupTrust({ list: '' });
+  const ctx = await setupTest();
+  await writeTreeFiles(ctx.directory, {
+    'packages/kettle/package.json': JSON.stringify({ name: '@acme/kettle', version: '1.0.0' }),
+  });
+  createStubBin(ctx.binDirectory, 'npm', { answers: [{ args: ['whoami'], stdout: 'acme\n' }] });
+  const npx = createStubBin(ctx.binDirectory, 'npx', {
+    answers: [
+      { args: [...trustCommand, 'list'], stdout: '' },
+      { args: [...trustCommand, 'github'] },
+    ],
+  });
 
-  const result = await ctx.runTrust('packages/kettle', 'main.yml', '--env', 'release');
+  const result = await ctx.runWithInput(
+    '',
+    'trust',
+    'packages/kettle',
+    'main.yml',
+    '--env',
+    'release',
+  );
 
-  expect(result.exitCode).toBe(0);
-  expect(result.stdout).toContain('acme/kettle → main.yml (environment release)');
-  expect(result.calls).toStrictEqual([
-    'trust list @acme/kettle --json',
-    'trust github @acme/kettle --repo acme/kettle --file main.yml --env release --allow-publish --yes',
-  ]);
+  expect({
+    exitCode: result.exitCode,
+    step: result.stdout.includes('acme/kettle → main.yml (environment release)'),
+    argv: npx.readCalls().map((call) => call.argv.slice(2).join(' ')),
+  }).toStrictEqual({
+    exitCode: 0,
+    step: true,
+    argv: [
+      'trust list @acme/kettle --json',
+      'trust github @acme/kettle --repo acme/kettle --file main.yml --env release --allow-publish --yes',
+    ],
+  });
 });
 
 test('it refuses to touch a different publisher without --replace', async () => {
-  const ctx = await setupTrust({ list: `${oldPublisher}\n` });
+  const ctx = await setupTest();
+  await writeTreeFiles(ctx.directory, {
+    'packages/kettle/package.json': JSON.stringify({ name: '@acme/kettle', version: '1.0.0' }),
+  });
+  createStubBin(ctx.binDirectory, 'npm', { answers: [{ args: ['whoami'], stdout: 'acme\n' }] });
+  const npx = createStubBin(ctx.binDirectory, 'npx', {
+    answers: [
+      {
+        args: [...trustCommand, 'list'],
+        stdout: JSON.stringify(
+          {
+            id: 'id-old',
+            type: 'github',
+            file: 'release.yml',
+            repository: 'acme/kettle',
+            permissions: ['createPackage'],
+          },
+          null,
+          2,
+        ),
+      },
+    ],
+  });
 
-  const result = await ctx.runTrust('packages/kettle', 'main.yml', '--env', 'release');
+  const result = await ctx.runWithInput(
+    '',
+    'trust',
+    'packages/kettle',
+    'main.yml',
+    '--env',
+    'release',
+  );
 
-  expect(result.exitCode).toBe(1);
-  expect(result.stderr).toContain('@acme/kettle already trusts acme/kettle → release.yml');
-  expect(result.stderr).toContain('add --replace');
-  expect(result.calls).toStrictEqual(['trust list @acme/kettle --json']);
+  expect({
+    exitCode: result.exitCode,
+    stderr: result.stderr,
+    argv: npx.readCalls().map((call) => call.argv.slice(2).join(' ')),
+  }).toStrictEqual({
+    exitCode: 1,
+    stderr:
+      '✗ @acme/kettle already trusts acme/kettle → release.yml. To move it to acme/kettle → main.yml (environment release), add --replace: npm-first-publish trust packages/kettle main.yml --env release --replace',
+    argv: ['trust list @acme/kettle --json'],
+  });
 });
 
 test('it revokes the old publisher, then adds the new one, with --replace', async () => {
-  const ctx = await setupTrust({ list: `${oldPublisher}\n\n` });
+  const ctx = await setupTest();
+  await writeTreeFiles(ctx.directory, {
+    'packages/kettle/package.json': JSON.stringify({ name: '@acme/kettle', version: '1.0.0' }),
+    'packages/teapot/package.json': JSON.stringify({ name: '@acme/teapot', version: '1.0.0' }),
+  });
+  createStubBin(ctx.binDirectory, 'npm', { answers: [{ args: ['whoami'], stdout: 'acme\n' }] });
+  const oldPublisher = JSON.stringify(
+    {
+      id: 'id-old',
+      type: 'github',
+      file: 'release.yml',
+      repository: 'acme/kettle',
+      permissions: ['createPackage'],
+    },
+    null,
+    2,
+  );
+  const npx = createStubBin(ctx.binDirectory, 'npx', {
+    answers: [
+      { args: [...trustCommand, 'list'], stdout: `${oldPublisher}\n\n` },
+      { args: [...trustCommand, 'revoke'] },
+      { args: [...trustCommand, 'github'] },
+    ],
+  });
 
-  const result = await ctx.runTrust(
+  const result = await ctx.runWithInput(
+    '',
+    'trust',
     'packages/kettle',
     'packages/teapot',
     'main.yml',
@@ -217,39 +292,164 @@ test('it revokes the old publisher, then adds the new one, with --replace', asyn
     '--replace',
   );
 
-  expect(result.exitCode).toBe(0);
-  expect(result.stdout).toContain('revoking acme/kettle → release.yml from @acme/kettle');
-  expect(result.calls).toStrictEqual([
-    'trust list @acme/kettle --json',
-    'trust revoke @acme/kettle --id=id-old',
-    'trust github @acme/kettle --repo acme/kettle --file main.yml --env release --allow-publish --yes',
-    'trust list @acme/teapot --json',
-    'trust revoke @acme/teapot --id=id-old',
-    'trust github @acme/teapot --repo acme/kettle --file main.yml --env release --allow-publish --yes',
-  ]);
+  expect({
+    exitCode: result.exitCode,
+    revoking: result.stdout.includes('revoking acme/kettle → release.yml from @acme/kettle'),
+    argv: npx.readCalls().map((call) => call.argv.slice(2).join(' ')),
+  }).toStrictEqual({
+    exitCode: 0,
+    revoking: true,
+    argv: [
+      'trust list @acme/kettle --json',
+      'trust revoke @acme/kettle --id=id-old',
+      'trust github @acme/kettle --repo acme/kettle --file main.yml --env release --allow-publish --yes',
+      'trust list @acme/teapot --json',
+      'trust revoke @acme/teapot --id=id-old',
+      'trust github @acme/teapot --repo acme/kettle --file main.yml --env release --allow-publish --yes',
+    ],
+  });
 });
 
-test('it skips a publisher that already matches', async () => {
-  const matching = JSON.stringify({
-    id: 'id-same',
-    type: 'github',
-    file: 'main.yml',
-    repository: 'acme/kettle',
-    environment: 'release',
+test('it skips a publisher that already matches and can publish', async () => {
+  const ctx = await setupTest();
+  await writeTreeFiles(ctx.directory, {
+    'packages/kettle/package.json': JSON.stringify({ name: '@acme/kettle', version: '1.0.0' }),
   });
-  const ctx = await setupTrust({ list: `${matching}\n` });
+  createStubBin(ctx.binDirectory, 'npm', { answers: [{ args: ['whoami'], stdout: 'acme\n' }] });
+  const npx = createStubBin(ctx.binDirectory, 'npx', {
+    answers: [
+      {
+        args: [...trustCommand, 'list'],
+        stdout: JSON.stringify({
+          id: 'id-same',
+          type: 'github',
+          file: 'main.yml',
+          repository: 'acme/kettle',
+          environment: 'release',
+          permissions: ['createPackage', 'createStagedPackage'],
+        }),
+      },
+    ],
+  });
 
-  const result = await ctx.runTrust('packages/kettle', 'main.yml', '--env', 'release', '--replace');
+  const result = await ctx.runWithInput(
+    '',
+    'trust',
+    'packages/kettle',
+    'main.yml',
+    '--env',
+    'release',
+    '--replace',
+  );
 
-  expect(result.exitCode).toBe(0);
-  expect(result.stdout).toContain('@acme/kettle already trusts acme/kettle → main.yml');
-  expect(result.calls).toStrictEqual(['trust list @acme/kettle --json']);
+  expect({
+    exitCode: result.exitCode,
+    skipped: result.stdout.includes('@acme/kettle already trusts acme/kettle → main.yml'),
+    argv: npx.readCalls().map((call) => call.argv.slice(2).join(' ')),
+  }).toStrictEqual({
+    exitCode: 0,
+    skipped: true,
+    argv: ['trust list @acme/kettle --json'],
+  });
+});
+
+test('it replaces a matching publisher that cannot publish', async () => {
+  const ctx = await setupTest();
+  await writeTreeFiles(ctx.directory, {
+    'packages/kettle/package.json': JSON.stringify({ name: '@acme/kettle', version: '1.0.0' }),
+  });
+  createStubBin(ctx.binDirectory, 'npm', { answers: [{ args: ['whoami'], stdout: 'acme\n' }] });
+  const npx = createStubBin(ctx.binDirectory, 'npx', {
+    answers: [
+      {
+        args: [...trustCommand, 'list'],
+        stdout: JSON.stringify({
+          id: 'id-staged',
+          type: 'github',
+          file: 'main.yml',
+          repository: 'acme/kettle',
+          environment: 'release',
+          permissions: ['createStagedPackage'],
+        }),
+      },
+      { args: [...trustCommand, 'revoke'] },
+      { args: [...trustCommand, 'github'] },
+    ],
+  });
+
+  const result = await ctx.runWithInput(
+    '',
+    'trust',
+    'packages/kettle',
+    'main.yml',
+    '--env',
+    'release',
+    '--replace',
+  );
+
+  expect({
+    exitCode: result.exitCode,
+    argv: npx.readCalls().map((call) => call.argv.slice(2).join(' ')),
+  }).toStrictEqual({
+    exitCode: 0,
+    argv: [
+      'trust list @acme/kettle --json',
+      'trust revoke @acme/kettle --id=id-staged',
+      'trust github @acme/kettle --repo acme/kettle --file main.yml --env release --allow-publish --yes',
+    ],
+  });
+});
+
+test('it asks for a one-time password when the list needs one, then lists again with it', async () => {
+  const ctx = await setupTest();
+  await writeTreeFiles(ctx.directory, {
+    'packages/kettle/package.json': JSON.stringify({ name: '@acme/kettle', version: '1.0.0' }),
+  });
+  createStubBin(ctx.binDirectory, 'npm', { answers: [{ args: ['whoami'], stdout: 'acme\n' }] });
+  const npx = createStubBin(ctx.binDirectory, 'npx', {
+    answers: [
+      { args: [...trustCommand, 'list'], exitCode: 1, stderr: 'npm error code EOTP\n' },
+      { args: [...trustCommand, 'list'], stdout: '' },
+      { args: [...trustCommand, 'github'] },
+    ],
+    recordEnv: ['NPM_CONFIG_OTP'],
+  });
+
+  const result = await ctx.runWithInput('123456\n', 'trust', 'packages/kettle');
+
+  expect({
+    exitCode: result.exitCode,
+    otps: npx.readCalls().map((call) => call.env.NPM_CONFIG_OTP ?? null),
+  }).toStrictEqual({ exitCode: 0, otps: [null, '123456', null] });
 });
 
 test('it names the package and the rerun command when the add fails after a revoke', async () => {
-  const ctx = await setupTrust({ list: `${oldPublisher}\n`, failOn: 'github' });
+  const ctx = await setupTest();
+  await writeTreeFiles(ctx.directory, {
+    'packages/kettle/package.json': JSON.stringify({ name: '@acme/kettle', version: '1.0.0' }),
+    'packages/teapot/package.json': JSON.stringify({ name: '@acme/teapot', version: '1.0.0' }),
+  });
+  createStubBin(ctx.binDirectory, 'npm', { answers: [{ args: ['whoami'], stdout: 'acme\n' }] });
+  const npx = createStubBin(ctx.binDirectory, 'npx', {
+    answers: [
+      {
+        args: [...trustCommand, 'list'],
+        stdout: JSON.stringify({
+          id: 'id-old',
+          type: 'github',
+          file: 'release.yml',
+          repository: 'acme/kettle',
+          permissions: ['createPackage'],
+        }),
+      },
+      { args: [...trustCommand, 'revoke'] },
+      { args: [...trustCommand, 'github'], exitCode: 1 },
+    ],
+  });
 
-  const result = await ctx.runTrust(
+  const result = await ctx.runWithInput(
+    '',
+    'trust',
     'packages/kettle',
     'packages/teapot',
     'main.yml',
@@ -258,10 +458,14 @@ test('it names the package and the rerun command when the add fails after a revo
     '--replace',
   );
 
-  expect(result.exitCode).toBe(1);
-  expect(result.stderr).toContain('@acme/kettle now has no GitHub publisher');
-  expect(result.stderr).toContain(
-    'npm-first-publish trust packages/kettle main.yml --env release --replace',
-  );
-  expect(result.calls).toHaveLength(3);
+  expect({
+    exitCode: result.exitCode,
+    stderr: result.stderr,
+    calls: npx.readCalls().length,
+  }).toStrictEqual({
+    exitCode: 1,
+    stderr:
+      '✗ could not add the publisher for @acme/kettle. @acme/kettle now has no GitHub publisher. Rerun: npm-first-publish trust packages/kettle main.yml --env release --replace',
+    calls: 3,
+  });
 });

@@ -127,21 +127,43 @@ check_member() {
 }
 
 # github_publishers prints one tab-separated line per GitHub publisher of $name: id, repository,
-# workflow file, environment ("-" when none). `npm trust list --json` prints one JSON object per
-# publisher (lib/trust-cmd.js in npm/cli: displayResponseBody, then logOptions), each shaped
-# {id, type, file, repository, environment?, permissions?}, and nothing when there are none. The
-# array branch is for an npm that prints a list instead.
+# workflow file, environment ("-" when none), and "publish" or "no-publish" for whether its
+# permissions include createPackage, the one `--allow-publish` grants. `npm trust list --json`
+# prints one JSON object per publisher (lib/trust-cmd.js in npm/cli: displayResponseBody, then
+# logOptions), each shaped {id, type, file, repository, environment?, permissions?}, and nothing
+# when there are none. The array branch is for an npm that prints a list instead. The list has no
+# expiry, so an expired publisher looks like a live one.
 github_publishers() {
-  local out
-  out=$(npm_trust list "$name" --json) || die "npm trust list failed for $name"
+  local out log otp
+  log=$(mktemp -p "$work")
+  # npm asks for a one-time password only when stdout is a terminal, and this capture is a pipe.
+  # So when the registry asks for one, the list fails with EOTP: ask for the code and run it again.
+  if ! out=$(npm_trust list "$name" --json 2> "$log"); then
+    if grep -q EOTP "$log"; then
+      read -r -s -p "  One-time password from your authenticator app: " otp \
+        || die "npm trust list for $name needs a one-time password, and none was typed"
+      printf '\n' >&2
+      out=$(NPM_CONFIG_OTP=$otp npm_trust list "$name" --json 2> "$log") || {
+        cat "$log" >&2
+        die "npm trust list failed for $name"
+      }
+    else
+      cat "$log" >&2
+      die "npm trust list failed for $name"
+    fi
+  fi
   jq -r 'if type == "array" then .[] else . end
     | select(.type == "github")
-    | [.id, .repository, .file, (.environment // "-")] | @tsv' <<< "$out" \
+    | [.id, .repository, .file, (.environment // "-"),
+       (if (.permissions // [] | index("createPackage")) then "publish" else "no-publish" end)]
+    | @tsv' <<< "$out" \
     || die "could not read the output of npm trust list for $name"
 }
 
+# add_trust sets the trusted publisher of $name. With "fresh" the package was just published, so it
+# has no publishers to list, and the list call is skipped.
 add_trust() {
-  local slug target rerun id repo file env_name have_match=false revoked=false
+  local fresh=${1:-} slug target rerun id repo file env_name perm have_match=false revoked=false
   local others=() stale=() rows
   slug=$(origin_slug)
   target="$slug → $workflow"
@@ -153,14 +175,16 @@ add_trust() {
   note "npm asks for 2FA. The publisher expires if no CI publish uses it within 2 days."
 
   # read into a variable first: a die inside a process substitution would not stop the script
-  rows=$(github_publishers)
-  while IFS=$'\t' read -r id repo file env_name; do
+  rows=''
+  [[ $fresh == fresh ]] || rows=$(github_publishers)
+  while IFS=$'\t' read -r id repo file env_name perm; do
     [[ -n $id ]] || continue
-    if [[ $repo == "$slug" && $file == "$workflow" && $env_name == "${trust_env:--}" ]]; then
+    # a publisher without createPackage cannot publish, so it is revoked and added again
+    if [[ $repo == "$slug" && $file == "$workflow" && $env_name == "${trust_env:--}" && $perm == publish ]]; then
       have_match=true
     else
       others+=("$id")
-      stale+=("$repo → $file$([[ $env_name == - ]] || printf ' (environment %s)' "$env_name")")
+      stale+=("$repo → $file$([[ $env_name == - ]] || printf ' (environment %s)' "$env_name")$([[ $perm == publish ]] || printf ' without publish permission')")
     fi
   done <<< "$rows"
 
@@ -286,7 +310,7 @@ cmd_run() {
     jq --arg dir "$pkg_dir" '.packages |= map(select(.dir != $dir))' "$plan_file" > "$plan_file.tmp"
     mv "$plan_file.tmp" "$plan_file"
     ok "published ${b}$name@$version$off"
-    if $want_trust; then add_trust; fi
+    if $want_trust; then add_trust fresh; fi
     done+=("$name@$version")
   done
 
