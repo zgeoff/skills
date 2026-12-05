@@ -21,11 +21,12 @@ Contents: [the five kinds](#the-five-kinds) · [root README](#root-readme) ·
    - `build.gradle.kts`, `build.gradle`, `settings.gradle.kts` or `settings.gradle`
 
    Give a published package the [published package sections](#published-package-sections), because
-   the registry shows its README on the package's page. Give an unpublished package a short README
-   with no header, because no registry shows it and it has no version to badge: a bold lead, one
-   usage example and a link to the architecture doc that covers it, when one exists. Write the lead
-   as the package's name in bold and one sentence on what it does, such as "**importer** reads each
-   order file and posts its lines to the ledger."
+   the registry shows its README on the package's page. Leave the header off an unpublished
+   package's README, because no registry shows that README and the package has no version to badge.
+   Keep that README short, with a bold lead, one usage example and a link to the architecture doc
+   that covers the package, when one exists. Write the lead as the package's name in bold and one
+   sentence on what it does, such as "**importer** reads each order file and posts its lines to the
+   ledger."
 
 3. **Docs index:** the `README.md` in `docs/`, one line and a link for each doc.
 4. **Design README:** `docs/design/<work>/README.md`, one line and a link for each doc and spike in
@@ -56,9 +57,9 @@ The root README takes one of three shapes:
 ## The header
 
 Open every root README and every published package README with this header. Replace each
-placeholder. The template shows npm's version badge: for a package on another registry, replace that
-`<a>` line with the registry's own version badge. Keep the other HTML tags. The bullets below the
-template name the only tags you may leave out. Use this header:
+placeholder. For a package on another registry, replace the npm version badge's `<a>` line with that
+registry's own version badge. Keep the other HTML tags, and leave out only the tags that the bullets
+below the template name.
 
 ```text
 <div align="center">
@@ -81,33 +82,34 @@ template name the only tags you may leave out. Use this header:
 - Put the repo or package name in the `<h1>`, or a logo as an `<img>` with the name as its alt text.
 - Put one badge on each line. Give a published package its registry's version badge, such as npm's,
   crates.io's or pkg.go.dev's. Give every README with a header a licence badge that matches
-  `LICENSE`. Leave the version badge off a root README that publishes several packages or none:
-  there is no one version to show.
+  `LICENSE`. Leave the version badge off the root README of a repo that publishes several packages
+  or none: that repo has no one version to show.
 - In the second `<p>`, link the docs index, then up to two guides a new user needs first, joined by
   `•`. When there are no docs, leave that `<p>` out.
 - Below the `<div>`, write the bold lead in plain Markdown: the name in bold, then one sentence on
   what the package does for the reader, such as "**ledger** keeps every order line in one table you
   can query."
 
-Keep each link relative to the README's own folder, unless the release leaves the links as they are,
-as the end of this section says. In a monorepo, a package README reaches the repo's docs and licence
-through the root, such as `<a href="../../docs/README.md">`. Also set `directory`, in the
-`repository` field of each package's `package.json`, to the package's folder. npm uses that field to
-rewrite a relative link so that it points at the repo. When the release packs the README itself and
-leaves its links as they are, link each file by its full GitHub URL, so the links work on the
-registry's page.
+Keep each link relative to the README's own folder. When the release packs the README itself and
+leaves its links as they are, link each file by its full GitHub URL instead, so the links work on
+the registry's page.
+
+In a monorepo, a package README reaches the repo's docs and licence through the root, such as
+`<a href="../../docs/README.md">`. Also set `directory`, in the `repository` field of each package's
+`package.json`, to the package's folder. npm uses that field to rewrite a relative link so that it
+points at the repo.
 
 ## Published package sections
 
 1. The header, with its bold lead. Add one short paragraph after the lead only when the reader needs
-   more before Install, then a demo, such as a short recording or a screenshot, when one exists.
+   more before Install. Then add a demo, such as a short recording or a screenshot, when one exists.
 2. `## Install`: one command and its prerequisites. Link a guide for any other way to install.
 3. `## Usage`: examples, each with at most one line of prose before it. In a library, show every
-   export as a call, grouped by task. In a CLI, show the first 2 or 3 commands a new user runs. See
-   [Snippets](#snippets) for the rules each example follows.
+   export as a call, grouped by task. In a CLI, show the first 2 or 3 commands a new user runs.
+   Follow the rules in [Snippets](#snippets) for each example.
 4. `## Features`: one bullet per feature, written as `**[Label](<doc>):** one sentence.`, with the
    label linked to the doc or guide that covers the feature. Leave the link off when no doc covers
-   it. When a package supports a list of tools or platforms, add a section for that list, such as
+   it. When the package supports a list of tools or platforms, add a section for that list, such as
    `## Supported platforms`.
 5. `## Configuration`: one paragraph, and a link to the config schema, or to the configuration guide
    when there's no schema. When the package has no configuration, leave the section out.
@@ -119,16 +121,17 @@ the feature's label links.
 ## Snippets
 
 Make each example in a README pass the repo's own formatter and lint rules, and keep each line
-within the formatter's width. A reader copies the example into their code, and a snippet that fails
-the repo's own checks teaches the wrong style. To check them, copy each code block into a file
-inside the repo, run the formatter and the linter on those files, and copy the fixed code back.
+within the formatter's width. A reader copies each example into their code, with any style fault in
+it. To check the examples, copy each code block into a file inside the repo, run the formatter and
+the linter on those files, and copy the fixed code back.
 
 Ignore the lint rules that can't apply to a snippet:
 
 - a rule against side comments: a comment after a call, such as `// { rows, cursor }`, shows the
   reader what the call returns;
 - a rule that names a file after its export;
-- an unused variable that names the result of the call the example shows.
+- a rule against an unused variable, when the variable names the result of the call the example
+  shows.
 
 Check every call against the source: the export name, the argument shape and each option key. A
 later example may use a value that an earlier one defines.
@@ -141,8 +144,8 @@ and fails the run on one over its limit.
 
 ## What stays out
 
-Leave these out of a README, except as the last paragraph of this section says, because the code,
-`--help` or `docs/` own them, and a copy goes out of date:
+Leave these out of a README, except as the paragraph below the list says, because they belong in the
+code, `--help` or `docs/`, and a copy goes out of date:
 
 - flags, exit codes and config keys;
 - install steps for each tool or platform the package supports;
