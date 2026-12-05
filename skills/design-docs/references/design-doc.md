@@ -25,12 +25,10 @@ work in `docs/` on that condition.
    docs are fine.
 6. Show each contract once, as a code block in Contracts. In another section, name the contract and
    leave its shape to that block. A second copy drifts from the first.
-7. When the owner approves the design, set Status to agreed.
 
 ````markdown
 # <Work name>
 
-- **Status:** draft
 - **Decision records:** [0012](../decisions/0012-urgent-emails-go-first.md)
 
 <!-- Decision records lists each record the design links; delete that bullet when there are none.  -->

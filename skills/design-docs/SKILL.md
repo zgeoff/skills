@@ -10,10 +10,10 @@ description:
 
 # Design docs
 
-Record a design for two readers. The owner is the person you work for, who approves the design. The
-owner skims it in two minutes and says yes or no. The builder is the agent or person who implements
-it, and starts from it without asking. Settle what is costly to change later, and leave the builder
-the rest.
+Record a design for two readers. The owner is the person you work for, who skims it in two minutes
+to check the approach, before the build or after it ships. The builder is the agent or person who
+implements it, and starts from it without asking. Settle what is costly to change later, and leave
+the builder the rest.
 
 Hand back where the design went, each decision record you wrote, and what the tests in
 [Check it](#check-it) found and what you fixed. For a design doc or a decision record, add the docs
