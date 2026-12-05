@@ -17,10 +17,10 @@ To write the description:
 5. When a design doc covers some of the work, link the doc's section under each heading of the work
    item that the doc covers. Write only what the doc leaves out, and repeat none of the doc's text.
 
-Add the Context section of the
-[work-items template](../../work-items/SKILL.md#write-it-to-the-template) after Outcome, as that
-template orders it. Write the owner's decisions and each open question there, and each choice you
-made alone under Designer's calls and assumptions.
+Add each section of the [work-items template](../../work-items/SKILL.md#write-it-to-the-template)
+that this block lacks, such as Context and Permissions, where that template puts it. Write the
+owner's decisions and each open question there, and each choice you made alone under Designer's
+calls and assumptions.
 
 When the plan for the work changes later, rewrite each section that changed. Untick each Acceptance
 criterion that no longer holds, and give the reason in a comment on the issue.
