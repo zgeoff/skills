@@ -18,8 +18,9 @@ work in `docs/` on that condition.
    such as `urgent-emails`.
 2. Replace the example values. They describe an invented app.
 3. Delete each `<!-- -->` comment.
-4. Delete Shape when the design is one function or one type. Delete Out of scope and Open questions
-   when they have nothing to say. Keep every other section.
+4. Delete Shape when the design is one function or one type. Delete Decisions, Designer's calls and
+   assumptions, Accepted risks, Out of scope and Open questions when they have nothing to say. Keep
+   every other section.
 5. Leave file paths out of the text and the code. The builder finds a symbol by name. Links to other
    docs are fine.
 6. Show each contract once, as a code block in Contracts. In another section, name the contract and
@@ -87,12 +88,29 @@ interface QueuedEmail {
 
 ## Decisions
 
-<!-- Each choice made between options, one line each: the choice, its reason, and a link to its decision record when one exists. A rule the code must keep goes in Constraints. -->
+<!-- List each choice between options that the owner made, one line each, with its reason and a link to its decision record when one exists. Put a rule the code must keep in Constraints. -->
 
 - **Urgent emails go first, in one queue.** One queue keeps one rate limit with the email provider.
   [0012](../decisions/0012-urgent-emails-go-first.md)
+
+## Designer's calls and assumptions
+
+<!-- First list each choice the designer made without the owner: the choice in bold, then its reason and the option it turned down, which a decision record needs at close-out. Put the rule a choice sets in Constraints. Then list each fact the designer took on trust, in bold and starting "Assumes", followed by how the designer knows it, the check the builder runs before building on it, and what the builder does when the check fails. -->
+
 - **The emails module is the only caller of the email provider.** One caller can count every email
-  that goes out.
+  that goes out. A direct call from the reset page would be faster to build, and its emails would go
+  uncounted.
+- **Assumes the email provider takes 50 emails a second.** Its pricing page lists that limit for the
+  current plan. Before building the queue, the builder sends 50 emails in one second to the
+  provider's sandbox. When the sandbox refuses any, the builder stops and reports the limit it found
+  to the owner, because the 1-minute limit in Constraints rests on this.
+
+## Accepted risks
+
+<!-- List each failure the design lets happen and builds nothing to prevent: the failure in bold, then whom it reaches, how they notice, and how it's put right. For a failure that would go unnoticed, or can't be put right, write a constraint instead. -->
+
+- **An email goes out twice when the sender stops after the provider takes it.** It reaches the
+  person the email is for, who sees two copies and can delete one.
 
 ## Builder decides
 
@@ -110,9 +128,9 @@ interface QueuedEmail {
 
 ## Open questions
 
-<!-- Each question: what settles it (the owner, a spike or a measurement), and what the code does until then. When it is settled, move the answer into Decisions and delete the question. -->
+<!-- Start each question's line with who settles it, as SKILL.md says. Then say what the code does until then. When the owner settles it, move the answer into Decisions. When a spike or a measurement settles it, write the result in the section it changes, such as Constraints. Then delete the question. -->
 
-- **Is a receipt email urgent?** The owner settles it. Until then, only a password reset is urgent.
+- **For the owner: is a receipt email urgent?** Until then, only a password reset is urgent.
 ````
 
 ## Split a long design
@@ -133,7 +151,7 @@ its part.
 When you finish the last work item that the design covers, close out the design in the same PR:
 
 1. Move each fact that still describes the system into its doc in `docs/architecture/`.
-2. Check that each choice that passes the tests in
-   [Write a decision record](../SKILL.md#write-a-decision-record) has a record. When one has none,
-   write it from the [decision record template](./decision-record.md).
+2. Write a record, from the [decision record template](./decision-record.md), for each choice in
+   Decisions or in Designer's calls and assumptions that passes the tests in
+   [Decide whether to write one](./decision-record.md#decide-whether-to-write-one) and has none.
 3. Delete the design doc.

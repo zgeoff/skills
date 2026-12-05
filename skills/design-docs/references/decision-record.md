@@ -1,28 +1,49 @@
 # Decision record template
 
-When the owner asks you to record a decision, take the request as proof that the owner made it.
-Check the choice against the [three tests](../SKILL.md#write-a-decision-record):
+- [Decide whether to write one](#decide-whether-to-write-one)
+- [Write a record](#write-a-record)
+- [Change a record](#change-a-record)
+- [Remove a record](#remove-a-record)
+
+## Decide whether to write one
+
+Write a record for a choice that passes all three tests:
+
+- **A capable newcomer would undo it.** With the code open, the choice looks odd or arbitrary. When
+  every change must pass one line, and a comment there can give the reason, write the comment. A
+  security boundary always passes this test.
+- **It is costly to reverse.** Reversing it takes a data migration, a change to a stored or wire
+  format, a move of a security boundary, a break of an external contract, or weeks of rework.
+- **The rejected option was real.** A reasonable engineer would pick it on another day. When each
+  rejected option is a strawman, write no record.
+
+Put a choice that fails a test where its reader looks:
+
+| The choice                       | Goes in                                                          |
+| -------------------------------- | ---------------------------------------------------------------- |
+| a contract, a shape or a rule    | the design doc, then the architecture doc once the work is built |
+| the reason for one piece of code | a code comment                                                   |
+| build order                      | the work items                                                   |
+
+When the owner asks you to record a decision, take the request as proof that the owner made it, and
+check the choice against the tests:
 
 - When it fails the first or the second test, tell the owner which test it fails. Write the record
   only if the owner still wants it.
 - When it fails the third test, because the owner weighed no other option, write no record. A record
   with no rejected option has nothing to explain. Tell the owner why.
 
-- [Write a record](#write-a-record)
-- [Change a record](#change-a-record)
-- [Remove a record](#remove-a-record)
-
 ## Write a record
 
-Write the record once the owner approves the choice. Until then, keep the choice in the design doc:
-
-- in Open questions, while the owner weighs the options;
-- in Decisions, when you propose the choice in a draft design.
+Write a record for an owner's choice once the owner decides it, and keep the choice in the design
+doc's Open questions until then. Write a record for a designer's call when you close out the design
+doc, as [Close out a design doc](./design-doc.md#close-out-a-design-doc) says. A designer's call
+needs no approval.
 
 With no design doc, state the choice in the work item's description.
 
-Add the record to the PR that adds the design doc. With no design doc, open a PR for the record
-alone.
+Add a record for an owner's choice to the PR that adds the design doc, and a record for a designer's
+call to the close-out PR. With no design doc, open a PR for the record alone.
 
 Write one decision per record, and link no design from it: the agent that
 [closes out](./design-doc.md#close-out-a-design-doc) the design deletes the design doc.
@@ -33,17 +54,21 @@ Write one decision per record, and link no design from it: the agent that
 2. Copy the block below to `docs/decisions/NNNN-<slug>.md`, where `<slug>` is the title in kebab
    case, such as `0012-urgent-emails-go-first.md`.
 3. Replace the example values. They describe an invented app.
-4. Set `Date` to the day the owner decided.
-5. List each option the owner weighed and turned down. When you don't know which options the owner
-   weighed, ask the owner. When the owner weighed none, write no record.
+4. Set `Date` to the day of the choice, or for a designer's call, the day its design doc merged. Set
+   `Decided by` to the owner, or to the designer for a designer's call.
+5. List each option that the owner or the designer weighed and turned down. When you don't know
+   which options the owner weighed, ask the owner. When nobody weighed another option, write no
+   record.
 6. When Consequences would only repeat the Decision section, delete Consequences.
-7. In the design doc, give the choice a Decisions line, and end it with a link to the record. Delete
-   the choice's entry in Open questions, if it has one.
+7. When the design doc stays, end the choice's line in Decisions or in Designer's calls and
+   assumptions with a link to the record. Delete the choice's entry in Open questions, if it has
+   one.
 
 ```markdown
 # 0012: Urgent emails go first
 
 - Date: 2026-03-01
+- Decided by: the owner
 - Status: decided
 
 ## Decision
@@ -74,7 +99,9 @@ That way, `chex links` fails on a citation of a record that is gone.
 
 ## Change a record
 
-When the owner changes the decision, edit the record in place:
+When the owner changes the decision, or overrules a designer's call, edit the record in place. For
+an overruled call, set `Decided by` to the owner, and name the old decision in Rejected alternatives
+as the designer's call:
 
 1. Rewrite the title, Decision, Why and Consequences to state the new decision. Keep the file name,
    even when its slug no longer matches the title. Links to the record keep working.
@@ -101,7 +128,7 @@ When the owner changes the decision, edit the record in place:
 
 Remove a record when its decision is dropped with nothing in its place. When the owner replaces the
 decision with another one, change the record instead. When you find a record whose decision no
-longer passes the three tests, ask the owner before you remove it.
+longer passes the [three tests](#decide-whether-to-write-one), ask the owner before you remove it.
 
 Do every step in the PR that deletes the record:
 

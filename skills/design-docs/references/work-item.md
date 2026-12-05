@@ -17,6 +17,10 @@ To write the description:
 5. When a design doc covers some of the work, link the doc's section under each heading of the work
    item that the doc covers. Write only what the doc leaves out, and repeat none of the doc's text.
 
+Write the owner's decisions and each open question in the Context section that the
+[work-items template](../../work-items/SKILL.md#write-it-to-the-template) holds, and each choice you
+made alone under Designer's calls and assumptions.
+
 When the plan for the work changes later, rewrite each section that changed. Untick each Acceptance
 criterion that no longer holds, and give the reason in a comment on the issue.
 
@@ -61,6 +65,23 @@ function send(input: SendEmail): Promise<QueuedEmail | UnknownTemplate>; // the 
 
 - An urgent email reaches the email provider within 1 minute, however many bulk emails wait.
 - The queue never drops a bulk email.
+
+## Designer's calls and assumptions
+
+<!-- List each choice the designer made without the owner, and each fact the designer took on trust, as SKILL.md's "Say who decided and what you assumed" says. Put the rule a choice sets in Constraints. Start each assumption with "Assumes", and give how the designer knows it, the check the builder runs before building on it and what the builder does when the check fails. -->
+
+- **The emails module is the only caller of the email provider.** One caller can count every email
+  that goes out.
+- **Assumes the provider takes 50 emails a second.** Its pricing page lists that limit. Before
+  building the queue, the builder sends 50 emails in one second to the provider's sandbox. When the
+  sandbox refuses any, the builder stops and reports the limit it found to the owner.
+
+## Accepted risks
+
+<!-- List each failure the design lets happen, with whom it reaches, how they notice, and how it's put right. -->
+
+- **An email goes out twice when the sender stops after the provider takes it.** The person it's for
+  sees two copies and can delete one.
 
 ## Acceptance
 

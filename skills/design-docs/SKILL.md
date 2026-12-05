@@ -29,6 +29,8 @@ check output and what the cold read found.
   could check.
 - [Leave the details to the builder](#leave-the-details-to-the-builder): settle the contracts, and
   list what the builder decides.
+- [Say who decided and what you assumed](#say-who-decided-and-what-you-assumed): the owner's
+  decisions, your calls, your assumptions and the risks you accept.
 - [Write only the design](#write-only-the-design): present tense, with no dates, names or losing
   options.
 - [Keep it short](#keep-it-short): one design doc per set of work items that share contracts, one
@@ -43,8 +45,8 @@ check output and what the cold read found.
   closing one out once its work is built.
 - [Work item template](./references/work-item.md): writing the design part of a work item, or its
   Acceptance lines.
-- [Decision record template](./references/decision-record.md): writing, changing or removing a
-  decision record.
+- [Decision record template](./references/decision-record.md): deciding whether a choice needs a
+  decision record, and writing, changing or removing one.
 - [Test prompts](./references/test-prompts.md): running the skim test and the builder test.
 
 ## Choose where the design goes
@@ -52,14 +54,14 @@ check output and what the cold read found.
 Give each change that ships on its own a work item in the tracker. Add the others when their
 condition holds:
 
-| Write a         | When                                                                                       | In                              |
-| --------------- | ------------------------------------------------------------------------------------------ | ------------------------------- |
-| work item       | always; it holds the whole design when no design doc exists                                | the work tracker                |
-| design doc      | two or more work items build on a shared contract that is not built yet                    | `docs/design/<work>.md`         |
-| decision record | the owner's choice passes the tests in [Write a decision record](#write-a-decision-record) | `docs/decisions/NNNN-<slug>.md` |
+| Write a         | When                                                                    | In                              |
+| --------------- | ----------------------------------------------------------------------- | ------------------------------- |
+| work item       | always; it holds the whole design when no design doc exists             | the work tracker                |
+| design doc      | two or more work items build on a shared contract that is not built yet | `docs/design/<work>.md`         |
+| decision record | a choice passes [the record tests](#write-a-decision-record)            | `docs/decisions/NNNN-<slug>.md` |
 
 Count as a shared contract any type, API, schema, event, file format or config key that code in more
-than one module reads or writes. A config key that one module reads is not one.
+than one module reads or writes.
 
 When a design doc exists, link its sections from the work item, and repeat none of their text.
 
@@ -67,9 +69,8 @@ When a design doc exists, link its sections from the work item, and repeat none 
 
 Write each contract as a code sketch: an inline code block that shows its shape. Sketch only what
 crosses a module boundary, and leave out a parameter, a generic or an option that no caller uses
-yet. The builder would keep it, with no caller to test it. Keep each sketch in the design, where
-both readers see the contract next to its use. The builder follows a sketch's shapes and the rules
-in its comments, and may rename anything the module does not export.
+yet. The builder would keep it, with no caller to test it. The builder follows a sketch's shapes and
+the rules in its comments, and may rename anything the module does not export.
 
 - Show the call first, with a realistic result in a comment. Then show the types it needs. Start a
   contract with no call, such as a config key or a table, at its shape.
@@ -78,8 +79,7 @@ in its comments, and may rename anything the module does not export.
 - Name the module that owns each type in a comment. Leave file paths out: the builder has grep.
 - Show each outside system the design reaches, such as a store or a queue, as an interface, with its
   adapters named in a comment.
-- Write each sketch in the format the code base uses: its language, its config format, its SQL
-  dialect.
+- Write each sketch in the code base's language, config format or SQL dialect.
 
 ## State constraints as bullets
 
@@ -97,59 +97,58 @@ Settle the contracts, the boundaries between parts, the invariants and the failu
 the choices you leave to the builder under "Builder decides", such as internal names, file layout,
 helper functions, error wording and test layout.
 
-Put a question under "Open questions" only when the owner, a spike or a measurement must settle it.
-Name which one, and what the code does until then. In the design's own text, write "the owner",
-never "you": an agent reads "you" as itself.
+In the design's own text, write "the owner", never "you": an agent reads "you" as itself.
 
 When the design extends existing code, describe only the change. The sketches name the code it
 touches, so the doc needs no list of them.
+
+## Say who decided and what you assumed
+
+Put each line under one heading, so the owner and a reviewer see what rests on you alone:
+
+- Put each choice the owner made under "Decisions". A work item keeps them, and its open questions,
+  in Context, as [work-items](../work-items/SKILL.md) says.
+- Put each choice you made alone under "Designer's calls and assumptions", with its reason, and the
+  rule it sets in Constraints. A call within your authority needs no approval.
+- Put each fact you took on trust there, with how you know it, the check the builder runs before
+  building on it, and what the builder does when the check fails.
+- Put a question under "Open questions" only when the owner, or a spike or a measurement outside the
+  build, must settle it. Start its line with who settles it, as
+  [work-items](../work-items/SKILL.md#keep-the-owners-words) says. Then say what the code does until
+  then.
+- Put each failure the design lets happen under "Accepted risks", with whom it reaches, how they
+  notice and how it's put right. Accept only a risk that someone would notice and could put right,
+  as [engineering-principles](../engineering-principles/SKILL.md#risks) says. The builder builds
+  nothing for an accepted risk, and tests it again when the build changes whom it reaches or whether
+  they'd notice.
 
 ## Write only the design
 
 Write in the present tense, about the system that the design builds.
 
-- State each decision as the rule it set. Leave out who decided, when, the options shown in the
-  session, the losing sketches and the review logs.
+- State each decision as a rule. Leave out when it was made, the options shown in the session, the
+  losing sketches and the review logs. Name who made it only through the heading it sits under.
 - Write each rule for the builder, such as "the default is 30 days". When you write to the owner
   instead, such as "a default you can change", the builder gets no rule.
 - Put a rejected option in its decision record. When the choice has no record, put the option in the
   PR description.
-- Rewrite a design when it changes. Never stack an amendment on top, such as "Changed on 12 Nov:
-  where the text below differs, this list holds".
+- Rewrite the design when it changes, and add no amendment on top.
 
 ## Keep it short
 
 - Write one design doc per set of work items that build on the same shared contracts. When a doc
   passes about 400 lines with its code, split it into one doc per part, as the
   [design doc template](./references/design-doc.md#split-a-long-design) says.
-- Give a design doc one mermaid diagram of the main path, with 10 nodes or fewer, under its summary.
-  A work item needs none.
+- Give a design doc one mermaid diagram of the main path, with 10 nodes or fewer, under its summary,
+  unless the design is one function or one type. A work item needs none.
 - Keep open questions under about 10. More means the design isn't ready to build.
 
 ## Write a decision record
 
-Write a record for a choice that passes all three tests. The record lets the next person who
-proposes a rejected option read why it lost. When the owner asks for a record of a choice that fails
-a test, do what the [decision record template](./references/decision-record.md) says.
-
-- **A capable newcomer would undo it.** With the code open, the choice looks odd or arbitrary. When
-  every change must pass one line, and a comment there can give the reason, write the comment. A
-  security boundary always passes this test.
-- **It is costly to reverse.** Reversing it takes a data migration, a change to a stored or wire
-  format, a move of a security boundary, a break of an external contract, or weeks of rework.
-- **The rejected option was real.** A reasonable engineer would pick it on another day. When each
-  rejected option is a strawman, write no record.
-
-Put a choice that fails a test where its reader looks:
-
-| The choice                       | Goes in                                                          |
-| -------------------------------- | ---------------------------------------------------------------- |
-| a contract, a shape or a rule    | the design doc, then the architecture doc once the work is built |
-| the reason for one piece of code | a code comment                                                   |
-| build order                      | the work items                                                   |
-
-Write, change or remove a record as the [decision record template](./references/decision-record.md)
-says.
+Write a record for a choice that passes three tests: a capable newcomer would undo it, it is costly
+to reverse, and the rejected option was real. The next person who proposes a rejected option can
+read why it lost. Apply the tests, and write, change or remove a record, as the
+[decision record template](./references/decision-record.md) says.
 
 ## Check it
 
