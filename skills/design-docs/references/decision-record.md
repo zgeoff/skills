@@ -42,9 +42,9 @@ needs no approval.
 
 With no design doc, state the choice in the work item's description.
 
-Add a record for an owner's choice to the PR that adds the design doc. Add a record for a designer's
-call to the close-out PR. With no design doc, the builder adds each record to the PR that builds the
-work item.
+Add a record for an owner's choice to the PR that adds the design doc, or, when the owner decides
+after it merges, to the next PR on the work. Add a record for a designer's call to the close-out PR.
+With no design doc, the builder adds each record to the PR that builds the work item.
 
 Write one decision per record, and link no design from it: the agent that
 [closes out](./design-doc.md#close-out-a-design-doc) the design deletes the design doc.
