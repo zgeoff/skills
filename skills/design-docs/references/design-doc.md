@@ -95,10 +95,11 @@ interface QueuedEmail {
 
 ## Designer's calls and assumptions
 
-<!-- First list each choice the designer made without the owner: the choice in bold, then its reason. Put the rule a choice sets in Constraints. Then list each fact the designer took on trust, in bold and starting "Assumes", followed by how the designer knows it, the check the builder runs before building on it, and what the builder does when the check fails. -->
+<!-- First list each choice the designer made without the owner: the choice in bold, then its reason and the option it turned down, which a decision record needs at close-out. Put the rule a choice sets in Constraints. Then list each fact the designer took on trust, in bold and starting "Assumes", followed by how the designer knows it, the check the builder runs before building on it, and what the builder does when the check fails. -->
 
 - **The emails module is the only caller of the email provider.** One caller can count every email
-  that goes out.
+  that goes out. A direct call from the reset page would be faster to build, and its emails would go
+  uncounted.
 - **Assumes the email provider takes 50 emails a second.** Its pricing page lists that limit for the
   current plan. Before building the queue, the builder sends 50 emails in one second to the
   provider's sandbox. When the sandbox refuses any, the builder stops and reports the limit it found
@@ -127,7 +128,7 @@ interface QueuedEmail {
 
 ## Open questions
 
-<!-- Start each question's line with who settles it: "For the owner", "For a spike" or "For a measurement". Then say what the code does until then. When the owner settles it, move the answer into Decisions. When a spike or a measurement settles it, write the result in the section it changes, such as Constraints. Then delete the question. -->
+<!-- Start each question's line with who settles it, as SKILL.md says. Then say what the code does until then. When the owner settles it, move the answer into Decisions. When a spike or a measurement settles it, write the result in the section it changes, such as Constraints. Then delete the question. -->
 
 - **For the owner: is a receipt email urgent?** Until then, only a password reset is urgent.
 ````

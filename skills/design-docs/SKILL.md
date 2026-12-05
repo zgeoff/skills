@@ -113,8 +113,9 @@ Put each line under one heading, so the owner and a reviewer see what rests on y
 - Put each fact you took on trust there, with how you know it, the check the builder runs before
   building on it, and what the builder does when the check fails.
 - Put a question under "Open questions" only when the owner, or a spike or a measurement outside the
-  build, must settle it. Start its line with "For the owner", "For a spike" or "For a measurement",
-  and say what the code does until then.
+  build, must settle it. Start its line with who settles it, as
+  [work-items](../work-items/SKILL.md#keep-the-owners-words) says. Then say what the code does until
+  then.
 - Put each failure the design lets happen under "Accepted risks", with whom it reaches, how they
   notice and how it's put right. Accept only a risk that someone would notice and could put right,
   as [engineering-principles](../engineering-principles/SKILL.md#risks) says. The builder builds

@@ -149,8 +149,8 @@ all of these hold:
 - An agent that reads only the item can say what done looks like.
 - Acceptance has at least one criterion.
 - Each item it depends on is done.
-- Context holds no "For the owner" question. A question for a spike or a measurement doesn't block
-  the item.
+- Neither Context nor a design doc the item links holds a "For the owner" question. A question for a
+  spike or a measurement doesn't block the item.
 - No merged pull request already does the work.
 
 **Reply:** each item you filed or changed, whether it is ready, and each decision that waits on the
