@@ -42,15 +42,9 @@ metadata:
   `zgeoff/import-zones` lint rule. An edge the list doesn't hold fails the check.
 - Confine each outside client library, such as a database driver, Kysely or a vendor SDK, to the one
   package that wraps it. Enforce this with a `zgeoff/import-zones` entry that gives the reason.
-- Keep modules and libs free of I/O: no `node:` I/O module, `bun` import, `fetch`, `Bun`, `process`
-  or `Date`. Enforce this with the `zgeoff/no-domain-io` lint rule.
-
-## Ports and adapters
-
-Reach every outside system through a port, whether a database, an HTTP API, the file system, a
-subprocess such as `git`, the clock or a model API. Do it even when only one real adapter exists.
-The fake you write for tests is the second adapter.
-
+- Keep modules and libs free of I/O, time and randomness: no `node:` I/O module, `fetch`, `process`,
+  `Date`, or Bun call that reads a file, the network, the clock or a random source. Enforce this
+  with the `zgeoff/no-domain-io` lint rule.
 - Declare a port as an interface in the module that calls it, never in a shared lib.
 - Put each real adapter in its own package under `adapters/`. Put its fake in the owning module's
   `src/test-utils/`, and its MSW handlers in the adapter's `src/test-utils/`.
