@@ -17,8 +17,8 @@ To write the description:
 5. When a design doc covers some of the work, link the doc's section under each heading of the work
    item that the doc covers. Write only what the doc leaves out, and repeat none of the doc's text.
 
-The block holds only the design part of the description. Keep the Context section of the
-[work-items template](../../work-items/SKILL.md#write-it-to-the-template) above it, and write the
+Add each section of the [work-items template](../../work-items/SKILL.md#write-it-to-the-template)
+that this block lacks, such as Context and Permissions, where that template puts it. Write the
 owner's decisions and each open question there, and each choice you made alone under Designer's
 calls and assumptions.
 
