@@ -10,7 +10,7 @@
     "test": "bun test"
   },
   "devDependencies": {
-    "@zgeoff/chex": "0.4.6",
+    "@zgeoff/chex": "0.8.11",
     "@zgeoff/skill-gate": "0.2.45",
     "@zgeoff/testing": "0.4.2",
     "lefthook": "2.2.2",
