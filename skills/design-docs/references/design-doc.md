@@ -25,12 +25,10 @@ work in `docs/` on that condition.
    docs are fine.
 6. Show each contract once, as a code block in Contracts. In another section, name the contract and
    leave its shape to that block. A second copy drifts from the first.
-7. When the owner approves the design, set Status to agreed.
 
 ````markdown
 # <Work name>
 
-- **Status:** draft
 - **Decision records:** [0012](../decisions/0012-urgent-emails-go-first.md)
 
 <!-- Decision records lists each record the design links; delete that bullet when there are none.  -->
@@ -141,9 +139,11 @@ its part.
 
 1. Make the folder `docs/design/<work>/`, with one doc per part, named after the part, such as
    `queue.md`.
-2. Give the folder a `README.md` with the title, the header bullets, the summary, a Shape diagram of
-   how the parts connect, a table of the docs, and each decision that spans parts.
-3. Give each doc the sections above, with its own Shape diagram and its own header bullets.
+2. Give the folder a `README.md` with the title, the Decision records bullet when the design links
+   any, the summary, a Shape diagram of how the parts connect, a table of the docs, and each
+   decision that spans parts.
+3. Give each doc the sections above, with its own Shape diagram, and its own Decision records bullet
+   when the part links any.
 4. Add one `../` to each link out of the folder, such as `../../decisions/`.
 
 ## Close out a design doc
