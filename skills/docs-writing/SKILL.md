@@ -26,8 +26,7 @@ and the quoted rule, for the author to fix.
 
 When the `skill-writing` skill disagrees with this one about a skill, or `design-docs` about a
 design or a decision record, follow that skill. When a repo's `project-docs-writing` skill disagrees
-with this one, follow it for all that repo's prose, code comments included. Write committed prose by
-these rules, whatever style you use in chat.
+with this one, follow it for all that repo's prose, code comments included.
 
 ## Key rules
 
@@ -112,8 +111,9 @@ when the exemption can end, such as the 90 days that the [correct](../correct/SK
 
 ## House rules
 
-**Say who does what.** Name the actor. Don't make a thing act like a person ("the field says", "the
-reason does the work", "the error names the fix"). That hides who acts.
+**Say who does what.** Name the actor. A program can act, so "the check denies the call" stands. A
+file or a field can't, so rewrite "the field says", and lead with what the reader wants: "The port
+is in `config.toml`".
 
 **Lead with what the reader does.** Open a paragraph or a bullet with the instruction or the fact
 the reader acts on. A definition first ("A heavy check is a job that…") or a label and a colon
