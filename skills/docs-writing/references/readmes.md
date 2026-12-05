@@ -124,8 +124,8 @@ of date:
 - a line that says when someone last checked the README, such as "Checked 2026-03-01";
 - people's names.
 
-When the README is the package's only doc, keep its table of keys or states in the README: there is
-no `docs/` to hold it.
+When the README is the package's only doc, keep the package's table of keys or states in the README:
+there is no `docs/` to hold it.
 
 ## Who reviews a README
 

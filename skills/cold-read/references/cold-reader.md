@@ -59,24 +59,24 @@ Answer all five, in order, before you open the rules files.
 - When you find two answers, quote both lines.
 - When you can see from the file that a question has no answer, such as question 2 for a skill that
   hands nothing back, write "doesn't apply".
-- For a how-to doc, answer question 3 with its steps in order, and question 4 with what each step
-  promises the reader.
+- For a how-to doc, answer question 3 with its steps in order, and question 4 with what the reader
+  gets from each step.
 
 ### Questions to skip
 
 For these kinds of file, write "doesn't apply" for each question in the second column, and answer
 the rest.
 
-| Kind of file                                           | Skip                                                                                                         |
-| ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
-| A skill's reference that isn't a subagent's brief      | 1 (when you open it) and 2 (what you hand back), and 4 (when a step fails) when its SKILL.md covers failures |
-| A skill file that only sets a format and runs no step  | 4 (when a step fails)                                                                                        |
-| A rule set, and each of its references                 | 2 (what you hand back) and 4 (when a step fails)                                                             |
-| A skill the agent always has loaded, such as AGENTS.md | The "when" half of 1                                                                                         |
-| An architecture doc, in `docs/architecture/`           | 1 (who reads it) and 3 (what next)                                                                           |
-| The README of a package or of the repo root            | 1 (who reads it), 3 (what next) and 4 (facts to keep)                                                        |
-| A decision record                                      | 1 (who reads it) and 3 (what next)                                                                           |
-| The docs index, `README.md` in `docs/`                 | 1 (who reads it), 2 (what it does) and 4 (facts to keep)                                                     |
+| Kind of file                                           | Skip                                                                                                      |
+| ------------------------------------------------------ | --------------------------------------------------------------------------------------------------------- |
+| A skill's reference that isn't a subagent's brief      | 1 (when you open it), 2 (what you hand back), and 4 (when a step fails) when its SKILL.md covers failures |
+| A skill file that only sets a format and runs no step  | 4 (when a step fails)                                                                                     |
+| A rule set, and each of its references                 | 2 (what you hand back) and 4 (when a step fails)                                                          |
+| A skill the agent always has loaded, such as AGENTS.md | The "when" half of 1                                                                                      |
+| An architecture doc, in `docs/architecture/`           | 1 (who reads it) and 3 (what next)                                                                        |
+| The README of a package or of the repo root            | 1 (who reads it), 3 (what next) and 4 (facts to keep)                                                     |
+| A decision record                                      | 1 (who reads it) and 3 (what next)                                                                        |
+| The docs index, `README.md` in `docs/`                 | 1 (who reads it), 2 (what it does) and 4 (facts to keep)                                                  |
 
 ## Contradictions
 
