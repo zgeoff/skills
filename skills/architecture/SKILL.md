@@ -20,7 +20,9 @@ metadata:
   - `services/` for a deployed server or daemon;
   - `modules/` for one domain area each, with no I/O;
   - `adapters/` for one outside system each;
-  - `libs/` for code that belongs to no domain, such as a contract or a clock.
+  - `libs/` for code that belongs to no domain, such as a contract.
+- Look in [`@zgeoff/std`](https://github.com/zgeoff/tools/tree/main/packages/std) before you write a
+  small helper. Put a helper that two repos need there, never in a second repo's `libs/`.
 - Name a package `@<repo>/<folder>`. Name an adapter `<port>-<system>`, such as `store-sqlite` or
   `mail-postmark`.
 - Export TypeScript source through the `exports` map, with no build step. Import another package
@@ -55,6 +57,8 @@ The fake you write for tests is the second adapter.
   `src/test-utils/`, and its MSW handlers in the adapter's `src/test-utils/`.
 - Make an adapter report the outside system's real outcomes as values, including a lost reply, such
   as `{ kind: 'unknown' }`, never a boolean.
+- Type the clock as `Clock` from `@zgeoff/std`, and wire its `systemClock` in the composition root.
+  Take every wait and timer from the clock too.
 - Pass `fetch`, the clock and the ID source into an adapter's factory. Never call `Date.now()`,
   `new Date()`, a global `fetch` or `Bun.spawn` past a port.
 - Let a provider declare what it can do, and refuse config that asks for more. Never branch on a
@@ -90,6 +94,9 @@ The fake you write for tests is the second adapter.
 - Never keep backwards compatibility. Treat every contract as one that other people depend on: mark
   each break with `!` in the PR title, release it as a new major version, and remove the old shape
   in the same change. A project at version 99 is fine.
+- When a release ships images, migrations or a config schema for a deployment, attach a
+  `release.json` that validates against
+  [`@zgeoff/release-manifest`](https://github.com/zgeoff/tools/tree/main/packages/release-manifest).
 - Version a stored or wire format with an explicit field, such as `v: 1`. When two languages read
   it, generate both sides from one schema file, and test both against one golden fixture.
 
@@ -105,6 +112,9 @@ The fake you write for tests is the second adapter.
 - Generate each MCP tool from its procedure. Write the tool's name and description by hand in the
   procedure's metadata, as [Tool descriptions](../code-style/references/tool-descriptions.md) says.
 - Name a procedure `<group>.<verb>` and its tool `<group>_<verb>`.
+- Serve a hosted MCP route behind
+  [`@zgeoff/mcp-auth`](https://github.com/zgeoff/tools/tree/main/packages/mcp-auth), with the
+  service's own scopes.
 
 ## Expected failures
 
@@ -124,7 +134,9 @@ await withWriteTransaction(db, async (tx) => {
 ```
 
 - Keep each service's state in one database, reached through Kysely and opened by one adapter
-  package. Pick the engine that fits the service, such as SQLite on `bun:sqlite` or Postgres.
+  package. Pick the engine that fits the service, such as SQLite on `bun:sqlite` or Postgres. On
+  `bun:sqlite`, build the Kysely dialect from
+  [`@zgeoff/kysely-bun-sqlite`](https://github.com/zgeoff/tools/tree/main/packages/kysely-bun-sqlite).
 - Hold the state in ordinary tables, and write an event row in the same transaction as each change,
   as above. Add database triggers that flag a write to a logged table that no event describes. When
   the event log is the product, such as a store of facts that other services replay, make every
