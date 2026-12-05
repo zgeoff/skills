@@ -30,8 +30,8 @@ When you couldn't check it, reply with the one word UNSETTLED, and then what wou
 
 ## Act on the answer
 
-- When the reviewer finds no case, count the claim as checked by another model, and name the model
-  where you report it.
+- When the reviewer replies with the answer word, count the claim as checked by another model, and
+  name the model where you report it.
 - When it finds a case, reproduce it. Then hand it back to the skill that asked the question, such
   as [blast-radius](../../blast-radius/SKILL.md), and follow that skill. When no skill asked, run
   the risk test on it, as [After the answer](../SKILL.md#after-the-answer) says.

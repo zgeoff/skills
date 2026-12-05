@@ -48,8 +48,8 @@ Take the template for the job, and fill in each placeholder. Keep the rest of it
 user can compare one review with the next and measure the reviewers. When the user asks for a second
 opinion, pick the job that fits what they asked about.
 
-When another skill gives its own prompt, such as a log review, follow that skill for the prompt, and
-this one for who to ask and what to do with the answer.
+When another skill gives its own prompt, such as a log review, follow that skill for the prompt and
+for what to do with the answer, and this one for who to ask.
 
 Write the prompt to a file in your scratch folder. Where a template asks for rules, paste in the
 ones that bear on the work, from the repo's AGENTS.md and skills, because the reviewer can't load
@@ -57,7 +57,8 @@ your skills. Leave out your transcript and the answer you expect, unless the cal
 the transcript.
 
 Claude Code's advisor, or any tool that sees your whole transcript, doesn't count as a second
-opinion. It reads your reasoning, so it isn't blind.
+opinion. It reads your reasoning, so it isn't blind. A reviewer that reads a transcript a calling
+skill sends on purpose, to check a log against it, still counts.
 
 ## Who to ask
 
@@ -66,10 +67,11 @@ the medium effort the user chose. Change the model or the effort only when the u
 
 When the model fails, or gives no reply in 15 minutes, stop it and try the next one from another
 family. When none is left, run your own family's command with the same prompt, and say so in your
-reply, unless the calling skill says what to do instead. Never use a fork of your session: it
-inherits your conversation. When every model fails, tell the user, retry later, and keep working on
-what doesn't depend on the answer. Hand off a change or a design that needs a review only once a
-model has reviewed it.
+reply, unless the calling skill or the user's rules say what to do instead. When they require
+another family, tell the user and wait. Never use a fork of your session: it inherits your
+conversation. When every model fails, tell the user, retry later, and keep working on what doesn't
+depend on the answer. Hand off a change or a design that needs a review only once a model has
+reviewed it.
 
 ## After the answer
 
@@ -90,8 +92,9 @@ Act on each kind of finding as its template says. These rules hold for every job
 
 **Reply:** in plain language, the model and effort you used, then, for the job you did:
 
-- **A review, a security review or a doc review:** each finding, whether you confirmed it, and what
-  you did about it; the risks you accepted, and where you recorded them; what the re-check found.
+- **A review, a security review or a doc review:** each finding, its kind, whether you confirmed it,
+  and what you did about it; the risks you accepted, and where you recorded them; the state the
+  re-check gave each finding.
 - **A design review:** each finding, its kind, and what you changed in the design; the risks you
   added to its accepted list; what the re-check found.
 - **A diagnosis:** each cause the model gave, the check you ran, the cause it confirmed or that it

@@ -16,8 +16,8 @@ Copy the template to a file in your scratch folder, and replace each placeholder
   commit, accepted with the reason, or answered with the reason. Say what you changed, and never
   that a finding is closed: the reviewer decides that.
 - `<diff command>`: a command that prints only your fixes, such as `git diff <commit>` for fixes in
-  the working tree, where `<commit>` is the commit the review read, or `diff <copy> <file>` for a
-  file you saved a copy of.
+  the working tree, after `git add -N` on each new file, where `<commit>` is the commit the review
+  read, or `diff <copy> <file>` for a file you saved a copy of.
 
 ```text
 Check the fixes for an earlier review. Read only, and change no file.
@@ -46,8 +46,8 @@ Zero open findings is a valid answer.
 
 ## Act on the answer
 
-Fix or answer each finding still open, or partly closed, as the repo's rules require. Run the risk
-test on a defect in a fix, as [After the answer](../SKILL.md#after-the-answer) says. For a design,
-list what's still open in the design, so the builder sees it.
+Fix or answer each finding still open, or partly closed, as the repo's rules require. Fix a defect
+in a fix, and run the risk test on a risk in it, as [After the answer](../SKILL.md#after-the-answer)
+says. For a design, list what's still open in the design, so the builder sees it.
 
 Send no second re-check, unless the user asks for one.

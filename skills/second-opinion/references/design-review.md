@@ -49,7 +49,7 @@ Report each of these that you find:
 - Something unneeded. A mechanism, option or safeguard that the outcome doesn't need.
 - A wrong claim. Something the design says about the code that the code contradicts.
 
-Check each decision the design or the work item says an agent made with the same care, because the owner sees those only after the work ships.
+Check each decision the design or the work item says an agent made with the same care.
 
 # How to report each finding
 
@@ -77,8 +77,8 @@ End with one line: would you build from this design as it stands, yes or no, and
 - When you disagree with the reviewer on whom a risk reaches, whether they would notice, or whether
   it can be undone, write the test that shows which answer is right. Then accept or prevent the risk
   as the test shows.
-- For a better approach, take it, or record why you didn't, as a rejected option in its decision
-  record, as [design-docs](../../design-docs/SKILL.md#write-a-decision-record) says.
+- For a better approach, take it, or record why you didn't, where
+  [design-docs](../../design-docs/SKILL.md#write-only-the-design) puts a rejected option.
 - For something unneeded, cut it from the design, or write why the outcome needs it.
 
 ## Check the changes

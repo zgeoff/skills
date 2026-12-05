@@ -59,7 +59,7 @@ Raise one of these again only when the work changes whom it reaches, or whether 
 6. Whom it reaches, whether they would notice, and whether it can be undone.
 7. The smallest change that prevents it.
 
-Report every finding. Leave out a finding that needs an actor the trust line already trusts. Zero findings is a valid answer.
+Report every finding. Leave out a finding that needs a trusted actor to attack the system on purpose. Zero findings is a valid answer.
 
 End with one line: would you ship this as it stands, yes or no, and why.
 ```
@@ -73,7 +73,8 @@ End with one line: would you ship this as it stands, yes or no, and why.
   A secret that leaks, or data that another account reads, can't be undone. When the person it
   reaches would notice and could put it right, such as a lockout an admin can lift, accept it, and
   record it in the design's accepted risks, or in the PR description when there's no design.
-- Take the smallest change that prevents it. When the reviewer's change adds a new part, such as a
-  new store or a new service, check first whether a smaller one closes the same steps.
+- For each finding you fix or prevent, take the smallest change that closes it. When the reviewer's
+  change adds a new part, such as a new store or a new service, check first whether a smaller one
+  closes the same steps.
 
 Then send the fixes to the same model with [Re-check](./recheck.md).
