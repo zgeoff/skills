@@ -16,7 +16,7 @@ mkdir -p "$(dirname "$logfile")"
 # Appends the header with >>, never >: a test that misreads an existing log then costs one stray
 # header line, and keeps the rows.
 if [ ! -s "$logfile" ]; then
-  printf 'ts\tphase\tdecision\twhy\tevidence\tresult\n' >>"$logfile"
+  printf 'ts\tphase\tdecision\twhy\tevidence\tresult\n' >> "$logfile"
 fi
 
 # Keeps each cell on one line, and puts a quote before a cell that a spreadsheet would read as a
@@ -33,4 +33,4 @@ clean() {
 }
 
 printf '%s\t%s\t%s\t%s\t%s\t%s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$(clean "$1")" \
-  "$(clean "$2")" "$(clean "$3")" "$(clean "$4")" "$(clean "$5")" >>"$logfile"
+  "$(clean "$2")" "$(clean "$3")" "$(clean "$4")" "$(clean "$5")" >> "$logfile"
