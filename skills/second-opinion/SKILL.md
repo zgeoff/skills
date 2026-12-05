@@ -118,8 +118,8 @@ judge, report the model's scores and pick. The bake-off decides what to do with 
 
 1. Drop nits and refactors that the change didn't need, without reproducing them, and list them as
    dropped. List as accepted each risk that the person it reaches would notice and could put right,
-   or that the design already accepts, and fix nothing for it. When the change alters whom a risk
-   the design accepts reaches, or whether they would notice, apply the test again.
+   or that the design already accepts, and fix nothing for it. When the change alters whom an
+   accepted risk reaches, or whether they would notice, apply the test again.
 2. Reproduce each other finding before you act on it: run the check it gives, or write a test that
    fails. When you can't reproduce a finding, report it as not reproduced, with what you tried.
 3. When you and the reviewer disagree, write a test whose result shows which answer is right. Don't
