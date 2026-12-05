@@ -2,10 +2,10 @@
 name: where-were-we
 description:
   'Catches the user up after a gap: when this session lost track of the work, works out where it
-  stands from its `www` notes, a handoff doc, the chat history, and the current branches, PRs and
-  tickets; then tells the user what happened in plain words and lists every decision waiting on
-  them, each one they can make from the reply alone. Load it for /where-were-we, when the user comes
-  back to work they left, and after a compaction or a long break.'
+  stands from a handoff doc, the chat history, and the current branches, PRs and tickets; then tells
+  the user what happened in plain words and lists every decision waiting on them, each one they can
+  make from the reply alone. Load it for /where-were-we, when the user comes back to work they left,
+  and after a compaction or a long break.'
 ---
 
 # Where were we
@@ -26,8 +26,8 @@ waits on no one, as [The decisions](#the-decisions) says.
 
 ## Key rules
 
-- [Catch yourself up](#catch-yourself-up): do it only when this session lost track. Run `www`, then
-  read the handoff doc, the current branches, PRs and tickets, and then the chat history.
+- [Catch yourself up](#catch-yourself-up): do it only when this session lost track. Read the handoff
+  doc, the current branches, PRs and tickets, and then the chat history.
 - [What happened](#what-happened): one sentence on what waits, then under 100 words, with a diagram
   when it helps.
 - [The decisions](#the-decisions): each with its link, what it changes for the product's users, the
@@ -38,18 +38,9 @@ waits on no one, as [The decisions](#the-decisions) says.
 Skip this when this session still holds the whole history of the work. A summary after a compaction
 doesn't count. Otherwise read, in this order:
 
-1. Your session's notes in `www`, the command of
-   [wherewerewe](https://github.com/zgeoff/wherewerewe). Agents use it to keep notes on a long
-   session as short labelled rows: the goal, the next step, what the user allows and what's decided.
-   Run `www` with no arguments. When it exits 4, or there is no `www` command, your session has no
-   notes: go to step 2. When it exits 0, read:
-   - the `GRANT` rows, for what you may do without asking;
-   - each `WAIT` row that waits on the user, for the decisions the reply may need;
-   - the `NOW` row, for where you were. `www` prints only the first line of a note, so read a whole
-     row with `www rows | jq 'select(.id == "<id>")'`.
-2. The handoff doc, when the repo has one in `.handoff/`. Check it against the current state, as the
+1. The handoff doc, when the repo has one in `.handoff/`. Check it against the current state, as the
    [pickup](../pickup/SKILL.md) skill says.
-3. The current state:
+2. The current state:
    - the branches and worktrees;
    - each PR's state and checks, with `gh pr view`;
    - each ticket named in a PR body;
@@ -57,11 +48,11 @@ doesn't count. Otherwise read, in this order:
      ends them without telling you, so look before you report one as running. Start a dead one again
      after you send the reply.
 
-4. Your chat history on the work. In Claude Code, it's the `.jsonl` files in this working
+3. Your chat history on the work. In Claude Code, it's the `.jsonl` files in this working
    directory's folder under `~/.claude/projects/`. Search them, newest first, for the branch names
-   and PR numbers from step 3 before you read one whole. In another tool, skip this step.
+   and PR numbers from step 2 before you read one whole. In another tool, skip this step.
 
-In the reply, call each task by a name the user knows. The user has never seen the ids `www` prints.
+In the reply, call each task by a name the user knows.
 
 When you find three or more tries at the same fix in the chat history, load the
 [why](../why/SKILL.md) skill to find what was tried, and use its answer as evidence for a decision.

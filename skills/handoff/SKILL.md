@@ -37,8 +37,6 @@ Before you write:
    `feat-csv-export`. The doc is `.handoff/<name>.md`.
 5. When that doc exists, read it. Carry over what still holds into the new doc, approvals included,
    and replace the file.
-6. Run `www`. When it exits 0, write the doc as
-   [When the session keeps notes in www](#when-the-session-keeps-notes-in-www) says.
 
 Hand back the doc's path, and the next action from it. The doc stays on this machine, so also say
 that the next session must run here.
@@ -47,8 +45,6 @@ that the next session must run here.
 
 - [The sections](#the-sections): a title, then nine sections in order, each under its own heading,
   with "None" under an empty one.
-- [When the session keeps notes in www](#when-the-session-keeps-notes-in-www): update the notes,
-  then copy each section from what `www` prints.
 - [Check it](#check-it): open what each claim points at, and correct the wrong ones.
 
 ## The sections
@@ -79,40 +75,6 @@ its own `##` heading. Under a section with nothing in it, write "None".
    the instruction to follow, with its reason, such as "Run the tests from `api/`. From the repo
    root, the integration tests don't run."
 9. **Ruled out.** List each approach you tried or rejected, and why, so nobody tries it again.
-
-## When the session keeps notes in www
-
-`www` is the command of [wherewerewe](https://github.com/zgeoff/wherewerewe). An agent uses it to
-keep notes on a long session as short labelled rows: the goal, the next step, what the user allows
-and what's decided. Run `www` with no arguments. It prints the open rows of your session, grouped by
-label.
-
-- When it exits 0, your session has notes. Follow the steps below.
-- When it exits 4, or there is no `www` command, your session has none. Skip this section.
-
-1. Update the notes. Close each row about finished work with
-   `www done <id> --evidence "<PR, commit or test run>"`, or with `www drop <id>` when it no longer
-   matters. Correct a row that is wrong with `www set <id> "<text>"`.
-2. Write where you are on each open task: `www set <id> --note "<detail>"`. Give what the next agent
-   needs to start on that task. Then write the next step: `www now "<next step>"`.
-3. Run `www` again, and write each section of the doc from the rows whose label matches it, such as
-   Goal from the `GOAL` row, Next from the `NOW` row and Waiting from the `WAIT` rows. `www` prints
-   only the first line of a note, so read each whole note with `www rows | jq`. Write these sections
-   from more than one label:
-
-   | Section          | Write it from                                                                                                                                                                                                        |
-   | ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-   | Where it stands  | Done: each row that `www rows --all \| jq 'select(.closed.how == "done")'` prints, with its evidence. In progress and not started: each open row for a piece of work, such as a `TASK` or a `PR` row, with its note. |
-   | Approvals        | First list: each `GRANT` row that allows something. Second list: each `GRANT` row that keeps something back, and each `WAIT` row that waits on the user's approval. Put that `WAIT` row under Waiting too.           |
-   | Where things are | each `WHERE` row, and the session's name, which is the first word `www` prints                                                                                                                                       |
-   | Do it this way   | each `RULE` row, and each `LESSON` row with its reason                                                                                                                                                               |
-
-4. Add to the doc what you never wrote as a row, such as an approach you ruled out, or an
-   uncommitted file you copied into `.handoff/<name>/`.
-
-A `GRANT` row is already what the user meant, so copy each one as `www` prints it. The next agent
-acts on the doc, and might never open the notes. An agent that does open them needs the session's
-name from Where things are, for `www attach <name>`.
 
 ## Check it
 
