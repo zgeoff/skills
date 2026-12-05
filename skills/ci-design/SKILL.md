@@ -18,7 +18,7 @@ metadata:
 - [Run times](./references/run-times.md): measuring a median time for the test budget or a timeout.
 - [Workflow files](./references/workflow-files.md): writing a `pr.yml` with jobs of its own, a
   `main.yml`, a release job or the `release` environment; calling a reusable workflow; giving a
-  `workflow_run` job a secret.
+  `workflow_run` job a secret or write access.
 
 ## Principles
 
@@ -153,7 +153,7 @@ check in it blocks the merge. In `main.yml`, skip a slow test through `slow-test
   ```
 
 - In a workflow that an edit of a pull request also starts, such as `pr-body.yml`, give the edit
-  runs and the push runs groups of their own, as the
+  runs and the push runs groups of their own in place of the group above, as the
   [template](https://github.com/zgeoff/tools/blob/main/sync/src/workflow-callers/pr-body.yml) does,
   so an edit right after a push never cancels the push's run.
 
