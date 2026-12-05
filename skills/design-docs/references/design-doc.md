@@ -139,9 +139,11 @@ its part.
 
 1. Make the folder `docs/design/<work>/`, with one doc per part, named after the part, such as
    `queue.md`.
-2. Give the folder a `README.md` with the title, the header bullets, the summary, a Shape diagram of
-   how the parts connect, a table of the docs, and each decision that spans parts.
-3. Give each doc the sections above, with its own Shape diagram and its own header bullets.
+2. Give the folder a `README.md` with the title, the Decision records bullet when the design links
+   any, the summary, a Shape diagram of how the parts connect, a table of the docs, and each
+   decision that spans parts.
+3. Give each doc the sections above, with its own Shape diagram, and its own Decision records bullet
+   when the part links any.
 4. Add one `../` to each link out of the folder, such as `../../decisions/`.
 
 ## Close out a design doc

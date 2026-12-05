@@ -55,8 +55,10 @@ folder of design docs. Then tell the session how to file each source item:
 
 - An item becomes done only when a PR from it merges. Tell the session to close, with a reason, each
   item that ends another way: a design-only item, a duplicate, a declined item or a split.
-- When an item's PR merges, update its source: move the tracker issue to done with the PR link, or
-  mark the design doc built. When an item closes another way, note the reason on its source.
+- When an item's PR merges, update its source: move the tracker issue to done with the PR link, or,
+  when it was the last item the design doc covers, close out the design doc as
+  [design-docs](../../design-docs/references/design-doc.md#close-out-a-design-doc) says. When an
+  item closes another way, note the reason on its source.
 - boxxy runs no release or deploy. When the work ships, add those steps as
   [Direct mode](./direct-mode.md) says.
 
