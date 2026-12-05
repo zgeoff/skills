@@ -102,8 +102,8 @@ End the prompt with the shape of the reply you want:
 
 - **Review:** every finding, each with where it is, what triggers it, what happens, and the check
   that shows the fault. When the reviewer can run that check, ask for the command and its output
-  too. For a risk, also ask whom the failure reaches, whether they would notice, and whether it can
-  be undone. Say that zero findings is a valid answer.
+  too. For a risk, also ask whom the failure reaches, whether they would notice, whether it can be
+  undone, and whether to accept it or prevent it. Say that zero findings is a valid answer.
 - **Diagnosis:** the evidence for each possible cause, the next check to run, and which cause each
   result of that check would point to.
 - **Judge:** a score for each sketch on each criterion, with a reason, then a pick.
@@ -118,7 +118,8 @@ judge, report the model's scores and pick. The bake-off decides what to do with 
 
 1. Drop nits and refactors that the change didn't need, without reproducing them, and list them as
    dropped. List as accepted each risk that the person it reaches would notice and could put right,
-   or that the design already accepts, and fix nothing for it.
+   or that the design already accepts, and fix nothing for it. When the change alters whom a risk
+   the design accepts reaches, or whether they would notice, apply the test again.
 2. Reproduce each other finding before you act on it: run the check it gives, or write a test that
    fails. When you can't reproduce a finding, report it as not reproduced, with what you tried.
 3. When you and the reviewer disagree, write a test whose result shows which answer is right. Don't

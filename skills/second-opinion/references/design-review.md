@@ -12,10 +12,11 @@ placeholder:
 - `<repo>`: the repo the design changes.
 - `<work item>`: the path of the item or the request the design answers, with the owner's decisions
   in it.
-- `<design>`: the path of the design file.
+- `<design>`: the path of the design file. When the design lives only in a tracker item, save its
+  text to a file in your scratch folder first, and keep that copy for the re-check.
 - `<rules>`: the rules from the repo's AGENTS.md and skills that bear on the design, pasted in full.
   The reviewer can't load your skills.
-- `<principles>`: the numbered principles from the
+- `<principles>`: the principles and the Risks section of the
   [engineering-principles](../../engineering-principles/SKILL.md) skill, pasted in full.
 
 Run the command from the repo's root, so the reviewer reads the code the design builds on.
@@ -40,7 +41,7 @@ Judge the design against these principles, alongside the outcome and the rules:
 
 # What to look for
 
-Judge whether this is a good design for the outcome, not only whether it has bugs. Report each of these that you find:
+Report each of these that you find:
 
 - A defect. Built as written, the design won't meet the outcome or one of the owner's decisions.
 - A risk. Something that can go wrong when the built code runs.
@@ -48,7 +49,7 @@ Judge whether this is a good design for the outcome, not only whether it has bug
 - Something unneeded. A mechanism, option or safeguard that the outcome doesn't need.
 - A wrong claim. Something the design says about the code that the code contradicts.
 
-Check each decision the design marks as its own with the same care, because the owner sees those only after the work ships.
+Check each decision the design or the work item says an agent made with the same care, because the owner sees those only after the work ships.
 
 # How to report each finding
 
@@ -58,7 +59,7 @@ Give:
 2. Which of the five it is.
 3. What happens, or what would be better, in plain words.
 4. For a risk, whom the failure reaches, whether they would notice, and whether it could be undone. When it would be noticed and put right, say that the design should accept the risk and write it down. When it would reach someone unnoticed, or can't be undone, say what the design should do to prevent it.
-5. What acting on the finding would add to the design.
+5. What acting on the finding would add to the design or remove from it.
 6. For a wrong claim, the file and line that show it.
 
 Report only what you would act on if this were your design. Leave out wording and style. Zero findings is a valid answer.
@@ -72,14 +73,17 @@ End with one line: would you build from this design as it stands, yes or no, and
   When the code shows the design was right, answer the finding with the file and line that show it.
 - For a risk the reviewer says to accept, add it to the design's list of accepted risks, with whom
   it reaches and why that person would notice and could put it right. Build nothing for it.
-- For a risk the reviewer says to prevent, change the design to prevent it. When you disagree with
-  the reviewer's answer on whom it reaches or whether it can be undone, write the test that shows
-  which answer is right.
-- For a better approach, take it or write in the design why you didn't.
+- For a risk the reviewer says to prevent, change the design to prevent it.
+- When you disagree with the reviewer on whom a risk reaches, whether they would notice, or whether
+  it can be undone, write the test that shows which answer is right. Then accept or prevent the risk
+  as the test shows.
+- For a better approach, take it, or record why you didn't where the `design-docs` skill puts a
+  rejected option.
 - For something unneeded, cut it from the design, or write why the outcome needs it.
 
 ## Check the changes
 
 After you act on every finding, ask the same model once more, to check only your changes. Send it
-the findings and the diff of the design since its review, and ask for the report shape in the
-template. Stop after that round. Report anything it still finds, without changing the design again.
+the same prompt, followed by the findings and the diff of the design since its review, and ask it to
+check only the changes. Stop after that round. List anything it still finds in the design as open
+findings, so the builder sees them, and change the design no further.
