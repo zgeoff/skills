@@ -21,8 +21,10 @@ metadata:
   - `modules/` for one domain area each, with no I/O;
   - `adapters/` for one outside system each;
   - `libs/` for code that belongs to no domain, such as a contract.
-- Look in [`@zgeoff/std`](https://github.com/zgeoff/tools/tree/main/packages/std) before you write a
-  small helper. Put a helper that two repos need there, never in a second repo's `libs/`.
+- Read the README of [`@zgeoff/std`](https://github.com/zgeoff/tools/tree/main/packages/std) in
+  `node_modules` before you write a helper function, and use the helper it has. It holds type
+  guards, object and type helpers, the clock, waits, a file lock and stdout writes. Put a helper
+  that two repos need in `@zgeoff/std`, never in a second repo's `libs/`.
 - Name a package `@<repo>/<folder>`. Name an adapter `<port>-<system>`, such as `store-sqlite` or
   `mail-postmark`.
 - Export TypeScript source through the `exports` map, with no build step. Import another package
