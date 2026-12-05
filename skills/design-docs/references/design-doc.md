@@ -95,15 +95,14 @@ interface QueuedEmail {
 
 ## Designer's calls and assumptions
 
-<!-- First list each choice the designer made without the owner: the choice in bold, then its reason. When the owner approves one, move it to Decisions. Then list each fact the designer took on trust, in bold and starting "Assumes", followed by how the designer knows it, the check the builder runs before building on it, and what the builder does when the check fails. -->
+<!-- First list each choice the designer made without the owner: the choice in bold, then its reason. Put the rule a choice sets in Constraints. When the owner approves one, move it to Decisions. Then list each fact the designer took on trust, in bold and starting "Assumes", followed by how the designer knows it, the check the builder runs before building on it, and what the builder does when the check fails. -->
 
 - **The emails module is the only caller of the email provider.** One caller can count every email
   that goes out.
-- **Assumes the email provider delivers an email within 20 seconds of taking it.** Its status page
-  shows a median of 4 seconds over the last 90 days. Before building the queue, the builder sends 50
-  emails through the provider's sandbox and times each one. When any takes over 20 seconds, the
-  builder stops and reports the times to the owner, because the 1-minute limit in Constraints rests
-  on this.
+- **Assumes the email provider takes 50 emails a second.** Its pricing page lists that limit for the
+  current plan. Before building the queue, the builder sends 60 emails in one second to the
+  provider's sandbox. When the sandbox refuses any, the builder stops and reports the limit it found
+  to the owner, because the 1-minute limit in Constraints rests on this.
 
 ## Accepted risks
 
@@ -128,7 +127,7 @@ interface QueuedEmail {
 
 ## Open questions
 
-<!-- Each question: what settles it (the owner, a spike or a measurement), and what the code does until then. When it is settled, move the answer into Decisions and delete the question. -->
+<!-- Each question: what settles it (the owner, a spike or a measurement), and what the code does until then. When the owner settles it, move the answer into Decisions. When a spike or a measurement settles it, write the result in the section it changes, such as Constraints. Then delete the question. -->
 
 - **Is a receipt email urgent?** The owner settles it. Until then, only a password reset is urgent.
 ````
@@ -151,7 +150,8 @@ its part.
 When you finish the last work item that the design covers, close out the design in the same PR:
 
 1. Move each fact that still describes the system into its doc in `docs/architecture/`.
-2. Write a record, from the [decision record template](./decision-record.md), for each choice that
-   passes the tests in
-   [Decide whether to write one](./decision-record.md#decide-whether-to-write-one) and has none.
+2. Write a record, from the [decision record template](./decision-record.md), for each choice in
+   Decisions that passes the tests in
+   [Decide whether to write one](./decision-record.md#decide-whether-to-write-one) and has none. In
+   the PR description, ask the owner to approve each designer's call that passes them.
 3. Delete the design doc.

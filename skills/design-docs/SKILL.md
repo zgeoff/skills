@@ -29,8 +29,8 @@ check output and what the cold read found.
   could check.
 - [Leave the details to the builder](#leave-the-details-to-the-builder): settle the contracts, and
   list what the builder decides.
-- [Say who decided and what you assumed](#say-who-decided-and-what-you-assumed): mark the owner's
-  decisions, your own calls, each assumption with its check, and the risks the design accepts.
+- [Say who decided and what you assumed](#say-who-decided-and-what-you-assumed): the owner's
+  decisions, your calls, your assumptions and the risks you accept.
 - [Write only the design](#write-only-the-design): present tense, with no dates, names or losing
   options.
 - [Keep it short](#keep-it-short): one design doc per set of work items that share contracts, one
@@ -54,11 +54,11 @@ check output and what the cold read found.
 Give each change that ships on its own a work item in the tracker. Add the others when their
 condition holds:
 
-| Write a         | When                                                                                       | In                              |
-| --------------- | ------------------------------------------------------------------------------------------ | ------------------------------- |
-| work item       | always; it holds the whole design when no design doc exists                                | the work tracker                |
-| design doc      | two or more work items build on a shared contract that is not built yet                    | `docs/design/<work>.md`         |
-| decision record | the owner's choice passes the tests in [Write a decision record](#write-a-decision-record) | `docs/decisions/NNNN-<slug>.md` |
+| Write a         | When                                                                    | In                              |
+| --------------- | ----------------------------------------------------------------------- | ------------------------------- |
+| work item       | always; it holds the whole design when no design doc exists             | the work tracker                |
+| design doc      | two or more work items build on a shared contract that is not built yet | `docs/design/<work>.md`         |
+| decision record | the owner's choice passes [the record tests](#write-a-decision-record)  | `docs/decisions/NNNN-<slug>.md` |
 
 Count as a shared contract any type, API, schema, event, file format or config key that code in more
 than one module reads or writes. A config key that one module reads is not one.
@@ -79,8 +79,7 @@ the rules in its comments, and may rename anything the module does not export.
 - Name the module that owns each type in a comment. Leave file paths out: the builder has grep.
 - Show each outside system the design reaches, such as a store or a queue, as an interface, with its
   adapters named in a comment.
-- Write each sketch in the format the code base uses: its language, its config format, its SQL
-  dialect.
+- Write each sketch in the code base's language, config format or SQL dialect.
 
 ## State constraints as bullets
 
@@ -105,20 +104,21 @@ touches, so the doc needs no list of them.
 
 ## Say who decided and what you assumed
 
-Put each line under one heading, so the owner and a reviewer see what rests on your judgement alone:
+Put each line under one heading, so the owner and a reviewer see what rests on you alone:
 
-- Put each choice the owner made or approved under "Decisions". A work item keeps them in Context,
-  as the [work-items](../work-items/SKILL.md) skill says.
-- Put each choice you made yourself under "Designer's calls and assumptions", with its reason. When
-  the owner approves one, move it to Decisions.
+- Put each choice the owner made or approved under "Decisions". A work item keeps them, and its open
+  questions, in Context, as [work-items](../work-items/SKILL.md) says.
+- Put each choice you made alone under "Designer's calls and assumptions", with its reason, and the
+  rule it sets in Constraints. When the owner approves one, move it to Decisions.
 - Put each fact you took on trust there too, with how you know it, the check the builder runs before
   building on it, and what the builder does when the check fails.
 - Put a question under "Open questions" only when the owner, or a spike or a measurement outside the
   build, must settle it. Name which one, and what the code does until then.
 - Put each failure the design lets happen under "Accepted risks", with whom it reaches, how they
-  notice and how it's put right. Prevent, with a constraint, any risk that would go unnoticed or
-  can't be put right, as [engineering-principles](../engineering-principles/SKILL.md#risks) says.
-  The builder builds nothing for an accepted risk.
+  notice and how it's put right. Accept only a risk that someone would notice and could put right,
+  as [engineering-principles](../engineering-principles/SKILL.md#risks) says. The builder builds
+  nothing for an accepted risk, and tests it again when the build changes whom it reaches or whether
+  they'd notice.
 
 ## Write only the design
 
