@@ -26,8 +26,8 @@ and the quoted rule, for the author to fix.
 
 When the `skill-writing` skill disagrees with this one about a skill, or `design-docs` about a
 design or a decision record, follow that skill. When a repo's `project-docs-writing` skill disagrees
-with this one about any prose in that repo, code comments included, follow the project skill. Write
-committed prose by these rules, whatever style you use in chat.
+with this one, follow it for all that repo's prose, code comments included. Write committed prose by
+these rules, whatever style you use in chat.
 
 ## Key rules
 
@@ -130,7 +130,7 @@ the reader acts on. A definition first ("A heavy check is a job that…") or a l
 **Don't hedge a decision.** Save "may" and "should" for options that are still open.
 
 **State the rule, then its exception.** Keep one short exception in the rule's sentence: "never
-retry, except after a timeout". List two or more exceptions.
+retry, except after a timeout". List two or more.
 
 **Link the doc that owns a fact instead of writing "as noted above".** Repeat a noun, so the reader
 doesn't have to scroll back.
