@@ -22,7 +22,7 @@ placeholder:
 Run the command from the repo's root, so the reviewer reads the code the design builds on.
 
 ```text
-Review this design. It describes how a change to <repo> will be built. A build agent builds from the design alone, and nobody else reviews the design before it's built. Read only, and change no file.
+Review this design. It describes how a change to <repo> will be built. A build agent builds from the design alone. Read only, and change no file.
 
 # What to read
 
@@ -77,8 +77,8 @@ End with one line: would you build from this design as it stands, yes or no, and
 - When you disagree with the reviewer on whom a risk reaches, whether they would notice, or whether
   it can be undone, write the test that shows which answer is right. Then accept or prevent the risk
   as the test shows.
-- For a better approach, take it, or record why you didn't where the `design-docs` skill puts a
-  rejected option.
+- For a better approach, take it, or record why you didn't, as a rejected option in its decision
+  record, as [design-docs](../../design-docs/SKILL.md#write-a-decision-record) says.
 - For something unneeded, cut it from the design, or write why the outcome needs it.
 
 ## Check the changes
@@ -86,6 +86,3 @@ End with one line: would you build from this design as it stands, yes or no, and
 After you act on every finding, send your changes to the same model with [Re-check](./recheck.md).
 For `<diff command>`, give a command that prints the design's changes since its review, such as
 `diff <copy> <design>` for the copy you saved.
-
-**Reply:** each finding, its kind, and what you changed in the design, then the risks you added to
-its accepted list, and what the re-check found.

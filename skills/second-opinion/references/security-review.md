@@ -1,12 +1,11 @@
 # Security review
 
-Ask for a security review of a change, a design or a plan that touches auth, secrets, permissions,
-money, user data, or input from someone you don't trust. Use it in place of
-[Code review](./code-review.md) or [Design review](./design-review.md) for such work.
+Send this prompt beside the [code review](./code-review.md) or the
+[design review](./design-review.md), as a second prompt to the same model. Those check the work
+against its purpose and its rules; this one looks only for what breaks the trust line.
 
-Under a security framing, a reviewer reads every hypothetical as a must-fix, and each guard you add
-draws findings of its own. So the template asks the reviewer for the attacker, the steps they take
-and what they get, and whether each finding is worth preventing.
+Ask for the exact steps and what they lead to. Without them, a reviewer reads every hypothetical as
+a must-fix, and each guard you add for one draws findings of its own.
 
 ## Write the prompt
 
@@ -19,8 +18,8 @@ Copy the template to a file in your scratch folder, and replace each placeholder
   design or a plan, the path of each file.
 - `<boundary>`: who is trusted and who isn't, in one or two sentences, such as "any caller of the
   public API is untrusted; the admin console runs on the private network".
-- `<assets>`: what an attacker must never get or do, one line each, such as "read another account's
-  invoices" or "keep access after their token is revoked".
+- `<assets>`: what must never happen, one line each, such as "one account reads another account's
+  invoices" or "a user keeps access after their token is revoked".
 - `<accepted>`: the risks the design or the work item already accepts, pasted in full, or "none".
 
 Run the command from the repo's root.
@@ -40,7 +39,7 @@ Check what the work says about the code against the code in the current folder.
 
 <boundary>
 
-# What an attacker must never get or do
+# What must never happen
 
 <assets>
 
@@ -53,30 +52,28 @@ Raise one of these again only when the work changes whom it reaches, or whether 
 # How to report each finding
 
 1. Where it is: the file and line, or the section of the design.
-2. Who the attacker is, from the trust line above.
-3. The steps they take, as exact inputs or a sequence of requests.
-4. What they get, from the list above, or what else they get.
+2. What sets it off: an untrusted actor from the trust line above, or a failure or mistake inside the system, such as a background job that sends data to the wrong account.
+3. The steps, as exact inputs or a sequence of events.
+4. What happens, from the list above, or what else happens.
 5. The check that shows it: the command and its output when you ran it. When the check has to write a file or reach the network, give the command, and I'll run it.
-6. Whether the owner would notice, and whether it can be undone.
+6. Whom it reaches, whether they would notice, and whether it can be undone.
 7. The smallest change that prevents it.
 
-Report every finding. Leave out a finding that needs an attacker the trust line already trusts. Zero findings is a valid answer.
+Report every finding. Leave out a finding that needs an actor the trust line already trusts. Zero findings is a valid answer.
 
 End with one line: would you ship this as it stands, yes or no, and why.
 ```
 
 ## Act on the findings
 
-- Reproduce each finding with its check before you fix it. For a design or a plan, check each claim
-  about the code against the code.
-- Put each finding through the risk test, as [After the answer](../SKILL.md#after-the-answer) says.
-  A secret that leaks, or data that another account can read, can't be undone: prevent it. When the
-  owner would notice and could put it right, such as a lockout an admin can lift, accept it, and add
-  it to the design's accepted risks or the PR, with whom it reaches.
+- Check each finding with its check before you act. For a design or a plan, check each claim about
+  the code against the code.
+- Fix each finding that leads to something on the must-never-happen list: it's a defect.
+- Run the risk test on each other finding, as [After the answer](../SKILL.md#after-the-answer) says.
+  A secret that leaks, or data that another account reads, can't be undone. When the person it
+  reaches would notice and could put it right, such as a lockout an admin can lift, accept it, and
+  record it in the design's accepted risks, or in the PR description when there's no design.
 - Take the smallest change that prevents it. When the reviewer's change adds a new part, such as a
   new store or a new service, check first whether a smaller one closes the same steps.
 
 Then send the fixes to the same model with [Re-check](./recheck.md).
-
-**Reply:** each finding, whether you reproduced it, whether you prevented or accepted it and why,
-and what the re-check found.

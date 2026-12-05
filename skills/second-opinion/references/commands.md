@@ -13,7 +13,8 @@ For every model:
   in read-only mode. Ask the model for the test command, and run the test yourself.
 - Run the command in the background if your tool allows it. It's done when the job exits and the
   reply file isn't empty. Count the run as a failure when it exits with an error or an empty reply,
-  or gives no reply in 15 minutes. Then go on as [Who to ask](../SKILL.md#who-to-ask) says.
+  or gives no reply in the time limit that [Who to ask](../SKILL.md#who-to-ask) sets. Then go on as
+  [Who to ask](../SKILL.md#who-to-ask) says.
 
 ## Codex
 

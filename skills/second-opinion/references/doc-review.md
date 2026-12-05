@@ -1,10 +1,7 @@
 # Doc review
 
-Ask for a review of a doc, a skill, a README or other prose, when the change has no code to check.
-For a design, use [Design review](./design-review.md).
-
-Name the source each claim must agree with, such as the code or a list of measured facts. Without
-one, the reviewer can only judge style.
+Name the source each claim must agree with, such as the code or a list of measured facts, so the
+reviewer can check facts as well as rules.
 
 ## Write the prompt
 
@@ -18,7 +15,7 @@ Copy the template to a file in your scratch folder, and replace each placeholder
 - `<rules>`: the writing rules the text must follow, pasted in full, such as the repo's
   `docs-writing` or `skill-writing` skill. The reviewer can't load your skills.
 - `<checks>`: the doc checks you ran, such as `bun x @zgeoff/chex prose links`, with their output.
-  The reviewer runs read-only, and most checkers need to write a file.
+  The reviewer runs read-only, so a checker that writes a file fails for it.
 
 Run the command from the repo's root, so the reviewer can read the source.
 
@@ -63,11 +60,9 @@ Report every finding. Leave out a matter of taste that no rule covers. Zero find
 
 ## Act on the findings
 
-- **A wrong fact or a contradiction:** check it against the source, then fix the text. When the
+- Check each wrong fact and each contradiction against the source, then fix the text. When the
   source shows the text was right, answer the finding with the file and line.
-- **A gap:** add what the reader needs, or answer with where the text links it.
-- **A broken rule:** fix the sentence. When the rule shouldn't apply here, answer with why.
+- For each gap, add what the reader needs, or answer with where the text links it.
+- For each broken rule, fix the sentence. When the rule shouldn't apply here, answer with why.
 
 Then send the fixes to the same model with [Re-check](./recheck.md).
-
-**Reply:** each finding, its kind and what you changed, and what the re-check found.
