@@ -130,8 +130,9 @@ Copy the owner's words into the item where they decide something: a name, a valu
 Sharpen the wording of the outcome and the acceptance criteria yourself, as long as you keep the
 result the owner asked for.
 
-Keep each open question in Context, marked "For the owner", until the owner answers. Ask the owner,
-with the options and your recommendation, before you make:
+Keep each open question in Context until it is settled, and start its line with who settles it: "For
+the owner", "For a spike" or "For a measurement". Ask the owner, with the options and your
+recommendation, before you make:
 
 - a change to the outcome;
 - behaviour that the outcome doesn't ask for;
@@ -148,7 +149,8 @@ all of these hold:
 - An agent that reads only the item can say what done looks like.
 - Acceptance has at least one criterion.
 - Each item it depends on is done.
-- Context holds no "For the owner" question.
+- Context holds no "For the owner" question. A question for a spike or a measurement doesn't block
+  the item.
 - No merged pull request already does the work.
 
 **Reply:** each item you filed or changed, whether it is ready, and each decision that waits on the

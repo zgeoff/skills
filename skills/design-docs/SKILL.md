@@ -58,10 +58,10 @@ condition holds:
 | --------------- | ----------------------------------------------------------------------- | ------------------------------- |
 | work item       | always; it holds the whole design when no design doc exists             | the work tracker                |
 | design doc      | two or more work items build on a shared contract that is not built yet | `docs/design/<work>.md`         |
-| decision record | the owner's choice passes [the record tests](#write-a-decision-record)  | `docs/decisions/NNNN-<slug>.md` |
+| decision record | a choice passes [the record tests](#write-a-decision-record)            | `docs/decisions/NNNN-<slug>.md` |
 
 Count as a shared contract any type, API, schema, event, file format or config key that code in more
-than one module reads or writes. A config key that one module reads is not one.
+than one module reads or writes.
 
 When a design doc exists, link its sections from the work item, and repeat none of their text.
 
@@ -106,14 +106,15 @@ touches, so the doc needs no list of them.
 
 Put each line under one heading, so the owner and a reviewer see what rests on you alone:
 
-- Put each choice the owner made or approved under "Decisions". A work item keeps them, and the
-  owner's questions, in Context, as [work-items](../work-items/SKILL.md) says.
+- Put each choice the owner made under "Decisions". A work item keeps them, and its open questions,
+  in Context, as [work-items](../work-items/SKILL.md) says.
 - Put each choice you made alone under "Designer's calls and assumptions", with its reason, and the
-  rule it sets in Constraints. When the owner approves one, move it to Decisions.
+  rule it sets in Constraints. A call within your authority needs no approval.
 - Put each fact you took on trust there, with how you know it, the check the builder runs before
   building on it, and what the builder does when the check fails.
 - Put a question under "Open questions" only when the owner, or a spike or a measurement outside the
-  build, must settle it. Name which one, and what the code does until then.
+  build, must settle it. Start its line with "For the owner", "For a spike" or "For a measurement",
+  and say what the code does until then.
 - Put each failure the design lets happen under "Accepted risks", with whom it reaches, how they
   notice and how it's put right. Accept only a risk that someone would notice and could put right,
   as [engineering-principles](../engineering-principles/SKILL.md#risks) says. The builder builds

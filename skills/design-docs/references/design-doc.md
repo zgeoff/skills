@@ -88,14 +88,14 @@ interface QueuedEmail {
 
 ## Decisions
 
-<!-- List each choice between options that the owner made or approved, one line each, with its reason and a link to its decision record when one exists. Put a rule the code must keep in Constraints. -->
+<!-- List each choice between options that the owner made, one line each, with its reason and a link to its decision record when one exists. Put a rule the code must keep in Constraints. -->
 
 - **Urgent emails go first, in one queue.** One queue keeps one rate limit with the email provider.
   [0012](../decisions/0012-urgent-emails-go-first.md)
 
 ## Designer's calls and assumptions
 
-<!-- First list each choice the designer made without the owner: the choice in bold, then its reason. Put the rule a choice sets in Constraints. When the owner approves one, move it to Decisions. Then list each fact the designer took on trust, in bold and starting "Assumes", followed by how the designer knows it, the check the builder runs before building on it, and what the builder does when the check fails. -->
+<!-- First list each choice the designer made without the owner: the choice in bold, then its reason. Put the rule a choice sets in Constraints. Then list each fact the designer took on trust, in bold and starting "Assumes", followed by how the designer knows it, the check the builder runs before building on it, and what the builder does when the check fails. -->
 
 - **The emails module is the only caller of the email provider.** One caller can count every email
   that goes out.
@@ -127,9 +127,9 @@ interface QueuedEmail {
 
 ## Open questions
 
-<!-- Each question: what settles it (the owner, a spike or a measurement), and what the code does until then. When the owner settles it, move the answer into Decisions. When a spike or a measurement settles it, write the result in the section it changes, such as Constraints. Then delete the question. -->
+<!-- Start each question's line with who settles it: "For the owner", "For a spike" or "For a measurement". Then say what the code does until then. When the owner settles it, move the answer into Decisions. When a spike or a measurement settles it, write the result in the section it changes, such as Constraints. Then delete the question. -->
 
-- **Is a receipt email urgent?** The owner settles it. Until then, only a password reset is urgent.
+- **For the owner: is a receipt email urgent?** Until then, only a password reset is urgent.
 ````
 
 ## Split a long design
@@ -151,7 +151,6 @@ When you finish the last work item that the design covers, close out the design 
 
 1. Move each fact that still describes the system into its doc in `docs/architecture/`.
 2. Write a record, from the [decision record template](./decision-record.md), for each choice in
-   Decisions that passes the tests in
-   [Decide whether to write one](./decision-record.md#decide-whether-to-write-one) and has none. In
-   the PR description, ask the owner to approve each designer's call that passes them.
+   Decisions or in Designer's calls and assumptions that passes the tests in
+   [Decide whether to write one](./decision-record.md#decide-whether-to-write-one) and has none.
 3. Delete the design doc.

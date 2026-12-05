@@ -35,10 +35,10 @@ check the choice against the tests:
 
 ## Write a record
 
-Write the record once the owner approves the choice. Until then, keep the choice in the design doc:
-
-- Keep it in Open questions while the owner weighs the options.
-- Keep it in Designer's calls and assumptions when you propose it in a draft design.
+Write a record for an owner's choice once the owner decides it, and keep the choice in the design
+doc's Open questions until then. Write a record for a designer's call when you close out the design
+doc, as [Close out a design doc](./design-doc.md#close-out-a-design-doc) says. A designer's call
+needs no approval.
 
 With no design doc, state the choice in the work item's description.
 
@@ -54,17 +54,21 @@ Write one decision per record, and link no design from it: the agent that
 2. Copy the block below to `docs/decisions/NNNN-<slug>.md`, where `<slug>` is the title in kebab
    case, such as `0012-urgent-emails-go-first.md`.
 3. Replace the example values. They describe an invented app.
-4. Set `Date` to the day the owner decided.
-5. List each option the owner weighed and turned down. When you don't know which options the owner
-   weighed, ask the owner. When the owner weighed none, write no record.
+4. Set `Date` to the day of the choice. Set `Decided by` to the owner, or to the designer for a
+   designer's call.
+5. List each option that the owner or the designer weighed and turned down. When you don't know
+   which options the owner weighed, ask the owner. When nobody weighed another option, write no
+   record.
 6. When Consequences would only repeat the Decision section, delete Consequences.
-7. In the design doc, add the choice to Decisions, ending its line with a link to the record, and
-   delete its entry in Open questions or in Designer's calls and assumptions, if it has one.
+7. When the design doc stays, end the choice's line in Decisions or in Designer's calls and
+   assumptions with a link to the record. Delete the choice's entry in Open questions, if it has
+   one.
 
 ```markdown
 # 0012: Urgent emails go first
 
 - Date: 2026-03-01
+- Decided by: the owner
 - Status: decided
 
 ## Decision
@@ -95,7 +99,8 @@ That way, `chex links` fails on a citation of a record that is gone.
 
 ## Change a record
 
-When the owner changes the decision, edit the record in place:
+When the owner changes the decision, or overrules a designer's call, edit the record in place. For
+an overruled call, set `Decided by` to the owner:
 
 1. Rewrite the title, Decision, Why and Consequences to state the new decision. Keep the file name,
    even when its slug no longer matches the title. Links to the record keep working.

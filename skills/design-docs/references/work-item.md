@@ -17,7 +17,7 @@ To write the description:
 5. When a design doc covers some of the work, link the doc's section under each heading of the work
    item that the doc covers. Write only what the doc leaves out, and repeat none of the doc's text.
 
-Write the owner's decisions and questions in the Context section that the
+Write the owner's decisions and each open question in the Context section that the
 [work-items template](../../work-items/SKILL.md#write-it-to-the-template) holds, and each choice you
 made alone under Designer's calls and assumptions.
 
