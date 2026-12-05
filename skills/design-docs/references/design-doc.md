@@ -18,8 +18,9 @@ work in `docs/` on that condition.
    such as `urgent-emails`.
 2. Replace the example values. They describe an invented app.
 3. Delete each `<!-- -->` comment.
-4. Delete Shape when the design is one function or one type. Delete Out of scope and Open questions
-   when they have nothing to say. Keep every other section.
+4. Delete Shape when the design is one function or one type. Delete Decisions, Designer's calls and
+   assumptions, Accepted risks, Out of scope and Open questions when they have nothing to say. Keep
+   every other section.
 5. Leave file paths out of the text and the code. The builder finds a symbol by name. Links to other
    docs are fine.
 6. Show each contract once, as a code block in Contracts. In another section, name the contract and
@@ -87,12 +88,29 @@ interface QueuedEmail {
 
 ## Decisions
 
-<!-- Each choice made between options, one line each: the choice, its reason, and a link to its decision record when one exists. A rule the code must keep goes in Constraints. -->
+<!-- Each choice between options that the owner made or approved, one line each: the choice, its reason, and a link to its decision record when one exists. A rule the code must keep goes in Constraints. -->
 
 - **Urgent emails go first, in one queue.** One queue keeps one rate limit with the email provider.
   [0012](../decisions/0012-urgent-emails-go-first.md)
+
+## Designer's calls and assumptions
+
+<!-- First, each choice the designer made without the owner: the choice in bold, then its reason. When the owner approves one, move it to Decisions. Then each fact the designer took on trust, in bold and starting "Assumes": how the designer knows it, the check the builder runs before building on it, and what the builder does when the check fails. -->
+
 - **The emails module is the only caller of the email provider.** One caller can count every email
   that goes out.
+- **Assumes the email provider delivers an email within 20 seconds of taking it.** Its status page
+  shows a median of 4 seconds over the last 90 days. Before building the queue, the builder sends 50
+  emails through the provider's sandbox and times each one. When any takes over 20 seconds, the
+  builder stops and reports the times to the owner, because the 1-minute limit in Constraints rests
+  on this.
+
+## Accepted risks
+
+<!-- Each failure the design lets happen and builds nothing to prevent: the failure in bold, whom it reaches, how they notice, and how it's put right. A failure that would go unnoticed, or can't be put right, needs a constraint instead. -->
+
+- **An email goes out twice when the sender stops after the provider takes it.** It reaches the
+  person the email is for, who sees two copies and can delete one.
 
 ## Builder decides
 
@@ -134,6 +152,6 @@ When you finish the last work item that the design covers, close out the design 
 
 1. Move each fact that still describes the system into its doc in `docs/architecture/`.
 2. Check that each choice that passes the tests in
-   [Write a decision record](../SKILL.md#write-a-decision-record) has a record. When one has none,
-   write it from the [decision record template](./decision-record.md).
+   [Decide whether to write one](./decision-record.md#decide-whether-to-write-one) has a record.
+   When one has none, write it from the [decision record template](./decision-record.md).
 3. Delete the design doc.

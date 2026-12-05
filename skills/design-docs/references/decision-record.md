@@ -1,23 +1,44 @@
 # Decision record template
 
-When the owner asks you to record a decision, take the request as proof that the owner made it.
-Check the choice against the [three tests](../SKILL.md#write-a-decision-record):
+- [Decide whether to write one](#decide-whether-to-write-one)
+- [Write a record](#write-a-record)
+- [Change a record](#change-a-record)
+- [Remove a record](#remove-a-record)
+
+## Decide whether to write one
+
+Write a record for a choice that passes all three tests:
+
+- **A capable newcomer would undo it.** With the code open, the choice looks odd or arbitrary. When
+  every change must pass one line, and a comment there can give the reason, write the comment. A
+  security boundary always passes this test.
+- **It is costly to reverse.** Reversing it takes a data migration, a change to a stored or wire
+  format, a move of a security boundary, a break of an external contract, or weeks of rework.
+- **The rejected option was real.** A reasonable engineer would pick it on another day. When each
+  rejected option is a strawman, write no record.
+
+Put a choice that fails a test where its reader looks:
+
+| The choice                       | Goes in                                                          |
+| -------------------------------- | ---------------------------------------------------------------- |
+| a contract, a shape or a rule    | the design doc, then the architecture doc once the work is built |
+| the reason for one piece of code | a code comment                                                   |
+| build order                      | the work items                                                   |
+
+When the owner asks you to record a decision, take the request as proof that the owner made it, and
+check the choice against the tests:
 
 - When it fails the first or the second test, tell the owner which test it fails. Write the record
   only if the owner still wants it.
 - When it fails the third test, because the owner weighed no other option, write no record. A record
   with no rejected option has nothing to explain. Tell the owner why.
 
-- [Write a record](#write-a-record)
-- [Change a record](#change-a-record)
-- [Remove a record](#remove-a-record)
-
 ## Write a record
 
 Write the record once the owner approves the choice. Until then, keep the choice in the design doc:
 
 - in Open questions, while the owner weighs the options;
-- in Decisions, when you propose the choice in a draft design.
+- in Designer's calls and assumptions, when you propose the choice in a draft design.
 
 With no design doc, state the choice in the work item's description.
 
@@ -38,7 +59,7 @@ Write one decision per record, and link no design from it: the agent that
    weighed, ask the owner. When the owner weighed none, write no record.
 6. When Consequences would only repeat the Decision section, delete Consequences.
 7. In the design doc, give the choice a Decisions line, and end it with a link to the record. Delete
-   the choice's entry in Open questions, if it has one.
+   the choice's entry in Open questions or in Designer's calls and assumptions, if it has one.
 
 ```markdown
 # 0012: Urgent emails go first
@@ -101,7 +122,7 @@ When the owner changes the decision, edit the record in place:
 
 Remove a record when its decision is dropped with nothing in its place. When the owner replaces the
 decision with another one, change the record instead. When you find a record whose decision no
-longer passes the three tests, ask the owner before you remove it.
+longer passes the [three tests](#decide-whether-to-write-one), ask the owner before you remove it.
 
 Do every step in the PR that deletes the record:
 

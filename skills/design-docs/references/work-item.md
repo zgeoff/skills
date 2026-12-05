@@ -62,6 +62,22 @@ function send(input: SendEmail): Promise<QueuedEmail | UnknownTemplate>; // the 
 - An urgent email reaches the email provider within 1 minute, however many bulk emails wait.
 - The queue never drops a bulk email.
 
+## Designer's calls and assumptions
+
+<!-- Each choice the designer made without the owner, and each fact the designer took on trust, as SKILL.md's "Say who decided and what you assumed" says. Start each assumption with "Assumes", and give the check the builder runs before building on it and what the builder does when the check fails. -->
+
+- **An urgent email is never batched with bulk emails.** A batch waits for its slowest email.
+- **Assumes the provider delivers an email within 20 seconds of taking it.** Before building the
+  queue, the builder times 50 sandbox emails. When any takes over 20 seconds, the builder stops and
+  reports the times to the owner.
+
+## Accepted risks
+
+<!-- Each failure the design lets happen: whom it reaches, how they notice, and how it's put right. -->
+
+- **An email goes out twice when the sender stops after the provider takes it.** The person it's for
+  sees two copies and can delete one.
+
 ## Acceptance
 
 <!-- On each line, write what done looks like, as someone would see it. -->
