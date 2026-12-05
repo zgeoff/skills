@@ -124,6 +124,9 @@ of date:
 - a line that says when someone last checked the README, such as "Checked 2026-03-01";
 - people's names.
 
+When the README is the package's only doc, keep the package's table of states in the README: there
+is no `docs/` to hold it. Describe config keys in the config schema, even then.
+
 ## Who reviews a README
 
 The user owns what each README says about the project. The user reviews every README change in its
@@ -133,4 +136,4 @@ PR. Make the change without asking first, in the PR that each line below names:
 - Add a new feature's README line in the PR that adds the feature.
 - Rewrite a sentence your change made false in the same PR.
 - Make any other change to an existing README in a PR of its own, so the user reviews it apart from
-  code.
+  code. A PR that changes only docs counts as a PR of its own.

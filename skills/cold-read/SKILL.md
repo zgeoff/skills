@@ -15,10 +15,9 @@ you wrote it, the repo when you didn't. So you can't tell how it reads to someon
 Write down what each file should tell a reader, hand the files to a fresh subagent, the cold reader,
 and compare its answers with yours. Fix each place they differ.
 
-Give a change one cold read: one read across every doc and skill file the change touches, at one
-commit. Fix everything it finds, then go on to deslop without reading again. A fresh reader always
-finds something, so a second read would never end. Give that one reader every file, and never read
-again after the fixes, even when a later commit changes a file.
+Give a change one cold read, across every doc and skill file the change touches, at one commit. Fix
+everything it finds, then go on to deslop. Never read again after the fixes, even when a later
+commit changes a file: a fresh reader always finds something, so a second read would never end.
 
 Hand back:
 
@@ -55,9 +54,11 @@ Hand back:
 
 2. Collect the rules files: [docs-writing](../docs-writing/SKILL.md),
    [skill-writing](../skill-writing/SKILL.md), and the repo's project-docs-writing skill when it has
-   one. Take each from the repo you work in, under `.agents/skills/`, or under `skills/` in the repo
-   that publishes these skills. The file you check may be the one that changes the rules. Outside a
-   repo, take each from where your agent loads skills, such as `~/.claude/skills/`.
+   one. Add [design-docs](../design-docs/SKILL.md) for a design or a decision record, and
+   docs-writing's [READMEs](../docs-writing/references/readmes.md) for a README. Take each from the
+   repo you work in, under `.agents/skills/`, or under `skills/` in the repo that publishes these
+   skills. The file you check may be the one that changes the rules. Outside a repo, take each from
+   where your agent loads skills, such as `~/.claude/skills/`.
 3. Decide what the file is. Anything an agent reads to do its work, such as a skill, a reference, a
    brief or AGENTS.md, is a skill. Anything else is a doc.
 4. Write your own answer to each question in
@@ -68,9 +69,10 @@ Hand back:
    [Questions to skip](./references/cold-reader.md#questions-to-skip), and for a question this file
    has no need to answer, such as commands in a skill that runs none. When you answer question 5
    with a limit that has no reason, note it as a gap only when the limit looks arbitrary to someone
-   without your context. When the rules have a reference for the file's kind, such as READMEs, write
-   "doesn't apply" for each question outside that reference. When a question applies and you can't
-   answer it, note it as a gap in the file or in the rules.
+   without your context, and you can't find the reason in a doc the file links to. When the rules
+   have a reference for the file's kind, such as READMEs, write "doesn't apply" for each question
+   outside that reference. When a question applies and you can't answer it, note it as a gap in the
+   file or in the rules.
 5. Spawn one `general-purpose` subagent, the cold reader, and give it every doc and skill file the
    change touches. A skill's SKILL.md and each of its references are separate files. When the change
    touches more than 20 files, split them across several subagents of 20 files or fewer, and spawn
@@ -86,14 +88,19 @@ Hand back:
    The rules: <absolute path to each rules file, one per line>
    ```
 
-   Leave out what the file is for and what changed. The real reader won't know either. When a
-   subagent ends without its report, ask it once for the report. Don't count a read with no report.
+   When you own only part of a file, such as the sections a template leaves you to fill, add
+   `, only: <each heading>` after the file's kind, and list each heading your change owns. The
+   reader then answers from those sections alone. Leave out what the file is for and what changed.
+   The real reader won't know either. When a subagent ends without its report, ask it once for the
+   report. Don't count a read with no report.
 
 ## Act on it
 
 Compare each of the cold reader's answers with yours. Count an answer as matching when it has the
 same facts, in any words. Where your answer is "doesn't apply", count either "Not answered" or an
-answer that says the file covers no such thing as a match.
+answer that says the file covers no such thing as a match. Where your answer gives a reason from a
+doc the file links to, count "no reason given" as a match, because the cold reader skips linked
+docs.
 
 Turn every finding into a change to text in the repo, or hand it to whoever owns the file, as in the
 last two bullets below. Another session never sees a decision you made only in your head. Its cold
