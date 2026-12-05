@@ -42,16 +42,17 @@ metadata:
   `zgeoff/import-zones` lint rule. An edge the list doesn't hold fails the check.
 - Confine each outside client library, such as a database driver, Kysely or a vendor SDK, to the one
   package that wraps it. Enforce this with a `zgeoff/import-zones` entry that gives the reason.
-- Keep modules and libs free of I/O, time and randomness: no `node:` I/O module, `fetch`, `process`,
-  `Date`, or Bun call that reads a file, the network, the clock or a random source. Enforce this
-  with the `zgeoff/no-domain-io` lint rule.
-- Declare a port as an interface in the module that calls it, never in a shared lib.
+- Keep modules and libs free of I/O, time and randomness, so a test drives their rules with plain
+  values: no `node:` I/O module, `fetch`, `process`, `Date`, or Bun call that reads a file, the
+  network, the clock or a random source. Enforce this with the `zgeoff/no-domain-io` lint rule.
+- Declare a port as an interface in the module that calls it, never in a shared lib. Type the clock
+  as `Clock` from `@zgeoff/std`, the one port that a shared package declares.
 - Put each real adapter in its own package under `adapters/`. Put its fake in the owning module's
   `src/test-utils/`, and its MSW handlers in the adapter's `src/test-utils/`.
 - Make an adapter report the outside system's real outcomes as values, including a lost reply, such
   as `{ kind: 'unknown' }`, never a boolean.
-- Type the clock as `Clock` from `@zgeoff/std`, and wire its `systemClock` in the composition root.
-  Take every wait and timer from the clock too.
+- Wire `systemClock` from `@zgeoff/std` in the composition root, and take every wait and timer from
+  the clock.
 - Pass `fetch`, the clock and the ID source into an adapter's factory. Never call `Date.now()`,
   `new Date()`, a global `fetch` or `Bun.spawn` in an app or a service outside its `main.ts` or
   `start-<name>.ts`. Enforce this with the `zgeoff/no-unported-call` lint rule.
@@ -60,7 +61,8 @@ metadata:
 
 ## Assembly
 
-- Build every real adapter in one composition root in the app or service, and nowhere else.
+- Build every real adapter in one composition root, the `start<Thing>` function in
+  `src/start-<name>.ts` of the app or service, and nowhere else.
 - Keep `main.ts` to signals, config parsing and one call into `start<Thing>(deps)` or
   `run<Thing>(deps, argv)`. Leave `process.exit` to `main.ts`.
 - Parse all config once, with a strict zod schema. Read `process.env` only in the entry point, and

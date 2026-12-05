@@ -13,8 +13,9 @@ the tool or pattern in its section below. Write your own only in a case that sec
 
 ## Waiting
 
-- Sleep with `Bun.sleep` in Bun-only code, and with `setTimeout` from `node:timers/promises` in code
-  that ships to Node.
+- Sleep and schedule through the `Clock` from `@zgeoff/std` that the caller passes in, with
+  `clock.sleep` and `clock.schedule`, so a test controls the time. Wait for a value to change with
+  `waitUntil` from `@zgeoff/std`.
 - Wait for one event with `events.once`. Make a promise with `Promise.withResolvers()` when code
   outside its executor settles it.
 - Write `new Promise` by hand only when none of these fits.

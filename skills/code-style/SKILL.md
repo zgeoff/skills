@@ -78,9 +78,9 @@ metadata:
 - Write and test the pure function before the thin one, with one `test.each` row of plain data per
   edge case. In one combined function, each case needs a stand-in for every read and write, so edges
   go untested.
-- Reach I/O through dependencies the caller passes in. Create real clients only in the entry point.
-  For a file lock, import `withFileLock` directly, as
-  [File locks](./references/state-and-processes.md#file-locks) says.
+- Reach I/O through dependencies the caller passes in. Create real clients only in the composition
+  root, as the [architecture](../architecture/SKILL.md) skill says. For a file lock, import
+  `withFileLock` directly, as [File locks](./references/state-and-processes.md#file-locks) says.
 - Never write a wrapper that only passes its arguments on.
 - Never add an option, parameter or extension point before a caller uses it.
 
@@ -151,7 +151,8 @@ writing your own:
 - `toRows`: type the rows a database driver hands back untyped.
 - `machineTypes`: fill the `types` value of an xstate `setup()` with no cast.
 - `buildPathProxy`: build an object whose nodes each stand for a path, such as typed keys.
-- `Clock` and `systemClock`: type the clock you pass in, and wire the system one at the entry point.
+- `Clock` and `systemClock`: type the clock you pass in, and wire the system one in the composition
+  root.
 - `waitUntil`: wait for a value to change, in place of a sleep loop.
 - `readOptionalText`: read a file's text, or `undefined` when the file doesn't exist.
 - `writeStdout`: hand an entry point's output writer to the code it runs.
