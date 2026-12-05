@@ -83,7 +83,9 @@ End with one line: would you build from this design as it stands, yes or no, and
 
 ## Check the changes
 
-After you act on every finding, ask the same model once more, to check only your changes. Send it
-the same prompt, followed by the findings and the diff of the design since its review, and ask it to
-check only the changes. Stop after that round. List anything it still finds in the design as open
-findings, so the builder sees them, and change the design no further.
+After you act on every finding, send your changes to the same model with [Re-check](./recheck.md).
+For `<diff command>`, give the diff of the design since its review, or the path of a copy saved
+before your changes.
+
+**Reply:** each finding, its kind, and what you changed in the design, then the risks you added to
+its accepted list, and what the re-check found.
