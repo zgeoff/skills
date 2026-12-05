@@ -1,13 +1,15 @@
 # Workflow files
 
 Copy these when you write a `pr.yml` with jobs of your own, a `main.yml`, or a release job. Pin each
-`zgeoff/tools` call as [Reusable workflows](../SKILL.md#reusable-workflows) says. The job names and
-the made-up `rust`, `e2e` and `image` jobs are examples: keep the shape, and use your own jobs.
+`zgeoff/tools` call as [Reusable workflows](#reusable-workflows) says. The job names and the made-up
+`rust`, `e2e` and `image` jobs are examples: keep the shape, and use your own jobs.
 
 - [A `pr.yml` with jobs of its own](#a-pryml-with-jobs-of-its-own)
 - [A `main.yml`](#a-mainyml)
 - [The release job](#the-release-job)
 - [The release environment](#the-release-environment)
+- [Reusable workflows](#reusable-workflows)
+- [`workflow_run` triggers](#workflow_run-triggers)
 
 ## A `pr.yml` with jobs of its own
 
@@ -150,3 +152,30 @@ prints `["main"]`.
 Never delete the environment. GitHub recreates a deleted environment on its next use, with no branch
 rule. Name the environment in the package's npm trusted publisher too, as the
 [npm-publish](../../npm-publish/SKILL.md) skill says.
+
+## Reusable workflows
+
+- Share steps as a reusable workflow. A composite action fails as one red line, with no step to
+  point at.
+
+- In a workflow you write, pin each call of a zgeoff/tools workflow to the commit that the repo's
+  other calls pin, with the `# main` comment:
+
+  ```yaml
+  uses: zgeoff/tools/.github/workflows/<name>.yml@<commit> # main
+  ```
+
+- After you write the call, never move its pin by hand. Repo-sync moves each pin in
+  `.github/workflows/`, yours included, to the newest tools commit whose main run passed.
+
+## `workflow_run` triggers
+
+When a job that `workflow_run` starts holds a secret or write access, give the job this `if:`. A
+`pull_request` run can hold a fork's code, and a fork's `main` passes a `branches: [main]` filter on
+the trigger.
+
+```yaml
+if: >-
+  contains(fromJSON('["push","schedule"]'), github.event.workflow_run.event) &&
+  github.event.workflow_run.head_repository.full_name == github.repository
+```

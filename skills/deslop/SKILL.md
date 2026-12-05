@@ -30,8 +30,6 @@ you've reread each rewrite, and the prose check passes, or you skipped it as
 changes as [Show the changes](#show-the-changes) says. For text outside a file, such as a PR
 description, hand back the changes and leave the source alone.
 
-When the text is yours, hand it to one fresh subagent, as [Text you wrote](#text-you-wrote) says.
-
 ## Key rules
 
 - [Text you wrote](#text-you-wrote): one fresh subagent, one pass over the whole change, and you
@@ -188,6 +186,8 @@ it off only when the sentence is too long to read in one go.
 - A term that a check or a script depends on, such as a heading a script greps for. Search the repo
   for a term before you rename it. Rename a made-up label that only other prose uses, as
   [What to fix](#what-to-fix) says.
+- A word that sets what a claim covers, such as "only", "every" or "unless", when the claim changes
+  without it.
 - A line that already reads plainly.
 
 ## Check each rewrite

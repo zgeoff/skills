@@ -57,7 +57,8 @@ The agent copies how you write as well as what you say.
 - **Put the reason next to any rule that needs one.** Then the agent can handle a case you didn't
   foresee. "MUST" and "CRITICAL" give it no reason to work from, and agents over-apply them.
 - **Make a person or the agent the subject.** "Run the slow tests only if…", never "the slow tests
-  earn their place". A thing as the actor hides who does the work.
+  earn their place". When a thing acts, the reader can't see who does the work. Let a program act,
+  as in "the hook refuses the edit".
 - **Keep short lines short.** "Slow, but right." Don't pad a blunt line with an explanation, a
   qualifier or tidier grammar. The padding reads as machine-written.
 - **Cut the rhetoric.** No "X is not the job. The job is Y", no aphorisms, no drama words
