@@ -111,8 +111,8 @@ when the exemption can end, such as the 90 days that the [correct](../correct/SK
 
 ## House rules
 
-**Say who does what.** Name the actor. Let a program act: "the check denies the call". When a file
-or a field acts ("the field says"), lead with what the reader wants: "The port is in `config.toml`".
+**Say who does what.** Name the actor. Let a program act: "the check denies the call". When anything
+else acts ("the field says"), lead with what the reader wants: "The port is in `config.toml`".
 
 **Lead with what the reader does.** Open a paragraph or a bullet with the instruction or the fact
 the reader acts on. A definition first ("A heavy check is a job that…") or a label and a colon
@@ -192,7 +192,7 @@ files it covers, such as AGENTS.md, run `bun x @zgeoff/chex prose <path>`. `chex
 Then run the `cold-read` skill once, across every doc and skill file the change touches, and fix
 everything it finds. Then run the `deslop` skill once, across the same files. Run no second pass of
 either, except the deslop of a later commit's lines that the `deslop` skill asks for. Skip both for
-a code comment. You're done when the deslop has ended, and the checks pass for the files you changed
+a code comment. You're done when any deslop has ended, and the checks pass for the files you changed
 or you skipped the checks. When the change touches a skill, follow skill-writing for when you're
 done.
 
