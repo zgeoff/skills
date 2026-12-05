@@ -17,6 +17,8 @@ metadata:
 - [State, waiting and processes](./references/state-and-processes.md): code that saves or sends a
   status, keeps states in a long-lived object, waits, locks a file, or sends data to another process
   or package.
+- [Function names](./references/function-names.md): naming a function, or fixing a verb lint error.
+  It holds the verb table, with the guarantee each verb makes.
 - [Tool descriptions](./references/tool-descriptions.md): writing or reviewing the name,
   description, fields, results or errors of a tool that a model calls, such as an MCP tool, in any
   language.
@@ -67,7 +69,8 @@ metadata:
 - Split in two a function that reads, branches on what it read, then writes, removes or runs
   something:
   - Make a pure function that takes the values read and returns what to do. Give it a verb from a
-    no-I/O row of the [verb table](#function-names), such as `collect` or `pick`, so the
+    no-I/O row of the [verb table](./references/function-names.md), such as `collect` or `pick`, so
+    the
     [`zgeoff/verb-contract`](https://github.com/zgeoff/tools/blob/main/docs/architecture/oxlint-config-code-style.md)
     lint rule keeps I/O out of it;
   - Make a thin function that does the reads, calls the pure one, and acts on its result. Give it
@@ -133,50 +136,31 @@ export function collectDueReminders(tasks: readonly Task[], nowMs: number): Task
 - Put a one-off codemod in the PR description, in a `<details>` block with the command that ran it,
   never in the repo.
 
+## Shared helpers
+
+Import these from [`@zgeoff/std`](https://github.com/zgeoff/tools/tree/main/packages/std) instead of
+writing your own:
+
+- `isRecord`: narrow an `unknown`, such as parsed JSON, to a keyed object before you index it.
+- `isOneOf`: narrow a string from outside the program to a literal union, with no cast.
+- `pick`: copy only the listed keys of an object.
+- `mergeDeep`: merge a deep partial, such as a test's overrides, over a whole object.
+- `toExactOptional`: drop the `undefined` keys of an object, so it fits a type with optional keys.
+- `toReadonlyDeep`: type a value as readonly all the way down, without freezing it.
+- `toTagged`: type a string, number or bigint as a tagged type, such as an ID.
+- `toRows`: type the rows a database driver hands back untyped.
+- `machineTypes`: fill the `types` value of an xstate `setup()` with no cast.
+- `buildPathProxy`: build an object whose nodes each stand for a path, such as typed keys.
+- `Clock` and `systemClock`: type the clock you pass in, and wire the system one at the entry point.
+- `waitUntil`: wait for a value to change, in place of a sleep loop.
+- `readOptionalText`: read a file's text, or `undefined` when the file doesn't exist.
+- `writeStdout`: hand an entry point's output writer to the code it runs.
+- `withFileLock`, from `@zgeoff/std/with-file-lock`: lock a file that processes share.
+
 ## Function names
 
-When a function's job has a row, start its name with that row's verb, and keep the row's guarantee.
-Give any other function any verb that fits, except the banned verbs below.
-
-| Job                                                                                                       | Verb                         | Guarantee                                                                      |
-| --------------------------------------------------------------------------------------------------------- | ---------------------------- | ------------------------------------------------------------------------------ |
-| boolean answer                                                                                            | `is`, `has`, `can`, `should` | returns a boolean; no I/O                                                      |
-| boolean answer that needs I/O                                                                             | `probe`                      | returns a boolean; may do I/O                                                  |
-| value from arguments, test data factories included                                                        | `build`                      | no I/O                                                                         |
-| text or raw input → structure                                                                             | `parse`                      | no I/O                                                                         |
-| value → text or markup                                                                                    | `format`, `render`           | no I/O                                                                         |
-| choice among known alternatives                                                                           | `pick`                       | no I/O                                                                         |
-| lookup that can miss                                                                                      | `find`                       | no I/O; can return null or undefined                                           |
-| lookup that can't miss                                                                                    | `get`                        | no I/O; never returns null or undefined                                        |
-| many values gathered from a traversal                                                                     | `collect`                    | no I/O                                                                         |
-| cheap change of representation                                                                            | `to`                         | no I/O                                                                         |
-| content in from outside the process                                                                       | `read`                       | may do I/O                                                                     |
-| content out to outside the process                                                                        | `write`                      | may do I/O                                                                     |
-| subprocess or task                                                                                        | `run`                        | may do I/O                                                                     |
-| resource brought into existence                                                                           | `create`                     | may do I/O                                                                     |
-| resource taken away                                                                                       | `remove`                     | may do I/O                                                                     |
-| function that returns a function                                                                          | `make`                       | returns a function                                                             |
-| higher-order wrapper                                                                                      | `with`                       | runs a callback inside a context                                               |
-| React hook                                                                                                | `use`                        | follows the rules of hooks                                                     |
-| prop or parameter that takes an event callback                                                            | `on`                         | follows the framework's callback convention                                    |
-| function passed to an `on` prop, or a function that handles a framework lifecycle event such as a request | `handle`                     | follows the framework's callback convention                                    |
-| a test file's per-test fixture                                                                            | `setupTest`                  | as the testing skill's [setupTest](../testing/SKILL.md#setuptest) section says |
-| stored state put in place for a test, through the production module when the module can make that state   | `seed`                       | may do I/O; test code only ([seeding rules](../testing/references/seeding.md)) |
-
-- Keep a pure function pure all the way down: a `build` that calls a `read` does I/O. The
-  [`zgeoff/verb-contract`](https://github.com/zgeoff/tools/blob/main/docs/architecture/oxlint-config-code-style.md)
-  rule in `@zgeoff/oxlint-config` checks the verbs, but it can't see I/O inside an npm package or
-  behind a helper whose name hides it. Check those by hand.
-- Start a boolean function with `is`, `has`, `can` or `should` even when another verb reads well,
-  except:
-  - Use `probe` when it needs I/O;
-  - Keep the I/O verb when it returns a success flag, such as `removeFile`;
-  - Keep a leading `use`, `on` or `handle`.
-- Never use `make`, `with`, `use`, `on` or `to` as a whole name. Follow it with a noun, such as
-  `toPosixPath`.
-- You may start a name with `resolve` in place of a row's verb, whether or not it does I/O.
-- Never start a name with one of these verbs. They say nothing about I/O or a miss:
-  - `process`, `manage`, `do`, `perform`, `execute` or `compute`;
-  - `fetch`, `save`, `store`, `delete`, `search` or `lookup`. For a database read that can miss, use
-    `read` and return `null`;
-  - `handle`, outside a callback.
+- Start a function's name with the verb that its job's row in
+  [Function names](./references/function-names.md) gives, and keep the row's guarantee. The
+  `zgeoff/function-verb` and `zgeoff/verb-contract` lint rules fail a wrong verb.
+- Never start a name with `process`, `manage`, `do`, `perform`, `execute`, `compute`, `fetch`,
+  `save`, `store`, `delete`, `search` or `lookup`.
