@@ -12,8 +12,9 @@ For every model:
 - Keep the model read-only, so it can't change your working tree. A test that writes files can't run
   in read-only mode. Ask the model for the test command, and run the test yourself.
 - Run the command in the background if your tool allows it. It's done when the job exits and the
-  reply file isn't empty. When it exits with an error or an empty reply, count it as a failure.
-  [Who to ask](../SKILL.md#who-to-ask) says when to give up.
+  reply file isn't empty. Count the run as a failure when it exits with an error or an empty reply,
+  or runs past the time limit in [Who to ask](../SKILL.md#who-to-ask), and go on as that section
+  says.
 
 ## Codex
 

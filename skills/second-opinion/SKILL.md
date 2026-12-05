@@ -1,140 +1,103 @@
 ---
 name: second-opinion
 description:
-  "Gets an independent read on your work from another model family: a review of a change or a
-  design, a diagnosis after fixes fail, or a judge between sketches. Covers when to ask, who to ask,
-  the blind prompt, the reply to ask for, and what to do with the answer. Load it before a review
-  gate, before a design goes to build, before you ask another model about a bug, and before you have
-  a bake-off's sketches judged."
+  "Gets an independent read on your work from another model family: a review of a change, a design,
+  a doc or a security-sensitive change, a re-check of fixes, a diagnosis after fixes fail, a judge
+  between sketches, or a check of one claim. Holds a prompt template for each job. Load it before a
+  review gate, before a design goes to build, before you ask another model about a bug, and before
+  you have a bake-off's sketches judged."
 ---
 
 # Second opinion
 
-You did the work, so you can't read it cold. Ask a model that didn't, and pick one from another
-family. A model from your own family shares your blind spots.
+You did the work, so you can't read it cold. Ask a model from another family, which doesn't share
+your training. Send it the work and the question, from the template for the job. Leave out your
+conclusion: a reviewer that sees your answer tends to agree with it.
 
-Send it the work and the question. Leave out your conclusion. A reviewer that sees your answer tends
-to agree with it.
-
-Ask the model to review a change or a design, diagnose a bug or judge sketches. For a review or a
-diagnosis, reproduce each finding before you act on it, fix what holds, and have the same model
-check the fixes. For a design review, check each claim against the code, change the design, and have
-the same model check the changes. For a judge, report the scores and the pick. Then hand back what
-the model said and what you did, in the shape the **Reply** line at the end gives for each job.
+Hand back to whoever asked for the review, the user or a calling skill, what the model said and what
+you did about each finding, as the **Reply** line at the end gives for each job. They use it to
+decide whether the work is ready.
 
 ## Key rules
 
-- [When to ask](#when-to-ask): a review before hand-off, a design review before build, a diagnosis
-  after two failed fixes, or a judge for a bake-off.
+- [Pick the template](#pick-the-template): one template per job, filled in, never rewritten.
 - [Who to ask](#who-to-ask): another model family, at medium effort; your own family only as a
   fallback, and say so.
-- [Write the prompt](#write-the-prompt): the question and the facts, never your conclusion.
-- [Ask for a reply shape](#ask-for-a-reply-shape): end the prompt with the reply shape for the job.
-- [After the answer](#after-the-answer): reproduce each finding of a change before you act, and say
-  which model said what.
+- [After the answer](#after-the-answer): check each finding, put each risk through the risk test,
+  settle a disagreement with a test, and re-check the fixes once.
 
 ## References
 
-- [Commands](./references/commands.md): the command for each model you can ask, the mistakes to
-  avoid with it, and how to add a model.
-- [Design review](./references/design-review.md): the prompt for a design review, and what to do
-  with each kind of finding.
+- [Commands](./references/commands.md): the command for each model, and how to add a model.
+- [Code review](./references/code-review.md): a change, before you hand it off, when the repo's
+  rules or the user require a review.
+- [Security review](./references/security-review.md): a change, a design or a plan that touches
+  auth, secrets, permissions, money, user data or untrusted input. Send it beside the code review or
+  the design review.
+- [Design review](./references/design-review.md): a design or a plan, before it goes to build.
+- [Doc review](./references/doc-review.md): a doc, a skill or a README, with no code to check.
+- [Re-check](./references/recheck.md): your fixes, after any review that led to a fix.
+- [Diagnosis](./references/diagnosis.md): a bug, after two fixes fail the same reproduction.
+- [Judge](./references/judge.md): a bake-off's sketches, to score.
+- [One question](./references/one-question.md): one claim, such as the fact that makes a change
+  safe, to test.
 
-## When to ask
+## Pick the template
 
-- **A review:** before you hand off a change that the repo's rules or the user require a review for.
-- **A design review:** before a design or a plan goes to build.
-- **A diagnosis:** after two fixes fail the same reproduction.
-- **A judge:** when a bake-off needs its sketches scored. In a bake-off, several agents each sketch
-  a solution to the same problem, as code or as a plan, and a judge scores them.
-- **The user asks.** Pick the job that fits what they asked about.
+Take the template for the job, and fill in each placeholder. Keep the rest of its wording, so the
+user can compare one review with the next and measure the reviewers. When the user asks for a second
+opinion, pick the job that fits what they asked about.
 
-Claude Code's advisor, or any tool that sees your whole transcript, doesn't count. It reads your
-reasoning, so it isn't blind.
+When another skill gives its own prompt, such as a log review, follow that skill for the prompt and
+for what to do with the answer, and this one for who to ask.
+
+Write the prompt to a file in your scratch folder. Where a template asks for rules, paste in the
+ones that bear on the work, from the repo's AGENTS.md and skills, because the reviewer can't load
+your skills. Leave out your transcript and the answer you expect, unless the calling skill asks for
+the transcript.
+
+Claude Code's advisor, or any tool that sees your whole transcript, doesn't count as a second
+opinion. It reads your reasoning, so it isn't blind. A reviewer that reads a transcript a calling
+skill sends on purpose, to check a log against it, still counts.
 
 ## Who to ask
 
-Ask a model from another family. [Commands](./references/commands.md) lists the models in the user's
-order of preference: take the first one whose family isn't yours. A model of your own family shares
-your training, and with it your blind spots.
+Run the first model in [Commands](./references/commands.md) whose family isn't yours, as written, at
+the medium effort the user chose. Change the model or the effort only when the user asks.
 
-Run its command as written. The Codex command runs gpt-6.2-sol and the Claude command runs Opus 5.5,
-both at medium effort. Change the model or the effort only when the user asks.
-
-When the model fails to run, or gives no reply in 15 minutes, stop it and try the next model in the
-list from another family. When none is left, run the command for your own family with the same
-prompt, and say in your reply that the read came from your own family. Never use a fork of your
-session, because it inherits your conversation and isn't blind. When your own family fails too, tell
-the user, and retry later. On a review or a design review, keep working on what doesn't depend on
-it, and hand off only once a model has reviewed the work.
-
-## Write the prompt
-
-The reviewer reads only the prompt, so everything in it steers the answer. Write it to a file in
-your scratch folder, in this order:
-
-1. The question, such as "find the bug" or "review this change for data loss", and what the change
-   is for, in one line.
-2. The rules the change must keep. Paste the rules from the repo's skills or AGENTS.md that bear on
-   the diff, because the reviewer can't load your skills.
-3. What to read: the command that prints the diff, such as `git diff main...HEAD` for a branch or
-   `git diff HEAD` for uncommitted work, or the file paths.
-4. The acceptance criteria the work must meet.
-
-For a diagnosis, add these after item 3, and keep item 4:
-
-- the exact error text;
-- what you observed, without what you suspect;
-- each fix you tried, and what happened;
-- a request for the cause. Never ask the reviewer to confirm your diagnosis.
-
-For a judge, put the criteria to score against in place of item 4, and label the sketches A, B and
-C, with no author or model named, so the judge can't favour one.
-
-For a design review, write the prompt from [Design review](./references/design-review.md) in place
-of this order.
-
-Leave out your transcript and the answer you expect.
-
-## Ask for a reply shape
-
-End the prompt with the shape of the reply you want:
-
-- **Review:** every finding, each with where it is, what triggers it, what happens, and the check
-  that shows the fault. When the reviewer can run that check, ask for the command and its output
-  too. For a risk, also ask whom the failure reaches, whether they would notice, whether it can be
-  undone, and whether to accept it or prevent it. Say that zero findings is a valid answer.
-- **Diagnosis:** the evidence for each possible cause, the next check to run, and which cause each
-  result of that check would point to.
-- **Judge:** a score for each sketch on each criterion, with a reason, then a pick.
+When the model fails, or gives no reply in 15 minutes, stop it and try the next one from another
+family. When none is left, run your own family's command with the same prompt, and say so in your
+reply, unless the calling skill or the user's rules say what to do instead. When they require
+another family, tell the user and wait. Never use a fork of your session: it inherits your
+conversation. When every model fails, tell the user, retry later, and keep working on what doesn't
+depend on the answer. Hand off a change or a design that needs a review only once a model has
+reviewed it.
 
 ## After the answer
 
-For a review, follow these steps. For a design review, follow
-[Design review](./references/design-review.md#act-on-the-findings) in place of them. For a
-diagnosis, run the next check the model gave. Treat the cause the check confirms as the one finding,
-then follow steps 3 and 4. When the check confirms no cause, report its result and stop. For a
-judge, report the model's scores and pick. The bake-off decides what to do with them.
+Act on each kind of finding as its template says. These rules hold for every job:
 
-1. Drop nits and refactors that the change didn't need, without reproducing them, and list them as
-   dropped. List as accepted each risk that the person it reaches would notice and could put right,
-   or that the design already accepts, and fix nothing for it. When the change alters whom an
-   accepted risk reaches, or whether they would notice, apply the test again.
-2. Reproduce each other finding before you act on it: run the check it gives, or write a test that
-   fails. When you can't reproduce a finding, report it as not reproduced, with what you tried.
-3. When you and the reviewer disagree, write a test whose result shows which answer is right. Don't
-   keep asking until you get the answer you want.
-4. After you fix the findings you reproduced, ask the same model once more, to check only the fixes.
-   Send it the findings and the diff of your fixes (`git diff <the commit before your fixes>`), and
-   ask for the review shape. Stop after that round. Report anything it still finds, without fixing
-   it.
+- **Check a finding before you act on it.** For behaviour you can run, run the check it gives, or
+  write a test that fails. For a claim about a doc or a design, check it against the source the
+  finding cites. Report a finding you can't confirm as not confirmed, with what you tried.
+- **Fix each defect.** For each risk, run the risk test in
+  [engineering-principles](../engineering-principles/SKILL.md#risks): accept a risk that the person
+  it reaches would notice and could put right, record it, and fix nothing for it. Prevent one that
+  reaches someone unnoticed, or can't be undone.
+- **Settle a disagreement with a test** whose result shows which answer is right. Don't ask again
+  until you get the answer you want.
+- **Re-check the fixes once,** with the [Re-check](./references/recheck.md) template, after a review
+  that led to a fix. Then stop asking: a reviewer finds something new in every round. Fix or answer
+  what the re-check finds, as the repo's rules require, without another round.
 
 **Reply:** in plain language, the model and effort you used, then, for the job you did:
 
-- **Review:** each finding, whether you reproduced it, and what you did about it, then the dropped
-  nits and the accepted risks.
-- **Design review:** each finding, its kind, and what you changed in the design, then the risks you
-  added to its accepted list.
-- **Diagnosis:** each cause the model gave, the check you ran, the cause it confirmed, your fix, and
-  what the re-check found.
-- **Judge:** the scores, the pick, and the reason for the pick.
+- **A review, a security review or a doc review:** each finding, its kind, whether you confirmed it,
+  and what you did about it; the risks you accepted, and where you recorded them; the state the
+  re-check gave each finding.
+- **A design review:** each finding, its kind, and what you changed in the design; the risks you
+  added to its accepted list; what the re-check found.
+- **A diagnosis:** each cause the model gave, the check you ran, the cause it confirmed or that it
+  confirmed none, your fix, and what the re-check found.
+- **A judge:** the scores, the pick, and the reason for the pick.
+- **One question:** the claim, the answer, and each case with what you did about it.
