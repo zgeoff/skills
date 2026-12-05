@@ -13,16 +13,18 @@ the tool or pattern in its section below. Write your own only in a case that sec
 
 ## Waiting
 
-- Sleep with `Bun.sleep` in Bun-only code, and with `setTimeout` from `node:timers/promises` in code
-  that ships to Node.
+- Sleep and schedule through the `Clock` from `@zgeoff/std` that the caller passes in, with
+  `clock.sleep` and `clock.schedule`, so a test controls the time. In production code, wait for a
+  value to change with `waitUntil` from `@zgeoff/std`. In a test, use `waitFor`, as the testing
+  skill says.
 - Wait for one event with `events.once`. Make a promise with `Promise.withResolvers()` when code
   outside its executor settles it.
 - Write `new Promise` by hand only when none of these fits.
 
 ## File locks
 
-- Lock a file across processes with `withFileLock` from `@zgeoff/std/with-file-lock`. Read, decide
-  and write in its callback. The lock then spans all three.
+- Lock a file across processes with `withFileLock` from `@zgeoff/std/with-file-lock`, on a separate
+  lock file beside the data. Read, decide and write in its callback. The lock then spans all three.
 - When you need a lock `withFileLock` can't give, such as a shared read lock, write your own, and
   name the need in a comment.
 - Import `withFileLock` directly in the thin function that [Structure](../SKILL.md#structure)
