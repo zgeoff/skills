@@ -22,9 +22,10 @@ Contents: [the five kinds](#the-five-kinds) · [root README](#root-readme) ·
 
    Give a published package the [published package sections](#published-package-sections), because
    the registry shows its README on the package's page. Give an unpublished package a short README
-   with no header: a bold lead, one usage example and a link to the architecture doc that covers it,
-   when one exists. Write the lead as the package's name in bold and one sentence on what it does,
-   such as "**importer** reads each order file and posts its lines to the ledger."
+   with no header, because no registry shows it and it has no version to badge: a bold lead, one
+   usage example and a link to the architecture doc that covers it, when one exists. Write the lead
+   as the package's name in bold and one sentence on what it does, such as "**importer** reads each
+   order file and posts its lines to the ledger."
 
 3. **Docs index:** the `README.md` in `docs/`, one line and a link for each doc.
 4. **Design README:** `docs/design/<work>/README.md`, one line and a link for each doc and spike in
@@ -88,12 +89,13 @@ template name the only tags you may leave out. Use this header:
   what the package does for the reader, such as "**ledger** keeps every order line in one table you
   can query."
 
-Keep every link relative to the README's own folder. In a monorepo, a package README reaches the
-repo's docs and licence through the root, such as `<a href="../../docs/README.md">`. Also set
-`directory`, in the `repository` field of each package's `package.json`, to the package's folder.
-npm uses that field to rewrite a relative link so that it points at the repo. When the release packs
-the README itself and leaves its links as they are, link each file by its full GitHub URL, so the
-links work on the registry's page.
+Keep each link relative to the README's own folder, unless the release leaves the links as they are,
+as the end of this section says. In a monorepo, a package README reaches the repo's docs and licence
+through the root, such as `<a href="../../docs/README.md">`. Also set `directory`, in the
+`repository` field of each package's `package.json`, to the package's folder. npm uses that field to
+rewrite a relative link so that it points at the repo. When the release packs the README itself and
+leaves its links as they are, link each file by its full GitHub URL, so the links work on the
+registry's page.
 
 ## Published package sections
 
@@ -139,8 +141,8 @@ and fails the run on one over its limit.
 
 ## What stays out
 
-Leave these out of every README, because the code, `--help` or `docs/` own them, and a copy goes out
-of date:
+Leave these out of a README, except as the last paragraph of this section says, because the code,
+`--help` or `docs/` own them, and a copy goes out of date:
 
 - flags, exit codes and config keys;
 - install steps for each tool or platform the package supports;
