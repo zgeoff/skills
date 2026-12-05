@@ -26,8 +26,7 @@ and the quoted rule, for the author to fix.
 
 When the `skill-writing` skill disagrees with this one about a skill, or `design-docs` about a
 design or a decision record, follow that skill. When a repo's `project-docs-writing` skill disagrees
-with this one, follow it for all that repo's prose, code comments included. Write committed prose by
-these rules, whatever style you use in chat.
+with this one, follow that skill for all the repo's prose, code comments included.
 
 ## Key rules
 
@@ -112,8 +111,8 @@ when the exemption can end, such as the 90 days that the [correct](../correct/SK
 
 ## House rules
 
-**Say who does what.** Name the actor. Don't make a thing act like a person ("the field says", "the
-reason does the work", "the error names the fix"). That hides who acts.
+**Say who does what.** Name the actor. Let a program act: "the check denies the call". When anything
+else acts ("the field says"), lead with what the reader wants: "The port is in `config.toml`".
 
 **Lead with what the reader does.** Open a paragraph or a bullet with the instruction or the fact
 the reader acts on. A definition first ("A heavy check is a job that…") or a label and a colon
@@ -193,8 +192,9 @@ files it covers, such as AGENTS.md, run `bun x @zgeoff/chex prose <path>`. `chex
 Then run the `cold-read` skill once, across every doc and skill file the change touches, and fix
 everything it finds. Then run the `deslop` skill once, across the same files. Run no second pass of
 either, except the deslop of a later commit's lines that the `deslop` skill asks for. Skip both for
-a code comment. You're done when the checks pass for the files you changed and the deslop has ended.
-When the change touches a skill, follow skill-writing for when you're done.
+a code comment. You're done when any deslop has ended, and the checks pass for the files you changed
+or you skipped the checks. When the change touches a skill, follow skill-writing for when you're
+done.
 
 **Reply:** for writing, the files you changed, the check output and what the cold read found; for a
 review, each finding with its line and the quoted rule.
