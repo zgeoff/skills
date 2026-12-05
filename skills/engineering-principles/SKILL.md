@@ -40,7 +40,7 @@ the next review finds faults in that code.
 - When you design, list each risk the design accepts, with whom it reaches and why they would notice
   and could put it right.
 - When you build, leave alone a risk the design lists as accepted. An accepted risk isn't a defect,
-  so principle 1 doesn't reach it.
+  so don't fix it under principle 1.
 - When you review, give each risk you report whom it reaches, whether they would notice, and whether
   it can be undone. Then say whether to accept it and write it down, or to prevent it.
 - When the work has no design, apply the same test to each risk yourself, and write down the ones
@@ -50,7 +50,7 @@ the next review finds faults in that code.
 
 - Load the domain skill for the work beside this one, such as code-style, testing or ci-design, and
   the repo's project skills. Where a narrower skill covers the case in front of you in more detail,
-  follow it, even where it leans the other way. A skill that leaves a check failure in a file you
-  didn't change to another change is one such case.
+  follow it, even where it leans the other way. For example, when a skill tells you to leave a check
+  failure in a file you didn't change to another change, leave it.
 - When you write a domain or project skill, narrow these principles to its domain. Reverse one only
   with the reason written beside the rule.
