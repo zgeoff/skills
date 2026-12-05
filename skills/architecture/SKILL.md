@@ -1,0 +1,151 @@
+---
+name: architecture
+description:
+  "Architecture rules for zgeoff repos: the folder layout, which package may import which, ports and
+  adapters, the composition root, config and start-up, background work, contracts, agent-first CLIs
+  and MCP tools, expected failures, data and state, and where fakes and test servers plug in. Load
+  it before you design, build or review a change that adds a package, a dependency between packages,
+  an outside system, a contract, a CLI command, a table or a background loop. Load code-style beside
+  it for code inside a file, and the repo's project skills for its departures."
+metadata:
+  kind: rule-set
+---
+
+# Architecture
+
+## Layout
+
+- Put each package in one of five folders:
+  - `apps/` for a client a person or an agent runs, such as a CLI or a web app;
+  - `services/` for a deployed server or daemon;
+  - `modules/` for one domain area each, with no I/O;
+  - `adapters/` for one outside system each;
+  - `libs/` for code that belongs to no domain, such as a contract or a clock.
+- Name a package `@<repo>/<folder>`. Name an adapter `<port>-<system>`, such as `store-sqlite` or
+  `mail-postmark`.
+- Export TypeScript source through the `exports` map, with no build step. Import another package
+  only through an entry its `exports` lists, never a path into its `src/`.
+- Pin every outside version once, exactly, in the root `workspaces.catalog`. Write `catalog:` and
+  `workspace:*` in each package.
+- Release every package at one version through release-please.
+- Split a large service into ordered layer folders, each of which imports only itself and the layers
+  below it. Give each new folder its slot in the order.
+
+## Dependency edges
+
+- Let a module depend on modules and libs, an adapter on the one module whose port it implements and
+  on libs, and a lib on libs. Let an app or a service depend on any of those, never on another app
+  or service.
+- Never form a cycle. When a module needs work from a module that depends on it, declare a port in
+  the caller, and let the composition root pass the work in.
+- Tag every package, and write the allowed edges as a list in `turbo boundaries` or the
+  `zgeoff/import-zones` lint rule. An edge the list doesn't hold fails the check.
+- Confine each outside client library, such as a database driver, Kysely or a vendor SDK, to the one
+  package that wraps it, with an import-zones entry that gives the reason.
+- Keep modules and libs free of I/O: no `node:` I/O module, `fetch`, `Bun`, `process` or `Date`.
+  Hold that with a lint rule, so a slip fails CI.
+
+## Ports and adapters
+
+Reach every outside system through a port, whether a database, an HTTP API, the file system, a
+subprocess such as `git`, the clock or a model API. Do it even when only one real adapter exists.
+The fake you write for tests is the second adapter.
+
+- Declare a port as an interface in the module that calls it, never in a shared lib.
+- Put each real adapter in its own package under `adapters/`. Put its fake in the owning module's
+  `src/test-utils/`, and its MSW handlers in the adapter's `src/test-utils/`.
+- Make an adapter report the outside system's real outcomes as values, including a lost reply, such
+  as `{ kind: 'unknown' }`, never a boolean.
+- Pass `fetch`, the clock and the ID source into an adapter's factory. Never call `Date.now()`,
+  `new Date()`, a global `fetch` or `Bun.spawn` past a port. Hold this with a lint rule.
+- Let a provider declare what it can do, and refuse config that asks for more. Never branch on a
+  provider's ID outside the composition root.
+
+## Assembly
+
+- Build every real adapter in one composition root in the app or service, and nowhere else.
+- Keep `main.ts` to signals, config parsing and one call into `start<Thing>(deps)` or
+  `run<Thing>(deps, argv)`. Leave `process.exit` to `main.ts`.
+- Parse all config once, with a strict zod schema. Read `process.env` only in the entry point, and
+  read secrets apart from config.
+- Return a start-up refusal as a value. Name the field to fix in its message, and never a secret.
+- Have `start<Thing>` return a handle with `stop()`. Start parts as named steps. When a step fails,
+  stop the parts that started, in reverse.
+- Switch an optional feature on by the presence of its config section. When it is off, wire a null
+  object or `null`, and leave no tool, loop, table read or page behind.
+- Run background work as in-process loops, each started from one table in the composition root. A
+  loop never overlaps itself, waits its interval after a pass ends, logs a failed pass and goes on,
+  and stops after the pass in flight. Run no workflow engine.
+- When work changes something outside the database, such as a VM or a file, run it as ordered steps
+  that each record how to undo them.
+
+## Contracts
+
+- Define every API once, as an oRPC contract of zod schemas in its own lib, with each typed error
+  declared on its procedure. The server implements the contract, and every client calls it through
+  the typed client.
+- Put a rule that belongs to an operation in the procedure every front door calls, never in one
+  front door.
+- Commit a snapshot of each contract, such as its OpenAPI document, and fail CI when the snapshot
+  differs from the code.
+- Never keep backwards compatibility. Treat every contract as one that other people depend on: mark
+  each break with `!` in the PR title, release it as a new major version, and remove the old shape
+  in the same change. A project at version 99 is fine.
+- Version a stored or wire format with an explicit field, such as `v: 1`. When two languages read
+  it, generate both sides from one schema file, and test both against one golden fixture.
+
+## CLIs and MCP tools
+
+- Build each CLI for agents first. Print JSON by default, and readable text only with `--human`.
+- Commit a JSON Schema of each command's JSON output, named by its procedure, and treat a change to
+  it as a break.
+- Write each CLI command by hand, so it can take positionals, `--body-file` and repeated flags. Keep
+  the command's usage line in its procedure's row in the contract, such as
+  `ledgerlark invoice void <invoice> --reason`, and keep a test that fails when the command and the
+  row disagree.
+- Generate each MCP tool from its procedure. Write the tool's name and description by hand in the
+  procedure's metadata, as [Tool descriptions](../code-style/references/tool-descriptions.md) says.
+- Name a procedure `<group>.<verb>` and its tool `<group>_<verb>`.
+
+## Expected failures
+
+- Return an expected failure as a member of a `kind`-tagged union, such as `{ kind: 'not-found' }`,
+  and branch on it with `match().exhaustive()`. Never use an `ok` Result, and never throw a coded
+  error class for an expected outcome.
+- Map each refusal to the contract's typed error in one function at the API edge.
+- Let an adapter throw only on a transport failure, with its own error class.
+
+## Data and state
+
+```ts
+await withWriteTransaction(db, async (tx) => {
+  await tx.updateTable('invoices').set({ voidedAt: nowMs }).where('id', '=', invoiceID).execute();
+  await writeEvent(tx, { kind: 'invoice-voided', invoiceID, reason });
+});
+```
+
+- Keep state in one SQLite file through Kysely on `bun:sqlite`, opened by one adapter package.
+- Write an event row in the same transaction as each change, as above. Add database triggers that
+  flag a write to a logged table that no event describes.
+- Give each kind of fact one write path that every flow calls.
+- Make every table a projection of the event log only where the log is the product. Elsewhere, the
+  tables hold the state.
+- Derive a status from the facts when you can. Store one only as
+  [State](../code-style/references/state-and-processes.md#state) in code-style says.
+- Number each migration, run migrations forward only, and never edit a released one.
+- Generate the row types from the migrations, and fail the type check when a module's view of a
+  table drifts.
+- Hand an outside reader a file, such as `status.json`, only as a projection the service writes.
+
+## Where tests plug in
+
+- Build the test app on the same composition root, with a fake passed in for each port, through a
+  helper such as `startTestServer`.
+- Give each port one shared contract suite in the owning module's `src/test-utils/`, and run it
+  against both the fake and every real adapter.
+- Never import a test helper from production code. Hold this with import-zones.
+
+## Generated code
+
+- Generate derived code with a script, commit the output, and keep a test that fails when it is
+  stale.
