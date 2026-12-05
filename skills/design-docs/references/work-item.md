@@ -74,7 +74,8 @@ function send(input: SendEmail): Promise<QueuedEmail | UnknownTemplate>; // the 
   that goes out.
 - **Assumes the provider takes 50 emails a second.** Its pricing page lists that limit. Before
   building the queue, the builder sends 50 emails in one second to the provider's sandbox. When the
-  sandbox refuses any, the builder stops and reports the limit it found to the owner.
+  sandbox refuses any, the builder changes the design to fit the rate the sandbox took, and says so
+  in the PR.
 
 ## Accepted risks
 
