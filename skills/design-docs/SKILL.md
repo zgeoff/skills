@@ -130,7 +130,8 @@ Write in the present tense, about the system that the design builds.
 - Write each rule for the builder, such as "the default is 30 days". When you write to the owner
   instead, such as "a default you can change", the builder gets no rule.
 - Put a rejected option in its decision record. When the choice has no record, put the option in the
-  PR description.
+  PR description. Keep the option a designer's call turned down beside the call, which close-out
+  moves into its record.
 - Rewrite the design when it changes, and add no amendment on top.
 
 ## Keep it short
