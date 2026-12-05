@@ -125,11 +125,11 @@ await withWriteTransaction(db, async (tx) => {
 
 - Keep each service's state in one database, reached through Kysely and opened by one adapter
   package. Pick the engine that fits the service, such as SQLite on `bun:sqlite` or Postgres.
-- Write an event row in the same transaction as each change, as above. Add database triggers that
-  flag a write to a logged table that no event describes.
+- Hold the state in ordinary tables, and write an event row in the same transaction as each change,
+  as above. Add database triggers that flag a write to a logged table that no event describes. When
+  the event log is the product, such as a store of facts that other services replay, make every
+  table a projection that a replay of the log rebuilds.
 - Give each kind of fact one write path that every flow calls.
-- Make every table a projection of the event log only where the log is the product. Elsewhere, the
-  tables hold the state.
 - Derive a status from the facts when you can. Store one only as
   [State](../code-style/references/state-and-processes.md#state) in code-style says.
 - Number each migration, run migrations forward only, and never edit a released one.
