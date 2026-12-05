@@ -106,11 +106,11 @@ touches, so the doc needs no list of them.
 
 Put each line under one heading, so the owner and a reviewer see what rests on you alone:
 
-- Put each choice the owner made or approved under "Decisions". A work item keeps them, and its open
-  questions, in Context, as [work-items](../work-items/SKILL.md) says.
+- Put each choice the owner made or approved under "Decisions". A work item keeps them, and the
+  owner's questions, in Context, as [work-items](../work-items/SKILL.md) says.
 - Put each choice you made alone under "Designer's calls and assumptions", with its reason, and the
   rule it sets in Constraints. When the owner approves one, move it to Decisions.
-- Put each fact you took on trust there too, with how you know it, the check the builder runs before
+- Put each fact you took on trust there, with how you know it, the check the builder runs before
   building on it, and what the builder does when the check fails.
 - Put a question under "Open questions" only when the owner, or a spike or a measurement outside the
   build, must settle it. Name which one, and what the code does until then.

@@ -100,7 +100,7 @@ interface QueuedEmail {
 - **The emails module is the only caller of the email provider.** One caller can count every email
   that goes out.
 - **Assumes the email provider takes 50 emails a second.** Its pricing page lists that limit for the
-  current plan. Before building the queue, the builder sends 60 emails in one second to the
+  current plan. Before building the queue, the builder sends 50 emails in one second to the
   provider's sandbox. When the sandbox refuses any, the builder stops and reports the limit it found
   to the owner, because the 1-minute limit in Constraints rests on this.
 
