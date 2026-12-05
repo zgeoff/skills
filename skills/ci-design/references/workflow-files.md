@@ -1,13 +1,15 @@
 # Workflow files
 
 Copy these when you write a `pr.yml` with jobs of your own, a `main.yml`, or a release job. Pin each
-`zgeoff/tools` call as [Reusable workflows](../SKILL.md#reusable-workflows) says. The job names and
-the made-up `rust`, `e2e` and `image` jobs are examples: keep the shape, and use your own jobs.
+`zgeoff/tools` call as [Reusable workflows](#reusable-workflows) says. The job names and the made-up
+`rust`, `e2e` and `image` jobs are examples: keep the shape, and use your own jobs.
 
 - [A `pr.yml` with jobs of its own](#a-pryml-with-jobs-of-its-own)
 - [A `main.yml`](#a-mainyml)
 - [The release job](#the-release-job)
 - [The release environment](#the-release-environment)
+- [Reusable workflows](#reusable-workflows)
+- [`workflow_run` triggers](#workflow_run-triggers)
 
 ## A `pr.yml` with jobs of its own
 

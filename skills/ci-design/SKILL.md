@@ -64,8 +64,9 @@ zgeoff/tools and overwrites your change.
   the run on any of these names.
 - Put a job in `main.yml`, never in `pr.yml`, when it runs on a runner other than a GitHub-hosted
   `ubuntu-*` x64, needs KVM or a VM, builds an image or a binary that ships, runs an end-to-end
-  matrix, or would push the pull request past 5 minutes. Keep a job that passes that list on the
-  pull request, as a job of its own, when its history shows failures that it alone caught. See
+  matrix, or would push the pull request past 5 minutes. As the one exception, keep a job that
+  matches that list on the pull request, as a job of its own, when its history shows failures that
+  it alone caught. See
   [Where each test runs](../testing/references/slow-tests.md#where-each-test-runs) for what each
   test script runs.
 - In a repo with jobs of its own, such as a Rust build, write `pr.yml` from
