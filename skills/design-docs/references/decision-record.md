@@ -42,8 +42,9 @@ needs no approval.
 
 With no design doc, state the choice in the work item's description.
 
-Add a record for an owner's choice to the PR that adds the design doc, and a record for a designer's
-call to the close-out PR. With no design doc, open a PR for the record alone.
+Add a record for an owner's choice to the PR that adds the design doc, or, when the owner decides
+after it merges, to the next PR on the work. Add a record for a designer's call to the close-out PR.
+With no design doc, the builder adds each record to the PR that builds the work item.
 
 Write one decision per record, and link no design from it: the agent that
 [closes out](./design-doc.md#close-out-a-design-doc) the design deletes the design doc.
@@ -54,8 +55,9 @@ Write one decision per record, and link no design from it: the agent that
 2. Copy the block below to `docs/decisions/NNNN-<slug>.md`, where `<slug>` is the title in kebab
    case, such as `0012-urgent-emails-go-first.md`.
 3. Replace the example values. They describe an invented app.
-4. Set `Date` to the day of the choice, or for a designer's call, the day its design doc merged. Set
-   `Decided by` to the owner, or to the designer for a designer's call.
+4. Set `Date` to the day of the choice, or for a designer's call, the day its design doc merged, or
+   the day it was made when there's no design doc. Set `Decided by` to the owner, or to the designer
+   for a designer's call.
 5. List each option that the owner or the designer weighed and turned down. When you don't know
    which options the owner weighed, ask the owner. When nobody weighed another option, write no
    record.

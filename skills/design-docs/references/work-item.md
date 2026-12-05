@@ -17,9 +17,10 @@ To write the description:
 5. When a design doc covers some of the work, link the doc's section under each heading of the work
    item that the doc covers. Write only what the doc leaves out, and repeat none of the doc's text.
 
-Write the owner's decisions and each open question in the Context section that the
-[work-items template](../../work-items/SKILL.md#write-it-to-the-template) holds, and each choice you
-made alone under Designer's calls and assumptions.
+The block holds only the design part of the description. Keep the Context section of the
+[work-items template](../../work-items/SKILL.md#write-it-to-the-template) above it, and write the
+owner's decisions and each open question there, and each choice you made alone under Designer's
+calls and assumptions.
 
 When the plan for the work changes later, rewrite each section that changed. Untick each Acceptance
 criterion that no longer holds, and give the reason in a comment on the issue.
@@ -74,7 +75,8 @@ function send(input: SendEmail): Promise<QueuedEmail | UnknownTemplate>; // the 
   that goes out.
 - **Assumes the provider takes 50 emails a second.** Its pricing page lists that limit. Before
   building the queue, the builder sends 50 emails in one second to the provider's sandbox. When the
-  sandbox refuses any, the builder stops and reports the limit it found to the owner.
+  sandbox refuses any, the builder slows the newsletter so reset emails still go out within 1
+  minute, and writes in the PR what changed, why, and what the check showed.
 
 ## Accepted risks
 
