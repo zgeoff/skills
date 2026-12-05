@@ -1,6 +1,6 @@
 # Design review
 
-Ask a design review whether this is a good design for the outcome, as well as whether it has bugs. A
+Ask the reviewer whether the design is a good one for the outcome, as well as whether it has bugs. A
 review that only hunts defects pushes a design toward a guard for every rare path, and each guard
 draws findings of its own.
 
