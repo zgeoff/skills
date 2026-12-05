@@ -105,12 +105,12 @@ touches, so the doc needs no list of them.
 
 ## Say who decided and what you assumed
 
-When you design alone, the owner may see your choices only after they ship. Put each line under one
-heading, so the owner and a reviewer see what rests on you alone:
+Put each line under one heading, so the owner and a reviewer see what rests on your judgement alone:
 
-- Put each choice the owner made or approved under "Decisions", or a work item's "Context".
+- Put each choice the owner made or approved under "Decisions". A work item keeps them in Context,
+  as the [work-items](../work-items/SKILL.md) skill says.
 - Put each choice you made yourself under "Designer's calls and assumptions", with its reason. When
-  the owner approves one, move it there.
+  the owner approves one, move it to Decisions.
 - Put each fact you took on trust there too, with how you know it, the check the builder runs before
   building on it, and what the builder does when the check fails.
 - Put a question under "Open questions" only when the owner, or a spike or a measurement outside the
@@ -137,8 +137,8 @@ Write in the present tense, about the system that the design builds.
 - Write one design doc per set of work items that build on the same shared contracts. When a doc
   passes about 400 lines with its code, split it into one doc per part, as the
   [design doc template](./references/design-doc.md#split-a-long-design) says.
-- Give a design doc one mermaid diagram of the main path, with 10 nodes or fewer, under its summary.
-  A work item needs none.
+- Give a design doc one mermaid diagram of the main path, with 10 nodes or fewer, under its summary,
+  unless the design is one function or one type. A work item needs none.
 - Keep open questions under about 10. More means the design isn't ready to build.
 
 ## Write a decision record
