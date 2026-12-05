@@ -5,7 +5,7 @@ flags and edge cases in the code, `--help` or `docs/`. A copy in a README goes o
 
 Contents: [the five kinds](#the-five-kinds) · [root README](#root-readme) ·
 [the header](#the-header) · [published package sections](#published-package-sections) ·
-[length](#length) · [what stays out](#what-stays-out) ·
+[snippets](#snippets) · [length](#length) · [what stays out](#what-stays-out) ·
 [who reviews a README](#who-reviews-a-readme)
 
 ## The five kinds
@@ -22,9 +22,9 @@ Contents: [the five kinds](#the-five-kinds) · [root README](#root-readme) ·
 
    Give a published package the [published package sections](#published-package-sections), because
    the registry shows its README on the package's page. Give an unpublished package a short README
-   with no header: one paragraph on what the package is for, and a link to the architecture doc that
-   covers it, when one exists. Open the paragraph with a full sentence on what the package does,
-   such as "The order importer reads each order file and posts its lines to the ledger."
+   with no header: a bold lead, one usage example and a link to the architecture doc that covers it,
+   when one exists. Write the lead as the package's name in bold and one sentence on what it does,
+   such as "**importer** reads each order file and posts its lines to the ledger."
 
 3. **Docs index:** the `README.md` in `docs/`, one line and a link for each doc.
 4. **Design README:** `docs/design/<work>/README.md`, one line and a link for each doc and spike in
@@ -54,11 +54,10 @@ The root README takes one of three shapes:
 
 ## The header
 
-Open every root README and every published package README with this header. Replace `<name>`,
-`<package>`, `<guide>`, `<Guide title>` and `<One-line description.>`. The template shows npm's
-version badge: for a package on another registry, replace that `<a>` line with the registry's own
-version badge. Keep the other HTML tags. The bullets below the template name the only tags you may
-leave out. Use this header:
+Open every root README and every published package README with this header. Replace each
+placeholder. The template shows npm's version badge: for a package on another registry, replace that
+`<a>` line with the registry's own version badge. Keep the other HTML tags. The bullets below the
+template name the only tags you may leave out. Use this header:
 
 ```text
 <div align="center">
@@ -75,7 +74,7 @@ leave out. Use this header:
   </p>
 </div>
 
-<One-line description.>
+**<name>** <what it does for the reader, in one sentence>.
 ```
 
 - Put the repo or package name in the `<h1>`, or a logo as an `<img>` with the name as its alt text.
@@ -85,26 +84,52 @@ leave out. Use this header:
   there is no one version to show.
 - In the second `<p>`, link the docs index, then up to two guides a new user needs first, joined by
   `•`. When there are no docs, leave that `<p>` out.
-- Write the one-line description below the `<div>`, in plain Markdown.
+- Below the `<div>`, write the bold lead in plain Markdown: the name in bold, then one sentence on
+  what the package does for the reader, such as "**ledger** keeps every order line in one table you
+  can query."
 
 Keep every link relative to the README's own folder. In a monorepo, a package README reaches the
 repo's docs and licence through the root, such as `<a href="../../docs/README.md">`. Also set
 `directory`, in the `repository` field of each package's `package.json`, to the package's folder.
-npm uses that field to rewrite a relative link so that it points at the repo.
+npm uses that field to rewrite a relative link so that it points at the repo. When the release packs
+the README itself and leaves its links as they are, link each file by its full GitHub URL, so the
+links work on the registry's page.
 
 ## Published package sections
 
-1. The header.
-2. The pitch: one or two short paragraphs that expand the one-line description. Then a demo, such as
-   a short recording or a screenshot, when one exists.
-3. `## Install`: one command and its prerequisites. Link a guide for any other way to install. Then
-   the first 2 or 3 commands a new user runs.
-4. `## Features`, with one line per feature, and a link to its doc or guide when one exists. When a
-   package supports a list of tools or platforms, add a section for that list, such as
+1. The header, with its bold lead. Add one short paragraph after the lead only when the reader needs
+   more before Install, then a demo, such as a short recording or a screenshot, when one exists.
+2. `## Install`: one command and its prerequisites. Link a guide for any other way to install.
+3. `## Usage`: examples, each with at most one line of prose before it. In a library, show every
+   export as a call, grouped by task. In a CLI, show the first 2 or 3 commands a new user runs. See
+   [Snippets](#snippets) for the rules each example follows.
+4. `## Features`: one bullet per feature, written as `**[Label](<doc>):** one sentence.`, with the
+   label linked to the doc or guide that covers the feature. Leave the link off when no doc covers
+   it. When a package supports a list of tools or platforms, add a section for that list, such as
    `## Supported platforms`.
 5. `## Configuration`: one paragraph, and a link to the config schema, or to the configuration guide
    when there's no schema. When the package has no configuration, leave the section out.
 6. `## Documentation`: one line that links `docs/`, for the reader who reads to the end.
+
+Move anything longer, such as a reference table or the detail behind a feature, into the doc that
+the feature's label links.
+
+## Snippets
+
+Make each example in a README pass the repo's own formatter and lint rules, and keep each line
+within the formatter's width. A reader copies the example into their code, and a snippet that fails
+the repo's own checks teaches the wrong style. To check them, copy each code block into a file
+inside the repo, run the formatter and the linter on those files, and copy the fixed code back.
+
+Ignore the lint rules that can't apply to a snippet:
+
+- a rule against side comments: a comment after a call, such as `// { rows, cursor }`, shows the
+  reader what the call returns;
+- a rule that names a file after its export;
+- an unused variable that names the result of the call the example shows.
+
+Check every call against the source: the export name, the argument shape and each option key. A
+later example may use a value that an earlier one defines.
 
 ## Length
 
