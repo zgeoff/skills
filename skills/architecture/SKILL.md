@@ -41,7 +41,7 @@ metadata:
 - Tag every package, and write the allowed edges as a list in `turbo boundaries` or the
   `zgeoff/import-zones` lint rule. An edge the list doesn't hold fails the check.
 - Confine each outside client library, such as a database driver, Kysely or a vendor SDK, to the one
-  package that wraps it, with an import-zones entry that gives the reason.
+  package that wraps it. Enforce this with a `zgeoff/import-zones` entry that gives the reason.
 - Keep modules and libs free of I/O: no `node:` I/O module, `fetch`, `Bun`, `process` or `Date`.
 
 ## Ports and adapters
@@ -143,7 +143,8 @@ await withWriteTransaction(db, async (tx) => {
   helper such as `startTestServer`.
 - Give each port one shared contract suite in the owning module's `src/test-utils/`, and run it
   against both the fake and every real adapter.
-- Never import a test helper from production code.
+- Never import a test helper from production code. Enforce this with a `zgeoff/import-zones` edge
+  that refuses `**/test-utils/**` outside test files.
 
 ## Generated code
 
