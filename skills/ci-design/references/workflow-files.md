@@ -150,3 +150,31 @@ prints `["main"]`.
 Never delete the environment. GitHub recreates a deleted environment on its next use, with no branch
 rule. Name the environment in the package's npm trusted publisher too, as the
 [npm-publish](../../npm-publish/SKILL.md) skill says.
+
+## Reusable workflows
+
+- Share steps as a reusable workflow. A composite action fails as one red line, with no step to
+  point at.
+
+- In a workflow you write, pin each call of a zgeoff/tools workflow to the commit that the repo's
+  other calls pin, with the `# main` comment. Repo-sync pins each call to the newest tools commit
+  whose main run passed:
+
+  ```yaml
+  uses: zgeoff/tools/.github/workflows/<name>.yml@<commit> # main
+  ```
+
+- After you write the call, never move its pin by hand. Repo-sync moves each pin in
+  `.github/workflows/`, yours included.
+
+## `workflow_run` triggers
+
+When a job that `workflow_run` starts holds a secret or write access, give the job this `if:`. A
+`pull_request` run can hold a fork's code, and a fork's `main` passes a `branches: [main]` filter on
+the trigger.
+
+```yaml
+if: >-
+  contains(fromJSON('["push","schedule"]'), github.event.workflow_run.event) &&
+  github.event.workflow_run.head_repository.full_name == github.repository
+```
