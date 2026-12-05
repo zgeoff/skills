@@ -17,7 +17,26 @@ metadata:
   override or an audit ignore for a third-party package.
 - [Run times](./references/run-times.md): measuring a median time for the test budget or a timeout.
 - [Workflow files](./references/workflow-files.md): writing a `pr.yml` with jobs of its own, a
-  `main.yml`, a release job or the `release` environment.
+  `main.yml`, a release job or the `release` environment; calling a reusable workflow; giving a
+  `workflow_run` job a secret or write access.
+
+## Principles
+
+Judge every workflow, job, step and check against these. Record each departure, with its reason, in
+the repo's project-ci-design skill.
+
+1. Add a job, a step, a script, a test or a check only for a failure you can show: one that keeps
+   happening in the run or release history, or one you can reproduce that would ship untested code,
+   leak a credential or lose data.
+2. Put the fast checks that catch most failures on the pull request, and the slow ones on `main`.
+3. Ship the commit and the build that CI tested. Never rebuild for a release.
+4. Fail a job only when its own work fails, so each failure points at the work that broke. A job
+   never fails over another run's work, such as an older release.
+5. Give each job only the access it uses, and keep credentials away from code that doesn't need
+   them.
+6. Never let a job delete or roll back what a person or another run published.
+7. Build each repo's workflows and checks from the shared workflows, templates and checks, and never
+   rewrite a shared check inside a repo.
 
 ## Workflow lint
 
@@ -45,8 +64,8 @@ zgeoff/tools and overwrites your change.
   the run on any of these names.
 - Put a job in `main.yml`, never in `pr.yml`, when it runs on a runner other than a GitHub-hosted
   `ubuntu-*` x64, needs KVM or a VM, builds an image or a binary that ships, runs an end-to-end
-  matrix, or would push the pull request past 5 minutes. Keep a job that passes that list on the
-  pull request, as a job of its own, when its history shows failures that it alone caught. See
+  matrix, or would push the pull request past 5 minutes. Keep such a job on the pull request, as a
+  job of its own, only when its history shows failures that no other job caught. See
   [Where each test runs](../testing/references/slow-tests.md#where-each-test-runs) for what each
   test script runs.
 - In a repo with jobs of its own, such as a Rust build, write `pr.yml` from
@@ -106,22 +125,6 @@ slow-tests:
   job at 30 minutes. With no budget, leave it out, for the default of 20.
 - On a job you write that runs no tests, set twice its median time, and at least 5 minutes.
 
-## Reusable workflows
-
-- Share steps as a reusable workflow. A composite action fails as one red line, with no step to
-  point at.
-
-- In a workflow you write, pin each call of a zgeoff/tools workflow to the commit that the repo's
-  other calls pin, with the `# main` comment. Repo-sync pins each call to the newest tools commit
-  whose main run passed:
-
-  ```yaml
-  uses: zgeoff/tools/.github/workflows/<name>.yml@<commit> # main
-  ```
-
-- After you write the call, never move its pin by hand. Repo-sync moves each pin in
-  `.github/workflows/`, yours included.
-
 ## Step scripts
 
 - Keep each `run:` to one plain command, with no shell `if`, loop, `&&`, `||`, `;`, pipe or
@@ -148,6 +151,11 @@ check in it blocks the merge. In `main.yml`, skip a slow test through `slow-test
     group: ${{ github.workflow }}-${{ github.ref }}
     cancel-in-progress: true
   ```
+
+- In a workflow that an edit of a pull request also starts, such as `pr-body.yml`, give the edit
+  runs and the push runs groups of their own in place of the group above, as the
+  [template](https://github.com/zgeoff/tools/blob/main/sync/src/workflow-callers/pr-body.yml) does,
+  so an edit right after a push never cancels the push's run.
 
 - Never cancel a running main run, because a cancelled run leaves that merged commit untested. Queue
   the pushes in one group: GitHub keeps one waiting run per group, and a newer push replaces the
@@ -176,18 +184,6 @@ check in it blocks the merge. In `main.yml`, skip a slow test through `slow-test
 - When a job reads git history, such as tags, check out with `fetch-depth: 0` and
   `filter: blob:none`. When it reads many old files, use `filter: ''` in place of `blob:none`. For a
   diff against the base branch, use `fetch-depth: 2`.
-
-## `workflow_run` triggers
-
-When a job that `workflow_run` starts holds a secret or write access, give the job this `if:`. A
-`pull_request` run can hold a fork's code, and a fork's `main` passes a `branches: [main]` filter on
-the trigger.
-
-```yaml
-if: >-
-  contains(fromJSON('["push","schedule"]'), github.event.workflow_run.event) &&
-  github.event.workflow_run.head_repository.full_name == github.repository
-```
 
 ## Dependency exceptions
 
