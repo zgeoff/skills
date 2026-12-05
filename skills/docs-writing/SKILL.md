@@ -193,8 +193,8 @@ files it covers, such as AGENTS.md, run `bun x @zgeoff/chex prose <path>`. `chex
 Then run the `cold-read` skill once, across every doc and skill file the change touches, and fix
 everything it finds. Then run the `deslop` skill once, across the same files. Run no second pass of
 either, except the deslop of a later commit's lines that the `deslop` skill asks for. Skip both for
-a code comment. You're done when the checks pass for the files you changed and the deslop has ended.
-When the change touches a skill, follow skill-writing for when you're done.
+a code comment. You're done when the checks pass for the files you changed, or you skipped them, and
+the deslop has ended. When the change touches a skill, follow skill-writing for when you're done.
 
 **Reply:** for writing, the files you changed, the check output and what the cold read found; for a
 review, each finding with its line and the quoted rule.
