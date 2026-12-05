@@ -42,7 +42,8 @@ metadata:
   `zgeoff/import-zones` lint rule. An edge the list doesn't hold fails the check.
 - Confine each outside client library, such as a database driver, Kysely or a vendor SDK, to the one
   package that wraps it. Enforce this with a `zgeoff/import-zones` entry that gives the reason.
-- Keep modules and libs free of I/O: no `node:` I/O module, `fetch`, `Bun`, `process` or `Date`.
+- Keep modules and libs free of I/O: no `node:` I/O module, `bun` import, `fetch`, `Bun`, `process`
+  or `Date`. Enforce this with the `zgeoff/no-domain-io` lint rule.
 
 ## Ports and adapters
 
@@ -58,7 +59,8 @@ The fake you write for tests is the second adapter.
 - Type the clock as `Clock` from `@zgeoff/std`, and wire its `systemClock` in the composition root.
   Take every wait and timer from the clock too.
 - Pass `fetch`, the clock and the ID source into an adapter's factory. Never call `Date.now()`,
-  `new Date()`, a global `fetch` or `Bun.spawn` past a port.
+  `new Date()`, a global `fetch` or `Bun.spawn` in an app or a service outside its `main.ts` or
+  `start-<name>.ts`. Enforce this with the `zgeoff/no-unported-call` lint rule.
 - Let a provider declare what it can do, and refuse config that asks for more. Never branch on a
   provider's ID outside the composition root.
 
