@@ -123,7 +123,8 @@ await withWriteTransaction(db, async (tx) => {
 });
 ```
 
-- Keep state in one SQLite file through Kysely on `bun:sqlite`, opened by one adapter package.
+- Keep each service's state in one database, reached through Kysely and opened by one adapter
+  package. Pick the engine that fits the service, such as SQLite on `bun:sqlite` or Postgres.
 - Write an event row in the same transaction as each change, as above. Add database triggers that
   flag a write to a logged table that no event describes.
 - Give each kind of fact one write path that every flow calls.
