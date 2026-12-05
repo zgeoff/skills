@@ -120,8 +120,7 @@ the reader acts on. A definition first ("A heavy check is a job that…") or a l
 
 - in a skill, the ones skill-writing asks for: the Key rules lines, the References lines and the
   `**Reply:**` line;
-- in a published package README, the Features bullets that
-  [READMEs](./references/readmes.md#published-package-sections) asks for;
+- in a package README, the Features bullets;
 - in an architecture doc, a `**Why:**` paragraph, as
   [Architecture docs](./references/architecture-docs.md#give-the-reason-next-to-the-fact) allows.
 
@@ -163,12 +162,12 @@ A short line that sums up a rule is fine when the rule sits next to it in full.
   "Expect: HTTP 202".
 - **Headings.** Name what the section is about. A role name such as "Overview" fits any section and
   tells the reader nothing. Keep a section name that a skill's output format sets: it's a format.
-  Use no horizontal rule between sections: the headings already split them.
-- **Formatting.** Tag every code block with a language, and link with a path relative to the file,
-  except where [READMEs](./references/readmes.md#the-header) asks for a full URL. Name what each
-  placeholder stands for (`<service_id>`, never `xxx`), so the reader knows what to put there.
+  Use no horizontal rule between sections.
+- **Formatting.** Tag every code block with a language, and link relative to the file, or by full
+  URL where [READMEs](./references/readmes.md#the-header) says. Name what each placeholder stands
+  for (`<service_id>`, never `xxx`), so the reader knows what to put there.
 - **Line breaks.** When the repo's pre-commit hook runs a formatter that wraps prose, such as oxfmt,
-  write each paragraph as one line. Hand-wrapping only adds churn to the diff.
+  write each paragraph as one line. Hand-wrapping adds churn.
 
 ## Check it
 
