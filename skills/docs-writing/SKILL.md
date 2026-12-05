@@ -167,7 +167,7 @@ A short line that sums up a rule is fine when the rule sits next to it in full.
   [READMEs](./references/readmes.md#the-header) asks for a full URL. Name each placeholder for what
   it holds, such as `<service_id>`, never `xxx`.
 - **Line breaks.** When the repo's pre-commit hook runs a formatter that wraps prose, such as oxfmt,
-  write each paragraph as one line, so the diff shows only the lines you changed.
+  write each paragraph as one line, and let the hook wrap it.
 
 ## Check it
 
