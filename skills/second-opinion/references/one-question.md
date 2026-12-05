@@ -2,8 +2,8 @@
 
 Ask one narrow question when you need one fact or one yes-or-no answer, such as "is it safe to
 force-push this branch?" or "find an input this parser accepts and shouldn't". It costs a fraction
-of a review. Use it for a check that another skill asks for, such as the fact that makes a change
-safe, from the [blast-radius](../../blast-radius/SKILL.md) skill.
+of a review. Use it to check one fact for another skill, such as the fact that makes a change safe,
+for the [blast-radius](../../blast-radius/SKILL.md) skill.
 
 Ask for the case that breaks the claim: a reviewer asked to confirm a claim tends to confirm it.
 

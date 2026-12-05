@@ -67,7 +67,7 @@ End with one line: would you merge this change as it stands, yes or no, and why.
 - **A defect:** reproduce it with the check it gives, or with a test that fails, then fix it. When
   you can't reproduce it, answer it with what you tried.
 - **A risk:** put it through the risk test, as [After the answer](../SKILL.md#after-the-answer)
-  says. Fix a risk you prevent, and add a test that fails without the fix.
+  says. Fix each risk you choose to prevent, and add a test that fails without the fix.
 - **Something unneeded:** cut it, or answer it with why the purpose needs it.
 
 Then send the fixes to the same model with [Re-check](./recheck.md).

@@ -3,9 +3,9 @@
 After you act on a review's findings, ask the same model once to check your fixes. Use this template
 after every kind of review.
 
-Scope the re-check to the findings and to the lines your fixes added. A reviewer told to raise
-nothing new still finds real defects in a fix's own code, and those are the ones worth having. A
-finding about anything else starts a new round, and each round finds something.
+Scope the re-check to the findings and to the lines your fixes added. Told to raise nothing new, a
+reviewer still finds real defects in a fix's own code. Each finding about anything else starts a new
+round, and a reviewer finds something in every round.
 
 ## Write the prompt
 

@@ -4,9 +4,9 @@ Ask for a security review of a change, a design or a plan that touches auth, sec
 money, user data, or input from someone you don't trust. Use it in place of
 [Code review](./code-review.md) or [Design review](./design-review.md) for such work.
 
-Security framing makes every hypothetical read as a must-fix, and each guard you add draws findings
-of its own. So the template asks for the attacker, the steps they take and what they get, and asks
-whether each finding is worth preventing.
+Under a security framing, a reviewer reads every hypothetical as a must-fix, and each guard you add
+draws findings of its own. So the template asks the reviewer for the attacker, the steps they take
+and what they get, and whether each finding is worth preventing.
 
 ## Write the prompt
 

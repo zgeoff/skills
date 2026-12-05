@@ -40,11 +40,10 @@ says.
 
 ## Pick the template
 
-Take the template whose job fits, and fill in each placeholder. Keep the rest of its wording: a
-fixed prompt makes one review comparable with the next, and lets the user measure the reviewers.
-When a change fits two jobs, such as a code change that touches auth, use the stricter one, which
-here is the security review. When the user asks for a second opinion, pick the job that fits what
-they asked about.
+Take the template whose job fits, and fill in each placeholder. Keep the rest of its wording, so the
+user can compare one review with the next and measure the reviewers. When a change fits two jobs,
+such as a code change that touches auth, use the stricter one, which here is the security review.
+When the user asks for a second opinion, pick the job that fits what they asked about.
 
 Write the prompt to a file in your scratch folder. Where a template asks for rules, paste in the
 ones that bear on the work, from the repo's AGENTS.md and skills, because the reviewer can't load
@@ -66,7 +65,7 @@ reviewed the work.
 
 ## After the answer
 
-Each template says what to do with each kind of finding. These rules hold for every job:
+Act on each kind of finding as its template says. These rules hold for every job:
 
 - **Reproduce before you act.** Run the check the finding gives, or write a test that fails. Report
   a finding you can't reproduce as not reproduced, with what you tried.
@@ -77,8 +76,8 @@ Each template says what to do with each kind of finding. These rules hold for ev
 - **Settle a disagreement with a test** whose result shows which answer is right. Don't ask again
   until you get the answer you want.
 - **Re-check the fixes once,** when the template says to, with the
-  [Re-check](./references/recheck.md) template. Stop after that round, because each round finds
-  something new. Report what it still finds, without fixing it.
+  [Re-check](./references/recheck.md) template. Stop after that round, because a reviewer finds
+  something new in every round. Report what it still finds, without fixing it.
 
 **Reply:** in plain language, the model and effort you used, then what the template's Reply line
 asks for.

@@ -3,7 +3,7 @@
 Ask for a bug's cause after two fixes fail the same reproduction. Send what you saw, without what
 you suspect: a reviewer that reads your theory tends to confirm it.
 
-Ask for a diagnosis on its own. A prompt that also asks for a fix or a test gets a short answer to
+Ask for a diagnosis on its own. When you also ask for a fix or a test, you get a short answer to
 both.
 
 ## Write the prompt

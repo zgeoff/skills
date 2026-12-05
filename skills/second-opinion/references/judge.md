@@ -1,7 +1,7 @@
 # Judge
 
-Ask a model to score a bake-off's sketches. The [bake-off](../../bake-off/SKILL.md) skill says how
-to prepare the sketches and what to do with the scores.
+Ask a model to score a bake-off's sketches. Prepare the sketches, and act on the scores, as the
+[bake-off](../../bake-off/SKILL.md) skill says.
 
 Label the sketches A, B and C, with no author, model or approach named, so the judge can't favour
 one.
@@ -46,7 +46,7 @@ Red flags to look for: <red flags>
 
 ## Act on the answer
 
-Hand the scores, the pick and the ideas to the bake-off, which decides what to do with them. Ask no
+Hand the scores, the pick and the ideas back to the bake-off, and act on them as it says. Ask no
 re-check: a judge's scores lead to no fix.
 
 **Reply:** the scores, the pick, and the reason for the pick.
