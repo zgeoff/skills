@@ -43,7 +43,6 @@ metadata:
 - Confine each outside client library, such as a database driver, Kysely or a vendor SDK, to the one
   package that wraps it, with an import-zones entry that gives the reason.
 - Keep modules and libs free of I/O: no `node:` I/O module, `fetch`, `Bun`, `process` or `Date`.
-  Hold that with a lint rule, so a slip fails CI.
 
 ## Ports and adapters
 
@@ -57,7 +56,7 @@ The fake you write for tests is the second adapter.
 - Make an adapter report the outside system's real outcomes as values, including a lost reply, such
   as `{ kind: 'unknown' }`, never a boolean.
 - Pass `fetch`, the clock and the ID source into an adapter's factory. Never call `Date.now()`,
-  `new Date()`, a global `fetch` or `Bun.spawn` past a port. Hold this with a lint rule.
+  `new Date()`, a global `fetch` or `Bun.spawn` past a port.
 - Let a provider declare what it can do, and refuse config that asks for more. Never branch on a
   provider's ID outside the composition root.
 
@@ -143,7 +142,7 @@ await withWriteTransaction(db, async (tx) => {
   helper such as `startTestServer`.
 - Give each port one shared contract suite in the owning module's `src/test-utils/`, and run it
   against both the fake and every real adapter.
-- Never import a test helper from production code. Hold this with import-zones.
+- Never import a test helper from production code.
 
 ## Generated code
 
