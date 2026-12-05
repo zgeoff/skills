@@ -139,7 +139,8 @@ export function collectDueReminders(tasks: readonly Task[], nowMs: number): Task
 ## Shared helpers
 
 Use these from [`@zgeoff/std`](https://github.com/zgeoff/tools/tree/main/packages/std) instead of
-writing your own. Its `src/index.ts` and the `exports` in its `package.json` list every helper.
+writing your own. Find every helper in its `src/index.ts` and in the `exports` of its
+`package.json`.
 
 - Narrow an `unknown`, such as parsed JSON, to a keyed object with `isRecord` before you index it.
 - Narrow a string from outside the program to a literal union with `isOneOf`, with no cast.
@@ -162,7 +163,8 @@ writing your own. Its `src/index.ts` and the `exports` in its `package.json` lis
 
 ## Function names
 
-- Start a function's name with the verb that its job's row in
-  [Function names](./references/function-names.md) gives, or `resolve`, and keep the row's
-  guarantee. The `zgeoff/function-verb` and `zgeoff/verb-contract` lint rules fail a wrong verb.
-- Never start a name with a verb the reference bans, such as `process`, `manage` or `perform`.
+- Start a function's name with the verb in its job's row of
+  [Function names](./references/function-names.md), or with `resolve`, and keep the row's guarantee.
+  The `zgeoff/function-verb` and `zgeoff/verb-contract` lint rules fail a wrong verb.
+- Never start a name with a verb on the reference's banned list, such as `process`, `manage` or
+  `perform`.

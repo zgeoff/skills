@@ -26,8 +26,8 @@ metadata:
 - Name a package `@<repo>/<folder>`. Name an adapter `<port>-<system>`, such as `store-sqlite` or
   `mail-postmark`.
 - Export TypeScript source through the `exports` map, with no build step, unless the package ships
-  to npm and repo-standard builds it. Import another package only through an entry its `exports`
-  lists, never a path into its `src/`.
+  to npm, where you build it as repo-standard says. Import another package only through an entry its
+  `exports` lists, never a path into its `src/`.
 - Pin every outside version once, exactly, in the root `workspaces.catalog`. Write `catalog:` and
   `workspace:*` in each package.
 - Release every package at one version through release-please.
@@ -40,11 +40,12 @@ metadata:
   on libs, and a lib on libs. Let an app or a service depend on any of those, never on another app
   or service.
 - Never form a cycle. When a module needs work from a module that depends on it, declare a port in
-  the caller, and let the composition root pass the work in.
+  the caller, and pass the work in from the composition root.
 - Tag every package, and list the allowed edges between packages in `turbo boundaries`. List the
   allowed edges between folders inside a package in the `zgeoff/import-zones` lint rule.
 - Confine each outside client library, such as a database driver, Kysely or a vendor SDK, to the one
-  package that wraps it. Enforce this with a `zgeoff/import-zones` entry that gives the reason.
+  package that wraps it. Enforce this with a `zgeoff/import-zones` entry, and write the reason in
+  it.
 - Keep modules and libs free of I/O, time and randomness, so a test drives their rules with plain
   values: no `node:` I/O module, `fetch`, `process`, `Date`, or Bun call that reads a file, the
   network, the clock or a random source. Enforce this with the `zgeoff/no-domain-io` lint rule. The
@@ -82,11 +83,11 @@ The fake you write for tests is the second adapter.
 - Return a start-up refusal as a value. Name the field to fix in its message, and never a secret.
 - Have `start<Thing>` return a handle with `stop()`. Start parts as named steps. When a step fails,
   stop the parts that started, in reverse.
-- Switch an optional feature on by the presence of its config section. When it is off, wire a null
+- Switch an optional feature on when its config section is present. When it is off, wire a null
   object or `null`, and leave no tool, loop, table read or page behind.
-- Run background work as in-process loops, each started from one table in the composition root. A
-  loop never overlaps itself, waits its interval after a pass ends, logs a failed pass and goes on,
-  and stops after the pass in flight. Run no workflow engine.
+- Run background work as in-process loops, each started from one table in the composition root.
+  Start a loop's next pass one interval after its last pass ends, so the loop never overlaps itself.
+  Log a failed pass and go on. Stop a loop after its pass in flight ends. Run no workflow engine.
 - When work changes something outside the database, such as a VM or a file, run it as ordered steps
   that each record how to undo them. Put a step that can't be undone, such as sending an email,
   last.
@@ -94,8 +95,8 @@ The fake you write for tests is the second adapter.
 ## Contracts
 
 - Define every API once, as an oRPC contract of zod schemas in its own lib, with each typed error
-  declared on its procedure. The server implements the contract, and every client calls it through
-  the typed client.
+  declared on its procedure. Implement the contract in the server, and call it from every client
+  through the typed client.
 - Put a rule that belongs to an operation in the procedure every front door calls, never in one
   front door.
 - Commit a snapshot of each contract, such as its OpenAPI document, and fail CI when the snapshot
