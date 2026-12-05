@@ -138,30 +138,31 @@ export function collectDueReminders(tasks: readonly Task[], nowMs: number): Task
 
 ## Shared helpers
 
-Import these from [`@zgeoff/std`](https://github.com/zgeoff/tools/tree/main/packages/std) instead of
-writing your own:
+Use these from [`@zgeoff/std`](https://github.com/zgeoff/tools/tree/main/packages/std) instead of
+writing your own. Its `src/index.ts` and the `exports` in its `package.json` list every helper.
 
-- `isRecord`: narrow an `unknown`, such as parsed JSON, to a keyed object before you index it.
-- `isOneOf`: narrow a string from outside the program to a literal union, with no cast.
-- `pick`: copy only the listed keys of an object.
-- `mergeDeep`: merge a deep partial, such as a test's overrides, over a whole object.
-- `toExactOptional`: drop the `undefined` keys of an object, so it fits a type with optional keys.
-- `toReadonlyDeep`: type a value as readonly all the way down, without freezing it.
-- `toTagged`: type a string, number or bigint as a tagged type, such as an ID.
-- `toRows`: type the rows a database driver hands back untyped.
-- `machineTypes`: fill the `types` value of an xstate `setup()` with no cast.
-- `buildPathProxy`: build an object whose nodes each stand for a path, such as typed keys.
-- `Clock` and `systemClock`: type the clock you pass in, and wire the system one in the composition
-  root.
-- `waitUntil`: wait for a value to change, in place of a sleep loop.
-- `readOptionalText`: read a file's text, or `undefined` when the file doesn't exist.
-- `writeStdout`: hand an entry point's output writer to the code it runs.
-- `withFileLock`, from `@zgeoff/std/with-file-lock`: lock a file that processes share.
+- Narrow an `unknown`, such as parsed JSON, to a keyed object with `isRecord` before you index it.
+- Narrow a string from outside the program to a literal union with `isOneOf`, with no cast.
+- Copy only the listed keys of an object with `pick`.
+- Merge a deep partial, such as a test's overrides, over a whole object with `mergeDeep`.
+- Drop the `undefined` keys of a plain object with `toExactOptional`, so it fits a type with
+  optional keys.
+- Type plain data as readonly all the way down with `toReadonlyDeep`. It freezes nothing.
+- Type a string, number or bigint as a tagged type, such as an ID, with `toTagged`.
+- Type the rows a database driver hands back untyped with `toRows`.
+- Fill the `types` value of an xstate `setup()` with `machineTypes`, with no cast.
+- Build an object whose nodes each stand for a path, such as typed keys, with `buildPathProxy`.
+- Type the clock you pass in as `Clock`, and wire `systemClock` in the composition root.
+- In production code, wait for a value to change with `waitUntil`, which takes a change subscription
+  and a done check. In a test, use `waitFor`, as the testing skill says.
+- Read a file's text with `readOptionalText`, which returns `undefined` when the file doesn't exist.
+- Hand an entry point's output writer to the code it runs with `writeStdout`.
+- Lock a separate lock file, never the data file itself, with `withFileLock` from
+  `@zgeoff/std/with-file-lock`. The lock writes its owner into the file it locks.
 
 ## Function names
 
 - Start a function's name with the verb that its job's row in
-  [Function names](./references/function-names.md) gives, and keep the row's guarantee. The
-  `zgeoff/function-verb` and `zgeoff/verb-contract` lint rules fail a wrong verb.
-- Never start a name with `process`, `manage`, `do`, `perform`, `execute`, `compute`, `fetch`,
-  `save`, `store`, `delete`, `search` or `lookup`.
+  [Function names](./references/function-names.md) gives, or `resolve`, and keep the row's
+  guarantee. The `zgeoff/function-verb` and `zgeoff/verb-contract` lint rules fail a wrong verb.
+- Never start a name with a verb the reference bans, such as `process`, `manage` or `perform`.

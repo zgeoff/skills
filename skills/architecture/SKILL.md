@@ -15,16 +15,19 @@ metadata:
 
 ## Layout
 
-- Put each package in one of five folders:
+- In a repo that runs an app or a service, put each package in one of five folders:
   - `apps/` for a client a person or an agent runs, such as a CLI or a web app;
   - `services/` for a deployed server or daemon;
   - `modules/` for one domain area each, with no I/O;
   - `adapters/` for one outside system each;
   - `libs/` for code that belongs to no domain, such as a contract.
+- In a repo that only publishes npm packages, put each one in `packages/<name>/`, as the
+  [repo-standard](../repo-standard/SKILL.md) skill says.
 - Name a package `@<repo>/<folder>`. Name an adapter `<port>-<system>`, such as `store-sqlite` or
   `mail-postmark`.
-- Export TypeScript source through the `exports` map, with no build step. Import another package
-  only through an entry its `exports` lists, never a path into its `src/`.
+- Export TypeScript source through the `exports` map, with no build step, unless the package ships
+  to npm and repo-standard builds it. Import another package only through an entry its `exports`
+  lists, never a path into its `src/`.
 - Pin every outside version once, exactly, in the root `workspaces.catalog`. Write `catalog:` and
   `workspace:*` in each package.
 - Release every package at one version through release-please.
@@ -38,13 +41,21 @@ metadata:
   or service.
 - Never form a cycle. When a module needs work from a module that depends on it, declare a port in
   the caller, and let the composition root pass the work in.
-- Tag every package, and write the allowed edges as a list in `turbo boundaries` or the
-  `zgeoff/import-zones` lint rule. An edge the list doesn't hold fails the check.
+- Tag every package, and list the allowed edges between packages in `turbo boundaries`. List the
+  allowed edges between folders inside a package in the `zgeoff/import-zones` lint rule.
 - Confine each outside client library, such as a database driver, Kysely or a vendor SDK, to the one
   package that wraps it. Enforce this with a `zgeoff/import-zones` entry that gives the reason.
 - Keep modules and libs free of I/O, time and randomness, so a test drives their rules with plain
   values: no `node:` I/O module, `fetch`, `process`, `Date`, or Bun call that reads a file, the
-  network, the clock or a random source. Enforce this with the `zgeoff/no-domain-io` lint rule.
+  network, the clock or a random source. Enforce this with the `zgeoff/no-domain-io` lint rule. The
+  rule lets `node:crypto` through, so take each ID and random value from the ID source passed in.
+
+## Ports and adapters
+
+Reach every outside system through a port, whether a database, an HTTP API, the file system, a
+subprocess such as `git`, the clock or a model API. Do it even when only one real adapter exists.
+The fake you write for tests is the second adapter.
+
 - Declare a port as an interface in the module that calls it, never in a shared lib. Type the clock
   as `Clock` from `@zgeoff/std`, the one port that a shared package declares.
 - Put each real adapter in its own package under `adapters/`. Put its fake in the owning module's
@@ -53,9 +64,10 @@ metadata:
   as `{ kind: 'unknown' }`, never a boolean.
 - Wire `systemClock` from `@zgeoff/std` in the composition root, and take every wait and timer from
   the clock.
-- Pass `fetch`, the clock and the ID source into an adapter's factory. Never call `Date.now()`,
-  `new Date()`, a global `fetch` or `Bun.spawn` in an app or a service outside its `main.ts` or
-  `start-<name>.ts`. Enforce this with the `zgeoff/no-unported-call` lint rule.
+- Pass each outside power an adapter uses, such as `fetch`, the clock or the ID source, into its
+  factory. Never read `Date.now()`, `new Date()`, the global `fetch` or `Bun.spawn` in an app or a
+  service outside its `src/main.ts` or `src/start-<name>.ts`. Enforce this with the
+  `zgeoff/no-unported-call` lint rule.
 - Let a provider declare what it can do, and refuse config that asks for more. Never branch on a
   provider's ID outside the composition root.
 
@@ -76,7 +88,8 @@ metadata:
   loop never overlaps itself, waits its interval after a pass ends, logs a failed pass and goes on,
   and stops after the pass in flight. Run no workflow engine.
 - When work changes something outside the database, such as a VM or a file, run it as ordered steps
-  that each record how to undo them.
+  that each record how to undo them. Put a step that can't be undone, such as sending an email,
+  last.
 
 ## Contracts
 
@@ -88,8 +101,8 @@ metadata:
 - Commit a snapshot of each contract, such as its OpenAPI document, and fail CI when the snapshot
   differs from the code.
 - Never keep backwards compatibility. Treat every contract as one that other people depend on: mark
-  each break with `!` in the PR title, release it as a new major version, and remove the old shape
-  in the same change. A project at version 99 is fine.
+  each break with `!` in the PR title, so release-please releases it as a breaking version, and
+  remove the old shape in the same change. A project at version 99 is fine.
 - When a release ships images, migrations or a config schema for a deployment, attach a
   `release.json` that validates against
   [`@zgeoff/release-manifest`](https://github.com/zgeoff/tools/tree/main/packages/release-manifest).
@@ -107,7 +120,7 @@ metadata:
   row disagree.
 - Generate each MCP tool from its procedure. Write the tool's name and description by hand in the
   procedure's metadata, as [Tool descriptions](../code-style/references/tool-descriptions.md) says.
-- Name a procedure `<group>.<verb>` and its tool `<group>_<verb>`.
+- Name a procedure `<group>.<verb>`, and name its tool as Tool descriptions says.
 - Serve a hosted MCP route behind
   [`@zgeoff/mcp-auth`](https://github.com/zgeoff/tools/tree/main/packages/mcp-auth), with the
   service's own scopes.
@@ -118,14 +131,26 @@ metadata:
   and branch on it with `match().exhaustive()`. Never use an `ok` Result, and never throw a coded
   error class for an expected outcome.
 - Map each refusal to the contract's typed error in one function at the API edge.
-- Let an adapter throw only on a transport failure, with its own error class.
+- Let an adapter throw only on a transport failure, with its own error class, or through
+  `invariant()` on a state that only a bug reaches.
 
 ## Data and state
 
 ```ts
-await withWriteTransaction(db, async (tx) => {
-  await tx.updateTable('invoices').set({ voidedAt: nowMs }).where('id', '=', invoiceID).execute();
+return withWriteTransaction(db, async (tx) => {
+  const voided = await tx
+    .updateTable('invoices')
+    .set({ voidedAt: nowMs })
+    .where('id', '=', invoiceID)
+    .executeTakeFirst();
+
+  if (voided.numUpdatedRows === 0n) {
+    return { kind: 'not-found' } as const;
+  }
+
   await writeEvent(tx, { kind: 'invoice-voided', invoiceID, reason });
+
+  return { kind: 'voided' } as const;
 });
 ```
 
@@ -134,9 +159,10 @@ await withWriteTransaction(db, async (tx) => {
   `bun:sqlite`, build the Kysely dialect from
   [`@zgeoff/kysely-bun-sqlite`](https://github.com/zgeoff/tools/tree/main/packages/kysely-bun-sqlite).
 - Hold the state in ordinary tables, and write an event row in the same transaction as each change,
-  as above. Add database triggers that flag a write to a logged table that no event describes. When
-  the event log is the product, such as a store of facts that other services replay, make every
-  table a projection that a replay of the log rebuilds.
+  as above. Write the event only for a change that happened. Add a check, such as a trigger, that
+  flags a write to a logged table that no event in its transaction describes. When the event log is
+  the product, such as a store of facts that other services replay, make every table a projection
+  that a replay of the log rebuilds.
 - Give each kind of fact one write path that every flow calls.
 - Derive a status from the facts when you can. Store one only as
   [State](../code-style/references/state-and-processes.md#state) in code-style says.
@@ -147,12 +173,13 @@ await withWriteTransaction(db, async (tx) => {
 
 ## Where tests plug in
 
-- Build the test app on the same composition root, with a fake passed in for each port, through a
-  helper such as `startTestServer`.
+- Build the test app on the same composition root, through a helper such as `startTestServer`. Pass
+  in a fake for each port whose system can't run in a test, and keep the real database and the
+  adapters that MSW answers, as the [testing](../testing/SKILL.md) skill says.
 - Give each port one shared contract suite in the owning module's `src/test-utils/`, and run it
   against both the fake and every real adapter.
 - Never import a test helper from production code. Enforce this with a `zgeoff/import-zones` edge
-  that refuses `**/test-utils/**` outside test files.
+  that refuses `**/test-utils/**` outside test files and the test preload.
 
 ## Generated code
 
