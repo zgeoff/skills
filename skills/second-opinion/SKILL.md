@@ -46,9 +46,9 @@ When a change fits two jobs, such as a code change that touches auth, use the st
 here is the security review. When the user asks for a second opinion, pick the job that fits what
 they asked about.
 
-Write the prompt to a file in your scratch folder. Paste in the rules that bear on the work, from
-the repo's AGENTS.md and skills, because the reviewer can't load your skills. Leave out your
-transcript and the answer you expect.
+Write the prompt to a file in your scratch folder. Where a template asks for rules, paste in the
+ones that bear on the work, from the repo's AGENTS.md and skills, because the reviewer can't load
+your skills. Leave out your transcript and the answer you expect.
 
 Claude Code's advisor, or any tool that sees your whole transcript, doesn't count as a second
 opinion. It reads your reasoning, so it isn't blind.
@@ -56,7 +56,7 @@ opinion. It reads your reasoning, so it isn't blind.
 ## Who to ask
 
 Run the first model in [Commands](./references/commands.md) whose family isn't yours, as written, at
-medium effort. Change the model or the effort only when the user asks.
+the medium effort the user chose. Change the model or the effort only when the user asks.
 
 When the model fails, or gives no reply in 15 minutes, stop it and try the next one from another
 family. When none is left, run your own family's command with the same prompt, and say so in your
@@ -76,8 +76,9 @@ Each template says what to do with each kind of finding. These rules hold for ev
   unnoticed, or can't be undone.
 - **Settle a disagreement with a test** whose result shows which answer is right. Don't ask again
   until you get the answer you want.
-- **Re-check the fixes once,** with the [Re-check](./references/recheck.md) template, and stop after
-  that round. Report what it still finds, without fixing it.
+- **Re-check the fixes once,** when the template says to, with the
+  [Re-check](./references/recheck.md) template. Stop after that round, because each round finds
+  something new. Report what it still finds, without fixing it.
 
 **Reply:** in plain language, the model and effort you used, then what the template's Reply line
 asks for.

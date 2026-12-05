@@ -20,6 +20,8 @@ Copy the template to a file in your scratch folder, and replace each placeholder
 - `<checks>`: the doc checks you ran, such as `bun x @zgeoff/chex prose links`, with their output.
   The reviewer runs read-only, and most checkers need to write a file.
 
+Run the command from the repo's root, so the reviewer can read the source.
+
 ```text
 Review this text for wrong facts and broken rules. Read only, and change no file.
 

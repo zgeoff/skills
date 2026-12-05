@@ -84,8 +84,8 @@ End with one line: would you build from this design as it stands, yes or no, and
 ## Check the changes
 
 After you act on every finding, send your changes to the same model with [Re-check](./recheck.md).
-For `<diff command>`, give the diff of the design since its review, or the path of a copy saved
-before your changes.
+For `<diff command>`, give a command that prints the design's changes since its review, such as
+`diff <copy> <design>` for the copy you saved.
 
 **Reply:** each finding, its kind, and what you changed in the design, then the risks you added to
 its accepted list, and what the re-check found.

@@ -1,7 +1,8 @@
 # Code review
 
 Ask for a review of a change before you hand it off. When the change touches auth, secrets,
-permissions, money or user data, use [Security review](./security-review.md) in its place.
+permissions, money, user data or untrusted input, use [Security review](./security-review.md) in its
+place.
 
 ## Write the prompt
 

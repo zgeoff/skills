@@ -38,7 +38,7 @@ When you find one, give each case: the exact input or sequence of events, what h
   it came from no review, put it through the risk test, as
   [After the answer](../SKILL.md#after-the-answer) says.
 
-Ask no re-check for a question. Ask the same question again after a fix, when the fix touched the
-code the claim is about.
+A question has no fixes to check, so ask no re-check for it. Ask the same question again after a
+fix, when the fix touched the code the claim is about.
 
 **Reply:** the claim, the answer, and each case with what you did about it.

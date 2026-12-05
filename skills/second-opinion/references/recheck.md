@@ -14,9 +14,10 @@ Copy the template to a file in your scratch folder, and replace each placeholder
 - `<first prompt>`: the path of the prompt you sent for the review. The reviewer needs its context
   again.
 - `<findings>`: each finding the reviewer raised, numbered, with what you did: the fix and its
-  commit, accepted with the reason, or answered with the reason.
-- `<diff command>`: the command that prints only your fixes, such as `git diff <commit>..HEAD`,
-  where `<commit>` is the last commit before them.
+  commit, accepted with the reason, or answered with the reason. Say what you changed, and never
+  that a finding is closed: the reviewer decides that.
+- `<diff command>`: a command that prints only your fixes, such as `git diff <commit>..HEAD`, where
+  `<commit>` is the last commit before them, or `diff <copy> <file>` for a file you saved a copy of.
 
 ```text
 Check the fixes for an earlier review. Read only, and change no file.

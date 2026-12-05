@@ -47,6 +47,6 @@ Red flags to look for: <red flags>
 ## Act on the answer
 
 Hand the scores, the pick and the ideas to the bake-off, which decides what to do with them. Ask no
-re-check.
+re-check: a judge's scores lead to no fix.
 
 **Reply:** the scores, the pick, and the reason for the pick.
