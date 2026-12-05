@@ -120,8 +120,8 @@ login() {
 
 check_member() {
   [[ -z $scope || $scope == "$user" ]] && return
-  npm org ls "$scope" 2> /dev/null | grep -qw "$user" \
-    || die "$user is not a member of the @$scope org. An owner adds you at https://www.npmjs.com/settings/$scope/members"
+  npm org ls "$scope" 2> /dev/null | grep -qw "$user" ||
+    die "$user is not a member of the @$scope org. An owner adds you at https://www.npmjs.com/settings/$scope/members"
   ok "$user is a member of @$scope"
 }
 
@@ -139,8 +139,8 @@ github_publishers() {
   # So when the registry asks for one, the list fails with EOTP: ask for the code and run it again.
   if ! out=$(npm_trust list "$name" --json 2> "$log"); then
     if grep -q EOTP "$log"; then
-      read -r -s -p "  One-time password from your authenticator app: " otp \
-        || die "npm trust list for $name needs a one-time password, and none was typed"
+      read -r -s -p "  One-time password from your authenticator app: " otp ||
+        die "npm trust list for $name needs a one-time password, and none was typed"
       printf '\n' >&2
       out=$(NPM_CONFIG_OTP=$otp npm_trust list "$name" --json 2> "$log") || {
         cat "$log" >&2
@@ -155,8 +155,8 @@ github_publishers() {
     | select(.type == "github")
     | [.id, .repository, .file, (.environment // "-"),
        (if (.permissions // [] | index("createPackage")) then "publish" else "no-publish" end)]
-    | @tsv' <<< "$out" \
-    || die "could not read the output of npm trust list for $name"
+    | @tsv' <<< "$out" ||
+    die "could not read the output of npm trust list for $name"
 }
 
 # add_trust sets the trusted publisher of $name. With "fresh" the package was just published, so it
@@ -194,8 +194,8 @@ add_trust() {
     local i
     for i in "${!others[@]}"; do
       warn "revoking ${stale[$i]} from $name"
-      npm_trust revoke "$name" --id="${others[$i]}" \
-        || die "could not revoke ${stale[$i]} from $name. Rerun: $rerun"
+      npm_trust revoke "$name" --id="${others[$i]}" ||
+        die "could not revoke ${stale[$i]} from $name. Rerun: $rerun"
       revoked=true
     done
   fi
@@ -206,8 +206,8 @@ add_trust() {
   local gone=''
   ! $revoked || gone=" $name now has no GitHub publisher."
   note "npm asks for 2FA. The publisher expires if no CI publish uses it within 2 days."
-  npm_trust github "$name" --repo "$slug" --file "$workflow" ${trust_env:+--env "$trust_env"} --allow-publish --yes \
-    || die "could not add the publisher for $name.$gone Rerun: $rerun"
+  npm_trust github "$name" --repo "$slug" --file "$workflow" ${trust_env:+--env "$trust_env"} --allow-publish --yes ||
+    die "could not add the publisher for $name.$gone Rerun: $rerun"
   ok "trusted publishing on for $name"
 }
 

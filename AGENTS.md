@@ -48,17 +48,24 @@ Work in a git worktree, and run `bun install` once in it. That installs the pre-
 runs oxfmt on the staged files and rewraps each Markdown paragraph at 100 columns. Write each
 paragraph as one line, and let the hook wrap it.
 
-Run these from the repo root. CI runs the same three on each pull request and each push to `main`:
+Run these from the repo root. The scripts that [.github/ci.yml](.github/ci.yml) lists, the first
+three, run on each pull request and each push to `main`:
 
 ```bash
 bun run format:check
 bun run check
 bun run test
+bun run check:docs
 ```
 
-`bun run check` runs the [`@zgeoff/chex`](https://github.com/zgeoff/tools/tree/main/packages/chex)
-checks that [package.json](package.json) lists, then the search-scope check. `bun run test` runs the
-test beside each script in a skill's `scripts/` folder and in the root `scripts/` folder.
+`bun run check` runs the search-scope check. `bun run check:docs` runs the
+[`@zgeoff/chex`](https://github.com/zgeoff/tools/tree/main/packages/chex) docs checks, which the
+shared `checks` job of [zgeoff/tools](https://github.com/zgeoff/tools) runs on its own, so
+`.github/ci.yml` never lists it. `bun run test` runs the test beside each script in a skill's
+`scripts/` folder and in the root `scripts/` folder.
+
+`.github/workflows/pr.yml` and `main.yml` call the shared workflows of zgeoff/tools, each pinned to
+a commit. This repo takes no repo sync, so bump those pins by hand.
 
 The search-scope check fails each GitHub search that filters by a person, such as with `author:`,
 `--involves` or `commenter:`, and names no owner. That person's login also opens PRs in other orgs,
@@ -72,9 +79,9 @@ can install a skill, so a skill never writes in an owner of its own.
 
 When your pull request changes a skill's `SKILL.md`, or a file under its `references/`, do every
 step in the "Check it" section of [skill-writing](skills/skill-writing/SKILL.md). Run
-`bun run check` in place of the chex command in step 1 of "Check it". Build the PR description from
-[the PR template](.github/PULL_REQUEST_TEMPLATE.md), and fill in its Checks section as step 4 of
-"Check it" says.
+`bun run check:docs` in place of the chex command in step 1 of "Check it". Build the PR description
+from [the PR template](.github/PULL_REQUEST_TEMPLATE.md), and fill in its Checks section as step 4
+of "Check it" says.
 
 Give the whole pull request one cold read and one deslop, across every skill and doc it changes.
 When it changes a skill, the steps of "Check it" cover its READMEs and docs too. When it changes a
@@ -90,5 +97,5 @@ Work on a branch, and open a pull request into `main`.
 
 Write each commit message and each PR title as a Conventional Commit in the imperative mood, such as
 "add X", never "added X". Use the skill's folder name as the scope, or `skills` for a change to
-several skills. For a change outside a skill, such as to CI or AGENTS.md, leave the scope out. For a
-dependency update, write `chore(deps)`. Never add attribution lines.
+several skills. Write `chore(deps)` for a dependency update. For any other change outside a skill,
+such as to CI or AGENTS.md, leave the scope out. Never add attribution lines.
