@@ -100,8 +100,8 @@ interface QueuedEmail {
   uncounted.
 - **Assumes the email provider takes 50 emails a second.** Its pricing page lists that limit for the
   current plan. Before building the queue, the builder sends 50 emails in one second to the
-  provider's sandbox. When the sandbox refuses any, the builder changes the 1-minute limit in
-  Constraints to fit the rate the sandbox took, and says so in the PR.
+  provider's sandbox. When the sandbox refuses any, the builder slows the newsletter so reset emails
+  still go out within 1 minute, and writes in the PR what changed, why, and what the check showed.
 
 ## Accepted risks
 
