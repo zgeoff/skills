@@ -37,8 +37,8 @@ check the choice against the tests:
 
 Write the record once the owner approves the choice. Until then, keep the choice in the design doc:
 
-- in Open questions, while the owner weighs the options;
-- in Designer's calls and assumptions, when you propose the choice in a draft design.
+- Keep it in Open questions while the owner weighs the options.
+- Keep it in Designer's calls and assumptions when you propose it in a draft design.
 
 With no design doc, state the choice in the work item's description.
 
@@ -58,8 +58,8 @@ Write one decision per record, and link no design from it: the agent that
 5. List each option the owner weighed and turned down. When you don't know which options the owner
    weighed, ask the owner. When the owner weighed none, write no record.
 6. When Consequences would only repeat the Decision section, delete Consequences.
-7. In the design doc, give the choice a Decisions line, and end it with a link to the record. Delete
-   the choice's entry in Open questions or in Designer's calls and assumptions, if it has one.
+7. In the design doc, add the choice to Decisions, ending its line with a link to the record, and
+   delete its entry in Open questions or in Designer's calls and assumptions, if it has one.
 
 ```markdown
 # 0012: Urgent emails go first

@@ -17,9 +17,9 @@ To write the description:
 5. When a design doc covers some of the work, link the doc's section under each heading of the work
    item that the doc covers. Write only what the doc leaves out, and repeat none of the doc's text.
 
-The owner's decisions go in the Context section that the
-[work-items template](../../work-items/SKILL.md#write-it-to-the-template) holds. Put each choice the
-designer made alone under Designer's calls and assumptions.
+Write the owner's decisions in the Context section that the
+[work-items template](../../work-items/SKILL.md#write-it-to-the-template) holds, and each choice you
+made alone under Designer's calls and assumptions.
 
 When the plan for the work changes later, rewrite each section that changed. Untick each Acceptance
 criterion that no longer holds, and give the reason in a comment on the issue.
@@ -68,7 +68,7 @@ function send(input: SendEmail): Promise<QueuedEmail | UnknownTemplate>; // the 
 
 ## Designer's calls and assumptions
 
-<!-- Each choice the designer made without the owner, and each fact the designer took on trust, as SKILL.md's "Say who decided and what you assumed" says. Start each assumption with "Assumes", and give the check the builder runs before building on it and what the builder does when the check fails. -->
+<!-- List each choice the designer made without the owner, and each fact the designer took on trust, as SKILL.md's "Say who decided and what you assumed" says. Start each assumption with "Assumes", and give the check the builder runs before building on it and what the builder does when the check fails. -->
 
 - **An urgent email is never batched with bulk emails.** A batch waits for its slowest email.
 - **Assumes the provider delivers an email within 20 seconds of taking it.** Before building the
@@ -77,7 +77,7 @@ function send(input: SendEmail): Promise<QueuedEmail | UnknownTemplate>; // the 
 
 ## Accepted risks
 
-<!-- Each failure the design lets happen: whom it reaches, how they notice, and how it's put right. -->
+<!-- List each failure the design lets happen, with whom it reaches, how they notice, and how it's put right. -->
 
 - **An email goes out twice when the sender stops after the provider takes it.** The person it's for
   sees two copies and can delete one.

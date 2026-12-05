@@ -29,8 +29,8 @@ check output and what the cold read found.
   could check.
 - [Leave the details to the builder](#leave-the-details-to-the-builder): settle the contracts, and
   list what the builder decides.
-- [Say who decided and what you assumed](#say-who-decided-and-what-you-assumed): the owner's
-  decisions, your calls, your assumptions with their checks, and the risks the design accepts.
+- [Say who decided and what you assumed](#say-who-decided-and-what-you-assumed): mark the owner's
+  decisions, your own calls, each assumption with its check, and the risks the design accepts.
 - [Write only the design](#write-only-the-design): present tense, with no dates, names or losing
   options.
 - [Keep it short](#keep-it-short): one design doc per set of work items that share contracts, one
@@ -124,13 +124,13 @@ Put each line under one heading, so the owner and a reviewer see what rests on y
 
 Write in the present tense, about the system that the design builds.
 
-- State each decision as the rule it set. Leave out when it was made, the options shown in the
-  session, the losing sketches and the review logs. Show who made it only by its heading.
+- State each decision as a rule. Leave out when it was made, the options shown in the session, the
+  losing sketches and the review logs. Name who made it only through the heading it sits under.
 - Write each rule for the builder, such as "the default is 30 days". When you write to the owner
   instead, such as "a default you can change", the builder gets no rule.
 - Put a rejected option in its decision record. When the choice has no record, put the option in the
   PR description.
-- Rewrite a design when it changes, and never stack an amendment on top.
+- Rewrite the design when it changes, and add no amendment on top.
 
 ## Keep it short
 
@@ -144,8 +144,8 @@ Write in the present tense, about the system that the design builds.
 ## Write a decision record
 
 Write a record for a choice that passes three tests: a capable newcomer would undo it, it is costly
-to reverse, and the rejected option was real. The record lets the next person who proposes a
-rejected option read why it lost. Apply the tests, and write, change or remove a record, as the
+to reverse, and the rejected option was real. The next person who proposes a rejected option can
+read why it lost. Apply the tests, and write, change or remove a record, as the
 [decision record template](./references/decision-record.md) says.
 
 ## Check it
