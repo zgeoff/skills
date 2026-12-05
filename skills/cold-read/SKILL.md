@@ -98,7 +98,9 @@ Hand back:
 
 Compare each of the cold reader's answers with yours. Count an answer as matching when it has the
 same facts, in any words. Where your answer is "doesn't apply", count either "Not answered" or an
-answer that says the file covers no such thing as a match.
+answer that says the file covers no such thing as a match. Where your answer gives a reason from a
+doc the file links to, count "no reason given" as a match, because the cold reader skips linked
+docs.
 
 Turn every finding into a change to text in the repo, or hand it to whoever owns the file, as in the
 last two bullets below. Another session never sees a decision you made only in your head. Its cold

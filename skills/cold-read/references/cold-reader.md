@@ -20,10 +20,10 @@ author. Answer for each file from that file alone, and hand back one report per 
 read a file, say so in one line in place of that file's report.
 
 Read the file. When its line in your prompt ends with `only:` and a list of headings, answer from
-those sections alone, and report contradictions only inside them. For a skill, also read each file
-in its `references/` folder that you need for an answer, as an agent doing the work would. For a
-file in a skill's `references/`, also read each section of its SKILL.md that links to the file: an
-agent opens the reference from there. Read the rules files only for
+those sections alone, and report each contradiction that involves a sentence in them. For a skill,
+also read each file in its `references/` folder that you need for an answer, as an agent doing the
+work would. For a file in a skill's `references/`, also read each section of its SKILL.md that links
+to the file: an agent opens the reference from there. Read the rules files only for
 [Contradictions](#contradictions). Skip any other linked code or doc, the repo and its history. The
 real reader may have them, but the file has to work without them.
 
@@ -74,7 +74,8 @@ the rest.
 | A rule set, and each of its references                 | 2 (what you hand back) and 4 (when a step fails)                                                          |
 | A skill the agent always has loaded, such as AGENTS.md | The "when" half of 1                                                                                      |
 | An architecture doc, in `docs/architecture/`           | 1 (who reads it) and 3 (what next)                                                                        |
-| The README of a package or of the repo root            | 1 (who reads it), 3 (what next) and 4 (facts to keep)                                                     |
+| The README of a package                                | 1 (who reads it), 3 (what next) and 4 (facts to keep)                                                     |
+| The README at the repo root                            | 1 (who reads it) and 4 (facts to keep)                                                                    |
 | A decision record                                      | 1 (who reads it) and 3 (what next)                                                                        |
 | The docs index, `README.md` in `docs/`                 | 1 (who reads it), 2 (what it does) and 4 (facts to keep)                                                  |
 

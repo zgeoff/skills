@@ -22,7 +22,7 @@ Keep the skill short, or the agent skims.
 
 When you write or edit one, hand back the skill's path, the PR link, the proof from
 [Check it](#check-it), each rule you added to close a gap and each question for the user. With no
-PR, put the proof from step 4 in your reply. You're done when step 4 is done and the PR meets the
+PR, put the proof from step 4 in your reply. You're done when step 4 is done and any PR meets the
 repo's rule for a finished PR, such as green CI. When you review one, hand back each finding with
 its line and the rule it breaks, quoted.
 
