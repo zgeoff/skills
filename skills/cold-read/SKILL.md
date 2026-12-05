@@ -55,9 +55,11 @@ Hand back:
 
 2. Collect the rules files: [docs-writing](../docs-writing/SKILL.md),
    [skill-writing](../skill-writing/SKILL.md), and the repo's project-docs-writing skill when it has
-   one. Take each from the repo you work in, under `.agents/skills/`, or under `skills/` in the repo
-   that publishes these skills. The file you check may be the one that changes the rules. Outside a
-   repo, take each from where your agent loads skills, such as `~/.claude/skills/`.
+   one. Add [design-docs](../design-docs/SKILL.md) for a design or a decision record, and
+   docs-writing's [READMEs](../docs-writing/references/readmes.md) for a README. Take each from the
+   repo you work in, under `.agents/skills/`, or under `skills/` in the repo that publishes these
+   skills. The file you check may be the one that changes the rules. Outside a repo, take each from
+   where your agent loads skills, such as `~/.claude/skills/`.
 3. Decide what the file is. Anything an agent reads to do its work, such as a skill, a reference, a
    brief or AGENTS.md, is a skill. Anything else is a doc.
 4. Write your own answer to each question in
@@ -68,9 +70,10 @@ Hand back:
    [Questions to skip](./references/cold-reader.md#questions-to-skip), and for a question this file
    has no need to answer, such as commands in a skill that runs none. When you answer question 5
    with a limit that has no reason, note it as a gap only when the limit looks arbitrary to someone
-   without your context. When the rules have a reference for the file's kind, such as READMEs, write
-   "doesn't apply" for each question outside that reference. When a question applies and you can't
-   answer it, note it as a gap in the file or in the rules.
+   without your context, and no doc the file links gives the reason. When the rules have a reference
+   for the file's kind, such as READMEs, write "doesn't apply" for each question outside that
+   reference. When a question applies and you can't answer it, note it as a gap in the file or in
+   the rules.
 5. Spawn one `general-purpose` subagent, the cold reader, and give it every doc and skill file the
    change touches. A skill's SKILL.md and each of its references are separate files. When the change
    touches more than 20 files, split them across several subagents of 20 files or fewer, and spawn
@@ -86,6 +89,8 @@ Hand back:
    The rules: <absolute path to each rules file, one per line>
    ```
 
+   When a template or another owner writes part of a file, add `, only: <each heading>` after its
+   kind, with the headings your change owns. The reader then answers from those sections alone.
    Leave out what the file is for and what changed. The real reader won't know either. When a
    subagent ends without its report, ask it once for the report. Don't count a read with no report.
 
