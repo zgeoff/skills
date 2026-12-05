@@ -21,7 +21,7 @@ placeholder:
 Run the command from the repo's root, so the reviewer reads the code the design builds on.
 
 ```text
-Review this design. It describes how a change to <repo> will be built. A build agent builds from the design alone, and nobody reviews the design after you. Read only, and change no file.
+Review this design. It describes how a change to <repo> will be built. A build agent builds from the design alone, and nobody else reviews the design before it's built. Read only, and change no file.
 
 # What to read
 
@@ -69,6 +69,7 @@ End with one line: would you build from this design as it stands, yes or no, and
 ## Act on the findings
 
 - Fix each defect and each wrong claim in the design. Check a wrong claim against the code first.
+  When the code shows the design was right, answer the finding with the file and line that show it.
 - For a risk the reviewer says to accept, add it to the design's list of accepted risks, with whom
   it reaches and why that person would notice and could put it right. Build nothing for it.
 - For a risk the reviewer says to prevent, change the design to prevent it. When you disagree with
@@ -76,3 +77,9 @@ End with one line: would you build from this design as it stands, yes or no, and
   which answer is right.
 - For a better approach, take it or write in the design why you didn't.
 - For something unneeded, cut it from the design, or write why the outcome needs it.
+
+## Check the changes
+
+After you act on every finding, ask the same model once more, to check only your changes. Send it
+the findings and the diff of the design since its review, and ask for the report shape in the
+template. Stop after that round. Report anything it still finds, without changing the design again.

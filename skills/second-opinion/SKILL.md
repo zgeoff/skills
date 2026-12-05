@@ -18,8 +18,9 @@ to agree with it.
 
 Ask the model to review a change or a design, diagnose a bug or judge sketches. For a review or a
 diagnosis, reproduce each finding before you act on it, fix what holds, and have the same model
-check the fixes. For a judge, report the scores and the pick. Then hand back what the model said and
-what you did, in the shape the **Reply** line at the end gives for each job.
+check the fixes. For a design review, check each claim against the code, change the design, and have
+the same model check the changes. For a judge, report the scores and the pick. Then hand back what
+the model said and what you did, in the shape the **Reply** line at the end gives for each job.
 
 ## Key rules
 
@@ -29,8 +30,8 @@ what you did, in the shape the **Reply** line at the end gives for each job.
   fallback, and say so.
 - [Write the prompt](#write-the-prompt): the question and the facts, never your conclusion.
 - [Ask for a reply shape](#ask-for-a-reply-shape): end the prompt with the reply shape for the job.
-- [After the answer](#after-the-answer): reproduce each finding before you act, and say which model
-  said what.
+- [After the answer](#after-the-answer): reproduce each finding of a change before you act, and say
+  which model said what.
 
 ## References
 
@@ -64,8 +65,8 @@ When the model fails to run, or gives no reply in 15 minutes, stop it and try th
 list from another family. When none is left, run the command for your own family with the same
 prompt, and say in your reply that the read came from your own family. Never use a fork of your
 session, because it inherits your conversation and isn't blind. When your own family fails too, tell
-the user, and retry later. On a review, keep working on what doesn't depend on it, and hand off only
-once a model has reviewed the change.
+the user, and retry later. On a review or a design review, keep working on what doesn't depend on
+it, and hand off only once a model has reviewed the work.
 
 ## Write the prompt
 
@@ -109,8 +110,8 @@ End the prompt with the shape of the reply you want:
 
 ## After the answer
 
-For a review, follow these steps. For a design review, act on each finding as
-[Design review](./references/design-review.md#act-on-the-findings) says, then follow step 4. For a
+For a review, follow these steps. For a design review, follow
+[Design review](./references/design-review.md#act-on-the-findings) in place of them. For a
 diagnosis, run the next check the model gave. Treat the cause the check confirms as the one finding,
 then follow steps 3 and 4. When the check confirms no cause, report its result and stop. For a
 judge, report the model's scores and pick. The bake-off decides what to do with them.
