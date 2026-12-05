@@ -64,9 +64,8 @@ zgeoff/tools and overwrites your change.
   the run on any of these names.
 - Put a job in `main.yml`, never in `pr.yml`, when it runs on a runner other than a GitHub-hosted
   `ubuntu-*` x64, needs KVM or a VM, builds an image or a binary that ships, runs an end-to-end
-  matrix, or would push the pull request past 5 minutes. As the one exception, keep a job that
-  matches that list on the pull request, as a job of its own, when its history shows failures that
-  it alone caught. See
+  matrix, or would push the pull request past 5 minutes. Keep such a job on the pull request, as a
+  job of its own, only when its history shows failures that no other job caught. See
   [Where each test runs](../testing/references/slow-tests.md#where-each-test-runs) for what each
   test script runs.
 - In a repo with jobs of its own, such as a Rust build, write `pr.yml` from
@@ -153,10 +152,10 @@ check in it blocks the merge. In `main.yml`, skip a slow test through `slow-test
     cancel-in-progress: true
   ```
 
-- In a workflow that a pull request's edits also start, such as `pr-body.yml`, give edits and pushes
-  groups of their own, as the
-  [template](https://github.com/zgeoff/tools/blob/main/sync/src/workflow-callers/pr-body.yml) does.
-  An edit right after a push must never cancel the push's run.
+- In a workflow that an edit of a pull request also starts, such as `pr-body.yml`, give the edit
+  runs and the push runs groups of their own, as the
+  [template](https://github.com/zgeoff/tools/blob/main/sync/src/workflow-callers/pr-body.yml) does,
+  so an edit right after a push never cancels the push's run.
 
 - Never cancel a running main run, because a cancelled run leaves that merged commit untested. Queue
   the pushes in one group: GitHub keeps one waiting run per group, and a newer push replaces the

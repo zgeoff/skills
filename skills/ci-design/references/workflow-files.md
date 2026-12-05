@@ -159,15 +159,14 @@ rule. Name the environment in the package's npm trusted publisher too, as the
   point at.
 
 - In a workflow you write, pin each call of a zgeoff/tools workflow to the commit that the repo's
-  other calls pin, with the `# main` comment. Repo-sync pins each call to the newest tools commit
-  whose main run passed:
+  other calls pin, with the `# main` comment:
 
   ```yaml
   uses: zgeoff/tools/.github/workflows/<name>.yml@<commit> # main
   ```
 
 - After you write the call, never move its pin by hand. Repo-sync moves each pin in
-  `.github/workflows/`, yours included.
+  `.github/workflows/`, yours included, to the newest tools commit whose main run passed.
 
 ## `workflow_run` triggers
 
