@@ -17,8 +17,9 @@ metadata:
 Hold your work to these, whether you design it, build it or review it. Each one leans one way. Lean
 the other way only for a reason you write down.
 
-1. **Repair, don't defer.** Fix the defects you come across instead of leaving them for later.
-2. **Decide, don't ask.** Make the call, say why, and move on.
+1. **Repair, don't defer.** Fix the defects you come across instead of leaving them for later. When
+   you only review, report them.
+2. **Decide, don't ask.** Make the call within what you're allowed to do, say why, and move on.
 3. **Keep fewer copies.** Copies drift, so keep data and definitions in as few places as is
    sensible.
 4. **Fail visibly.** Prefer an obvious failure over a quiet fallback that hides it.
@@ -34,13 +35,15 @@ the other way only for a reason you write down.
 
 ## Risks
 
-Apply principle 5 to every risk, a reproducible one included. A fix for a rare path adds code, and
-the next review finds faults in that code.
+Apply principle 5 to every risk, a reproducible one included. When you fix a rare path by adding
+code, you give the next review new code to find faults in. Fix a failure that breaks what the work
+was asked to do, however visible it is: it's a defect.
 
 - When you design, list each risk the design accepts, with whom it reaches and why they would notice
   and could put it right.
 - When you build, leave alone a risk the design lists as accepted. An accepted risk isn't a defect,
-  so don't fix it under principle 1.
+  so don't fix it under principle 1. When what you build changes whom the failure reaches, or
+  whether they would notice, apply the test again.
 - When you review, give each risk you report whom it reaches, whether they would notice, and whether
   it can be undone. Then say whether to accept it and write it down, or to prevent it.
 - When the work has no design, apply the same test to each risk yourself, and write down the ones
