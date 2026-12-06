@@ -61,8 +61,8 @@ The fake you write for tests is the second adapter.
   as `Clock` from `@zgeoff/std`, the one port that a shared package declares.
 - Put each real adapter in its own package under `adapters/`. Put its fake in the owning module's
   `src/test-utils/`, and its MSW handlers in the adapter's `src/test-utils/`.
-- Make an adapter report the outside system's real outcomes as values, including a lost reply, such
-  as `{ kind: 'unknown' }`, never a boolean.
+- Make an adapter report the outside system's real outcomes as values, including a reply lost after
+  the request went out, such as `{ kind: 'unknown' }`, never a boolean.
 - Wire `systemClock` from `@zgeoff/std` in the composition root, and take every wait and timer from
   the clock.
 - Pass each outside power an adapter uses, such as `fetch`, the clock or the ID source, into its
@@ -132,8 +132,8 @@ The fake you write for tests is the second adapter.
   and branch on it with `match().exhaustive()`. Never use an `ok` Result, and never throw a coded
   error class for an expected outcome.
 - Map each refusal to the contract's typed error in one function at the API edge.
-- Let an adapter throw only on a transport failure, with its own error class, or through
-  `invariant()` on a state that only a bug reaches.
+- Let an adapter throw only on a transport failure before the request goes out, such as a refused
+  connection, with its own error class, or through `invariant()` on a state that only a bug reaches.
 
 ## Data and state
 
