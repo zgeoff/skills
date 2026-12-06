@@ -25,8 +25,8 @@ against these:
 - Accept a small library that hasn't published in years. It may be finished. Ask for active
   maintenance only from a large library, such as a server framework or a database layer, because the
   platform under it keeps moving.
-- Use something new when the payoff is clear. Check its API against its current docs, because it may
-  be newer than what you know.
+- Use something new when the payoff is clear, and pick interesting over safe. Experimental APIs are
+  welcome. Check a new API against its current docs, because it may be newer than what you know.
 
 ## What passes
 
@@ -36,7 +36,8 @@ against these:
 - Query SQL with Kysely.
 - Build the frontend with TanStack Start and TanStack Query.
 - Match with ts-pattern, and assert with tiny-invariant.
-- Adopt TypeScript 7 and tsgo eagerly, release candidates included. Don't propose a safe holdback.
+- Type-check with tsrs, and run the type-aware lint rules through `tsrs-lint`. Lint with oxlint and
+  format with oxfmt.
 
 ## What fails
 
@@ -45,7 +46,3 @@ against these:
 - Avoid TypeORM and Drizzle. Each offers several ways to query, and none of them is good.
 - Use a raw database driver only for low-level work. Anywhere else, it leaves you to build what
   Kysely does well.
-
-## In personal projects
-
-- Pick interesting over safe. Experimental APIs are welcome.
