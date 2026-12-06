@@ -113,14 +113,14 @@ The fake you write for tests is the second adapter.
 ## CLIs and MCP tools
 
 - Build each CLI for agents first. Print JSON by default, and readable text only with `--human`.
-- Commit a JSON Schema of each command's JSON output, named by its procedure, and treat a change to
-  it as a break.
-- Write each CLI command by hand, so it can take positionals, `--body-file` and repeated flags. Keep
-  the command's usage line in its procedure's row in the contract, such as
-  `ledgerlark invoice void <invoice> --reason`, and keep a test that fails when the command and the
-  row disagree.
+- Generate each CLI command from its procedure with
+  [`@zgeoff/orpc-cli`](https://github.com/zgeoff/tools/tree/main/packages/orpc-cli). Set its
+  positionals, short flags, `-file` flags and `--human` text in the CLI app, never in the contract.
+  Write a command by hand only for work no procedure backs, such as `login`.
+- Commit the CLI's snapshot, and review its diff for a break.
 - Generate each MCP tool from its procedure. Write the tool's name and description by hand in the
   procedure's metadata, as [Tool descriptions](../code-style/references/tool-descriptions.md) says.
+  The CLI's help shows the same description.
 - Name a procedure `<group>.<verb>`, and name its tool as Tool descriptions says.
 - Serve a hosted MCP route behind
   [`@zgeoff/mcp-auth`](https://github.com/zgeoff/tools/tree/main/packages/mcp-auth), with the
