@@ -39,13 +39,18 @@ Apply principle 5 to every risk, a reproducible one included. When you fix a rar
 code, you give the next review new code to find faults in. Fix a failure that breaks what the work
 was asked to do, however visible it is: it's a defect.
 
+Count what a prevention costs too: each step it adds to the path people take most, times how often
+they take it. Accept a risk when preventing it would add a step to every use, and the failure is
+rare and someone would notice it and could put it right.
+
 - When you design, list each risk the design accepts, with whom it reaches and why they would notice
   and could put it right.
 - When you build, leave alone a risk the design lists as accepted. An accepted risk isn't a defect,
   so don't fix it under principle 1. When what you build changes whom the failure reaches, or
   whether they would notice, apply the test again.
-- When you review, give each risk you report whom it reaches, whether they would notice, and whether
-  it can be undone. Then say whether to accept it and write it down, or to prevent it.
+- When you review, give each risk you report whom it reaches, whether they would notice, whether it
+  can be undone, and the steps its fix would add to the path people take most. Then say whether to
+  accept it and write it down, or to prevent it.
 - When the work has no design, apply the same test to each risk yourself, and write down the ones
   you accept.
 
