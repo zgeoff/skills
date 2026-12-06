@@ -39,10 +39,6 @@ Apply principle 5 to every risk, a reproducible one included. When you fix a rar
 code, you give the next review new code to find faults in. Fix a failure that breaks what the work
 was asked to do, however visible it is: it's a defect.
 
-Weigh each risk against the people the project defends against. Take them from the project's
-AGENTS.md. When it names none, assume the people the project serves, making mistakes, and say so.
-Defend against that case, not the worst one you can imagine.
-
 Count what a prevention costs too: each step it adds to the path people take most, times how often
 they take it. Accept a risk when preventing it would add a step to every use, and the failure is
 rare and someone would notice it and could put it right.
