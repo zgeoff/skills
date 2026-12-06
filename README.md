@@ -31,6 +31,7 @@ npx skills add zgeoff/skills
 
 - [`engineering-principles`](./skills/engineering-principles): how to design, build and review a
   change.
+- [`stack-taste`](./skills/stack-taste): the test for picking a runtime, framework or library.
 - [`code-style`](./skills/code-style): TypeScript style, with the function-name verb table.
 - [`testing`](./skills/testing): where tests live, what they look like and which to run.
 - [`ci-design`](./skills/ci-design): workflows, jobs, budgets and dependency gates.
