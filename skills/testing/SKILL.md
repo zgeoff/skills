@@ -47,6 +47,9 @@ metadata:
 - Test the behaviour, so a refactor that keeps it leaves every test green.
 - Bring each test you edit in line with these rules.
 - Never cut a test that checks behaviour. Never add one that checks nothing.
+- Write no test for a branch that only a huge input reaches, and cut one you find, as
+  [Huge inputs](./references/slow-tests.md#huge-inputs) says. Only this rule overrides the others
+  here.
 
 ## Where a test lives
 
