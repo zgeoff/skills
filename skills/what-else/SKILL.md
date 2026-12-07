@@ -24,8 +24,8 @@ loses, then the option you'd pick.
 
 - [What the decision takes for granted](#what-the-decision-takes-for-granted): each assumption, and
   what opens up without it.
-- [Two lists](#two-lists): yours, written first, and one from a fresh subagent that gets the problem
-  and none of the options.
+- [Two lists](#two-lists): one from a fresh subagent that gets the problem and none of the options,
+  and yours, finished before you read the subagent's.
 - [The options](#the-options): at most 6, the current path among them, each with its gain, its loss
   and each guess marked.
 - [Your pick](#your-pick): the option, the reason, and the fact that would change it.
@@ -46,24 +46,26 @@ reply, name only the assumptions that an option drops, in a line or two.
 Write the problem behind the decision in one or two sentences, with no option named. Use the user's
 words where they stated it: your summary carries the thread's view of it.
 
-Then write your own list of options. Include the current path, doing nothing, and solving a
-different problem. Finish your list before you read the subagent's. After you read its list, you
-can't tell which options were yours.
-
-While you write, spawn one fresh subagent, never a fork: a fork inherits the thread. Give it this
-prompt and nothing else:
+Then spawn one fresh subagent, never a fork: a fork inherits the thread. Give it this prompt and
+nothing else:
 
 ```text
 <the problem, in one or two sentences>
 The repo is at <absolute path>. Read what you need from it.
 List up to 6 ways to deal with this problem that differ in kind. Include doing nothing and solving
 a different problem. For each, say what it gains and what it loses, and mark each claim you
-didn't check as a guess. Recommend none of them.
+didn't check as a guess. Recommend none of them. Change no file.
 ```
 
 Keep the recommendation for yourself, because the subagent has none of the thread's facts and you
-do. Leave the repo line out when the decision isn't about a repo. When you can't spawn a subagent,
-go on with your own list, and say in your reply that nobody outside the thread checked it.
+do. Leave the repo line out when the decision isn't about a repo.
+
+While the subagent works, write your own list of options. Include the current path, doing nothing,
+and solving a different problem. Finish your list before you read the subagent's. After you read its
+list, you can't tell which options were yours.
+
+When you can't spawn a subagent, or it hands back no list, go on with your own list, and say in your
+reply that it has no list from outside the thread.
 
 ## The options
 
@@ -72,16 +74,19 @@ to weigh each option against the rest, and can't do that across a longer list. F
 
 - the option, in a line;
 - what the user gains;
-- what the user loses, including the finished work and the earlier decisions it throws away;
-- "guess" beside each gain or loss you didn't check. When one read or one command settles a claim,
-  check it first.
+- what the user loses, including the finished work and the earlier decisions it throws away, and
+  each constraint someone named that it breaks;
+- "guess" beside each claim you didn't check, in your pick too. When one read or one command settles
+  a claim, check it first.
 
 Then mark where each option came from:
 
-- Mark each option that only the subagent found: you missed it from inside the thread.
+- Mark each option that only the subagent found, and that nobody raised earlier in the thread: you
+  missed it from inside the thread.
 - For an option that only you found, name the piece of the thread it rests on.
-- When the subagent proposes an option the thread already ruled out, keep it, and give the reason it
-  was ruled out. Say so when that reason no longer holds.
+- When the subagent proposes an option the thread already ruled out, give it one line after the
+  options, outside the 6, with the reason it was ruled out. When that reason no longer holds, make
+  it an option.
 
 ## Your pick
 
@@ -89,5 +94,5 @@ End with the option you'd pick, why, and the fact that would change your pick, s
 option, because the data fits on one machine; past that, the first". Then stop: the user decides.
 
 **Reply:** the assumptions that an option drops, in a line or two; the options, each with its gain,
-its loss, its guesses and where it came from; then your pick, its reason and the fact that would
-change it.
+its loss, its guesses and where it came from; a line for each option the thread ruled out; then your
+pick, its reason and the fact that would change it.

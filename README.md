@@ -58,7 +58,7 @@ npx skills add zgeoff/skills
 - [`show-me`](./skills/show-me): options and changes drawn as diagrams in one message.
 - [`bruh`](./skills/bruh): the last answer again, in plain words.
 - [`read-back`](./skills/read-back): the agent says what you want before it starts.
-- [`what-else`](./skills/what-else): the options nobody raised, before you decide.
+- [`what-else`](./skills/what-else): widens the options before you decide.
 
 ### Running long work
 
