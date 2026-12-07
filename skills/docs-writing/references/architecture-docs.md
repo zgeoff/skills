@@ -1,94 +1,124 @@
 # Architecture docs
 
-A reader opens an architecture doc in `docs/architecture/` before they change a subsystem. A
-subsystem is one concept, such as how a job's lease passes between workers, however many packages
-implement it. The reader needs to predict what the system does in a case the doc doesn't describe.
-Explain the concept, and give the reason that leads from each fact to the next. When you list the
-parts of a package, or retell one function step by step, the reader gets names without a working
-model. The rules in the [docs-writing skill](../SKILL.md) apply throughout, and so do the rules on
-the opening and on diagrams in [Doc files](./doc-files.md).
+A reader opens an architecture doc in `docs/architecture/` before they change a subsystem, with the
+code open beside it. A subsystem is one concept, such as how a job's lease passes between workers,
+however many packages implement it. Write what the code can't show that reader: how the subsystem is
+put together, and what a change must keep true. Leave out what copies the code. Follow the
+[docs-writing skill](../SKILL.md) throughout, and the rules on the opening and on diagrams in
+[Doc files](./doc-files.md).
 
-Contents: [working model](#give-the-reader-a-working-model) · [the concept](#open-with-the-concept)
-· [mechanisms](#describe-a-mechanism-that-spans-files) ·
-[reasons](#give-the-reason-next-to-the-fact) ·
-[the set of docs](#shape-the-set-of-docs-around-concepts) · [what stays out](#what-stays-out)
+Contents: [what goes in](#write-the-idea-the-structure-and-the-invariants) ·
+[what stays out](#cut-what-copies-the-code) ·
+[when to edit](#edit-the-doc-only-when-the-design-changes) ·
+[when to rewrite](#rewrite-a-doc-that-copies-the-code) ·
+[the set of docs](#shape-the-set-of-docs-around-concepts)
 
-## Give the reader a working model
+## Write the idea, the structure and the invariants
 
-After reading the doc, the reader knows:
+Write these three, in this order:
 
-- what the subsystem is for;
-- what its parts are, and how they fit together;
-- which part owns each piece of state;
-- what stays true whatever a caller does;
-- why the system is built this way.
+1. **The idea.** Open with what the subsystem does, in the domain's own terms, and the one idea that
+   the rest of the design follows from. The reader thinks in the domain's terms before they know the
+   code, so name the package that implements it only by what it does, never by its path.
+   - Bad: "`libs/<package>` holds the ledger row, the two counters, and the reserve function."
+   - Good: "Every order a buyer places at a warehouse takes its stock from one place: that
+     warehouse's stock ledger. The ledger is a single sequence of entries running forward, so the
+     stock on hand is always the sum of the entries."
+2. **The structure.** Name each part by its role. Say where one part ends and the next begins, and
+   which part owns each piece of state.
+3. **The invariants.** An invariant is a rule that holds whatever a caller does, and that every
+   change must keep. Give the invariants a list of their own, under a heading that names what they
+   protect, such as "What keeps the stock count exact". State each in at most three sentences: the
+   rule, what it guarantees or what breaks without it, and its one exception when it has one.
 
-To test the doc:
+   > Only the order that reserved a unit ships it. The ledger refuses a shipment from any other
+   > order, so two orders never ship the same unit.
 
-1. Pick a case it doesn't describe outright, such as a process that dies halfway through a write.
-2. Predict from the doc alone what the system does, and write the prediction down.
-3. Check the code. When the prediction was wrong, add the fact that would have made it right, and go
-   back to step 1 with a new case. Stop when a prediction holds.
+Give a reason only beside the fact it explains, as a clause joined by "so" or "because", or as one
+short sentence. Write no paragraph that explains or defends a choice. Keep a reason or a rejected
+alternative only when it stops a reader making a tempting wrong change, such as why the ledger
+orders entries by sequence and never by the clock. Put the alternatives you rejected in a decision
+record when the choice passes
+[the tests for one](../../design-docs/references/decision-record.md#decide-whether-to-write-one),
+and in the PR description otherwise.
 
-Test the doc before you run the change's one cold read, as [Check it](../SKILL.md#check-it) says.
-The cold reader then reads your fixes along with the rest of the doc.
+Check each invariant against the code before you write it, and when you review one: a wrong
+invariant misleads a reader more than a missing one.
 
-## Open with the concept
+A doc that holds these three is short. When yours runs long, look for a copy of the code in it
+before you split it.
 
-Say what the subsystem does in the domain's own terms, because the reader thinks in those terms
-before they know the code. In the opening, name the package that implements it only by what it does,
-never by its path.
+## Cut what copies the code
 
-- Bad: "`libs/stock-ledger` holds the ledger row, the two counters, and the reserve function."
-- Good: "Every order a buyer places at a warehouse takes its stock from one place: that warehouse's
-  stock ledger. The ledger is a single sequence of entries running forward. An order reserves the
-  units it needs, ships from them, and leaves what is left for the order that follows."
+Ask two questions of each paragraph, list and table:
 
-## Describe a mechanism that spans files
+- With the code open, would the reader miss it? Cut what they would learn from the file. Keep what
+  the code leads a reader to get wrong, such as a hash that looks like a proof and proves nothing
+  about the value beside it.
+- Would a refactor that keeps the structure and every invariant make it false? Then it copies the
+  code. Cut it, or write the rule that the refactor keeps.
 
-When understanding a mechanism takes more than one file, or its reason isn't visible in the code,
-describe it. How a lease on a job passes to another worker when its holder stops is one: the lease,
-the worker and the timeout live in different files. Write the mechanism as a paragraph of cause and
-effect: each step happens because of the one before it, and that chain is what the reader needs to
-change the subsystem safely. Leave out a step-by-step account of one function: the reader can open
-the function.
+Each of these fails one of the questions, or has another owner:
 
-## Give the reason next to the fact
+- **An account of one function or one decision, step by step or branch by branch.** The reader can
+  open it. Write what the steps guarantee: in place of the order of 6 checks, write "every check
+  that can refuse a request runs before any check that can accept it". Keep the path that a piece of
+  work takes across several parts, such as from a device's queue to the server that settles it, told
+  once and whole, with what each step guarantees. A reader who has only one part's code open gets
+  the rest wrong. Keep a case that the invariants alone don't settle, such as what a worker does
+  with a job whose lease it never saw.
+- **One entry for each member of a list in the code,** such as each state, error code, field, flag
+  or config key, when adding a member is routine work. Write the rule every member follows, and name
+  a member only when it breaks that rule. Keep reference in the code, or in a page generated from
+  it. When the doc holds the only description of each member, move each description into the code
+  beside its member before you cut the list. Keep a list when removing a member would change the
+  design, such as each input a server derives again because it trusts none of what the client sent.
+  State the rule the members follow first, then the list.
+- **A procedure,** such as how to add a part to the subsystem. Move it to a runbook in
+  `docs/runbooks/`, and write that runbook when the repo has none for it.
+- **What someone who uses the product sees and does.** Put it in a guide, in `docs/guides/`.
+- **Design the code doesn't implement yet.** Put it where the
+  [design-docs](../../design-docs/SKILL.md#choose-where-the-design-goes) skill says.
 
-Give the reason for each fact whose reason the code doesn't show. Put the reason in the same
-sentence or the next, joined by "because", "so" or "therefore". For the reason, say why the system
-works this way, or what would fail if it didn't. Write a paragraph that explains a design choice in
-this order:
+## Edit the doc only when the design changes
 
-1. the problem;
-2. its consequence;
-3. the response;
-4. the limit on the response: what the response doesn't cover, or the condition it needs.
+Edit an architecture doc when your change does one of these:
 
-Use a `**Why:**` marker, a bold label in front of a reason, only for a one-off decision that no
-paragraph's chain of cause and effect explains, and give it a paragraph of its own. With a
-`**Why:**` on every paragraph, the doc turns into a list of rules, and the reader loses how one fact
-leads to the next.
+- It makes a sentence in the doc false. Rewrite that sentence in place.
+- It adds, removes or changes an invariant. Add it to the list, delete it, or rewrite it there.
+- It adds or removes a part, or moves a piece of state to another owner.
 
-- Bad:
+Leave the doc alone for every other change: a fix inside what the doc already says, a new option or
+failure path, a rename, a tuned value. Most changes leave the design as it is, and need no edit to
+the doc. When most changes to a subsystem edit its doc, the doc copies the code, and it needs
+[a rewrite](#rewrite-a-doc-that-copies-the-code).
 
-  > The database factory detects a resume as a wall-clock gap. **Why:** timers don't run while the
-  > machine is paused.
-  >
-  > The factory swaps in a fresh pool on a resume. **Why:** the database may have closed the old
-  > sockets.
+When your change adds an exception to an invariant, give the exception a sentence of its own after
+the rule. When the invariant already has an exception, the rule is wrong as written: rewrite the
+invariant so that it covers every case.
 
-- Good:
+## Rewrite a doc that copies the code
 
-  > The pool's timeouts stop while the process is paused. The host suspends an idle machine with its
-  > memory intact, so the pool resumes holding its old sockets, and the database may have closed
-  > them in the meantime. The database factory therefore detects a resume, as a wall-clock gap
-  > between two clock reads it takes on a timer, and swaps in a fresh pool for new queries. The gap
-  > threshold stays above any stretch of work that blocks the event loop, so a long job never trips
-  > a reset that would destroy its own queries.
+When about half of a doc or more fails the two questions in
+[Cut what copies the code](#cut-what-copies-the-code), and the copies run through its sections,
+rewrite it, because line edits keep the shape the doc took from the code. When the copies sit in one
+section, cut that section instead. To rewrite:
 
-State an invariant, a rule that holds whatever a caller does, in the paragraph about the part that
-keeps it, with its reason beside it.
+1. List each fact the doc states, one line each. Mark each one to keep, to move or to drop. Keep the
+   idea, the structure, each invariant, and each path, case and list that
+   [Cut what copies the code](#cut-what-copies-the-code) keeps. Move each fact that has another
+   owner to the owner that section names, such as a description to the code and a procedure to a
+   runbook. Drop a copy.
+2. Read the code for invariants the doc never states. Look at what the tests name, and at each place
+   the code refuses a caller.
+3. Check each fact you keep against the code.
+4. Close the old doc, and write a new one from your list.
+5. Search the repo for links to the old doc's headings. Point each at the heading, the doc or the
+   code that now holds what it linked to.
+
+When you review such a doc, hand back one finding in place of a list of line edits to the copies:
+that the doc needs this rewrite, with the idea and the invariants you found. Hand back each wrong
+fact as its own finding.
 
 ## Shape the set of docs around concepts
 
@@ -112,22 +142,8 @@ keeps it, with its reason beside it.
   one. An invented example:
 
   ```markdown
-  [Replay verification](./replay-verification.md) covers the verifier that proves a stream and
-  settles it.
+  [Replay verification](./<doc>.md) covers the verifier that proves a stream and settles it.
   ```
 
 - **Draw a diagram** for the overview's request path, and another for its topology. Every other doc
   follows the diagram rule in [Doc files](./doc-files.md).
-
-## What stays out
-
-Each of these has another owner, and a copy here would go out of date:
-
-- **Design the code doesn't implement yet.** It goes under `docs/design/`. When a built part came
-  from a design, link the design in one sentence.
-- **What someone who uses the product sees and does.** That goes in a guide, in `docs/guides/`.
-- **The alternatives you rejected, and the history of the design.** When the choice passes the tests
-  for a [decision record](./docs-tree.md#designs-and-decision-records), they go in a numbered file
-  in `docs/decisions/`. Otherwise they go in the PR description.
-- **Reference for internals**, such as one entry per protocol method, config key or module. That
-  stays in the code, or in reference generated from it.

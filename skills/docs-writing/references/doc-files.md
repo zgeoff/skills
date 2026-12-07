@@ -21,9 +21,10 @@ together. Its install steps are a how-to, and its API section is reference.
 Each item below is a kind of copy, with what to write in its place.
 
 - **A list of the code's parts,** such as its services or files. State the property every part
-  shares in place of naming each one: "every domain service is private". The parts of one flow, each
-  named by its role, are fine, and so are a list of commands the reader runs and a reference page a
-  script generates from the code.
+  shares in place of naming each one: "every domain service is private". A table with one row for
+  each member of a list in the code is the same copy. Keep the parts of one flow, each named by its
+  role. Keep a list of commands the reader runs, and a reference page that a script generates from
+  the code.
 - **A config value.** State the rule the value serves. Write "the pool closes an idle connection
   before the database suspends" in place of "`idle_timeout` (240 s) closes a connection before the
   300 s suspend". A measured result is different: give it, with its source.
@@ -32,9 +33,9 @@ Each item below is a kind of copy, with what to write in its place.
   it, name its directory, with no link to the file: a directory outlasts the moves and splits of the
   files in it. Write a command, flag or path exactly as the reader types it. Call a library or a
   product by its real name.
-- **Code.** Put only a command the reader runs, a config the reader pastes, or a short invented
-  example in a code block. Say what other code does in a sentence. A block copied from the source
-  goes stale when the source changes, and no check catches it.
+- **Code.** Put only a command the reader runs, a config the reader pastes, a diagram or a short
+  invented example in a code block. Say what other code does in a sentence. A block copied from the
+  source goes stale when the source changes, and no check catches it.
 
 ## The opening
 
