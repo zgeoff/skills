@@ -20,9 +20,9 @@ Check for these on purpose:
 
 When you write, run the checks, one cold read and one deslop, as [Check it](#check-it) says, and
 hand back the files you changed, the check output and what the cold read found. When you review, run
-only the chex command. Judge what each changed file says before how it says it: list the facts it
-states, and check each against [What goes in](#what-goes-in). Then read the file against every other
-section below, and hand back each finding with its line and the quoted rule.
+only the chex command. First list the facts each changed file states, and check each against the
+code or the doc that owns it, then against [What goes in](#what-goes-in). Then read the file against
+every other section below, and hand back each finding with its line and the quoted rule.
 
 When the `skill-writing` skill disagrees with this one about a skill, or `design-docs` about a
 design or a decision record, follow that skill. When a repo's `project-docs-writing` skill disagrees
@@ -35,7 +35,7 @@ with this one, follow that skill for all the repo's prose, code comments include
 - [Standards](#standards): Google style for sentences, ASD-STE100 for instructions, Global English
   for one reading per sentence.
 - [What goes in](#what-goes-in): the present system, nothing a reader can get from the code, an edit
-  only when a code change makes the doc wrong, one doc per fact.
+  only when a code change makes the doc wrong or changes the design, one doc per fact.
 - [House rules](#house-rules): lead with what the reader does, name the actor, use plain names, and
   cut the tells of machine-written prose.
 - [Shape the doc](#shape-the-doc): a list, a table or numbered steps where each fits.
@@ -46,7 +46,7 @@ with this one, follow that skill for all the repo's prose, code comments include
 
 - [Doc files](./references/doc-files.md): writing or reviewing any file in `docs/` or a README.
 - [Architecture docs](./references/architecture-docs.md): writing, editing or reviewing a doc under
-  `docs/architecture/`, and before a code change adds anything to one.
+  `docs/architecture/`, and deciding whether a code change needs an edit to one.
 - [The docs/ tree](./references/docs-tree.md): deciding where a doc goes, or writing a spike. For a
   design or a decision record, load the [design-docs](../design-docs/SKILL.md) skill.
 - [READMEs](./references/readmes.md): writing or reviewing a README, with Doc files open too.
@@ -101,16 +101,16 @@ files.
 states.** Rewrite the sentence the change made false. For an architecture doc, edit only for the
 changes listed in
 [Architecture docs](./references/architecture-docs.md#edit-the-doc-only-when-the-design-changes).
-Add no paragraph for a new failure case, a new option, a tuned value or a renamed function: the code
-holds each. A doc that grows a paragraph per change turns into a changelog.
+Add no paragraph for a detail the code holds, such as a new failure case, an option or a tuned
+value. A doc that grows a paragraph per change turns into a changelog.
 
 **Give each doc one job, and each fact one doc that owns it.** Write each doc for one reader doing
 one task. Explain each fact, with its reason, in one doc, and link to that doc from the others. When
 two docs disagree, check the owning doc against the code, and replace the other copy with a link.
 
 **In a code comment,** write why the code is the way it is, and follow the rules in this section and
-the house rules. A comment on an exemption from a check is the one place for a link and an end date:
-give the PR's link, and an expiry when the exemption can end, such as the 90 days that the
+the house rules. A comment on an exemption from a check is the one exception: give the PR's link,
+and an expiry when the exemption can end, such as the 90 days that the
 [correct](../correct/SKILL.md) skill sets.
 
 ## House rules
@@ -196,7 +196,7 @@ Then run the `cold-read` skill once, across every doc and skill file the change 
 everything it finds. Then run the `deslop` skill once, across the same files. Run no second pass of
 either. When a later commit changes a doc or a skill, deslop its lines as the `deslop` skill asks.
 Skip both for a code comment. Then run the checks again. You're done when they pass for the files
-you changed.
+you changed, or you skipped them.
 
 **Reply:** for writing, the files you changed, the check output and what the cold read found; for a
 review, each finding with its line and the quoted rule.

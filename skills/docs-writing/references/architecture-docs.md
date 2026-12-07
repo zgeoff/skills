@@ -23,8 +23,7 @@ Write these three, in this order:
    - Bad: "`libs/stock-ledger` holds the ledger row, the two counters, and the reserve function."
    - Good: "Every order a buyer places at a warehouse takes its stock from one place: that
      warehouse's stock ledger. The ledger is a single sequence of entries running forward, so the
-     stock on hand is always the sum of the entries, and no order reads a count that another order
-     is changing."
+     stock on hand is always the sum of the entries."
 2. **The structure.** Name each part by its role. Say where one part ends and the next begins, and
    which part owns each piece of state.
 3. **The invariants.** An invariant is a rule that holds whatever a caller does, and that every
@@ -35,12 +34,13 @@ Write these three, in this order:
    > Only the order that reserved a unit ships it. The ledger refuses a shipment from any other
    > order, so two orders never ship the same unit.
 
-Give a reason only as a clause beside the fact it explains, joined by "so" or "because". Write no
-paragraph that explains or defends a choice. Keep a reason or a rejected alternative only when it
-stops a reader making a tempting wrong change, such as why the ledger orders entries by sequence and
-never by the clock. Put the alternatives you rejected and the history of the design in a decision
-record when the choice passes [the tests for one](./docs-tree.md#designs-and-decision-records), and
-in the PR description otherwise.
+Give a reason only beside the fact it explains, as a clause joined by "so" or "because", or as one
+short sentence. Write no paragraph that explains or defends a choice. Keep a reason or a rejected
+alternative only when it stops a reader making a tempting wrong change, such as why the ledger
+orders entries by sequence and never by the clock. Put the choice and the alternatives you rejected
+in a decision record when the choice passes
+[the tests for one](../../design-docs/references/decision-record.md#decide-whether-to-write-one),
+and in the PR description otherwise.
 
 Check each invariant against the code before you write it, and when you review one: a wrong
 invariant misleads a reader more than a missing one.
@@ -55,8 +55,8 @@ Ask two questions of each paragraph, list and table:
 - With the code open, would the reader miss it? Cut what they would learn from the file. Keep what
   the code leads a reader to get wrong, such as a hash that looks like a proof and proves nothing
   about the value beside it.
-- Would a refactor that keeps every invariant make it false? Then it copies the code. Cut it, or
-  write the rule that the refactor keeps.
+- Would a refactor that keeps the structure and every invariant make it false? Then it copies the
+  code. Cut it, or write the rule that the refactor keeps.
 
 Each of these fails one of the questions, or has another owner:
 
@@ -77,14 +77,15 @@ Each of these fails one of the questions, or has another owner:
 - **A procedure,** such as how to add a part to the subsystem. Move it to a runbook in
   `docs/runbooks/`, and write that runbook when the repo has none for it.
 - **What someone who uses the product sees and does.** Put it in a guide, in `docs/guides/`.
-- **Design the code doesn't implement yet.** Put it under `docs/design/`.
+- **Design the code doesn't implement yet.** Put it where the
+  [design-docs](../../design-docs/SKILL.md#choose-where-the-design-goes) skill says.
 
 ## Edit the doc only when the design changes
 
 Edit an architecture doc when your change does one of these:
 
 - It makes a sentence in the doc false. Rewrite that sentence in place.
-- It adds, removes or changes an invariant. State the invariant in the list.
+- It adds, removes or changes an invariant. Add it to the list, delete it, or rewrite it there.
 - It adds or removes a part, or moves a piece of state to another owner.
 
 Leave the doc alone for every other change: a fix inside what the doc already says, a new option or
@@ -94,16 +95,18 @@ the doc. When most changes to a subsystem edit its doc, the doc copies the code,
 
 When your change adds an exception to an invariant, give the exception a sentence of its own after
 the rule. When the invariant already has an exception, the rule is wrong as written: rewrite the
-invariant so that it covers every case, such as "the ledger never ships a unit that no order
-reserved" in place of a rule about orders with two kinds of order excepted.
+invariant so that it covers every case.
 
 ## Rewrite a doc that copies the code
 
-An edit to a doc that copies the code keeps the copy. When about half of a doc or more fails the two
-questions in [Cut what copies the code](#cut-what-copies-the-code), rewrite it:
+When about half of a doc or more fails the two questions in
+[Cut what copies the code](#cut-what-copies-the-code), the doc takes its shape from the code, and an
+edit keeps that shape. Rewrite it:
 
-1. List each fact the doc states, one line each. Mark each as the idea, structure, an invariant, or
-   a copy.
+1. List each fact the doc states, one line each. Mark each one to keep, to move or to drop. Keep the
+   idea, the structure, each invariant, and each path, case and list that
+   [Cut what copies the code](#cut-what-copies-the-code) keeps. Move a description to the code and a
+   procedure to a runbook. Drop a copy.
 2. Read the code for invariants the doc never states. Look at what the tests name, and at each place
    the code refuses a caller.
 3. Check each fact you keep against the code.
@@ -111,8 +114,9 @@ questions in [Cut what copies the code](#cut-what-copies-the-code), rewrite it:
 5. Search the repo for links to the old doc's headings. Point each at the heading, the doc or the
    code that now holds what it linked to.
 
-When you review such a doc, hand back one finding in place of a list of line edits: that the doc
-needs this rewrite, with the idea and the invariants you found.
+When you review such a doc, hand back one finding in place of a list of line edits to the copies:
+that the doc needs this rewrite, with the idea and the invariants you found. Hand back each wrong
+fact as its own finding.
 
 ## Shape the set of docs around concepts
 
