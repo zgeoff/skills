@@ -15,8 +15,8 @@ to check the approach. The builder is the agent or person who implements it, and
 without asking. Settle what is costly to change later, and leave the builder the rest.
 
 Load the [engineering-principles](../engineering-principles/SKILL.md) skill beside this one. Keep
-the outcome from the work item in view as you design: each part of the design should be there
-because the outcome needs it.
+the outcome from the work item in view as you design: put each part in the design only because the
+outcome needs it.
 
 Hand back where the design went, each decision record you wrote, and what the tests in
 [Check it](#check-it) found and what you fixed. For a design doc or a decision record, add the docs
