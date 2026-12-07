@@ -39,8 +39,9 @@ Give a reason only as a clause beside the fact it explains, joined by "so" or "b
 paragraph that explains or defends a choice, with one exception: keep a reason or a rejected
 alternative that stops a reader making a tempting wrong change, such as why the ledger orders
 entries by sequence and never by the clock. The alternatives you rejected and the history of the
-design go in a [decision record](./docs-tree.md#designs-and-decision-records) when the choice passes
-its tests, and in the PR description otherwise.
+design go in a decision record when the choice passes
+[the tests for one](./docs-tree.md#designs-and-decision-records), and in the PR description
+otherwise.
 
 Check each invariant against the code before you write it, and when you review one: a wrong
 invariant misleads a reader more than a missing one.
@@ -77,8 +78,7 @@ Each of these fails one of the questions, or has another owner:
 - **A procedure,** such as how to add a part to the subsystem. Move it to a runbook in
   `docs/runbooks/`, and write that runbook when the repo has none for it.
 - **What someone who uses the product sees and does.** That goes in a guide, in `docs/guides/`.
-- **Design the code doesn't implement yet.** It goes under `docs/design/`. When a built part came
-  from a design, link the design in one sentence.
+- **Design the code doesn't implement yet.** It goes under `docs/design/`.
 
 ## Edit the doc only when the design changes
 

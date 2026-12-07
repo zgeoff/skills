@@ -33,9 +33,9 @@ Each item below is a kind of copy, with what to write in its place.
   it, name its directory, with no link to the file: a directory outlasts the moves and splits of the
   files in it. Write a command, flag or path exactly as the reader types it. Call a library or a
   product by its real name.
-- **Code.** Put only a command the reader runs, a config the reader pastes, or a short invented
-  example in a code block. Say what other code does in a sentence. A block copied from the source
-  goes stale when the source changes, and no check catches it.
+- **Code.** Put only a command the reader runs, a config the reader pastes, a diagram or a short
+  invented example in a code block. Say what other code does in a sentence. A block copied from the
+  source goes stale when the source changes, and no check catches it.
 
 ## The opening
 

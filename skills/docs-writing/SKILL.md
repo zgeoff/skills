@@ -22,7 +22,7 @@ When you write, run the checks, one cold read and one deslop, as [Check it](#che
 hand back the files you changed, the check output and what the cold read found. When you review, run
 only the chex command. Judge what each changed file says before how it says it: list the facts it
 states, and check each against [What goes in](#what-goes-in). Then read the file against every other
-section below, and hand back each finding with its line and the quoted rule, for the author to fix.
+section below, and hand back each finding with its line and the quoted rule.
 
 When the `skill-writing` skill disagrees with this one about a skill, or `design-docs` about a
 design or a decision record, follow that skill. When a repo's `project-docs-writing` skill disagrees
@@ -35,7 +35,7 @@ with this one, follow that skill for all the repo's prose, code comments include
 - [Standards](#standards): Google style for sentences, ASD-STE100 for instructions, Global English
   for one reading per sentence.
 - [What goes in](#what-goes-in): the present system, nothing a reader can get from the code, no edit
-  unless a change makes the doc wrong, one doc per fact.
+  after a code change that leaves the doc right, one doc per fact.
 - [House rules](#house-rules): lead with what the reader does, name the actor, use plain names, and
   cut the tells of machine-written prose.
 - [Shape the doc](#shape-the-doc): a list, a table or numbered steps where each fits.
@@ -53,7 +53,7 @@ with this one, follow that skill for all the repo's prose, code comments include
 
 ## Cut words, keep it readable
 
-Write so a tired engineer understands on the first read. Put two rules before all the others:
+Write so a tired engineer understands on the first read:
 
 - **Cut every word that does no work.**
 - **When a rule makes a sentence worse, fix the sentence another way.**
@@ -97,17 +97,21 @@ Each goes false without anyone noticing. A design and a decision record are the 
 tells them nothing new, delete the whole paragraph. Keep a fact that shows only across several
 files.
 
-**Edit a doc only when your change makes it wrong.** Rewrite the sentence the change made false. Add
-no paragraph for a new failure case, a new option, a tuned value or a renamed function: the code
-holds each. A doc that grows a paragraph per change turns into a changelog.
+**After a code change, edit a doc only when the change makes it wrong or changes the design it
+states.** Rewrite the sentence the change made false. For an architecture doc,
+[Architecture docs](./references/architecture-docs.md#edit-the-doc-only-when-the-design-changes)
+says which changes count. Add no paragraph for a new failure case, a new option, a tuned value or a
+renamed function: the code holds each. A doc that grows a paragraph per change turns into a
+changelog.
 
 **Give each doc one job, and each fact one doc that owns it.** Write each doc for one reader doing
 one task. Explain each fact, with its reason, in one doc, and link to that doc from the others. When
 two docs disagree, check the owning doc against the code, and replace the other copy with a link.
 
 **In a code comment,** write why the code is the way it is, and follow the rules in this section and
-the house rules. In a comment on an exemption from a check, also give the PR's link, and an expiry
-when the exemption can end, such as the 90 days that the [correct](../correct/SKILL.md) skill sets.
+the house rules, with one exception: in a comment on an exemption from a check, also give the PR's
+link, and an expiry when the exemption can end, such as the 90 days that the
+[correct](../correct/SKILL.md) skill sets.
 
 ## House rules
 
@@ -128,7 +132,9 @@ the reader acts on. A definition first ("A heavy check is a job that…") or a l
 **Don't hedge a decision.** Save "may" and "should" for options that are still open.
 
 **State the rule, then its exception.** Give the exception a sentence of its own, and list two or
-more. When the exceptions keep coming, rewrite the rule.
+more. An invariant takes one at most, as
+[Architecture docs](./references/architecture-docs.md#edit-the-doc-only-when-the-design-changes)
+says.
 
 **Link the doc that owns a fact instead of writing "as noted above".** Repeat a noun, so the reader
 doesn't have to scroll back.
@@ -169,7 +175,7 @@ A short line that sums up a rule is fine when the rule sits next to it in full.
 
 ## Check it
 
-From the repo root, run the chex checks with no paths. Each check finds the files it covers.
+From the repo root, run the chex checks with no paths.
 
 ```bash
 bun x @zgeoff/chex prose length links readmes skill
@@ -183,13 +189,13 @@ didn't change, and leave it: it belongs to another change. Outside a repo, or wh
 skip the checks and say so in your reply.
 
 `chex prose` also prints "Candidates": lines that need a person's judgment. Fix each one that's a
-real fault, and hand back the failures and the candidates you fixed. To check prose outside the
-files it covers, such as AGENTS.md, run `bun x @zgeoff/chex prose <path>`.
+real fault. To check prose outside the files it covers, such as AGENTS.md, run
+`bun x @zgeoff/chex prose <path>`.
 
 Then run the `cold-read` skill once, across every doc and skill file the change touches, and fix
 everything it finds. Then run the `deslop` skill once, across the same files. Run no second pass of
 either, except the deslop of a later commit's lines that the `deslop` skill asks for. Skip both for
-a code comment. You're done when the deslop has ended and the checks pass for the files you changed.
+a code comment. Then run the checks again. You're done when they pass for the files you changed.
 When the change touches a skill, follow skill-writing for when you're done.
 
 **Reply:** for writing, the files you changed, the check output and what the cold read found; for a
