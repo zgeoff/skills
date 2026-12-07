@@ -231,6 +231,8 @@ fix belongs in another repo, such as a library option for a delay, make that fix
 When a test still can't finish within the timeout of its command, rewrite it, or split it into tests
 that each finish within that timeout. Never move it to another command, and never add a lane to hold
 it. Each lane holds the tests that need one real system, and its limit applies to every test in it.
+When the test is slow because it builds a huge input, follow [Huge inputs](#huge-inputs) in place of
+this paragraph.
 
 Never decide to raise a lane's limit yourself: the decision is the owner's. Ask for a raise only
 when the lane's real system gets slower, such as a VM image that now takes 18 s to boot on CI. When
@@ -247,18 +249,21 @@ refuses an oxlint config that turns that rule off or down to a warning.
 
 ## Huge inputs
 
-Count an input as huge when the smallest one that reaches the branch takes more than 10 MB of memory
-to build, such as a list of 500,000 entries that passes a limit of the runtime. A test that builds
-it holds that memory in every run, and the workers of `bun run test` share one memory budget with
-every other test.
+Count an input as huge when the smallest one that reaches the branch holds more than 100,000 items,
+or takes more than 10 MB of memory to build. Test data for any other branch stays far below both. A
+test that builds a huge input pays for it in every run, and the workers of `bun run test` share one
+memory budget with every other test.
 
 - When the repo's own code sets the limit that the input must pass, make the limit an option, and
-  pass a small one in the test.
-- When the runtime or a library sets the limit, write no test for that branch. Write a comment
-  beside the code with the reason, as the code-style skill allows for a runtime quirk.
-- When you find a test that builds a huge input, delete it, with each helper that only it used, and
-  add that comment when the code has none. You may cut this test, though it checks behaviour,
-  because the comment keeps its reason and every run pays for its memory.
+  test the branch with a small limit. The branch then needs no huge input, so the rest of this
+  section doesn't apply to it.
+- When the runtime or a library sets the limit, write no test for that branch. Beside the code,
+  write a comment that names the input that breaks the obvious alternative, as the code-style skill
+  allows for a runtime quirk. Here the comment holds what code-style would put in a test name.
+- When you find a test case that builds a huge input, cut that case alone, with each helper that
+  only it used, and add that comment when the code has none. Keep every other case in the file. You
+  may cut this case, though it checks behaviour, because the comment keeps its reason and every run
+  pays for its input.
 
 ## The run mode and workers
 
