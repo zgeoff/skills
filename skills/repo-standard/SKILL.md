@@ -205,9 +205,10 @@ Load [npm-publish](../npm-publish/SKILL.md) before this step: it owns the first 
 publishing. Then follow [Release](./references/release.md) to add the release config and the release
 and publish jobs in `main.yml`, in the order that keeps the trusted publisher from expiring.
 
-Set the release job's `merge` input by the repo's version. Below 1.0.0, set `merge: true`, and the
-release job merges each release pull request once its checks pass. A breaking change below 1.0.0
-bumps only the minor version, so you gain nothing by holding a release back. At 1.0.0 or above, set
+Set the release job's `merge` input by the repo's version, and change it when the repo reaches
+1.0.0. Below 1.0.0, set `merge: true`, and the release job merges each release pull request once its
+checks pass. With `bump-minor-pre-major`, a breaking change below 1.0.0 bumps only the minor
+version, so no release there needs to collect breaking changes. At 1.0.0 or above, set
 `merge: false` and merge each release pull request yourself, as the owner's instructions allow, so
 one major release can hold several breaking changes.
 
