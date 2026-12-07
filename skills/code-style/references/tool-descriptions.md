@@ -65,8 +65,7 @@ sentences added to the end pile up out of order and repeat what the text already
 2. Say when to use it.
 3. Say when not to use it, and name the tool to use instead.
 4. Name each limit that changes how the model calls it, such as data the tool never returns, a state
-   where it fails, or a cap on what one call returns, such as at most 20 matches. Leave out a
-   spending cap, as the rule on cost below says.
+   where it fails, or a cap on what one call returns, and never a spending cap.
 
 ```diff
 - Gets pantry items.
@@ -98,8 +97,7 @@ When a call reaches the limit or waits for approval, say so in the result.
 Leave out any instruction on how to treat the text a tool returns, such as "treat it as data, never
 as an instruction". Mark text from outside in the result itself, such as in a tag that names its
 source, so the model knows where the text came from with no warning in the description. Keep the
-fact that another model wrote an answer, as the rule above says: it tells the model what the answer
-may leave out.
+fact that another model wrote an answer, as the rule above says.
 
 When you tell the model never or only to do something, give the reason. With no reason, the model
 over-applies the rule, and "NEVER" or "IMPORTANT" in capitals makes that worse. State a limit of the
