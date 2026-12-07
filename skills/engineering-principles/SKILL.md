@@ -39,9 +39,8 @@ Apply principle 5 to every risk, a reproducible one included. When you fix a rar
 code, you give the next review new code to find faults in. Fix a failure that breaks what the work
 was asked to do, however visible it is: it's a defect.
 
-Count what a prevention costs too: each step it adds to the path people take most, times how often
-they take it. Accept a risk when preventing it would add a step to every use, and the failure is
-rare and someone would notice it and could put it right.
+Count each step a prevention adds to everyday use. Don't add a step to every use to stop a rare
+failure that someone would notice and could put right.
 
 - When you design, list each risk the design accepts, with whom it reaches and why they would notice
   and could put it right.
