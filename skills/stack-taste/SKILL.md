@@ -51,5 +51,5 @@ against these:
 - Avoid Next.js, Remix and React Router's framework mode. Each tries to please everyone, with
   several rendering modes, caching layers and a blurry line between server and client.
 - Avoid TypeORM and Drizzle. Each offers several ways to query, and none of them is good.
-- Use a raw database driver only for low-level work. Anywhere else, it leaves you to build what
-  Kysely does well.
+- Use a raw database driver only for low-level work. Anywhere else, you'd rebuild what Kysely does
+  well.
