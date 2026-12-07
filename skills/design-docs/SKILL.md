@@ -41,7 +41,7 @@ check output and what the cold read found.
 - [Write a decision record](#write-a-decision-record): when a newcomer would undo the choice,
   reversing it is costly, and the rejected option was real.
 - [Check it](#check-it): the skim test and the builder test, by fresh subagents, and a cut of each
-  part a review added that the outcome doesn't need.
+  part a review added that the outcome doesn't need, when its risk passes the risk test.
 
 ## References
 
@@ -169,7 +169,7 @@ stop. For a work item, run only the builder test.
 After a review, look at what its fixes added as a whole. When the design has grown a part that the
 outcome doesn't need, put the risk it guarded through the test in
 [engineering-principles](../engineering-principles/SKILL.md#risks). When the risk passes, cut the
-part and accept the risk.
+part. Put the risk under "Accepted risks".
 
 For a design doc or a decision record, run the docs checks and a cold read too, as the
 [docs-writing](../docs-writing/SKILL.md) skill says.
