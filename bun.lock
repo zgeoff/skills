@@ -10,7 +10,7 @@
         "@zgeoff/commitlint-config": "0.1.2",
         "@zgeoff/diet": "0.3.10",
         "@zgeoff/rig": "0.3.15",
-        "@zgeoff/skill-gate": "0.2.45",
+        "@zgeoff/skill-gate": "0.2.51",
         "@zgeoff/testing": "0.4.2",
         "lefthook": "2.2.2",
         "oxfmt": "0.79.0",
@@ -142,7 +142,7 @@
 
     "@simple-libs/stream-utils": ["@simple-libs/stream-utils@2.0.0", "", {}, "sha512-fCTuZK4QBa+39Oz9l4OGfJfz+GpwCp3AqO7Zch3to99xHPgstVsRFpeQ8LNd2o1Gv8raL2mCFwiaHh7bFSp5DQ=="],
 
-    "@zgeoff/agent-hooks": ["@zgeoff/agent-hooks@0.3.11", "", { "bin": { "agent-hooks": "dist/cli.js" } }, "sha512-2lsVceV5v/SWvsxQTu62iQZ5a0yPwdZWd9eMBX4Fv4HBhpKO/tp/96LWFJB6m8fJTN1jnilnVA71/lt3Pwmr+A=="],
+    "@zgeoff/agent-hooks": ["@zgeoff/agent-hooks@0.3.17", "", { "bin": { "agent-hooks": "dist/cli.js" } }, "sha512-tmVNBLP5sNxIkPGfcuQ/W1w5N64H0q4P0SUYBjlcmy2xmpoDUtHYn6ntBuqcS/hDpyIltvY+37NMw2hOl8+3ww=="],
 
     "@zgeoff/chex": ["@zgeoff/chex@0.8.8", "", { "dependencies": { "@zgeoff/std": "0.8.1", "oxc-parser": "0.160.0", "ts-pattern": "5.9.2", "yaml": "2.9.1" }, "bin": { "chex": "src/cli.ts" } }, "sha512-Gxv4QCI29yBYMPtp461CcIn65C5a6tCwhCuI43X4QeEvZj01ouPyXRvrY7AoQCKIXc4shG20XFJdGkoGJZlCuQ=="],
 
@@ -152,7 +152,7 @@
 
     "@zgeoff/rig": ["@zgeoff/rig@0.3.15", "", { "dependencies": { "@zgeoff/diet": "0.3.10", "@zgeoff/std": "0.8.2", "gunshi": "1.0.0-rc.1", "ts-pattern": "5.9.2", "zod": "4.6.7" }, "bin": { "rig": "src/cli.ts" } }, "sha512-zorRwvYEMLFZ3lbi26Kc2Yxmt6i6PpqjhxhVU2r+YB7D9BEEqjH++b82tymgMtvClU1+FdwC9kzXEdepWHZQ9g=="],
 
-    "@zgeoff/skill-gate": ["@zgeoff/skill-gate@0.2.45", "", { "dependencies": { "@zgeoff/agent-hooks": "0.3.11" } }, "sha512-Um7PapbcZELbsTy+jyIwmhbIaYOm+yh2VyoNU6vhjF9flfHashO6AvTKDBXinTKUazbV8YyTxHWhyxnrQv4fBw=="],
+    "@zgeoff/skill-gate": ["@zgeoff/skill-gate@0.2.51", "", { "dependencies": { "@zgeoff/agent-hooks": "0.3.17" } }, "sha512-CTBM15TrWec6SYKQrqcA5DdA8DQbRTY19aFCr9B8DFwjHPY6gRw3aaj3E54k19XTS/yKwl++3hdhyEyY/2D97Q=="],
 
     "@zgeoff/std": ["@zgeoff/std@0.8.1", "", {}, "sha512-jYoyelGYoiI1CbAwNFRd1mnq3gljYa2vHXlsFXVw60v+hSzEjeeXQUWxQnawKdUgKMVOYwDRuvXHn+stZr3lXQ=="],
 
