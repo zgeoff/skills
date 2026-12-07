@@ -34,8 +34,8 @@ with this one, follow that skill for all the repo's prose, code comments include
   fix the sentence another way.
 - [Standards](#standards): Google style for sentences, ASD-STE100 for instructions, Global English
   for one reading per sentence.
-- [What goes in](#what-goes-in): the present system, nothing a reader can get from the code, no edit
-  after a code change that leaves the doc right, one doc per fact.
+- [What goes in](#what-goes-in): the present system, nothing a reader can get from the code, an edit
+  only when a code change makes the doc wrong, one doc per fact.
 - [House rules](#house-rules): lead with what the reader does, name the actor, use plain names, and
   cut the tells of machine-written prose.
 - [Shape the doc](#shape-the-doc): a list, a table or numbered steps where each fits.
@@ -98,19 +98,19 @@ tells them nothing new, delete the whole paragraph. Keep a fact that shows only 
 files.
 
 **After a code change, edit a doc only when the change makes it wrong or changes the design it
-states.** Rewrite the sentence the change made false. For an architecture doc,
-[Architecture docs](./references/architecture-docs.md#edit-the-doc-only-when-the-design-changes)
-says which changes count. Add no paragraph for a new failure case, a new option, a tuned value or a
-renamed function: the code holds each. A doc that grows a paragraph per change turns into a
-changelog.
+states.** Rewrite the sentence the change made false. For an architecture doc, edit only for the
+changes listed in
+[Architecture docs](./references/architecture-docs.md#edit-the-doc-only-when-the-design-changes).
+Add no paragraph for a new failure case, a new option, a tuned value or a renamed function: the code
+holds each. A doc that grows a paragraph per change turns into a changelog.
 
 **Give each doc one job, and each fact one doc that owns it.** Write each doc for one reader doing
 one task. Explain each fact, with its reason, in one doc, and link to that doc from the others. When
 two docs disagree, check the owning doc against the code, and replace the other copy with a link.
 
 **In a code comment,** write why the code is the way it is, and follow the rules in this section and
-the house rules, with one exception: in a comment on an exemption from a check, also give the PR's
-link, and an expiry when the exemption can end, such as the 90 days that the
+the house rules. A comment on an exemption from a check is the one place for a link and an end date:
+give the PR's link, and an expiry when the exemption can end, such as the 90 days that the
 [correct](../correct/SKILL.md) skill sets.
 
 ## House rules
@@ -131,8 +131,8 @@ the reader acts on. A definition first ("A heavy check is a job that…") or a l
 
 **Don't hedge a decision.** Save "may" and "should" for options that are still open.
 
-**State the rule, then its exception.** Give the exception a sentence of its own, and list two or
-more. An invariant takes one at most, as
+**State the rule, then its exception.** Give the exception a sentence of its own. When a rule has
+two or more exceptions, list them. Give an invariant one exception at most, as
 [Architecture docs](./references/architecture-docs.md#edit-the-doc-only-when-the-design-changes)
 says.
 
@@ -194,9 +194,9 @@ real fault. To check prose outside the files it covers, such as AGENTS.md, run
 
 Then run the `cold-read` skill once, across every doc and skill file the change touches, and fix
 everything it finds. Then run the `deslop` skill once, across the same files. Run no second pass of
-either, except the deslop of a later commit's lines that the `deslop` skill asks for. Skip both for
-a code comment. Then run the checks again. You're done when they pass for the files you changed.
-When the change touches a skill, follow skill-writing for when you're done.
+either. When a later commit changes a doc or a skill, deslop its lines as the `deslop` skill asks.
+Skip both for a code comment. Then run the checks again. You're done when they pass for the files
+you changed. When the change touches a skill, follow skill-writing for when you're done.
 
 **Reply:** for writing, the files you changed, the check output and what the cold read found; for a
 review, each finding with its line and the quoted rule.

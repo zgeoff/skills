@@ -3,9 +3,9 @@
 A reader opens an architecture doc in `docs/architecture/` before they change a subsystem, with the
 code open beside it. A subsystem is one concept, such as how a job's lease passes between workers,
 however many packages implement it. Write what the code can't show that reader: how the subsystem is
-put together, and what a change must keep true. Leave out what copies the code. The rules in the
-[docs-writing skill](../SKILL.md) apply throughout, and so do the rules on the opening and on
-diagrams in [Doc files](./doc-files.md).
+put together, and what a change must keep true. Leave out what copies the code. Follow the
+[docs-writing skill](../SKILL.md) throughout, and the rules on the opening and on diagrams in
+[Doc files](./doc-files.md).
 
 Contents: [what goes in](#write-the-idea-the-structure-and-the-invariants) ·
 [what stays out](#cut-what-copies-the-code) ·
@@ -36,12 +36,11 @@ Write these three, in this order:
    > order, so two orders never ship the same unit.
 
 Give a reason only as a clause beside the fact it explains, joined by "so" or "because". Write no
-paragraph that explains or defends a choice, with one exception: keep a reason or a rejected
-alternative that stops a reader making a tempting wrong change, such as why the ledger orders
-entries by sequence and never by the clock. The alternatives you rejected and the history of the
-design go in a decision record when the choice passes
-[the tests for one](./docs-tree.md#designs-and-decision-records), and in the PR description
-otherwise.
+paragraph that explains or defends a choice. Keep a reason or a rejected alternative only when it
+stops a reader making a tempting wrong change, such as why the ledger orders entries by sequence and
+never by the clock. Put the alternatives you rejected and the history of the design in a decision
+record when the choice passes [the tests for one](./docs-tree.md#designs-and-decision-records), and
+in the PR description otherwise.
 
 Check each invariant against the code before you write it, and when you review one: a wrong
 invariant misleads a reader more than a missing one.
@@ -70,15 +69,15 @@ Each of these fails one of the questions, or has another owner:
   with a job whose lease it never saw.
 - **One entry for each member of a list in the code,** such as each state, error code, field, flag
   or config key, when adding a member is routine work. Write the rule every member follows, and name
-  a member only when it breaks that rule. Reference stays in the code, or in a page generated from
+  a member only when it breaks that rule. Keep reference in the code, or in a page generated from
   it. When the doc holds the only description of each member, move each description into the code
   beside its member before you cut the list. Keep a list when removing a member would change the
   design, such as each input a server derives again because it trusts none of what the client sent.
   State the rule the members follow first, then the list.
 - **A procedure,** such as how to add a part to the subsystem. Move it to a runbook in
   `docs/runbooks/`, and write that runbook when the repo has none for it.
-- **What someone who uses the product sees and does.** That goes in a guide, in `docs/guides/`.
-- **Design the code doesn't implement yet.** It goes under `docs/design/`.
+- **What someone who uses the product sees and does.** Put it in a guide, in `docs/guides/`.
+- **Design the code doesn't implement yet.** Put it under `docs/design/`.
 
 ## Edit the doc only when the design changes
 
@@ -89,8 +88,8 @@ Edit an architecture doc when your change does one of these:
 - It adds or removes a part, or moves a piece of state to another owner.
 
 Leave the doc alone for every other change: a fix inside what the doc already says, a new option or
-failure path, a rename, a tuned value. Most changes break no invariant, so most changes edit no doc.
-When most changes to a subsystem edit its doc, the doc copies the code, and it needs
+failure path, a rename, a tuned value. Most changes leave the design as it is, and need no edit to
+the doc. When most changes to a subsystem edit its doc, the doc copies the code, and it needs
 [a rewrite](#rewrite-a-doc-that-copies-the-code).
 
 When your change adds an exception to an invariant, give the exception a sentence of its own after
