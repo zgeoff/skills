@@ -76,17 +76,17 @@ to weigh each option against the rest, and can't do that across a longer list. F
 - what the user gains;
 - what the user loses, including the finished work and the earlier decisions it throws away, and
   each constraint someone named that it breaks;
-- "guess" beside each claim you didn't check, in your pick too. When one read or one command settles
-  a claim, check it first.
+- "guess" beside each claim you didn't check. Mark a guess anywhere else in the reply too, such as
+  in your pick. When one read or one command settles a claim, check it first.
 
 Then mark where each option came from:
 
 - Mark each option that only the subagent found, and that nobody raised earlier in the thread: you
   missed it from inside the thread.
 - For an option that only you found, name the piece of the thread it rests on.
-- When the subagent proposes an option the thread already ruled out, give it one line after the
-  options, outside the 6, with the reason it was ruled out. When that reason no longer holds, make
-  it an option.
+- When either list holds an option the thread already ruled out, give it one line after the options,
+  outside the 6, with the reason it was ruled out. When that reason no longer holds, make it an
+  option.
 
 ## Your pick
 
