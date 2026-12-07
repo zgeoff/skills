@@ -255,9 +255,10 @@ every other test.
 - When the repo's own code sets the limit that the input must pass, make the limit an option, and
   pass a small one in the test.
 - When the runtime or a library sets the limit, write no test for that branch. Write a comment
-  beside the code that gives the reason, as the code-style skill allows for a runtime quirk.
+  beside the code with the reason, as the code-style skill allows for a runtime quirk.
 - When you find a test that builds a huge input, delete it, with each helper that only it used, and
-  add that comment when the code has none. Only here may you cut a test that checks behaviour.
+  add that comment when the code has none. You may cut this test, though it checks behaviour,
+  because the comment keeps its reason and every run pays for its memory.
 
 ## The run mode and workers
 
