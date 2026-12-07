@@ -12,7 +12,10 @@ description:
 
 Record a design for two readers. The owner is the person you work for, who skims it in two minutes
 to check the approach. The builder is the agent or person who implements it, and starts from it
-without asking. Settle what is costly to change later, and leave the builder the rest.
+without asking. Settle what is costly to change later, and leave the builder the rest. Load the
+[engineering-principles](../engineering-principles/SKILL.md) skill beside this one. Keep the outcome
+from the work item in view as you design, and add a part to the design only when the outcome needs
+it.
 
 Hand back where the design went, each decision record you wrote, and what the tests in
 [Check it](#check-it) found and what you fixed. For a design doc or a decision record, add the docs
@@ -29,14 +32,16 @@ check output and what the cold read found.
 - [Leave the details to the builder](#leave-the-details-to-the-builder): settle the contracts, and
   list what the builder decides.
 - [Say who decided and what you assumed](#say-who-decided-and-what-you-assumed): the owner's
-  decisions, your calls, your assumptions and the risks you accept.
+  decisions, your calls, your assumptions and the risks you accept; make a call on each question you
+  can answer from the outcome.
 - [Write only the design](#write-only-the-design): present tense, with no dates, names or losing
   options.
 - [Keep it short](#keep-it-short): one design doc per set of work items that share contracts, one
   diagram, under about 10 open questions.
 - [Write a decision record](#write-a-decision-record): when a newcomer would undo the choice,
   reversing it is costly, and the rejected option was real.
-- [Check it](#check-it): the skim test and the builder test, by fresh subagents.
+- [Check it](#check-it): the skim test and the builder test, by fresh subagents, and a cut of each
+  part a review added that the outcome doesn't need, when its risk passes the risk test.
 
 ## References
 
@@ -112,9 +117,10 @@ Put each line under one heading, so the owner and a reviewer see what rests on y
 - Put each fact you took on trust there, with how you know it, the check the builder runs before
   building on it, and what the builder does when the check fails.
 - Put a question under "Open questions" only when the owner, or a spike or a measurement outside the
-  build, must settle it. Start its line with who settles it, as
-  [work-items](../work-items/SKILL.md#keep-the-owners-words) says. Then say what the code does until
-  then.
+  build, must settle it. When you can answer a question from the work item's outcome, make that call
+  and put it under "Designer's calls and assumptions". Start a question's line with who settles it,
+  as [work-items](../work-items/SKILL.md#keep-the-owners-words) says. Then say what the code does
+  until then.
 - Put each failure the design lets happen under "Accepted risks", with whom it reaches, how they
   notice and how it's put right. Accept only a risk that someone would notice and could put right,
   as [engineering-principles](../engineering-principles/SKILL.md#risks) says. The builder builds
@@ -159,6 +165,11 @@ stop. For a work item, run only the builder test.
   push-back, or answer it in the PR.
 - **Builder test:** fix each question about a contract or a constraint. A question about a choice
   under "Builder decides" needs no fix.
+
+After a review, look at what its fixes added as a whole. When the design has grown a part that the
+outcome doesn't need, put the risk it guarded through the test in
+[engineering-principles](../engineering-principles/SKILL.md#risks). When the risk passes, cut the
+part. Put the risk under "Accepted risks".
 
 For a design doc or a decision record, run the docs checks and a cold read too, as the
 [docs-writing](../docs-writing/SKILL.md) skill says.
