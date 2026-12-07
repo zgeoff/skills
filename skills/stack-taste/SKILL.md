@@ -34,10 +34,16 @@ against these:
   `bun:sqlite`.
 - Serve with Elysia, and build the API with oRPC. Never hand-roll REST.
 - Query SQL with Kysely.
-- Build the frontend with TanStack Start and TanStack Query.
-- Match with ts-pattern, and assert with tiny-invariant.
+- Build the frontend with TanStack Start and TanStack Query. Style it with Panda CSS, build
+  components on Ark UI, and keep client state in zustand.
+- Validate with zod, match with ts-pattern, and assert with tiny-invariant.
+- Model a process that has states as an xstate machine.
+- Build a CLI with gunshi, and log with logtape.
+- Bundle a package with tsdown.
+- Define infrastructure with Pulumi.
 - Type-check with tsrs, and run the type-aware lint rules through `tsrs-lint`. Lint with oxlint and
   format with oxfmt.
+- Find dead code with knip, and run git hooks with lefthook.
 
 ## What fails
 
