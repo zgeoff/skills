@@ -20,7 +20,7 @@ Write these three, in this order:
 1. **The idea.** Open with what the subsystem does, in the domain's own terms, and the one idea that
    the rest of the design follows from. The reader thinks in the domain's terms before they know the
    code, so name the package that implements it only by what it does, never by its path.
-   - Bad: "`libs/stock-ledger` holds the ledger row, the two counters, and the reserve function."
+   - Bad: "`libs/<package>` holds the ledger row, the two counters, and the reserve function."
    - Good: "Every order a buyer places at a warehouse takes its stock from one place: that
      warehouse's stock ledger. The ledger is a single sequence of entries running forward, so the
      stock on hand is always the sum of the entries."
@@ -37,8 +37,8 @@ Write these three, in this order:
 Give a reason only beside the fact it explains, as a clause joined by "so" or "because", or as one
 short sentence. Write no paragraph that explains or defends a choice. Keep a reason or a rejected
 alternative only when it stops a reader making a tempting wrong change, such as why the ledger
-orders entries by sequence and never by the clock. Put the choice and the alternatives you rejected
-in a decision record when the choice passes
+orders entries by sequence and never by the clock. Put the alternatives you rejected in a decision
+record when the choice passes
 [the tests for one](../../design-docs/references/decision-record.md#decide-whether-to-write-one),
 and in the PR description otherwise.
 
@@ -100,13 +100,15 @@ invariant so that it covers every case.
 ## Rewrite a doc that copies the code
 
 When about half of a doc or more fails the two questions in
-[Cut what copies the code](#cut-what-copies-the-code), the doc takes its shape from the code, and an
-edit keeps that shape. Rewrite it:
+[Cut what copies the code](#cut-what-copies-the-code), and the copies run through its sections,
+rewrite it, because line edits keep the shape the doc took from the code. When the copies sit in one
+section, cut that section instead. To rewrite:
 
 1. List each fact the doc states, one line each. Mark each one to keep, to move or to drop. Keep the
    idea, the structure, each invariant, and each path, case and list that
-   [Cut what copies the code](#cut-what-copies-the-code) keeps. Move a description to the code and a
-   procedure to a runbook. Drop a copy.
+   [Cut what copies the code](#cut-what-copies-the-code) keeps. Move each fact that has another
+   owner to the owner that section names, such as a description to the code and a procedure to a
+   runbook. Drop a copy.
 2. Read the code for invariants the doc never states. Look at what the tests name, and at each place
    the code refuses a caller.
 3. Check each fact you keep against the code.
@@ -140,8 +142,7 @@ fact as its own finding.
   one. An invented example:
 
   ```markdown
-  [Replay verification](./replay-verification.md) covers the verifier that proves a stream and
-  settles it.
+  [Replay verification](./<doc>.md) covers the verifier that proves a stream and settles it.
   ```
 
 - **Draw a diagram** for the overview's request path, and another for its topology. Every other doc
