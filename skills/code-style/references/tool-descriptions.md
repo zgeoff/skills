@@ -84,9 +84,9 @@ transport, because the model calls a tool the same way over any transport.
 ```
 
 Leave out what a call costs, in money, tokens or a budget, and any spending cap on the tool. Leave
-out too that a call may wait for someone's approval. A model that reads either calls the tool less,
-even when the task needs the call. Enforce a spending limit where the tool runs, and say in the
-result when a call reached the limit or waits for approval.
+out that a call may wait for someone's approval. A model that reads either calls the tool less, even
+when the task needs the call. Enforce a spending limit where the tool runs, and say in the result
+when a call reached the limit or waits for approval.
 
 ```diff
 - Sends the invoice. Each send costs 2 cents, and a send to a new address waits for approval.
