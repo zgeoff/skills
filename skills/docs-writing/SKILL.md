@@ -196,7 +196,7 @@ Then run the `cold-read` skill once, across every doc and skill file the change 
 everything it finds. Then run the `deslop` skill once, across the same files. Run no second pass of
 either. When a later commit changes a doc or a skill, deslop its lines as the `deslop` skill asks.
 Skip both for a code comment. Then run the checks again. You're done when they pass for the files
-you changed. When the change touches a skill, follow skill-writing for when you're done.
+you changed.
 
 **Reply:** for writing, the files you changed, the check output and what the cold read found; for a
 review, each finding with its line and the quoted rule.
