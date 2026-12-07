@@ -10,10 +10,10 @@ description:
 
 # What else
 
-The user who starts this is telling you: "Treat nothing as sacred. I think there are ways we haven't
-considered." Read that as said to you now, about the decision last put to them. When no decision is
-open, read it as said about the direction the work is taking. Question the problem as stated, the
-goal, the user's proposals and your own.
+The user who starts this skill is telling you: "Treat nothing as sacred. I think there are ways we
+haven't considered." Read that as said to you now, about the decision last put to them. When no
+decision is open, read it as said about the direction the work is taking. Question the problem as
+stated, the goal, the user's proposals and your own.
 
 You've been in the thread, so your options stay close to the ones already offered. Get a second list
 from a fresh subagent that sees only the problem, and set it beside yours. Change nothing in the
@@ -38,7 +38,8 @@ Write down each thing the decision assumes:
 - each constraint someone named;
 - what every offered option has in common.
 
-Beside each, write what becomes possible when you drop it.
+Beside each, write what becomes possible when you drop it. Keep this list as your notes. In the
+reply, name only the assumptions that an option drops, in a line or two.
 
 ## Two lists
 
@@ -60,13 +61,14 @@ a different problem. For each, say what it gains and what it loses, and mark eac
 didn't check as a guess. Recommend none of them.
 ```
 
-Leave the repo line out when the decision isn't about a repo. When you can't spawn a subagent, go on
-with your own list, and say in your reply that nobody outside the thread checked it.
+Keep the recommendation for yourself, because the subagent has none of the thread's facts and you
+do. Leave the repo line out when the decision isn't about a repo. When you can't spawn a subagent,
+go on with your own list, and say in your reply that nobody outside the thread checked it.
 
 ## The options
 
-Merge the two lists into at most 6 options that differ in kind, the current path first. For each,
-give:
+Merge the two lists into at most 6 options that differ in kind, the current path first. The user has
+to weigh each option against the rest, and can't do that across a longer list. For each, give:
 
 - the option, in a line;
 - what the user gains;
@@ -76,7 +78,7 @@ give:
 
 Then mark where each option came from:
 
-- Mark each option that only the subagent found. The thread hid those.
+- Mark each option that only the subagent found: you missed it from inside the thread.
 - For an option that only you found, name the piece of the thread it rests on.
 - When the subagent proposes an option the thread already ruled out, keep it, and give the reason it
   was ruled out. Say so when that reason no longer holds.
@@ -86,6 +88,6 @@ Then mark where each option came from:
 End with the option you'd pick, why, and the fact that would change your pick, such as "the second
 option, because the data fits on one machine; past that, the first". Then stop: the user decides.
 
-**Reply:** what the decision takes for granted, in a line or two; the options, each with its gain,
+**Reply:** the assumptions that an option drops, in a line or two; the options, each with its gain,
 its loss, its guesses and where it came from; then your pick, its reason and the fact that would
 change it.
