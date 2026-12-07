@@ -15,7 +15,7 @@ to check the approach. The builder is the agent or person who implements it, and
 without asking. Settle what is costly to change later, and leave the builder the rest.
 
 Load the [engineering-principles](../engineering-principles/SKILL.md) skill beside this one. Keep
-the outcome from the work item in view as you design: put each part in the design only because the
+the outcome from the work item in view as you design, and add a part to the design only when the
 outcome needs it.
 
 Hand back where the design went, each decision record you wrote, and what the tests in
@@ -33,16 +33,16 @@ check output and what the cold read found.
 - [Leave the details to the builder](#leave-the-details-to-the-builder): settle the contracts, and
   list what the builder decides.
 - [Say who decided and what you assumed](#say-who-decided-and-what-you-assumed): the owner's
-  decisions, your calls, your assumptions and the risks you accept, with each question the outcome
-  answers made a call.
+  decisions, your calls, your assumptions and the risks you accept; make a call on each question you
+  can answer from the outcome.
 - [Write only the design](#write-only-the-design): present tense, with no dates, names or losing
   options.
 - [Keep it short](#keep-it-short): one design doc per set of work items that share contracts, one
   diagram, under about 10 open questions.
 - [Write a decision record](#write-a-decision-record): when a newcomer would undo the choice,
   reversing it is costly, and the rejected option was real.
-- [Check it](#check-it): the skim test and the builder test, by fresh subagents, and after a review,
-  a cut of each part the outcome doesn't need.
+- [Check it](#check-it): run the skim test and the builder test with fresh subagents, and after a
+  review, cut each part the outcome doesn't need.
 
 ## References
 
@@ -118,7 +118,7 @@ Put each line under one heading, so the owner and a reviewer see what rests on y
 - Put each fact you took on trust there, with how you know it, the check the builder runs before
   building on it, and what the builder does when the check fails.
 - Put a question under "Open questions" only when the owner, or a spike or a measurement outside the
-  build, must settle it. A question that the work item's outcome already answers is a call: make it,
+  build, must settle it. When you can answer a question from the work item's outcome, make that call
   and put it under "Designer's calls and assumptions". Start a question's line with who settles it,
   as [work-items](../work-items/SKILL.md#keep-the-owners-words) says. Then say what the code does
   until then.
