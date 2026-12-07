@@ -133,8 +133,8 @@ The fake you write for tests is the second adapter.
   and branch on it with `match().exhaustive()`. Never use an `ok` Result, and never throw a coded
   error class for an expected outcome.
 - Map each refusal to the contract's typed error in one function at the API edge.
-- In an adapter, throw in two cases only: the adapter's own error class when the request never went
-  out, such as on a refused connection, and `invariant()` on a state that only a bug reaches.
+- In an adapter, throw the adapter's own error class only when the request never went out, such as
+  on a refused connection. Call `invariant()` for a state that only a bug reaches.
 
 ## Data and state
 
