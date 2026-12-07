@@ -33,7 +33,8 @@ against these:
 - Run on Bun, which is fast and lean, and use its built-ins where they're well judged, such as
   `bun:sqlite`.
 - Serve with Elysia, and build the API with oRPC. Never hand-roll REST.
-- Query SQL with Kysely.
+- Query SQL with Kysely, with `bun:sqlite` as the driver for SQLite. Use `bun:sqlite` directly only
+  for a small store with a few statements.
 - Build the frontend with TanStack Start and TanStack Query. Style it with Panda CSS, build
   components on Ark UI, and keep client state in zustand.
 - Validate with zod, match with ts-pattern, and assert with tiny-invariant.
