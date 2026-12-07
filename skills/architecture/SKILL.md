@@ -61,8 +61,8 @@ The fake you write for tests is the second adapter.
   as `Clock` from `@zgeoff/std`, the one port that a shared package declares.
 - Put each real adapter in its own package under `adapters/`. Put its fake in the owning module's
   `src/test-utils/`, and its MSW handlers in the adapter's `src/test-utils/`.
-- Make an adapter report the outside system's real outcomes as values, including a reply lost after
-  the request went out, such as `{ kind: 'unknown' }`, never a boolean.
+- Make an adapter report the outside system's real outcomes as values, never a boolean. Report
+  `{ kind: 'unknown' }` when the request may have gone out and no reply came.
 - Wire `systemClock` from `@zgeoff/std` in the composition root, and take every wait and timer from
   the clock.
 - Pass each outside power an adapter uses, such as `fetch`, the clock or the ID source, into its
@@ -115,9 +115,10 @@ The fake you write for tests is the second adapter.
 - Build each CLI for agents first. Print JSON by default, and readable text only with `--human`.
 - Generate each CLI command from its procedure with
   [`@zgeoff/orpc-cli`](https://github.com/zgeoff/tools/tree/main/packages/orpc-cli). Set its
-  positionals, short flags, `-file` flags and `--human` text in the CLI app, never in the contract.
-  Write a command by hand only for work no procedure backs, such as `login`.
-- Commit the CLI's snapshot, and review its diff for a break.
+  positionals, short flags, `-file` flags and `--human` text in the CLI app, never in the contract,
+  which every other client shares. Write a command by hand only for work no procedure backs.
+- Commit the CLI's snapshot with the test that fails when it is stale, and review its diff for a
+  break.
 - Generate each MCP tool from its procedure. Write the tool's name and description by hand in the
   procedure's metadata, as [Tool descriptions](../code-style/references/tool-descriptions.md) says.
   The CLI's help shows the same description.
@@ -132,8 +133,8 @@ The fake you write for tests is the second adapter.
   and branch on it with `match().exhaustive()`. Never use an `ok` Result, and never throw a coded
   error class for an expected outcome.
 - Map each refusal to the contract's typed error in one function at the API edge.
-- In an adapter, throw only when the request never went out, such as on a refused connection, and
-  throw the adapter's own error class. Call `invariant()` for a state that only a bug reaches.
+- In an adapter, throw in two cases only: the adapter's own error class when the request never went
+  out, such as on a refused connection, and `invariant()` on a state that only a bug reaches.
 
 ## Data and state
 
