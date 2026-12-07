@@ -18,6 +18,7 @@ because it is slow.
 - [Where each test runs](#where-each-test-runs)
 - [The tests for a change](#the-tests-for-a-change)
 - [A test over its limit](#a-test-over-its-limit)
+- [Huge inputs](#huge-inputs)
 - [The run mode and workers](#the-run-mode-and-workers)
 
 ## Causes and fixes
@@ -243,6 +244,20 @@ you think a lane needs a higher limit:
 The `zgeoff/max-test-timeout` rule refuses a test timeout above its command's, and the
 `lint-overrides` check of [`@zgeoff/chex`](https://github.com/zgeoff/tools/tree/main/packages/chex)
 refuses an oxlint config that turns that rule off or down to a warning.
+
+## Huge inputs
+
+Count an input as huge when the smallest one that reaches the branch takes more than 10 MB of memory
+to build, such as a list of 500,000 entries that passes a limit of the runtime. A test that builds
+it holds that memory in every run, and the workers of `bun run test` share one memory budget with
+every other test.
+
+- When the repo's own code sets the limit that the input must pass, make the limit an option, and
+  pass a small one in the test.
+- When the runtime or a library sets the limit, write no test for that branch. Write a comment
+  beside the code that gives the reason, as the code-style skill allows for a runtime quirk.
+- When you find a test that builds a huge input, delete it, with each helper that only it used, and
+  add that comment when the code has none. Only here may you cut a test that checks behaviour.
 
 ## The run mode and workers
 

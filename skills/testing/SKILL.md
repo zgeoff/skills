@@ -226,3 +226,5 @@ directly only where [Seeding](./references/seeding.md) allows.
   [Causes and fixes](./references/slow-tests.md#causes-and-fixes). When no fix makes it fast enough,
   split it or rewrite it, as
   [A test over its limit](./references/slow-tests.md#a-test-over-its-limit) says.
+- Write no test for a branch that only a huge input reaches, as
+  [Huge inputs](./references/slow-tests.md#huge-inputs) says.
