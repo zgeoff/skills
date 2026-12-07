@@ -61,8 +61,8 @@ The fake you write for tests is the second adapter.
   as `Clock` from `@zgeoff/std`, the one port that a shared package declares.
 - Put each real adapter in its own package under `adapters/`. Put its fake in the owning module's
   `src/test-utils/`, and its MSW handlers in the adapter's `src/test-utils/`.
-- Make an adapter report the outside system's real outcomes as values, including a lost reply, such
-  as `{ kind: 'unknown' }`, never a boolean.
+- Make an adapter report the outside system's real outcomes as values, never a boolean. Report
+  `{ kind: 'unknown' }` when the request may have gone out and no reply came.
 - Wire `systemClock` from `@zgeoff/std` in the composition root, and take every wait and timer from
   the clock.
 - Pass each outside power an adapter uses, such as `fetch`, the clock or the ID source, into its
@@ -113,14 +113,15 @@ The fake you write for tests is the second adapter.
 ## CLIs and MCP tools
 
 - Build each CLI for agents first. Print JSON by default, and readable text only with `--human`.
-- Commit a JSON Schema of each command's JSON output, named by its procedure, and treat a change to
-  it as a break.
-- Write each CLI command by hand, so it can take positionals, `--body-file` and repeated flags. Keep
-  the command's usage line in its procedure's row in the contract, such as
-  `ledgerlark invoice void <invoice> --reason`, and keep a test that fails when the command and the
-  row disagree.
+- Generate each CLI command from its procedure with
+  [`@zgeoff/orpc-cli`](https://github.com/zgeoff/tools/tree/main/packages/orpc-cli). Set its
+  positionals, short flags, `-file` flags and `--human` text in the CLI app, never in the contract,
+  which every other client shares. Write a command by hand only for work no procedure backs.
+- Commit the CLI's snapshot with the test that fails when it is stale, and review its diff for a
+  break.
 - Generate each MCP tool from its procedure. Write the tool's name and description by hand in the
   procedure's metadata, as [Tool descriptions](../code-style/references/tool-descriptions.md) says.
+  The CLI's help shows the same description.
 - Name a procedure `<group>.<verb>`, and name its tool as Tool descriptions says.
 - Serve a hosted MCP route behind
   [`@zgeoff/mcp-auth`](https://github.com/zgeoff/tools/tree/main/packages/mcp-auth), with the
@@ -132,8 +133,8 @@ The fake you write for tests is the second adapter.
   and branch on it with `match().exhaustive()`. Never use an `ok` Result, and never throw a coded
   error class for an expected outcome.
 - Map each refusal to the contract's typed error in one function at the API edge.
-- Let an adapter throw only on a transport failure, with its own error class, or through
-  `invariant()` on a state that only a bug reaches.
+- In an adapter, throw the adapter's own error class only when the request never went out, such as
+  on a refused connection. Call `invariant()` for a state that only a bug reaches.
 
 ## Data and state
 
