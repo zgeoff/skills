@@ -21,9 +21,10 @@ together. Its install steps are a how-to, and its API section is reference.
 Each item below is a kind of copy, with what to write in its place.
 
 - **A list of the code's parts,** such as its services or files. State the property every part
-  shares in place of naming each one: "every domain service is private". The parts of one flow, each
-  named by its role, are fine, and so are a list of commands the reader runs and a reference page a
-  script generates from the code.
+  shares in place of naming each one: "every domain service is private". A table with one row for
+  each member of a list in the code is the same copy. The parts of one flow, each named by its role,
+  are fine, and so are a list of commands the reader runs and a reference page a script generates
+  from the code.
 - **A config value.** State the rule the value serves. Write "the pool closes an idle connection
   before the database suspends" in place of "`idle_timeout` (240 s) closes a connection before the
   300 s suspend". A measured result is different: give it, with its source.
