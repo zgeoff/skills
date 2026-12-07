@@ -12,11 +12,10 @@ description:
 
 Record a design for two readers. The owner is the person you work for, who skims it in two minutes
 to check the approach. The builder is the agent or person who implements it, and starts from it
-without asking. Settle what is costly to change later, and leave the builder the rest.
-
-Load the [engineering-principles](../engineering-principles/SKILL.md) skill beside this one. Keep
-the outcome from the work item in view as you design, and add a part to the design only when the
-outcome needs it.
+without asking. Settle what is costly to change later, and leave the builder the rest. Load the
+[engineering-principles](../engineering-principles/SKILL.md) skill beside this one. Keep the outcome
+from the work item in view as you design, and add a part to the design only when the outcome needs
+it.
 
 Hand back where the design went, each decision record you wrote, and what the tests in
 [Check it](#check-it) found and what you fixed. For a design doc or a decision record, add the docs
@@ -41,8 +40,8 @@ check output and what the cold read found.
   diagram, under about 10 open questions.
 - [Write a decision record](#write-a-decision-record): when a newcomer would undo the choice,
   reversing it is costly, and the rejected option was real.
-- [Check it](#check-it): run the skim test and the builder test with fresh subagents, and after a
-  review, cut each part the outcome doesn't need.
+- [Check it](#check-it): the skim test and the builder test, by fresh subagents, and a cut of each
+  part a review added that the outcome doesn't need.
 
 ## References
 
@@ -168,8 +167,9 @@ stop. For a work item, run only the builder test.
   under "Builder decides" needs no fix.
 
 After a review, look at what its fixes added as a whole. When the design has grown a part that the
-outcome doesn't need, cut it, and accept the risk it guarded when that risk passes the test in
-[engineering-principles](../engineering-principles/SKILL.md#risks).
+outcome doesn't need, put the risk it guarded through the test in
+[engineering-principles](../engineering-principles/SKILL.md#risks). When the risk passes, cut the
+part and accept the risk.
 
 For a design doc or a decision record, run the docs checks and a cold read too, as the
 [docs-writing](../docs-writing/SKILL.md) skill says.
