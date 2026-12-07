@@ -40,7 +40,7 @@ next step.
 - [Sync and updates](#sync-and-updates): wire repo-sync with the tools runbook, then add Renovate.
 - [The ruleset](#the-ruleset): require `pr / checks` once the synced `pr.yml` is on `main`.
 - [Release and publish](#release-and-publish): release-please, a release pull request that the
-  release job merges below 1.0.0 and a person merges from 1.0.0, and an OIDC publish.
+  release job merges below 1.0.0 and you merge at 1.0.0 or above, and an OIDC publish.
 
 ## References
 
@@ -206,10 +206,10 @@ publishing. Then follow [Release](./references/release.md) to add the release co
 and publish jobs in `main.yml`, in the order that keeps the trusted publisher from expiring.
 
 Set the release job's `merge` input by the repo's version. Below 1.0.0, set `merge: true`, and the
-release job merges each release pull request once its checks pass: a breaking change there is a
-minor bump, so a release has nothing to batch. At 1.0.0 or above, set `merge: false` and merge each
-release pull request yourself, as the owner's instructions allow, so one release can hold several
-breaking changes.
+release job merges each release pull request once its checks pass. A breaking change below 1.0.0
+bumps only the minor version, so you gain nothing by holding a release back. At 1.0.0 or above, set
+`merge: false` and merge each release pull request yourself, as the owner's instructions allow, so
+one major release can hold several breaking changes.
 
 Check: `npm view @<scope>/<name> version` prints the version CI released.
 

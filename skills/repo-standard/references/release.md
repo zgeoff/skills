@@ -46,8 +46,8 @@ same flow, and change these:
   first publish. The package starts below 1.0.0, so pass `merge: true`, as
   [Release and publish](../SKILL.md#release-and-publish) says. Also pass
   `release-branch: release-please--branches--main--components--@<scope>/<name>`: release-please
-  names the release pull request's branch for the one package's component, and the job merges only
-  the pull request on the branch you pass.
+  names the release pull request's branch after the package's component, and the job merges only the
+  pull request on the branch you pass.
 - In `dispatch-publish`, run a step script, `ci:dispatch-publish`, that reads the release's tag and
   starts `main.yml` at that tag with `gh workflow run`, passing `["packages/<name>"]`. The tools
   script
@@ -88,7 +88,7 @@ npm expires an unused trusted publisher after 2 days, so do steps 3 to 6 within 
 5. Merge a `feat` or `fix` pull request, as the owner's instructions allow. Expect the release job
    to open a release pull request, and `gh pr list -R <owner>/<repo> --json headRefName` to print
    the branch you passed as `release-branch`.
-6. Wait for the release job to merge the release pull request, once its checks pass. Expect
+6. Wait for the release job to merge the release pull request once its checks pass. Expect
    `npm view @<scope>/<name> version` to print the new version, which CI published with provenance.
 
 When the publish fails, follow [What goes wrong](../../npm-publish/SKILL.md#what-goes-wrong) in
