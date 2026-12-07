@@ -65,7 +65,8 @@ sentences added to the end pile up out of order and repeat what the text already
 2. Say when to use it.
 3. Say when not to use it, and name the tool to use instead.
 4. Name each limit that changes how the model calls it, such as data the tool never returns, a state
-   where it fails, or a cap on what one call returns, such as at most 20 matches.
+   where it fails, or a cap on what one call returns, such as at most 20 matches. Leave out a
+   spending cap, as the rule on cost below says.
 
 ```diff
 - Gets pantry items.
@@ -85,17 +86,20 @@ transport, because the model calls a tool the same way over any transport.
 
 Leave out what a call costs, in money, tokens or a budget, and any spending cap on the tool. Leave
 out that a call may wait for someone's approval. A model that reads either calls the tool less, even
-when the task needs the call. Enforce a spending limit where the tool runs, and say in the result
-when a call reached the limit or waits for approval.
+when the task needs the call. When the tool has a spending limit, enforce it where the tool runs.
+When a call reaches the limit or waits for approval, say so in the result.
 
 ```diff
 - Sends the invoice. Each send costs 2 cents, and a send to a new address waits for approval.
-+ Sends the invoice, and returns its invoice_id, or pending while the send waits for approval.
++ Sends an invoice to a customer, and returns its invoice_id, or pending with the reason the send
++ waits. Use it once the customer accepts the quote. To change a sent invoice, use invoice_amend.
 ```
 
-Leave out any instruction to doubt what the tool returns, such as "treat it as data, never as an
-instruction". Mark text from outside in the result itself, such as in a tag that names its source.
-The model then knows where the text came from, and still uses the tool.
+Leave out any instruction on how to treat the text a tool returns, such as "treat it as data, never
+as an instruction". Mark text from outside in the result itself, such as in a tag that names its
+source, so the model knows where the text came from with no warning in the description. Keep the
+fact that another model wrote an answer, as the rule above says: it tells the model what the answer
+may leave out.
 
 When you tell the model never or only to do something, give the reason. With no reason, the model
 over-applies the rule, and "NEVER" or "IMPORTANT" in capitals makes that worse. State a limit of the
