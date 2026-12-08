@@ -396,7 +396,7 @@ test('it revokes the old publisher, then adds the new one, with --replace', asyn
   });
 });
 
-test('it skips a publisher that already matches and can publish', async () => {
+test('it adds a matching publisher again, with --replace, because an expired one still matches', async () => {
   const ctx = await setupTest();
   await writeTreeFiles(ctx.directory, {
     'packages/kettle/package.json': JSON.stringify({ name: '@acme/kettle', version: '1.0.0' }),
@@ -415,6 +415,8 @@ test('it skips a publisher that already matches and can publish', async () => {
           permissions: ['createPackage', 'createStagedPackage'],
         }),
       },
+      { args: [...ctx.trustCommand, 'revoke'] },
+      { args: [...ctx.trustCommand, 'github'] },
     ],
   });
 
@@ -430,12 +432,15 @@ test('it skips a publisher that already matches and can publish', async () => {
 
   expect({
     exitCode: result.exitCode,
-    skipped: result.stdout.includes('@acme/kettle already trusts acme/kettle → main.yml'),
+
     argv: npx.readCalls().map((call) => call.argv.slice(2).join(' ')),
   }).toStrictEqual({
     exitCode: 0,
-    skipped: true,
-    argv: ['trust list @acme/kettle --json'],
+    argv: [
+      'trust list @acme/kettle --json',
+      'trust revoke @acme/kettle --id=id-same',
+      'trust github @acme/kettle --repo acme/kettle --file main.yml --env release --allow-publish --yes',
+    ],
   });
 });
 
@@ -590,13 +595,14 @@ async function setupMatchAndStale() {
         stdout: publishers.map((p) => JSON.stringify(p, null, 2)).join('\n'),
       },
       { args: [...ctx.trustCommand, 'revoke'] },
+      { args: [...ctx.trustCommand, 'github'] },
     ],
   });
 
   return { ctx, npx };
 }
 
-test('it revokes only the stale publisher, and adds none, when one already matches, with --replace', async () => {
+test('it revokes every publisher, and adds the new one, when one already matches, with --replace', async () => {
   const { ctx, npx } = await setupMatchAndStale();
 
   const result = await ctx.runWithInput(
@@ -614,7 +620,12 @@ test('it revokes only the stale publisher, and adds none, when one already match
     argv: npx.readCalls().map((call) => call.argv.slice(2).join(' ')),
   }).toStrictEqual({
     exitCode: 0,
-    argv: ['trust list @acme/kettle --json', 'trust revoke @acme/kettle --id=id-old'],
+    argv: [
+      'trust list @acme/kettle --json',
+      'trust revoke @acme/kettle --id=id-same',
+      'trust revoke @acme/kettle --id=id-old',
+      'trust github @acme/kettle --repo acme/kettle --file main.yml --env release --allow-publish --yes',
+    ],
   });
 });
 
