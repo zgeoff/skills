@@ -45,8 +45,8 @@ failure that someone would notice and could put right.
 - When you design, list each risk the design accepts, with whom it reaches and why they would notice
   and could put it right.
 - When you build, leave alone a risk the design lists as accepted. An accepted risk isn't a defect,
-  so principle 1 doesn't cover it. When what you build changes whom the failure reaches, or whether
-  they would notice, apply the test again.
+  so don't fix it. When what you build changes whom the failure reaches, or whether they would
+  notice, apply the test again.
 - When you review, report each risk with whom it reaches, whether they would notice, whether it can
   be undone, and the steps its fix would add to everyday use. Then say whether to accept it and
   write it down, or to prevent it.
