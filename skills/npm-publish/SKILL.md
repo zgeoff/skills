@@ -101,13 +101,13 @@ npm-first-publish trust packages/core packages/cli main.yml --env release --repl
 
 For each package, the script revokes every GitHub publisher, a matching one included, then adds the
 new one. npm lists no expiry, so a publisher that expired unused still looks like a match. When a
-step fails, the script stops, names the package, and prints the line to run again, which names every
-package. Without `--replace`, the script stops and names the publisher that differs.
+step fails, the script stops, names the package, and prints the line to run again, from that package
+on.
 
-Without `--replace`, the script keeps a publisher that matches and can publish. It revokes and adds
-again one that matches but can't publish, and it leaves publishers for other providers alone. When
-the registry asks for a one-time password to list the publishers, the script asks the publisher to
-type it.
+Without `--replace`, the script keeps a publisher that matches and can publish, and stops on any
+other GitHub publisher, one without publish permission included. It never touches publishers for
+other providers. When the registry asks for a one-time password to list the publishers, the script
+asks the publisher to type it.
 
 ## Provenance
 

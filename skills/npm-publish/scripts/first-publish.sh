@@ -167,9 +167,8 @@ add_trust() {
   slug=$(origin_slug)
   target="$slug → $workflow"
   [[ -z $trust_env ]] || target+=" (environment $trust_env)"
-  # the rerun names every package of this run, so each one gets a fresh publisher
-  rerun="npm-first-publish trust ${rerun_dirs:-$pkg_dir} $workflow"
-  [[ -z $trust_env ]] || rerun+=" --env $trust_env"
+  rerun="npm-first-publish trust ${rerun_dirs:-$(printf '%q ' "$pkg_dir")}$(printf '%q' "$workflow")"
+  [[ -z $trust_env ]] || rerun+=" --env $(printf '%q' "$trust_env")"
   rerun+=" --replace"
   step "trusted publisher for $b$name$off: $target"
 
@@ -325,10 +324,13 @@ cmd_run() {
 
 cmd_trust() {
   parse_args "$@"
-  rerun_dirs="${pkg_dirs[*]}"
   title "Trusted publishing"
   login
-  for pkg_dir in "${pkg_dirs[@]}"; do
+  local i
+  for i in "${!pkg_dirs[@]}"; do
+    pkg_dir=${pkg_dirs[$i]}
+    # the rerun starts at this package, so it never revokes a publisher an earlier one just got
+    rerun_dirs=$(printf '%q ' "${pkg_dirs[@]:i}")
     load_package "$pkg_dir"
     check_member
     add_trust

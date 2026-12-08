@@ -565,6 +565,39 @@ test('it names the package and the rerun command when the add fails after a revo
   });
 });
 
+test('it starts the rerun command at the package whose add failed', async () => {
+  const ctx = await setupTest();
+  await writeTreeFiles(ctx.directory, {
+    'packages/kettle/package.json': JSON.stringify({ name: '@acme/kettle', version: '1.0.0' }),
+    'packages/teapot/package.json': JSON.stringify({ name: '@acme/teapot', version: '1.0.0' }),
+  });
+  createStubBin(ctx.binDirectory, 'npm', { answers: [{ args: ['whoami'], stdout: 'acme\n' }] });
+  createStubBin(ctx.binDirectory, 'npx', {
+    answers: [
+      { args: [...ctx.trustCommand, 'list'] },
+      { args: [...ctx.trustCommand, 'github', '@acme/teapot'], exitCode: 1 },
+      { args: [...ctx.trustCommand, 'github'] },
+    ],
+  });
+
+  const result = await ctx.runWithInput(
+    '',
+    'trust',
+    'packages/kettle',
+    'packages/teapot',
+    'main.yml',
+    '--env',
+    'prod west',
+    '--replace',
+  );
+
+  expect({ exitCode: result.exitCode, stderr: result.stderr }).toStrictEqual({
+    exitCode: 1,
+    stderr:
+      '✗ could not add the publisher for @acme/teapot. Rerun: npm-first-publish trust packages/teapot main.yml --env prod\\ west --replace',
+  });
+});
+
 async function setupMatchAndStale() {
   const ctx = await setupTest();
   await writeTreeFiles(ctx.directory, {
