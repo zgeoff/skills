@@ -9,16 +9,17 @@ Run these after the first push, as a user with admin rights on the repo:
 
 ```bash
 gh repo edit <owner>/<repo> --enable-squash-merge --enable-merge-commit=false --enable-rebase-merge=false --enable-auto-merge --delete-branch-on-merge
-gh api -X PUT repos/<owner>/<repo>/actions/permissions/workflow -f default_workflow_permissions=read -F can_approve_pull_request_reviews=true
+gh api -X PUT repos/<owner>/<repo>/actions/permissions/workflow -f default_workflow_permissions=read -F can_approve_pull_request_reviews=false
 gh api repos/<owner>/<repo> --jq '[.allow_squash_merge, .allow_merge_commit, .allow_rebase_merge, .allow_auto_merge, .delete_branch_on_merge]'
 ```
 
 Expect: `[true,false,false,true,true]`.
 
-Repo-sync and Renovate merge their pull requests with auto-merge. The second command grants the
-Actions permission that the release setup needs; for why, see the
+Repo-sync and Renovate merge their pull requests with auto-merge. The second command makes the
+workflow token read-only by default, and keeps workflows from opening or approving pull requests.
+The release App's token opens the release pull request, so no job needs that permission. See the
 [GitHub App section](https://github.com/zgeoff/tools/blob/main/RELEASING.md#github-app-required-for-the-automated-chain)
-of the tools release doc. The release App's token opens the release pull request.
+of the tools release doc.
 
 ## Repo-sync secrets
 

@@ -1,8 +1,9 @@
 # AGENTS.md template
 
-Copy the template below into `AGENTS.md` at the repo root, and replace each placeholder. Keep the
-headings, their order and each line with no placeholder. Every repo of the owner shares them, so an
-agent finds the same rule in the same place in each repo.
+Copy the template below into `AGENTS.md` at the repo root, and replace each placeholder but
+`<goal>`, which waits for the owner as the note below the table says. Keep the headings, their order
+and each line with no placeholder. Every repo of the owner shares them, so an agent finds the same
+rule in the same place in each repo.
 
 | Placeholder       | What goes there                                                                                            |
 | ----------------- | ---------------------------------------------------------------------------------------------------------- |
@@ -12,8 +13,14 @@ agent finds the same rule in the same place in each repo.
 | `<project-skill>` | a `project-<name>` skill of the repo; give each its own row, or delete the row when it has none            |
 | `<shared-skill>`  | the shared skill that the project skill sits beside, such as `testing`                                     |
 | `<adds>`          | what the project skill adds or replaces, such as "the repo's test lanes and stand-ins"                     |
+| `<goal>`          | one of the repo's 4 or 5 goals, each on its own line; see the note below the table                         |
 | `<folder>`        | each folder at the top two levels, with a line on what it holds                                            |
 | `<related-tests>` | the repo's command that runs the tests of a change, such as `bun run test:related`                         |
+
+Write the goals with the owner, and commit only a goal the owner has agreed word for word. Every
+agent that works in the repo steers by them. In each goal, say what someone can do with the project.
+In the first goal, use the owner's own words for what the project is. Until the owner agrees the
+goals, leave the `<goal>` line as it is.
 
 When the repo has no `docs/` yet, delete the sentence that names `<overview>`. Put a rule of the
 repo's own about code, tests, docs or CI in a `project-<name>` skill beside the shared skill on that
@@ -25,6 +32,12 @@ as a rule about the repo's hosts.
 
 This repo is <repo>, <purpose>. Read <overview> to see how its parts fit. Hand back a pull request
 into `main` with green CI.
+
+## Vision
+
+Aim every design, build and review decision at these goals:
+
+- <goal>
 
 ## Required reading
 
@@ -78,8 +91,9 @@ When you write or edit a skill of this repo's own, such as a project skill:
   break.
 - `bun run format` fixes formatting.
 - lefthook fixes the staged files before a commit. Before a push, it runs the chex baseline, which
-  includes typecheck, lint and the docs checks. Fix what it reports, and don't run those checks by
-  hand first: the push runs them anyway.
+  includes typecheck, lint and the docs checks. Fix what it reports. Don't run typecheck or lint by
+  hand first, because the push typechecks the repo and lints the files you changed. Run the docs
+  checks when a skill you load says to.
 - Leave `bun run lint:full`, the type-aware lint, to CI. It can run out of memory on a small host.
 
 ## Commits and pull requests
