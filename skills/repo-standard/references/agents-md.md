@@ -17,10 +17,11 @@ agent finds the same rule in the same place in each repo.
 | `<related-tests>` | the repo's command that runs the tests of a change, such as `bun run test:related`                         |
 
 Write the goals with the owner, and commit only a goal the owner has agreed word for word. Every
-agent that works in the repo steers by them. Say what the project lets someone do, with the owner's
-own words for what it is in the first goal. Add "even when" and a cost only to a goal whose
-trade-off is real: on every goal, the costs read as a formula and stop steering. Until the owner
-agrees the goals, leave the `<goal>` line as it is.
+agent that works in the repo steers by them. In each goal, say what someone can do with the project.
+In the first goal, use the owner's own words for what the project is. Add "even when" and a cost
+only to a goal whose trade-off is real. When every goal carries a cost, the costs read as a formula,
+and agents stop steering by them. Until the owner agrees the goals, leave the `<goal>` line as it
+is.
 
 When the repo has no `docs/` yet, delete the sentence that names `<overview>`. Put a rule of the
 repo's own about code, tests, docs or CI in a `project-<name>` skill beside the shared skill on that
@@ -92,7 +93,7 @@ When you write or edit a skill of this repo's own, such as a project skill:
 - `bun run format` fixes formatting.
 - lefthook fixes the staged files before a commit. Before a push, it runs the chex baseline, which
   includes typecheck, lint and the docs checks. Fix what it reports. Don't run typecheck or lint by
-  hand first: the push runs them anyway. Run the docs checks when a skill you load says to.
+  hand first, because the push runs them. Run the docs checks when a skill you load says to.
 - Leave `bun run lint:full`, the type-aware lint, to CI. It can run out of memory on a small host.
 
 ## Commits and pull requests
