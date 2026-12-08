@@ -39,8 +39,8 @@ next step.
 - [GitHub settings](#github-settings): squash merges only, auto-merge on, merged branches deleted.
 - [Sync and updates](#sync-and-updates): wire repo-sync with the tools runbook, then add Renovate.
 - [The ruleset](#the-ruleset): require `pr / checks` once the synced `pr.yml` is on `main`.
-- [Release and publish](#release-and-publish): release-please, a release pull request a person
-  merges, and an OIDC publish.
+- [Release and publish](#release-and-publish): release-please, a release pull request that the
+  release job merges below 1.0.0 and you merge at 1.0.0 or above, and an OIDC publish.
 
 ## References
 
@@ -205,8 +205,12 @@ Load [npm-publish](../npm-publish/SKILL.md) before this step: it owns the first 
 publishing. Then follow [Release](./references/release.md) to add the release config and the release
 and publish jobs in `main.yml`, in the order that keeps the trusted publisher from expiring.
 
-The release job runs with `merge: false`, so each release pull request waits for a merge. Follow
-release.md step 6 to merge it.
+Set the release job's `merge` input by the repo's version, and set `merge: false` before you release
+1.0.0. Below 1.0.0, set `merge: true`, and the release job merges each release pull request once its
+checks pass. With `bump-minor-pre-major`, a breaking change below 1.0.0 bumps only the minor
+version, so no release there needs to collect breaking changes. At 1.0.0 or above, set
+`merge: false` and merge each release pull request yourself, as the owner's instructions allow, so
+one major release can hold several breaking changes.
 
 Check: `npm view @<scope>/<name> version` prints the version CI released.
 

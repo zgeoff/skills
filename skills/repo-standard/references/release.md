@@ -41,9 +41,13 @@ same flow, and change these:
   a pinned commit of zgeoff/tools, on both events.
 - In `release`, call
   [`release-please.yml`](https://github.com/zgeoff/tools/blob/main/.github/workflows/release-please.yml)
-  at a pinned commit, with `merge: false`, the `RELEASE_APP_ID` variable and the
-  `RELEASE_APP_PRIVATE_KEY` secret. Run it only when the `RELEASE_ENABLED` repo variable is `true`,
-  so no release opens before the first publish.
+  at a pinned commit, with the `RELEASE_APP_ID` variable and the `RELEASE_APP_PRIVATE_KEY` secret.
+  Run it only when the `RELEASE_ENABLED` repo variable is `true`, so no release opens before the
+  first publish. Pass `merge` as [Release and publish](../SKILL.md#release-and-publish) says, which
+  is `merge: true` for a package that starts at `0.0.1`. With `merge: true`, pass
+  `release-branch: release-please--branches--main--components--@<scope>/<name>` too. release-please
+  names the release pull request's branch after the package's component, and the job merges only the
+  pull request on the branch you pass.
 - In `dispatch-publish`, run a step script, `ci:dispatch-publish`, that reads the release's tag and
   starts `main.yml` at that tag with `gh workflow run`, passing `["packages/<name>"]`. The tools
   script
@@ -81,11 +85,16 @@ npm expires an unused trusted publisher after 2 days, so do steps 3 to 6 within 
 3. Publish `0.0.1` by hand with a trusted publisher for `main.yml`, as npm-publish says. Expect
    `npm view @<scope>/<name> version` to print `0.0.1`.
 4. Turn the release job on with `gh variable set RELEASE_ENABLED -R <owner>/<repo> --body true`.
-5. Merge a `feat` or `fix` pull request, as the owner's instructions allow. Expect the release job
-   to open a release pull request.
-6. Merge the release pull request when the owner granted releases. Otherwise ask the owner to merge
-   it. Expect `npm view @<scope>/<name> version` to print the new version, which CI published with
-   provenance.
+5. Merge a `feat` or `fix` pull request that changes a file in `packages/<name>/`, as the owner's
+   instructions allow. Expect the release job to open a release pull request. With `merge: true`,
+   expect `gh pr list -R <owner>/<repo> --state all --json headRefName` to list the branch you
+   passed as `release-branch`.
+6. Wait for the release job to merge the release pull request once its checks pass. With
+   `merge: false`, merge it yourself, as the owner's instructions allow. Expect
+   `npm view @<scope>/<name> version` to print the new version, which CI published with provenance.
+
+When the release pull request's checks outlast the release job's wait, the job leaves it open, and
+the next push run tries the merge again.
 
 When the publish fails, follow [What goes wrong](../../npm-publish/SKILL.md#what-goes-wrong) in
 npm-publish. When the release pull request stays open or a merged one stays untagged, use
