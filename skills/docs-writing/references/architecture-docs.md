@@ -22,11 +22,11 @@ Copy this template, and replace each part in angle brackets:
 
 <What the subsystem does, in the domain's words, in two to six sentences. State the one idea the rest follows from, and what follows from it.>
 
-<The terms the doc turns on, when it has any, each defined by what it does.>
+<Each term the opening uses that a reader can't resolve, defined by what it does.>
 
-<What each neighbouring doc owns, one sentence and one link each.>
+<What the neighbouring docs own, with a link to each.>
 
-<One mermaid diagram, when the subsystem has a flow, a set of states or a set of parts.>
+<One mermaid diagram, when the subsystem has a flow or a set of parts too large to hold in one sentence.>
 
 ## <A noun from the subsystem>
 
@@ -55,9 +55,9 @@ Copy this template, and replace each part in angle brackets:
 - **Tell the reader what a change must do,** as an instruction, in the place it applies: "Make each
   handler's effects safe to repeat with the job's ID."
 - **Give a reason beside the fact it explains,** as a clause or one short sentence. Write no
-  paragraph that defends a choice. Keep a reason or a rejected alternative only when it stops a
-  reader making a tempting wrong change. Put the alternatives you rejected in a decision record when
-  the choice passes
+  paragraph that defends a choice. Keep a rejected alternative only when it stops a reader making a
+  tempting wrong change. Put the alternatives you rejected in a decision record when the choice
+  passes
   [the tests for one](../../design-docs/references/decision-record.md#decide-whether-to-write-one),
   and in the PR description otherwise.
 - **Give a part a section only when a reader with its code open would still change it wrongly.**
@@ -67,7 +67,8 @@ Copy this template, and replace each part in angle brackets:
   sections.
 - **Leave out a fact that nothing follows from.** After you draft a section, read each sentence and
   ask what a reader does differently for knowing it. Give the sentence its reason or its
-  consequence, or cut it. When a section has only such sentences, cut the section.
+  consequence, or cut it, unless a change could break it, as [the revise](#revise-the-draft-once)
+  says. When a section has only such sentences, cut the section.
 - **Keep the doc short.** A small subsystem gets a doc under a page, and a large one seldom needs
   more than 1,500 words. When yours runs longer, cut the sections that stop no wrong change before
   you split it.
@@ -75,8 +76,9 @@ Copy this template, and replace each part in angle brackets:
 State each rule as wide as the code enforces it, and no wider. Before you write "every", "never",
 "only" or "always", look for the case that breaks it: a feature that is off, a crash between two
 steps, a retry, a second caller. When one case breaks the rule, name it as the exception. When two
-do, state the narrower rule. A wrong rule misleads a reader more than a missing one, so check each
-against the code, and when you review a doc too.
+or more do, state the narrower rule that covers them, and list the exceptions when no narrower rule
+does. A wrong rule misleads a reader more than a missing one, so check each against the code, and
+when you review a doc too.
 
 ## Revise the draft once
 
@@ -92,14 +94,15 @@ are what the code shows. After you draft, go through the doc once, paragraph by 
    trace in the code counts as a reason, such as a lock that keeps a reader from seeing half a
    write. Give no reason the code doesn't support. Keep such a bare fact only when a change could
    break it.
-4. Define each term a reader new to the subsystem can't resolve, in the sentence where the doc first
-   uses it, by what it does. This covers a term the code coined, such as a kind of key, and a part
-   another doc owns, such as a runner that a neighbouring subsystem provides; for that part, link
-   its doc as well. When the doc uses a term once, describe the thing and drop the term.
+4. Define each term a reader new to the subsystem can't resolve, by what it does, in the sentence
+   where the doc first uses it, or for a term of the opening, in the paragraph after it. This covers
+   a term the code coined, such as a kind of key, and a part another doc owns, such as a runner that
+   a neighbouring subsystem provides; for that part, link its doc as well. When the doc uses a term
+   once, describe the thing and drop the term.
 
 The revise adds words, because each rewrite joins a fact to its consequence. Keep them. When the doc
 then runs past the length in [the shape](#write-the-doc-in-this-shape), cut a section that stops no
-wrong change, and never a reason.
+wrong change, and keep the reasons the revise added.
 
 ## An example
 
@@ -110,7 +113,8 @@ An invented doc in this shape:
 
 Every order a buyer places at a warehouse takes its stock from one place: that warehouse's stock
 ledger. The ledger is a single sequence of entries running forward, and the stock on hand is the sum
-of the entries. Nothing stores a count, so no two readers can disagree about one.
+of the entries. The only stored count is a cache the ledger rebuilds from the entries, so no two
+readers can disagree about one.
 
 An entry is a signed quantity of one product. A reservation is a negative entry that an order holds
 until it ships or lapses.
@@ -135,8 +139,8 @@ already holds. Only the order that reserved a unit ships it, and the ledger refu
 any other order.
 
 A reservation lapses when its order goes unpaid past the hold time, and the lapse appends an entry
-that returns the units. An order paid after its reservation lapsed reserves again, and fails when
-the stock has gone, so the payment step must handle a refusal.
+that returns the units. An order whose reservation lapsed reserves again when the buyer pays, and
+the payment fails when the stock has gone, so the payment step must handle a refusal.
 ```
 
 ## Cut what copies the code
@@ -189,7 +193,8 @@ the doc. When most changes to a subsystem edit its doc, the doc copies the code,
 [a rewrite](#rewrite-a-doc-that-copies-the-code).
 
 When your change adds an exception to a rule, give the exception a sentence of its own after the
-rule. When the rule already has an exception, rewrite the rule so that it covers every case.
+rule. When the rule already has an exception, rewrite the rule so that it covers every case, or list
+the exceptions when no narrower rule does.
 
 ## Rewrite a doc that copies the code
 
