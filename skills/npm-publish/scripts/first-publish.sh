@@ -7,7 +7,7 @@
 #       publisher: shows the saved plan, asks once, then logs in, publishes and verifies each package
 #   first-publish.sh trust <pkg-dir>... [workflow-file] [--env <name>] [--replace]
 #       publisher: adds the trusted publisher to packages already on npm; --replace first
-#       revokes the package's other GitHub publishers, to move it to another file or environment
+#       revokes every GitHub publisher of the package, a matching one too, then adds the new one
 #
 # Run check and trust from the repo root. workflow-file is the file under .github/workflows/
 # that runs `npm publish` (default main.yml); --env names the GitHub environment that job uses.
@@ -167,9 +167,8 @@ add_trust() {
   slug=$(origin_slug)
   target="$slug → $workflow"
   [[ -z $trust_env ]] || target+=" (environment $trust_env)"
-  # a rerun skips each package that already matches, so it names every package of this run
-  rerun="npm-first-publish trust ${rerun_dirs:-$pkg_dir} $workflow"
-  [[ -z $trust_env ]] || rerun+=" --env $trust_env"
+  rerun="npm-first-publish trust ${rerun_dirs:-$(printf '%q ' "$pkg_dir")}$(printf '%q' "$workflow")"
+  [[ -z $trust_env ]] || rerun+=" --env $(printf '%q' "$trust_env")"
   rerun+=" --replace"
   step "trusted publisher for $b$name$off: $target"
 
@@ -178,8 +177,9 @@ add_trust() {
   [[ $fresh == fresh ]] || rows=$(github_publishers)
   while IFS=$'\t' read -r id repo file env_name perm; do
     [[ -n $id ]] || continue
-    # a publisher without createPackage cannot publish, so it is revoked and added again
-    if [[ $repo == "$slug" && $file == "$workflow" && $env_name == "${trust_env:--}" && $perm == publish ]]; then
+    # a publisher without createPackage cannot publish, so it is revoked and added again. With
+    # --replace, a matching one is too: the list shows no expiry, and an expired one still matches.
+    if ! $replace && [[ $repo == "$slug" && $file == "$workflow" && $env_name == "${trust_env:--}" && $perm == publish ]]; then
       have_match=true
     else
       others+=("$id")
@@ -324,10 +324,13 @@ cmd_run() {
 
 cmd_trust() {
   parse_args "$@"
-  rerun_dirs="${pkg_dirs[*]}"
   title "Trusted publishing"
   login
-  for pkg_dir in "${pkg_dirs[@]}"; do
+  local i
+  for i in "${!pkg_dirs[@]}"; do
+    pkg_dir=${pkg_dirs[$i]}
+    # the rerun starts at this package, so it never revokes a publisher an earlier one just got
+    rerun_dirs=$(printf '%q ' "${pkg_dirs[@]:i}")
     load_package "$pkg_dir"
     check_member
     add_trust

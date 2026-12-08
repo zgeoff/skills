@@ -99,14 +99,15 @@ unpublished one, because the script stops at a package npm doesn't know:
 npm-first-publish trust packages/core packages/cli main.yml --env release --replace
 ```
 
-For each package, the script revokes its other GitHub publishers, then adds the new one. When a step
-fails, the script stops, names the package, and prints the line to run again. A rerun skips each
-package that already matches, so the line names every package. Without `--replace`, the script stops
-and names the publisher that differs.
+For each package, the script revokes every GitHub publisher, a matching one included, then adds the
+new one. npm lists no expiry, so a publisher that expired unused still looks like a match. When a
+step fails, the script stops, names the package, and prints the line to run again, from that package
+on.
 
-The script keeps a publisher that matches and can publish. It revokes and adds again one that
-matches but can't publish, and it leaves publishers for other providers alone. When the registry
-asks for a one-time password to list the publishers, the script asks the publisher to type it.
+Without `--replace`, the script keeps a publisher that matches and can publish, and stops on any
+other GitHub publisher, one without publish permission included. It never touches publishers for
+other providers. When the registry asks for a one-time password to list the publishers, the script
+asks the publisher to type it.
 
 ## Provenance
 
@@ -135,10 +136,8 @@ only the packages that aren't on npm yet. After the last publish (and `trust`, i
 
 - **`ENEEDAUTH` in CI:** the trusted publisher is set to another file, environment or repo, or lacks
   `--allow-publish`. The publisher runs `npm-first-publish trust <pkg-dir>... <workflow> --replace`,
-  with `--env <name>` when the job uses an environment. When the publisher expired, `trust list`
-  shows no expiry, so `trust` finds it matching and leaves it. The publisher runs
-  `npx -y npm@latest trust list <name>`, revokes it with
-  `npx -y npm@latest trust revoke <name> --id=<id>`, and then runs `npm-first-publish trust`.
+  with `--env <name>` when the job uses an environment. `trust list` shows a publisher that expired
+  unused as matching, and `--replace` renews it.
 - **`E404` or `E403` on the first CI publish:** `npm view <name>`. A 404 means the manual publish
   never happened; otherwise no trusted publisher exists, so run `trust`.
 - **`E402 Payment Required`:** a scoped publish without public access; add `publishConfig` through a
