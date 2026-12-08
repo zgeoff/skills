@@ -136,11 +136,12 @@ and `bun run test` passes in CI once the repo's CI workflow runs it.
 
 ## Agent files and docs
 
-1. Copy the template in [AGENTS.md template](./references/agents-md.md) into `AGENTS.md`, fill in
-   each placeholder, and write the one-line `CLAUDE.md` it gives.
-2. Load [docs-writing](../docs-writing/SKILL.md), and write the root README and the package's README
-   by its README rules. When the repo publishes one package, add the published-package sections to
-   both. Copy `LICENSE` into the package folder: npm packs only the files in that folder.
+1. Load [docs-writing](../docs-writing/SKILL.md). Copy the template in
+   [AGENTS.md template](./references/agents-md.md) into `AGENTS.md`, fill in each placeholder that
+   the template says to fill, and write the one-line `CLAUDE.md` it gives.
+2. Write the root README and the package's README by its README rules. When the repo publishes one
+   package, add the published-package sections to both. Copy `LICENSE` into the package folder: npm
+   packs only the files in that folder.
 
 Check: `bun run check:docs` passes, and `bun x @zgeoff/chex prose AGENTS.md` passes.
 

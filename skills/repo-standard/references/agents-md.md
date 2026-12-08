@@ -1,8 +1,9 @@
 # AGENTS.md template
 
-Copy the template below into `AGENTS.md` at the repo root, and replace each placeholder. Keep the
-headings, their order and each line with no placeholder. Every repo of the owner shares them, so an
-agent finds the same rule in the same place in each repo.
+Copy the template below into `AGENTS.md` at the repo root, and replace each placeholder but
+`<goal>`, which waits for the owner as the note below the table says. Keep the headings, their order
+and each line with no placeholder. Every repo of the owner shares them, so an agent finds the same
+rule in the same place in each repo.
 
 | Placeholder       | What goes there                                                                                            |
 | ----------------- | ---------------------------------------------------------------------------------------------------------- |
