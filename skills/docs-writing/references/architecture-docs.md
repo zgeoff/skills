@@ -2,51 +2,142 @@
 
 A reader opens an architecture doc in `docs/architecture/` before they change a subsystem, with the
 code open beside it. A subsystem is one concept, such as how a job's lease passes between workers,
-however many packages implement it. Write what the code can't show that reader: how the subsystem is
-put together, and what a change must keep true. Leave out what copies the code. Follow the
-[docs-writing skill](../SKILL.md) throughout, and the rules on the opening and on diagrams in
-[Doc files](./doc-files.md).
+however many packages implement it. Write what the code can't show that reader: how the subsystem
+behaves, why it behaves that way, and what a change must keep true. Leave out what copies the code.
+Follow the [docs-writing skill](../SKILL.md) throughout, and the rules on the opening and on
+diagrams in [Doc files](./doc-files.md).
 
-Contents: [what goes in](#write-the-idea-the-structure-and-the-invariants) ·
-[what stays out](#cut-what-copies-the-code) ·
+Contents: [the shape](#write-the-doc-in-this-shape) · [revising](#revise-the-draft-once) ·
+[an example](#an-example) · [what stays out](#cut-what-copies-the-code) ·
 [when to edit](#edit-the-doc-only-when-the-design-changes) ·
 [when to rewrite](#rewrite-a-doc-that-copies-the-code) ·
 [the set of docs](#shape-the-set-of-docs-around-concepts)
 
-## Write the idea, the structure and the invariants
+## Write the doc in this shape
 
-Write these three, in this order:
+Copy this template, and replace each part in angle brackets:
 
-1. **The idea.** Open with what the subsystem does, in the domain's own terms, and the one idea that
-   the rest of the design follows from. The reader thinks in the domain's terms before they know the
-   code, so name the package that implements it only by what it does, never by its path.
-   - Bad: "`libs/<package>` holds the ledger row, the two counters, and the reserve function."
-   - Good: "Every order a buyer places at a warehouse takes its stock from one place: that
-     warehouse's stock ledger. The ledger is a single sequence of entries running forward, so the
-     stock on hand is always the sum of the entries."
-2. **The structure.** Name each part by its role. Say where one part ends and the next begins, and
-   which part owns each piece of state.
-3. **The invariants.** An invariant is a rule that holds whatever a caller does, and that every
-   change must keep. Give the invariants a list of their own, under a heading that names what they
-   protect, such as "What keeps the stock count exact". State each in at most three sentences: the
-   rule, what it guarantees or what breaks without it, and its one exception when it has one.
+```markdown
+# <The subsystem's plain name>
 
-   > Only the order that reserved a unit ships it. The ledger refuses a shipment from any other
-   > order, so two orders never ship the same unit.
+<What the subsystem does, in the domain's words, in two to six sentences. State the one idea the rest follows from, and what follows from it.>
 
-Give a reason only beside the fact it explains, as a clause joined by "so" or "because", or as one
-short sentence. Write no paragraph that explains or defends a choice. Keep a reason or a rejected
-alternative only when it stops a reader making a tempting wrong change, such as why the ledger
-orders entries by sequence and never by the clock. Put the alternatives you rejected in a decision
-record when the choice passes
-[the tests for one](../../design-docs/references/decision-record.md#decide-whether-to-write-one),
-and in the PR description otherwise.
+<The terms the doc turns on, when it has any, each defined by what it does.>
 
-Check each invariant against the code before you write it, and when you review one: a wrong
-invariant misleads a reader more than a missing one.
+<What each neighbouring doc owns, one sentence and one link each.>
 
-A doc that holds these three is short. When yours runs long, look for a copy of the code in it
-before you split it.
+<One mermaid diagram, when the subsystem has a flow, a set of states or a set of parts.>
+
+## <A noun from the subsystem>
+
+<How this part behaves, as prose. Join each fact to what follows from it.>
+
+## <The next noun>
+
+<The same.>
+```
+
+- **Give the title the name people already use,** such as "Queues" or "The stock ledger". A reader
+  looks for the subsystem by that name.
+- **Open in the domain's words.** The reader thinks in the domain's terms before they know the code,
+  so name a package only by what it does, never by its path. Open with what the subsystem does and
+  the one idea the rest of the design follows from.
+- **Name each section for a thing in the subsystem,** such as "Reservations" or "Where a count comes
+  from". A heading that would fit any doc, such as "Invariants", "Structure" or "How it works",
+  gives the doc a shape that isn't the subsystem's.
+- **Write each section as prose that joins a fact to what follows from it,** with "so" or "because":
+  "Durability lives in the database, so a job between two drains is late, never lost." The reader
+  learns the behaviour and the rule it gives in one sentence. A sentence that states only what the
+  code does next, with nothing following from it, is a copy of the code.
+- **State a rule where it applies,** in the section about the thing it governs. When several rules
+  govern one thing, list them under that thing's heading, each as one sentence followed by what it
+  guarantees or how it holds. Write no section that collects the rules of the whole doc.
+- **Tell the reader what a change must do,** as an instruction, in the place it applies: "Make each
+  handler's effects safe to repeat with the job's ID."
+- **Give a reason beside the fact it explains,** as a clause or one short sentence. Write no
+  paragraph that defends a choice. Keep a reason or a rejected alternative only when it stops a
+  reader making a tempting wrong change. Put the alternatives you rejected in a decision record when
+  the choice passes
+  [the tests for one](../../design-docs/references/decision-record.md#decide-whether-to-write-one),
+  and in the PR description otherwise.
+- **Give a part a section only when a reader with its code open would still change it wrongly.**
+  Before you write a section, name the wrong change it stops, such as writing a row that the next
+  rebuild deletes. When you can name none, leave the part out: the code describes it. A doc covers
+  the parts of a subsystem that mislead, never every part, so a subsystem with 12 parts may get 5
+  sections.
+- **Leave out a fact that nothing follows from.** After you draft a section, read each sentence and
+  ask what a reader does differently for knowing it. Give the sentence its reason or its
+  consequence, or cut it. When a section has only such sentences, cut the section.
+- **Keep the doc short.** A small subsystem gets a doc under a page, and a large one seldom needs
+  more than 1,500 words. When yours runs longer, cut the sections that stop no wrong change before
+  you split it.
+
+State each rule as wide as the code enforces it, and no wider. Before you write "every", "never",
+"only" or "always", look for the case that breaks it: a feature that is off, a crash between two
+steps, a retry, a second caller. When one case breaks the rule, name it as the exception. When two
+do, state the narrower rule. A wrong rule misleads a reader more than a missing one, so check each
+against the code, and when you review a doc too.
+
+## Revise the draft once
+
+A first draft from the code retells the steps wherever the rule is hard to see, because the steps
+are what the code shows. After you draft, go through the doc once, paragraph by paragraph:
+
+1. Mark each paragraph that says what the code does next with nothing following from it, and each
+   bullet that names a case without saying why it differs.
+2. For each mark, ask what the steps protect: what goes wrong if someone reorders them, skips one,
+   or crashes between two. Write that as the paragraph, and keep a step only when the rule needs it
+   to make sense. When nothing goes wrong, cut the paragraph.
+3. Where the code shows what happens and no reason for it, write what happens. A consequence you can
+   trace in the code counts as a reason, such as a lock that keeps a reader from seeing half a
+   write. Give no reason the code doesn't support. Keep such a bare fact only when a change could
+   break it.
+4. Define each term a reader new to the subsystem can't resolve, in the sentence where the doc first
+   uses it, by what it does. This covers a term the code coined, such as a kind of key, and a part
+   another doc owns, such as a runner that a neighbouring subsystem provides; for that part, link
+   its doc as well. When the doc uses a term once, describe the thing and drop the term.
+
+The revise adds words, because each rewrite joins a fact to its consequence. Keep them. When the doc
+then runs past the length in [the shape](#write-the-doc-in-this-shape), cut a section that stops no
+wrong change, and never a reason.
+
+## An example
+
+An invented doc in this shape:
+
+```markdown
+# The stock ledger
+
+Every order a buyer places at a warehouse takes its stock from one place: that warehouse's stock
+ledger. The ledger is a single sequence of entries running forward, and the stock on hand is the sum
+of the entries. Nothing stores a count, so no two readers can disagree about one.
+
+An entry is a signed quantity of one product. A reservation is a negative entry that an order holds
+until it ships or lapses.
+
+[Orders](./orders.md) owns the order that holds a reservation, and [receiving](./receiving.md) owns
+the deliveries that add stock.
+
+## Where a count comes from
+
+A reader sums the entries up to a sequence number, so two readers at the same number get the same
+count. The ledger keeps a running total per product as a cache, and rebuilds it from the entries
+when the two differ. Fix a wrong count by appending a correcting entry, never by editing the total,
+because the next rebuild would undo the edit.
+
+Entries order by sequence number and never by time. Two warehouse clocks can disagree by seconds,
+and a count ordered by clock would let a shipment land ahead of the delivery that stocked it.
+
+## Reservations
+
+An order reserves stock before it takes payment, so a buyer never pays for a unit that another order
+already holds. Only the order that reserved a unit ships it, and the ledger refuses a shipment from
+any other order.
+
+A reservation lapses when its order goes unpaid past the hold time, and the lapse appends an entry
+that returns the units. An order paid after its reservation lapsed reserves again, and fails when
+the stock has gone, so the payment step must handle a refusal.
+```
 
 ## Cut what copies the code
 
@@ -55,18 +146,18 @@ Ask two questions of each paragraph, list and table:
 - With the code open, would the reader miss it? Cut what they would learn from the file. Keep what
   the code leads a reader to get wrong, such as a hash that looks like a proof and proves nothing
   about the value beside it.
-- Would a refactor that keeps the structure and every invariant make it false? Then it copies the
-  code. Cut it, or write the rule that the refactor keeps.
+- Would a refactor that keeps the design make it false? Then it copies the code. Cut it, or write
+  the rule that the refactor keeps.
 
 Each of these fails one of the questions, or has another owner:
 
 - **An account of one function or one decision, step by step or branch by branch.** The reader can
   open it. Write what the steps guarantee: in place of the order of 6 checks, write "every check
-  that can refuse a request runs before any check that can accept it". Keep the path that a piece of
-  work takes across several parts, such as from a device's queue to the server that settles it, told
-  once and whole, with what each step guarantees. A reader who has only one part's code open gets
-  the rest wrong. Keep a case that the invariants alone don't settle, such as what a worker does
-  with a job whose lease it never saw.
+  that can refuse a request runs before any check that can accept it". Write no numbered list of
+  what the code does in order. Keep the path that a piece of work takes across several parts, such
+  as from a device's queue to the server that settles it, told once as prose, with what each part
+  guarantees. A reader who has only one part's code open gets the rest wrong. Keep a case that the
+  rules alone don't settle, such as what a worker does with a job whose lease it never saw.
 - **One entry for each member of a list in the code,** such as each state, error code, field, flag
   or config key, when adding a member is routine work. Write the rule every member follows, and name
   a member only when it breaks that rule. Keep reference in the code, or in a page generated from
@@ -74,6 +165,9 @@ Each of these fails one of the questions, or has another owner:
   beside its member before you cut the list. Keep a list when removing a member would change the
   design, such as each input a server derives again because it trusts none of what the client sent.
   State the rule the members follow first, then the list.
+- **A name from the code,** such as a function, a file, a record kind or a config key. Name the
+  thing by its role. Keep a name the reader types or reads outside the code, such as a command, a
+  status a user sees, or an error code a client handles.
 - **A procedure,** such as how to add a part to the subsystem. Move it to a runbook in
   `docs/runbooks/`, and write that runbook when the repo has none for it.
 - **What someone who uses the product sees and does.** Put it in a guide, in `docs/guides/`.
@@ -85,7 +179,8 @@ Each of these fails one of the questions, or has another owner:
 Edit an architecture doc when your change does one of these:
 
 - It makes a sentence in the doc false. Rewrite that sentence in place.
-- It adds, removes or changes an invariant. Add it to the list, delete it, or rewrite it there.
+- It adds, removes or changes a rule that a later change must keep. State it in the section about
+  the thing it governs.
 - It adds or removes a part, or moves a piece of state to another owner.
 
 Leave the doc alone for every other change: a fix inside what the doc already says, a new option or
@@ -93,9 +188,8 @@ failure path, a rename, a tuned value. Most changes leave the design as it is, a
 the doc. When most changes to a subsystem edit its doc, the doc copies the code, and it needs
 [a rewrite](#rewrite-a-doc-that-copies-the-code).
 
-When your change adds an exception to an invariant, give the exception a sentence of its own after
-the rule. When the invariant already has an exception, the rule is wrong as written: rewrite the
-invariant so that it covers every case.
+When your change adds an exception to a rule, give the exception a sentence of its own after the
+rule. When the rule already has an exception, rewrite the rule so that it covers every case.
 
 ## Rewrite a doc that copies the code
 
@@ -104,21 +198,18 @@ When about half of a doc or more fails the two questions in
 rewrite it, because line edits keep the shape the doc took from the code. When the copies sit in one
 section, cut that section instead. To rewrite:
 
-1. List each fact the doc states, one line each. Mark each one to keep, to move or to drop. Keep the
-   idea, the structure, each invariant, and each path, case and list that
-   [Cut what copies the code](#cut-what-copies-the-code) keeps. Move each fact that has another
-   owner to the owner that section names, such as a description to the code and a procedure to a
-   runbook. Drop a copy.
-2. Read the code for invariants the doc never states. Look at what the tests name, and at each place
-   the code refuses a caller.
-3. Check each fact you keep against the code.
-4. Close the old doc, and write a new one from your list.
-5. Search the repo for links to the old doc's headings. Point each at the heading, the doc or the
-   code that now holds what it linked to.
+1. Read the code, not the old doc, for what the subsystem does and the rules it keeps. Look at what
+   the tests name, and at each place the code refuses a caller.
+2. Write a new doc from the template, in a new file.
+3. Read the old doc for each fact the new one lacks. Keep a fact the reader would miss, move a fact
+   that has another owner to that owner, and drop a copy.
+4. Check each rule in the new doc against the code.
+5. Delete the old doc. Search the repo for links to its headings, and point each at the heading, the
+   doc or the code that now holds what it linked to.
 
 When you review such a doc, hand back one finding in place of a list of line edits to the copies:
-that the doc needs this rewrite, with the idea and the invariants you found. Hand back each wrong
-fact as its own finding.
+that the doc needs this rewrite, with the idea and the rules you found. Hand back each wrong fact as
+its own finding.
 
 ## Shape the set of docs around concepts
 
@@ -134,16 +225,9 @@ fact as its own finding.
   subsystem belongs to, such as the data. Leave out what the product is and who it's for. The root
   README covers that.
 
-- **Write one architecture doc per subsystem, not per package.** A subsystem can span several
-  packages, and a reader changing it needs all of it in one place. Split a doc at a concept
-  boundary.
-- **Link the docs whose concepts this one uses**, after the opening sentences and any diagram that
-  follows them, with one sentence on what each covers, so the reader can open those docs beside this
-  one. An invented example:
-
-  ```markdown
-  [Replay verification](./<doc>.md) covers the verifier that proves a stream and settles it.
-  ```
-
+- **Write one architecture doc per subsystem, not per package and not per feature.** A subsystem can
+  span several packages, and a reader changing it needs all of it in one place. A feature built on a
+  subsystem, such as one more connector, gets a section or a sentence in the subsystem's doc when it
+  bends a rule, and no doc of its own. Split a doc at a concept boundary.
 - **Draw a diagram** for the overview's request path, and another for its topology. Every other doc
   follows the diagram rule in [Doc files](./doc-files.md).

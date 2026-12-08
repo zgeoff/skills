@@ -132,9 +132,7 @@ the reader acts on. A definition first ("A heavy check is a job that…") or a l
 **Don't hedge a decision.** Save "may" and "should" for options that are still open.
 
 **State the rule, then its exception.** Give the exception a sentence of its own. When a rule has
-two or more exceptions, list them. Give an invariant one exception at most, as
-[Architecture docs](./references/architecture-docs.md#edit-the-doc-only-when-the-design-changes)
-says.
+two or more exceptions, list them.
 
 **Link the doc that owns a fact instead of writing "as noted above".** Repeat a noun, so the reader
 doesn't have to scroll back.

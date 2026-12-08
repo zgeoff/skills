@@ -13,15 +13,15 @@ folder that the table after the contents list names.
 Contents: [where content goes](#where-each-kind-of-content-goes) · [length](#length) ·
 [designs and decision records](#designs-and-decision-records) · [spikes](#spikes)
 
-| Folder               | Holds                                                                              |
-| -------------------- | ---------------------------------------------------------------------------------- |
-| `docs/README.md`     | the index                                                                          |
-| `docs/architecture/` | each subsystem's structure and invariants: `overview.md`, then one doc per concept |
-| `docs/guides/`       | the steps a user takes, one doc per user task                                      |
-| `docs/runbooks/`     | operator and contributor procedures, development and releasing included            |
-| `docs/reference/`    | generated reference only, such as the schema for the config file                   |
-| `docs/decisions/`    | numbered decision records: the choice, the rejected alternatives, and why          |
-| `docs/design/`       | a design for work not yet built, deleted once built                                |
+| Folder               | Holds                                                                                         |
+| -------------------- | --------------------------------------------------------------------------------------------- |
+| `docs/README.md`     | the index                                                                                     |
+| `docs/architecture/` | how each subsystem works and what a change must keep: `overview.md`, then one doc per concept |
+| `docs/guides/`       | the steps a user takes, one doc per user task                                                 |
+| `docs/runbooks/`     | operator and contributor procedures, development and releasing included                       |
+| `docs/reference/`    | generated reference only, such as the schema for the config file                              |
+| `docs/decisions/`    | numbered decision records: the choice, the rejected alternatives, and why                     |
+| `docs/design/`       | a design for work not yet built, deleted once built                                           |
 
 Once `docs/architecture/` holds more than 6 docs, not counting `overview.md`, group them into
 subfolders by area, so a reader can scan the folder. Link `docs/reference/` from the index.
