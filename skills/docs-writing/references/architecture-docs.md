@@ -46,7 +46,7 @@ Copy this template, and replace each part in angle brackets:
   from". Use no heading that would fit any doc, such as "Invariants", "Structure" or "How it works",
   because the doc then takes the heading's shape and loses the subsystem's.
 - **Write each section as prose that joins a fact to what follows from it,** with "so" or "because":
-  "A job stays in the database until a worker finishes it, so a job between two drains is late,
+  "A job stays in the database until a worker finishes it, so a job that waits between two drains is
   never lost." The reader learns the behaviour and the rule it gives in one sentence. A sentence
   that states only what the code does next, with nothing following from it, is a copy of the code.
 - **State a rule where it applies,** in the section about the thing it governs. When several rules
@@ -95,10 +95,11 @@ steps are what the code shows. After you draft, go through the doc once, paragra
    write. Give no reason the code doesn't support. Keep such a bare fact only when a change could
    break it.
 4. Define each term a reader new to the subsystem can't resolve, by what it does. Define it in the
-   sentence where the doc first uses it, except a term from the opening, which you define in the
-   paragraph after the opening. Define a term the code coined, such as a kind of key, and a part
-   another doc owns, such as a runner that a neighbouring subsystem provides. For a part another doc
-   owns, link that doc as well. When the doc uses a term once, describe the thing and drop the term.
+   sentence where the doc first uses it. Define a term from the opening in the terms paragraph that
+   the template puts after the opening and its diagram. Define a term the code coined, such as a
+   kind of key, and a part another doc owns, such as a runner that a neighbouring subsystem
+   provides. For a part another doc owns, link that doc as well. When the doc uses a term once,
+   describe the thing and drop the term.
 
 Keep the reasons and consequences you added, even when the doc grows. When the length check then
 flags it, cut a section that stops no wrong change.
@@ -203,7 +204,8 @@ the exceptions when no narrower rule does.
 When about half of a doc or more fails the two questions in
 [Cut what copies the code](#cut-what-copies-the-code), and the copies run through its sections,
 rewrite it, because line edits keep the shape the doc took from the code. When the copies sit in one
-section, cut that section instead. To rewrite:
+section, cut that section instead. A review of such a doc gives the idea and the rules it found, so
+the rewrite can start from them. To rewrite:
 
 1. Read the code, not the old doc, for what the subsystem does and the rules it keeps. Look at what
    the tests name, and at each place the code refuses a caller.
@@ -212,13 +214,9 @@ section, cut that section instead. To rewrite:
    that has another owner to that owner, and drop a copy.
 4. Check each fact and each rule in the new doc against the code, the ones you kept from the old doc
    included.
-5. Move the new doc to the old doc's path, replacing it, unless the subsystem's name changed. Search
-   the repo for links to the old doc and to its headings, and point each at the doc, the heading or
-   the code that now holds what it linked to.
-
-When you review such a doc, hand back one finding in place of a list of line edits to the copies:
-that the doc needs this rewrite, with the idea and the rules you found. Hand back each wrong fact as
-its own finding.
+5. Move the new doc to the old doc's path, replacing it. When the subsystem's name changed, give the
+   new doc its new path, and delete the old doc. Search the repo for links to the old doc and to its
+   headings, and point each at the doc, the heading or the code that now holds what it linked to.
 
 ## Shape the set of docs around concepts
 

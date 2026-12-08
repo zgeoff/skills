@@ -20,9 +20,11 @@ Check for these on purpose:
 
 When you write, run the checks, one cold read and one deslop, as [Check it](#check-it) says, and
 hand back the files you changed, the check output and what the cold read found. When you review, run
-only the chex command. First list the facts each changed file states, and check each against the
-code or the doc that owns it, then against [What goes in](#what-goes-in). Then read the file against
-every other section below, and hand back each finding with its line and the quoted rule.
+only the chex command. List the facts each changed file states, and check each against the code or
+the doc that owns it, then against [What goes in](#what-goes-in). Then read the file against every
+other section, and hand back each finding with its line and the quoted rule. For an architecture doc
+that needs [a rewrite](./references/architecture-docs.md#rewrite-a-doc-that-copies-the-code), hand
+back only that finding.
 
 When the `skill-writing` skill disagrees with this one about a skill, or `design-docs` about a
 design or a decision record, follow that skill. When a repo's `project-docs-writing` skill disagrees
