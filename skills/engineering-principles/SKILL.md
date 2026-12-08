@@ -1,11 +1,11 @@
 ---
 name: engineering-principles
 description:
-  'Broad engineering principles for when you design, build or review a change: repair, decide, keep
-  fewer copies, fail visibly, accept the risks someone would notice and could undo, name your
-  guesses, show dependencies, serve any caller, keep it simple and finish the job, leave room to
-  grow. Load it before you write a design or a plan, build a change or review one, in any repo. Load
-  the domain skill for the work beside it, such as code-style, testing or ci-design.'
+  'Broad engineering principles for designing, building or reviewing a change. They include fixing
+  the defects found along the way, deciding without asking, making a mistake cheap to undo, making a
+  refusal say how to get past it, and building systems that keep themselves running. An agent loads
+  it before a design, a plan, a build or a review, in any repo, beside the domain skill for the
+  work, such as code-style, testing or ci-design.'
 metadata:
   kind: rule-set
 ---
@@ -17,36 +17,36 @@ metadata:
 Hold your work to these, whether you design it, build it or review it. Each one leans one way. Lean
 the other way only for a reason you write down.
 
-1. **Repair, don't defer.** Fix the defects you come across instead of leaving them for later. When
-   you only review, report them.
-2. **Decide, don't ask.** Make the call within what you're allowed to do, say why, and move on.
-3. **Keep fewer copies.** Copies drift, so keep data and definitions in as few places as is
-   sensible.
-4. **Fail visibly.** Prefer an obvious failure over a quiet fallback that hides it.
-5. **Recover what you can, prevent what you can't.** Ask whom a failure reaches, whether they would
-   notice, and whether it can be undone. When it would be noticed and put right, prefer recovery.
-   Prevent the failures that reach someone unnoticed, or that can't be undone.
-6. **Name your guesses.** Say what you know, how you know it, and what you're taking on trust.
-7. **Show your dependencies.** Prefer code whose dependencies are visible over code that hides them.
-8. **Serve any caller.** Prefer code that doesn't need to know who calls it.
-9. **Keep it simple, and finish the job.** Prefer simple, complete solutions over clever or minimal
-   ones.
-10. **Leave room to grow.** Make the next feature easy to add, but don't build it yet.
+1. Fix a defect you come across instead of leaving it for later. When you only review, report it.
+2. Make a call within what you're allowed to do, say why, and move on.
+3. Say what you know, how you know it, and what you're taking on trust.
+4. Choose a simple, complete solution over a clever or minimal one.
+5. Make the next feature easy to add, but don't build it yet.
+6. Prevent only the failures that reach someone unnoticed, or that can't be undone.
+7. Make a mistake cheap to undo, instead of asking before every action.
+8. Let a failure show, instead of hiding it behind a quiet fallback.
+9. Make a refusal say how to get past it.
+10. Define each piece of data once, so no copy can drift from it.
+11. Keep each dependency visible in the code that uses it.
+12. Write code that doesn't need to know who calls it, and give an agent every action a person has.
+13. Build systems that keep themselves running, instead of waiting for a person to step in.
 
 ## Risks
 
-Apply principle 5 to every risk, a reproducible one included. When you fix a rare path by adding
-code, you give the next review new code to find faults in. Fix a failure that breaks what the work
-was asked to do, however visible it is: it's a defect.
+Fix a failure that breaks what the work was asked to do, however visible it is: it's a defect, not a
+risk. For every other failure that could happen, even one you can reproduce, ask whom it reaches,
+whether they would notice, and whether it can be undone. When they would notice and could put it
+right, accept the risk. Make that recovery cheap, and let the system do it when it can. Prevent the
+rest. When you fix a rare path by adding code, you give the next review new code to find faults in.
 
 Count each step a prevention adds to everyday use. Don't add a step to every use to stop a rare
 failure that someone would notice and could put right.
 
 - When you design, list each risk the design accepts, with whom it reaches and why they would notice
   and could put it right.
-- When you build, leave alone a risk the design lists as accepted. An accepted risk isn't a defect,
-  so don't fix it under principle 1. When what you build changes whom the failure reaches, or
-  whether they would notice, apply the test again.
+- When you build, leave alone a risk the design lists as accepted. An accepted risk isn't a defect.
+  When what you build changes whom the failure reaches, whether they would notice, or whether it can
+  be undone, apply the test again.
 - When you review, report each risk with whom it reaches, whether they would notice, whether it can
   be undone, and the steps its fix would add to everyday use. Then say whether to accept it and
   write it down, or to prevent it.

@@ -124,8 +124,8 @@ Put each line under one heading, so the owner and a reviewer see what rests on y
 - Put each failure the design lets happen under "Accepted risks", with whom it reaches, how they
   notice and how it's put right. Accept only a risk that someone would notice and could put right,
   as [engineering-principles](../engineering-principles/SKILL.md#risks) says. The builder builds
-  nothing for an accepted risk, and tests it again when the build changes whom it reaches or whether
-  they'd notice.
+  nothing for an accepted risk, and tests it again when the build changes whom it reaches, whether
+  they'd notice or whether it can be undone.
 
 ## Write only the design
 
