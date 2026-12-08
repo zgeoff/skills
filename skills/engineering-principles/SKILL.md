@@ -33,11 +33,11 @@ the other way only for a reason you write down.
 
 ## Risks
 
-Ask of every risk, a reproducible one included, whom the failure reaches, whether they would notice,
-and whether it can be undone. When they would notice and could put it right, accept the risk and
-make recovery cheap. Prevent the rest. When you fix a rare path by adding code, you give the next
-review new code to find faults in. Fix a failure that breaks what the work was asked to do, however
-visible it is: it's a defect.
+Fix a failure that breaks what the work was asked to do, however visible it is: it's a defect, not a
+risk. For every other failure that could happen, a reproducible one included, ask whom it reaches,
+whether they would notice, and whether it can be undone. When the system recovers on its own, or
+they would notice and could put it right, accept the risk and keep that recovery cheap. Prevent the
+rest. When you fix a rare path by adding code, you give the next review new code to find faults in.
 
 Count each step a prevention adds to everyday use. Don't add a step to every use to stop a rare
 failure that someone would notice and could put right.
