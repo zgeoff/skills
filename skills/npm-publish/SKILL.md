@@ -136,8 +136,8 @@ only the packages that aren't on npm yet. After the last publish (and `trust`, i
 
 - **`ENEEDAUTH` in CI:** the trusted publisher is set to another file, environment or repo, or lacks
   `--allow-publish`. The publisher runs `npm-first-publish trust <pkg-dir>... <workflow> --replace`,
-  with `--env <name>` when the job uses an environment. `--replace` also renews a publisher that
-  expired unused, which `trust list` shows as matching.
+  with `--env <name>` when the job uses an environment. `trust list` shows a publisher that expired
+  unused as matching, and `--replace` renews it.
 - **`E404` or `E403` on the first CI publish:** `npm view <name>`. A 404 means the manual publish
   never happened; otherwise no trusted publisher exists, so run `trust`.
 - **`E402 Payment Required`:** a scoped publish without public access; add `publishConfig` through a
