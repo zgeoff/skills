@@ -20,9 +20,11 @@ Check for these on purpose:
 
 When you write, run the checks, one cold read and one deslop, as [Check it](#check-it) says, and
 hand back the files you changed, the check output and what the cold read found. When you review, run
-only the chex command. First list the facts each changed file states, and check each against the
-code or the doc that owns it, then against [What goes in](#what-goes-in). Then read the file against
-every other section below, and hand back each finding with its line and the quoted rule.
+only the chex command. List the facts each changed file states, and check each against the code or
+the doc that owns it, then against [What goes in](#what-goes-in). Then read the file against every
+other section, and hand back each finding with its line and the quoted rule. For an architecture doc
+that needs [a rewrite](./references/architecture-docs.md#rewrite-a-doc-that-copies-the-code), hand
+back only that finding.
 
 When the `skill-writing` skill disagrees with this one about a skill, or `design-docs` about a
 design or a decision record, follow that skill. When a repo's `project-docs-writing` skill disagrees
@@ -132,9 +134,7 @@ the reader acts on. A definition first ("A heavy check is a job that…") or a l
 **Don't hedge a decision.** Save "may" and "should" for options that are still open.
 
 **State the rule, then its exception.** Give the exception a sentence of its own. When a rule has
-two or more exceptions, list them. Give an invariant one exception at most, as
-[Architecture docs](./references/architecture-docs.md#edit-the-doc-only-when-the-design-changes)
-says.
+two or more exceptions, list them.
 
 **Link the doc that owns a fact instead of writing "as noted above".** Repeat a noun, so the reader
 doesn't have to scroll back.
