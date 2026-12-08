@@ -3,9 +3,9 @@ name: engineering-principles
 description:
   'Broad engineering principles for designing, building or reviewing a change. They include fixing
   the defects found along the way, deciding without asking, making a mistake cheap to undo, making a
-  refusal say how to get past it, and building systems that keep themselves running. Loaded before a
-  design, a plan, a build or a review, in any repo, beside the domain skill for the work, such as
-  code-style, testing or ci-design.'
+  refusal say how to get past it, and building systems that keep themselves running. An agent loads
+  it before a design, a plan, a build or a review, in any repo, beside the domain skill for the
+  work, such as code-style, testing or ci-design.'
 metadata:
   kind: rule-set
 ---
@@ -44,9 +44,9 @@ failure that someone would notice and could put right.
 
 - When you design, list each risk the design accepts, with whom it reaches and why they would notice
   and could put it right.
-- When you build, leave alone a risk the design lists as accepted. An accepted risk isn't a defect,
-  so don't fix it. When what you build changes whom the failure reaches, whether they would notice,
-  or whether it can be undone, apply the test again.
+- When you build, leave alone a risk the design lists as accepted. An accepted risk isn't a defect.
+  When what you build changes whom the failure reaches, whether they would notice, or whether it can
+  be undone, apply the test again.
 - When you review, report each risk with whom it reaches, whether they would notice, whether it can
   be undone, and the steps its fix would add to everyday use. Then say whether to accept it and
   write it down, or to prevent it.
