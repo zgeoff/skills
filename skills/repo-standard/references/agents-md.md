@@ -19,9 +19,8 @@ rule in the same place in each repo.
 
 Write the goals with the owner, and commit only a goal the owner has agreed word for word. Every
 agent that works in the repo steers by them. In each goal, say what someone can do with the project.
-In the first goal, use the owner's own words for what the project is. Add "even when" and a cost
-only to a goal whose trade-off is real. When every goal carries a cost, the costs read as a formula.
-Until the owner agrees the goals, leave the `<goal>` line as it is.
+In the first goal, use the owner's own words for what the project is. Until the owner agrees the
+goals, leave the `<goal>` line as it is.
 
 When the repo has no `docs/` yet, delete the sentence that names `<overview>`. Put a rule of the
 repo's own about code, tests, docs or CI in a `project-<name>` skill beside the shared skill on that
