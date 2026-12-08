@@ -43,8 +43,8 @@ Copy this template, and replace each part in angle brackets:
   so name a package only by what it does, never by its path. Open with what the subsystem does and
   the one idea the rest of the design follows from.
 - **Name each section for a thing in the subsystem,** such as "Reservations" or "Where a count comes
-  from". A heading that would fit any doc, such as "Invariants", "Structure" or "How it works",
-  gives the doc a shape that isn't the subsystem's.
+  from". Use no heading that would fit any doc, such as "Invariants", "Structure" or "How it works",
+  because the doc then takes the heading's shape and loses the subsystem's.
 - **Write each section as prose that joins a fact to what follows from it,** with "so" or "because":
   "Durability lives in the database, so a job between two drains is late, never lost." The reader
   learns the behaviour and the rule it gives in one sentence. A sentence that states only what the
@@ -62,13 +62,13 @@ Copy this template, and replace each part in angle brackets:
   and in the PR description otherwise.
 - **Give a part a section only when a reader with its code open would still change it wrongly.**
   Before you write a section, name the wrong change it stops, such as writing a row that the next
-  rebuild deletes. When you can name none, leave the part out: the code describes it. A doc covers
-  the parts of a subsystem that mislead, never every part, so a subsystem with 12 parts may get 5
-  sections.
+  rebuild deletes. When you can name none, leave the part out: the code describes it. Cover only the
+  parts that mislead, so a subsystem with 12 parts may get 5 sections.
 - **Leave out a fact that nothing follows from.** After you draft a section, read each sentence and
   ask what a reader does differently for knowing it. Give the sentence its reason or its
-  consequence, or cut it, unless a change could break it, as [the revise](#revise-the-draft-once)
-  says. When a section has only such sentences, cut the section.
+  consequence, or cut it. Keep a bare fact that a change could break, as
+  [Revise the draft once](#revise-the-draft-once) says. When a section has only such sentences, cut
+  the section.
 - **Keep the doc short.** A small subsystem gets a doc under a page, and a large one seldom needs
   more than 1,500 words. When yours runs longer, cut the sections that stop no wrong change before
   you split it.
@@ -82,8 +82,8 @@ when you review a doc too.
 
 ## Revise the draft once
 
-A first draft from the code retells the steps wherever the rule is hard to see, because the steps
-are what the code shows. After you draft, go through the doc once, paragraph by paragraph:
+When you draft from the code, you retell the steps wherever the rule is hard to see, because the
+steps are what the code shows. After you draft, go through the doc once, paragraph by paragraph:
 
 1. Mark each paragraph that says what the code does next with nothing following from it, and each
    bullet that names a case without saying why it differs.
@@ -95,14 +95,14 @@ are what the code shows. After you draft, go through the doc once, paragraph by 
    write. Give no reason the code doesn't support. Keep such a bare fact only when a change could
    break it.
 4. Define each term a reader new to the subsystem can't resolve, by what it does, in the sentence
-   where the doc first uses it, or for a term of the opening, in the paragraph after it. This covers
-   a term the code coined, such as a kind of key, and a part another doc owns, such as a runner that
-   a neighbouring subsystem provides; for that part, link its doc as well. When the doc uses a term
-   once, describe the thing and drop the term.
+   where the doc first uses it. Define a term from the opening in the paragraph after the opening.
+   Define a term the code coined, such as a kind of key, and a part another doc owns, such as a
+   runner that a neighbouring subsystem provides. For a part another doc owns, link that doc as
+   well. When the doc uses a term once, describe the thing and drop the term.
 
-The revise adds words, because each rewrite joins a fact to its consequence. Keep them. When the doc
+Revising adds words, because each rewrite joins a fact to its consequence. Keep them. When the doc
 then runs past the length in [the shape](#write-the-doc-in-this-shape), cut a section that stops no
-wrong change, and keep the reasons the revise added.
+wrong change, and keep the reasons you added.
 
 ## An example
 
@@ -231,8 +231,9 @@ its own finding.
   README covers that.
 
 - **Write one architecture doc per subsystem, not per package and not per feature.** A subsystem can
-  span several packages, and a reader changing it needs all of it in one place. A feature built on a
-  subsystem, such as one more connector, gets a section or a sentence in the subsystem's doc when it
-  bends a rule, and no doc of its own. Split a doc at a concept boundary.
+  span several packages, and a reader changing it needs all of it in one place. Give a feature built
+  on a subsystem, such as one more connector, no doc of its own. When it bends one of the
+  subsystem's rules, give it a section or a sentence in the subsystem's doc. Split a doc at a
+  concept boundary.
 - **Draw a diagram** for the overview's request path, and another for its topology. Every other doc
   follows the diagram rule in [Doc files](./doc-files.md).
