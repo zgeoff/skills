@@ -20,21 +20,21 @@ Copy this template, and replace each part in angle brackets:
 ```markdown
 # <The subsystem's plain name>
 
-<What the subsystem does, in the domain's words, in two to six sentences. State the one idea the rest follows from, and what follows from it.>
+<What the subsystem does, in the domain's words, in three to six sentences. State the one idea the rest follows from, and what follows from it.>
+
+<One mermaid diagram, when the doc is about one pipeline, state machine or topology, as [Doc files](./doc-files.md#diagrams-for-pipelines-state-machines-and-topologies) says.>
 
 <Each term the opening uses that a reader can't resolve, defined by what it does.>
 
 <What the neighbouring docs own, with a link to each.>
 
-<One mermaid diagram, when the subsystem has a flow or a set of parts too large to hold in one sentence.>
-
 ## <A noun from the subsystem>
 
-<How this part behaves, as prose. Join each fact to what follows from it.>
+<How this part behaves, where it meets another part, and which part owns each piece of state it keeps, as prose. Join each fact to what follows from it.>
 
 ## <The next noun>
 
-<The same.>
+<How this part behaves, where it meets another part, and which part owns each piece of state it keeps, as prose. Join each fact to what follows from it.>
 ```
 
 - **Give the title the name people already use,** such as "Queues" or "The stock ledger". A reader
@@ -46,9 +46,9 @@ Copy this template, and replace each part in angle brackets:
   from". Use no heading that would fit any doc, such as "Invariants", "Structure" or "How it works",
   because the doc then takes the heading's shape and loses the subsystem's.
 - **Write each section as prose that joins a fact to what follows from it,** with "so" or "because":
-  "Durability lives in the database, so a job between two drains is late, never lost." The reader
-  learns the behaviour and the rule it gives in one sentence. A sentence that states only what the
-  code does next, with nothing following from it, is a copy of the code.
+  "A job stays in the database until a worker finishes it, so a job between two drains is late,
+  never lost." The reader learns the behaviour and the rule it gives in one sentence. A sentence
+  that states only what the code does next, with nothing following from it, is a copy of the code.
 - **State a rule where it applies,** in the section about the thing it governs. When several rules
   govern one thing, list them under that thing's heading, each as one sentence followed by what it
   guarantees or how it holds. Write no section that collects the rules of the whole doc.
@@ -69,9 +69,9 @@ Copy this template, and replace each part in angle brackets:
   consequence, or cut it. Keep a bare fact that a change could break, as
   [Revise the draft once](#revise-the-draft-once) says. When a section has only such sentences, cut
   the section.
-- **Keep the doc short.** A small subsystem gets a doc under a page, and a large one seldom needs
-  more than 1,500 words. When yours runs longer, cut the sections that stop no wrong change before
-  you split it.
+- **Keep the doc short.** A small subsystem gets a doc under a page. When
+  [the length check](./docs-tree.md#length) flags yours, cut the sections that stop no wrong change
+  before you split it.
 
 State each rule as wide as the code enforces it, and no wider. Before you write "every", "never",
 "only" or "always", look for the case that breaks it: a feature that is off, a crash between two
@@ -94,15 +94,14 @@ steps are what the code shows. After you draft, go through the doc once, paragra
    trace in the code counts as a reason, such as a lock that keeps a reader from seeing half a
    write. Give no reason the code doesn't support. Keep such a bare fact only when a change could
    break it.
-4. Define each term a reader new to the subsystem can't resolve, by what it does, in the sentence
-   where the doc first uses it. Define a term from the opening in the paragraph after the opening.
-   Define a term the code coined, such as a kind of key, and a part another doc owns, such as a
-   runner that a neighbouring subsystem provides. For a part another doc owns, link that doc as
-   well. When the doc uses a term once, describe the thing and drop the term.
+4. Define each term a reader new to the subsystem can't resolve, by what it does. Define it in the
+   sentence where the doc first uses it, except a term from the opening, which you define in the
+   paragraph after the opening. Define a term the code coined, such as a kind of key, and a part
+   another doc owns, such as a runner that a neighbouring subsystem provides. For a part another doc
+   owns, link that doc as well. When the doc uses a term once, describe the thing and drop the term.
 
-Revising adds words, because each rewrite joins a fact to its consequence. Keep them. When the doc
-then runs past the length in [the shape](#write-the-doc-in-this-shape), cut a section that stops no
-wrong change, and keep the reasons you added.
+Keep the reasons and consequences you added, even when the doc grows. When the length check then
+flags it, cut a section that stops no wrong change.
 
 ## An example
 
@@ -113,8 +112,8 @@ An invented doc in this shape:
 
 Every order a buyer places at a warehouse takes its stock from one place: that warehouse's stock
 ledger. The ledger is a single sequence of entries running forward, and the stock on hand is the sum
-of the entries. The only stored count is a cache the ledger rebuilds from the entries, so no two
-readers can disagree about one.
+of the entries. The only stored count is a cache the ledger rebuilds from the entries, so two
+readers at the same point in the ledger never disagree about one.
 
 An entry is a signed quantity of one product. A reservation is a negative entry that an order holds
 until it ships or lapses.
@@ -126,21 +125,22 @@ the deliveries that add stock.
 
 A reader sums the entries up to a sequence number, so two readers at the same number get the same
 count. The ledger keeps a running total per product as a cache, and rebuilds it from the entries
-when the two differ. Fix a wrong count by appending a correcting entry, never by editing the total,
-because the next rebuild would undo the edit.
+when the two differ. Fix a wrong total by rebuilding it. Fix a wrong entry by appending a correcting
+entry, never by editing the total, because the next rebuild would undo the edit.
 
-Entries order by sequence number and never by time. Two warehouse clocks can disagree by seconds,
-and a count ordered by clock would let a shipment land ahead of the delivery that stocked it.
+Entries order by sequence number and never by time. The loading dock and the receiving desk write to
+the same ledger on clocks that can disagree by seconds, and a count ordered by clock would let a
+shipment land ahead of the delivery that stocked it.
 
 ## Reservations
 
-An order reserves stock before it takes payment, so a buyer never pays for a unit that another order
-already holds. Only the order that reserved a unit ships it, and the ledger refuses a shipment from
-any other order.
+The ledger refuses a reservation for units that another order holds, and payment needs a live
+reservation, so a buyer never pays for a unit that another order already holds. Only the order that
+reserved a unit ships it, and the ledger refuses a shipment from any other order.
 
 A reservation lapses when its order goes unpaid past the hold time, and the lapse appends an entry
-that returns the units. An order whose reservation lapsed reserves again when the buyer pays, and
-the payment fails when the stock has gone, so the payment step must handle a refusal.
+that returns the units. An order whose reservation lapsed reserves again before it takes payment,
+and fails when the stock has gone, so the payment step must handle a refusal.
 ```
 
 ## Cut what copies the code
@@ -170,8 +170,10 @@ Each of these fails one of the questions, or has another owner:
   design, such as each input a server derives again because it trusts none of what the client sent.
   State the rule the members follow first, then the list.
 - **A name from the code,** such as a function, a file, a record kind or a config key. Name the
-  thing by its role. Keep a name the reader types or reads outside the code, such as a command, a
-  status a user sees, or an error code a client handles.
+  thing by its role, and name its directory when the reader needs to find it, as
+  [Doc files](./doc-files.md#state-a-rule-in-place-of-a-copy) says. Keep a name the reader types or
+  reads outside the code, such as a command, a status a user sees, or an error code a client
+  handles, and the real name of a library or a product.
 - **A procedure,** such as how to add a part to the subsystem. Move it to a runbook in
   `docs/runbooks/`, and write that runbook when the repo has none for it.
 - **What someone who uses the product sees and does.** Put it in a guide, in `docs/guides/`.
@@ -208,9 +210,11 @@ section, cut that section instead. To rewrite:
 2. Write a new doc from the template, in a new file.
 3. Read the old doc for each fact the new one lacks. Keep a fact the reader would miss, move a fact
    that has another owner to that owner, and drop a copy.
-4. Check each rule in the new doc against the code.
-5. Delete the old doc. Search the repo for links to its headings, and point each at the heading, the
-   doc or the code that now holds what it linked to.
+4. Check each fact and each rule in the new doc against the code, the ones you kept from the old doc
+   included.
+5. Move the new doc to the old doc's path, replacing it, unless the subsystem's name changed. Search
+   the repo for links to the old doc and to its headings, and point each at the doc, the heading or
+   the code that now holds what it linked to.
 
 When you review such a doc, hand back one finding in place of a list of line edits to the copies:
 that the doc needs this rewrite, with the idea and the rules you found. Hand back each wrong fact as
