@@ -97,7 +97,7 @@ CREATE TABLE outbox (
 | A dead subscriber's webhook is kept | ✗ dropped after 4 tries | ✓ row kept after 5 tries |
 | Effort                              | about 1 hour            | about half a day         |
 
-**Rejected: a queue service (C),** which adds a service to run, against `docs/vision.md`: "One
+**Rejected: a queue service (C),** which adds a service to run, against the repo's vision: "One
 process, one database, until a number says otherwise."
 
 **Recommendation: B, the outbox with a worker.** A webhook survives a deploy or a crash, and a retry

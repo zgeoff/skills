@@ -12,8 +12,14 @@ agent finds the same rule in the same place in each repo.
 | `<project-skill>` | a `project-<name>` skill of the repo; give each its own row, or delete the row when it has none            |
 | `<shared-skill>`  | the shared skill that the project skill sits beside, such as `testing`                                     |
 | `<adds>`          | what the project skill adds or replaces, such as "the repo's test lanes and stand-ins"                     |
+| `<goal>`          | one of the repo's 4 or 5 goals, each on its own line; see the note below the table                         |
 | `<folder>`        | each folder at the top two levels, with a line on what it holds                                            |
 | `<related-tests>` | the repo's command that runs the tests of a change, such as `bun run test:related`                         |
+
+Write the goals with the owner, and commit only a goal the owner has agreed word for word. Every
+agent that works in the repo steers by them. Say what the project lets someone do, with the owner's
+own words for what it is in the first goal. Add "even when" and a cost only to a goal whose
+trade-off is real. Until the owner agrees the goals, leave the `<goal>` line as it is.
 
 When the repo has no `docs/` yet, delete the sentence that names `<overview>`. Put a rule of the
 repo's own about code, tests, docs or CI in a `project-<name>` skill beside the shared skill on that
@@ -25,6 +31,12 @@ as a rule about the repo's hosts.
 
 This repo is <repo>, <purpose>. Read <overview> to see how its parts fit. Hand back a pull request
 into `main` with green CI.
+
+## Vision
+
+Aim every design, build and review decision at these goals:
+
+- <goal>
 
 ## Required reading
 
