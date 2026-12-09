@@ -107,7 +107,9 @@ That way, `chex links` fails on a citation of a record that is gone.
 
 When a claim in a record no longer matches the code, correct the claim, or cut it when the decision
 still holds without it. Bring the rest of the record to the shape in
-[Write a record](#write-a-record) at the same time.
+[Write a record](#write-a-record) at the same time. Leave the decision itself as it is when the code
+hasn't caught up with it yet: a record states what the owner decided, and a later record can change
+an earlier one before the code does.
 
 When the owner changes the decision, or overrules a designer's call, edit the record in place. For
 an overruled call, set `Decided by` to the owner, and name the old decision in Rejected alternatives
