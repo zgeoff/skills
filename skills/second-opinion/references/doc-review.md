@@ -60,16 +60,16 @@ Report every finding. Leave out a matter of taste that no rule covers. Zero find
 
 ## Act on the findings
 
-Count the text's words before you fix it, and end no longer than you started, unless a gap fix adds
-what the rules require. A fix that appends exceptions grows the text and turns its claims into
-copies of the source.
+Count the words before you edit. Keep the text within that count unless you need more words to add a
+missing step or fact that the rules require. Leave out lists of exceptions because they copy the
+source.
 
-- Check each wrong fact and each contradiction against the source. Correct a wrong value or name in
-  place. Narrow a claim wider than the source to what the source supports, or cut it. Add no
-  sentence and no list of exceptions. When the source shows the text was right, answer the finding
-  with the file and line.
-- For each gap, add what the rules require there, in the fewest words, or answer with where the text
-  links it.
+- Check each wrong fact and each contradiction against the source. Correct a wrong value, name or
+  relationship in place. Narrow a claim wider than the source to what the source supports, or cut
+  it. Add no sentence and no list of exceptions. When the source shows the text was right, answer
+  the finding with the file and line.
+- If the text links to the step or fact reported missing, cite the link in your reply. Otherwise,
+  add what the rules require in the fewest words.
 - For each broken rule, fix the sentence. When the rule shouldn't apply here, answer with why.
 
-When the review led to a fix, send the fixes to the same model with [Re-check](./recheck.md).
+If you made any fixes, send them to the same model with [Re-check](./recheck.md).

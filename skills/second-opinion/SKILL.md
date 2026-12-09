@@ -35,8 +35,8 @@ decide whether the work is ready.
   auth, secrets, permissions, money, user data or untrusted input. Send it beside the code review or
   the design review.
 - [Design review](./references/design-review.md): a design or a plan, before it goes to build.
-- [Doc review](./references/doc-review.md): a doc, a skill or a README, against the code or the
-  facts it must agree with.
+- [Doc review](./references/doc-review.md): check the claims in a doc, skill or README against the
+  code or the facts it describes.
 - [Re-check](./references/recheck.md): your fixes, after any review that led to a fix.
 - [Diagnosis](./references/diagnosis.md): a bug, after two fixes fail the same reproduction.
 - [Judge](./references/judge.md): a bake-off's sketches, to score.
