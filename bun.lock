@@ -6,7 +6,7 @@
       "name": "skills",
       "devDependencies": {
         "@commitlint/cli": "21.2.3",
-        "@zgeoff/chex": "0.9.7",
+        "@zgeoff/chex": "0.10.0",
         "@zgeoff/commitlint-config": "0.1.2",
         "@zgeoff/diet": "0.3.10",
         "@zgeoff/rig": "0.3.17",
@@ -144,7 +144,7 @@
 
     "@zgeoff/agent-hooks": ["@zgeoff/agent-hooks@0.3.19", "", { "bin": { "agent-hooks": "dist/cli.js" } }, "sha512-CrS/tACWiecVr1+34z3eHB9zJsznaKHlUKBEJ0u6cdjWB/thZXtdD0coJvZ9Z7XRsvzwZsNc4v88LQKhcIx/Cw=="],
 
-    "@zgeoff/chex": ["@zgeoff/chex@0.9.7", "", { "dependencies": { "@zgeoff/std": "0.8.2", "oxc-parser": "0.160.0", "ts-pattern": "5.9.2", "yaml": "2.9.1" }, "bin": { "chex": "src/cli.ts" } }, "sha512-p5s6syCGpD5iSJz4SvmUVgaAu8ymmH5xk6YzCmpCVuHABnb5HkV2FAvb0Qu+Fa02d9RNLMm3lqumZDB+sGrkcQ=="],
+    "@zgeoff/chex": ["@zgeoff/chex@0.10.0", "", { "dependencies": { "@zgeoff/std": "0.8.2", "oxc-parser": "0.160.0", "ts-pattern": "5.9.2", "yaml": "2.9.1" }, "bin": { "chex": "src/cli.ts" } }, "sha512-o9O72w21w5uTyMcEURNLf4bH5yTnObDgtDy7vMPrFKPdKcmuRtWm9vfwbERzTUorxdkWQhvhXGXuZKXtKmkejw=="],
 
     "@zgeoff/commitlint-config": ["@zgeoff/commitlint-config@0.1.2", "", { "peerDependencies": { "@commitlint/cli": ">=21.0.0" } }, "sha512-D5OJIMD4wBDJ4ad1z8LubHoRQNYDRtwu3LCGZj9m2TLmnpLuuN82/myTx6U7pBSteUGpqH19EJhTIthLCi1Vvg=="],
 
