@@ -5,7 +5,7 @@ its date. Keep these kinds of doc in it too:
 
 - a design for work not yet built, and the spikes in its folder, which you delete with the design
   once its code is built;
-- a decision record, whose `## Changes` list is its history.
+- a decision record, which states one decision and why.
 
 Keep every other plan, research write-up and history out of `docs/`. Put each kind of doc in the
 folder that the table after the contents list names.
@@ -36,7 +36,7 @@ subfolders by area, so a reader can scan the folder. Link `docs/reference/` from
   - evaluations and research write-ups, except a design's own spikes;
   - plans, which go in their issue or PR;
   - diagnoses;
-  - history, except a decision record's `## Changes` list.
+  - history.
 
   When a finding from a write-up still constrains the system, write it as one sentence in the
   architecture doc that owns it. Put each finding someone will act on in the issue tracker. Delete
