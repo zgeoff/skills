@@ -7,14 +7,13 @@ import { $ } from 'bun';
 
 type CachedModel = { slug: string; visibility: string };
 
-async function setupTest(models?: readonly CachedModel[]) {
+async function setupTest() {
   const codexHome = await mkdtemp(join(tmpdir(), 'codex-model-'));
 
   onTestFinished(() => rm(codexHome, { recursive: true, force: true }));
 
-  if (models) {
-    await writeFile(join(codexHome, 'models_cache.json'), JSON.stringify({ models }));
-  }
+  const writeCache = (models: readonly CachedModel[]) =>
+    writeFile(join(codexHome, 'models_cache.json'), JSON.stringify({ models }));
 
   const scriptPath = fileURLToPath(new URL('codex-model.sh', import.meta.url));
 
@@ -30,11 +29,12 @@ async function setupTest(models?: readonly CachedModel[]) {
     };
   };
 
-  return { run };
+  return { run, writeCache };
 }
 
 test('it prints the newest listed model of a name, comparing versions as numbers', async () => {
-  const ctx = await setupTest([
+  const ctx = await setupTest();
+  await ctx.writeCache([
     { slug: 'gpt-4.9-comet', visibility: 'list' },
     { slug: 'gpt-4.10-comet', visibility: 'list' },
     { slug: 'gpt-5-comet', visibility: 'hide' },
@@ -59,7 +59,8 @@ test('it passes a model ID through without reading the cache', async () => {
 });
 
 test('it fails when the cache lists no model by that name', async () => {
-  const ctx = await setupTest([
+  const ctx = await setupTest();
+  await ctx.writeCache([
     { slug: 'gpt-4.9-comet', visibility: 'list' },
     { slug: 'gpt-5-nova', visibility: 'hide' },
   ]);

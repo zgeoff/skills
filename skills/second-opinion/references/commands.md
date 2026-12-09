@@ -21,16 +21,23 @@ For every model:
 Family: OpenAI. In the user's runs, Codex answered a question in 40 seconds to 2 minutes, and a
 review in 3 to 9 minutes.
 
+Get the model ID first, unless your caller gave you one. Run
+[`codex-model.sh`](../scripts/codex-model.sh), where `<skill_dir>` is the folder that holds the
+second-opinion SKILL.md. It prints the newest model the `codex` CLI lists under a name, such as sol,
+and passes a model ID through unchanged:
+
 ```bash
-model="$(bash <skill_dir>/scripts/codex-model.sh sol)" &&
-  codex exec -s read-only -c model="$model" -c model_reasoning_effort=medium \
+bash <skill_dir>/scripts/codex-model.sh sol
+```
+
+Then run Codex, with that ID as `<model>`:
+
+```bash
+codex exec -s read-only -c model=<model> -c model_reasoning_effort=medium \
   -o <reply.md> "$(cat <prompt.md>)" < /dev/null
 ```
 
-`<skill_dir>` is the folder that holds the second-opinion SKILL.md, and `<prompt.md>` is the prompt
-file. `-o` writes Codex's last message to `<reply.md>`. Run
-[`codex-model.sh`](../scripts/codex-model.sh) as written: it prints the newest model the `codex` CLI
-lists under a name, such as sol, and passes a model ID through unchanged.
+`<prompt.md>` is the prompt file, and `-o` writes Codex's last message to `<reply.md>`.
 
 - **Use `codex exec` for a review too.** `codex review` refuses a prompt alongside `--uncommitted`
   or `--base`. Name the diff command in the prompt instead.
@@ -40,7 +47,7 @@ lists under a name, such as sol, and passes a model ID through unchanged.
 - **Pass the model with `-c model=`.** Without it, Codex uses the model in its config file, which
   can differ from the one the user picked. When the user names another Codex model, such as astra,
   luna or terra, or a model ID, such as `gpt-6.2-sol`, pass it to `codex-model.sh` in place of
-  `sol`. When `codex-model.sh` fails, Codex never starts: count the run as a failure, and go on as
+  `sol`. When `codex-model.sh` fails, skip Codex: count the run as a failure, and go on as
   [Who to ask](../SKILL.md#who-to-ask) says.
 - **Run the `codex` CLI itself.** A plugin that wraps Codex inside another agent can default to
   write mode in your working tree.
