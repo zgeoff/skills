@@ -5,7 +5,7 @@ its date. Keep these kinds of doc in it too:
 
 - a design for work not yet built, and the spikes in its folder, which you delete with the design
   once its code is built;
-- a decision record, which states one decision and why.
+- a decision record, which states one decision, why, and why each rejected option lost.
 
 Keep every other plan, research write-up and history out of `docs/`. Put each kind of doc in the
 folder that the table after the contents list names.
@@ -36,7 +36,7 @@ subfolders by area, so a reader can scan the folder. Link `docs/reference/` from
   - evaluations and research write-ups, except a design's own spikes;
   - plans, which go in their issue or PR;
   - diagnoses;
-  - history.
+  - change logs and histories of the system.
 
   When a finding from a write-up still constrains the system, write it as one sentence in the
   architecture doc that owns it. Put each finding someone will act on in the issue tracker. Delete
@@ -65,7 +65,8 @@ the cap and leaves it harder to use, so don't do them:
 Load the [design-docs](../../design-docs/SKILL.md) skill before you write a design or a decision
 record. It sets where a design lives, its shape, and when a decision record is written and how it
 changes. Keep a design in `docs/design/<work>.md`, or in `docs/design/<work>/` once it is split or
-has a spike. Delete it once its code is built. Keep a decision record until its decision is dropped.
+has a spike. Delete it once its code is built. Keep a decision record until its decision is dropped
+or the owner removes it.
 
 ## Spikes
 

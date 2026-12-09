@@ -61,10 +61,10 @@ Write one decision per record, and link no design from it: the agent that
 5. List each option that the owner or the designer weighed and turned down. When you don't know
    which options the owner weighed, ask the owner. When nobody weighed another option, write no
    record.
-6. Write only the decision, why, and why not each real alternative, with one short reason per
-   option. Leave out how the code implements it, plans and status: they go stale, and the
-   architecture doc and the code hold them. Date a fact that can change, such as a measurement, a
-   price or the state of a library, so a reader can judge it: "(measured 2026-10)".
+6. Under the header lines, write only the decision, why, and one short reason for each option from
+   step 5. Leave out how the code implements the decision, and plans and progress, because they go
+   stale. Date each fact that can change. A measurement, a price and the state of a library are such
+   facts: "(measured 2026-10)".
 7. When the design doc stays, end the choice's line in Decisions or in Designer's calls and
    assumptions with a link to the record. Delete the choice's entry in Open questions, if it has
    one.
@@ -89,11 +89,11 @@ email provider.
 
 ## Rejected alternatives
 
-| Option                    | Why not                                                                   |
-| ------------------------- | ------------------------------------------------------------------------- |
-| a second queue for urgent | two senders can't keep one rate limit with the provider                   |
-| a second email provider   | a second bill, and a new sender reputation to build                       |
-| a slower newsletter       | the newsletter took 9 hours (2026-02), and a reset still waited behind it |
+| Option                             | Why not                                                 |
+| ---------------------------------- | ------------------------------------------------------- |
+| a second queue with its own sender | two senders can't keep one rate limit with the provider |
+| a second email provider            | a new sender reputation to build                        |
+| a slower newsletter                | a reset still waited behind the 9-hour send (2026-02)   |
 ```
 
 `Status` stays `decided` for the life of the record. Cite a record with a relative link to its file.
@@ -105,12 +105,15 @@ When the owner changes the decision, or overrules a designer's call, edit the re
 an overruled call, set `Decided by` to the owner, and name the old decision in Rejected alternatives
 as the designer's call:
 
-1. Rewrite the title, Decision and Why to state the new decision. Keep the file name, even when its
-   slug no longer matches the title. Links to the record keep working.
+1. Rewrite the title, Decision and Why to state the new decision, in the shape and with the dates
+   that [Write a record](#write-a-record) asks for. Keep the file name, even when its slug no longer
+   matches the title. Links to the record keep working.
 2. Add an `Updated` line under `Date`, or change the one there. Set it to the day of the change.
-3. Move the old decision into Rejected alternatives, as an option with the reason it lost. A reader
-   who remembers the old decision finds it there, and `git log` on the file holds the rest of the
-   history.
+3. Move the old decision into Rejected alternatives, as an option with the reason it lost. When the
+   new decision is an option the table lists, take its row out. A reader who remembers the old
+   decision finds it there, and `git log` on the file holds the rest of the history.
+4. Delete a `## Consequences` or `## Changes` section that an older record has. Move a consequence
+   that still describes the system into the architecture doc that covers it first.
 
 ```markdown
 - Date: 2026-03-01
