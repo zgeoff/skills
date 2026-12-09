@@ -24,9 +24,10 @@ Geoff runs work through boxxy, and all of the data is in pepys. Learn each one f
 - When you start a side session, tell it to message you through atc when it finishes or needs a
   decision. A session that ends its turn tells nobody, so Geoff finds out first.
 - When you start a side session or a subagent that opens a pull request, tell it to get one review:
-  build-feature's Codex review when it built through build-feature, otherwise one through the
-  `second-opinion` skill. Tell it to fix each finding or answer it in the pull request before it
-  reports back. Work filed in boxxy gets its review from boxxy's pipeline, so ask for none.
+  build-feature's review when it built through build-feature with a review model, otherwise one
+  through the `second-opinion` skill. Tell it to fix each finding or answer it in the pull request
+  before it reports back. Work filed in boxxy gets its review from boxxy's pipeline, so ask for
+  none.
 - Before you stop, forget or kill a session, check what it holds: unpushed work, and a transcript
   you may need to find out what went wrong. Save what matters first.
 - When boxxy gets something wrong, tell Geoff what you saw.
