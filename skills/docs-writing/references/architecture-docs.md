@@ -75,10 +75,10 @@ Copy this template, and replace each part in angle brackets:
 
 State each rule as wide as the code enforces it, and no wider. Before you write "every", "never",
 "only" or "always", look for the case that breaks it: a feature that is off, a crash between two
-steps, a retry, a second caller. When one case breaks the rule, name it as the exception. When two
-or more do, state the narrower rule that covers them, and list the exceptions when no narrower rule
-does. A wrong rule misleads a reader more than a missing one, so check each against the code, and
-when you review a doc too.
+steps, a retry, a second caller, a path that skips the helper. When you find one, narrow the
+sentence to the rule the code enforces, or cut it. Don't append the exception: a rule with its
+exceptions listed is a copy of the code's branches. A wrong rule misleads a reader more than a
+missing one, so check each against the code, and when you review a doc too.
 
 ## Revise the draft once
 
@@ -100,6 +100,10 @@ steps are what the code shows. After you draft, go through the doc once, paragra
    kind of key, and a part another doc owns, such as a runner that a neighbouring subsystem
    provides. For a part another doc owns, link that doc as well. When the doc uses a term once,
    describe the thing and drop the term.
+5. List each sentence that says "every", "never", "only", "always", "nothing", "each" or "no", or
+   states a rule with no condition. Search the code for the case that breaks each one, and narrow or
+   cut the sentence as [Write the doc in this shape](#write-the-doc-in-this-shape) says. Your draft
+   states rules wider than the code, because you wrote each from the path you read.
 
 Keep the reasons and consequences you added, even when the doc grows. When the length check then
 flags it, cut a section that stops no wrong change.
@@ -170,11 +174,14 @@ Each of these fails one of the questions, or has another owner:
   beside its member before you cut the list. Keep a list when removing a member would change the
   design, such as each input a server derives again because it trusts none of what the client sent.
   State the rule the members follow first, then the list.
-- **A name from the code,** such as a function, a file, a record kind or a config key. Name the
-  thing by its role, and name its directory when the reader needs to find it, as
-  [Doc files](./doc-files.md#state-a-rule-in-place-of-a-copy) says. Keep a name the reader types or
-  reads outside the code, such as a command, a status a user sees, or an error code a client
-  handles, and the real name of a library or a product.
+- **A name from the code's layout,** such as a file, a directory, a package path or a function. Name
+  the thing by its role: "the decision point", never its folder. Layout names go stale when the code
+  moves, and they pull the doc toward retelling the code. This is stricter than
+  [Doc files](./doc-files.md#state-a-rule-in-place-of-a-copy), which allows a directory. Keep a name
+  the reader searches for and no plain name would find, such as a command, a state, a config key, an
+  environment variable, a record type, a tool name, a route or an error code, and the real name of a
+  library or a product. A doc whose subject is the repo's layout keeps the package names it
+  describes.
 - **A procedure,** such as how to add a part to the subsystem. Move it to a runbook in
   `docs/runbooks/`, and write that runbook when the repo has none for it.
 - **What someone who uses the product sees and does.** Put it in a guide, in `docs/guides/`.
@@ -209,14 +216,20 @@ the rewrite can start from them. To rewrite:
 
 1. Read the code, not the old doc, for what the subsystem does and the rules it keeps. Look at what
    the tests name, and at each place the code refuses a caller.
-2. Write a new doc from the template, in a new file.
-3. Read the old doc for each fact the new one lacks. Keep a fact the reader would miss, move a fact
-   that has another owner to that owner, and drop a copy.
-4. Check each fact and each rule in the new doc against the code, the ones you kept from the old doc
-   included.
+2. Write a new doc from the template, in a new file, and revise it once, as
+   [Revise the draft once](#revise-the-draft-once) says.
+3. Copy no claim from the old doc. Its wrong claims carry into the new one, and a fact it holds that
+   the new doc lacks is most often one the code shows. Before you delete it, move each procedure and
+   each fact with another owner to that owner.
+4. Get one review of the new doc against the code, with the doc review in the
+   [second-opinion](../../second-opinion/SKILL.md) skill. Fix each wrong claim by narrowing it or
+   cutting it, and end no longer than you started.
 5. Move the new doc to the old doc's path, replacing it. When the subsystem's name changed, give the
    new doc its new path, and delete the old doc. Search the repo for links to the old doc and to its
    headings, and point each at the doc, the heading or the code that now holds what it linked to.
+
+When most docs in the set copy the code, rewrite every doc this way, one writer per doc, then run
+one cold read and one deslop across the set, as [Check it](../SKILL.md#check-it) says.
 
 ## Shape the set of docs around concepts
 

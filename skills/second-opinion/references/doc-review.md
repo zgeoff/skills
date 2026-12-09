@@ -43,7 +43,7 @@ Read it with: <read>
 # What to look for
 
 - A wrong fact: a sentence the source contradicts.
-- A gap: a step or a fact the reader needs and the text leaves out.
+- A gap: a step or a fact that the rules above say belongs in this text, which the text leaves out.
 - A contradiction: two sentences, in this text or between it and the source, that can't both hold.
 - A broken rule: a sentence that breaks one of the rules above.
 
@@ -53,16 +53,21 @@ Read it with: <read>
 2. Which of the four it is.
 3. For a wrong fact or a contradiction, what's true, with the file and line of the source that shows it.
 4. For a broken rule, the rule, quoted.
-5. The smallest fix.
+5. The smallest fix. For a claim wider than the source, the fix narrows the claim or cuts it.
 
 Report every finding. Leave out a matter of taste that no rule covers. Zero findings is a valid answer.
 ```
 
 ## Act on the findings
 
-- Check each wrong fact and each contradiction against the source, then fix the text. When the
-  source shows the text was right, answer the finding with the file and line.
-- For each gap, add what the reader needs, or answer with where the text links it.
+Count the text's words before you fix it, and end no longer than you started, unless a gap fix adds
+what the rules require. A fix that grows a text turns each claim into the claim plus its exceptions.
+
+- Check each wrong fact and each contradiction against the source. Narrow the sentence to what the
+  source supports, or cut it. Add no sentence and no list of exceptions. When the source shows the
+  text was right, answer the finding with the file and line.
+- For each gap, add what the rules require there, in the fewest words, or answer with where the text
+  links it.
 - For each broken rule, fix the sentence. When the rule shouldn't apply here, answer with why.
 
 Then send the fixes to the same model with [Re-check](./recheck.md).
