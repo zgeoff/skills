@@ -22,11 +22,13 @@ Family: OpenAI. In the user's runs, Codex answered a question in 40 seconds to 2
 review in 3 to 9 minutes.
 
 ```bash
-codex exec -s read-only -c model=gpt-6.2-sol -c model_reasoning_effort=medium \
+model="$(jq -r --arg family sol '[.models[] | select(.visibility == "list" and (.slug | test("^gpt-[0-9.]+-" + $family + "$"))) | {slug, version: (.slug | capture("^gpt-(?<v>[0-9.]+)-").v | split(".") | map(tonumber))}] | sort_by(.version) | last | .slug // empty' ~/.codex/models_cache.json)"
+codex exec -s read-only -c model="$model" -c model_reasoning_effort=medium \
   -o <reply.md> "$(cat <prompt.md>)" < /dev/null
 ```
 
-`<prompt.md>` is the prompt file, and `-o` writes Codex's last message to `<reply.md>`.
+`<prompt.md>` is the prompt file, and `-o` writes Codex's last message to `<reply.md>`. The `jq`
+line picks the newest model of the sol family from the model cache of the `codex` CLI.
 
 - **Use `codex exec` for a review too.** `codex review` refuses a prompt alongside `--uncommitted`
   or `--base`. Name the diff command in the prompt instead.
@@ -34,8 +36,10 @@ codex exec -s read-only -c model=gpt-6.2-sol -c model_reasoning_effort=medium \
   diff shows it. The entry stays in the index until you commit or `git reset <file>`.
 - **Outside a git repo,** add `--skip-git-repo-check`.
 - **Pass the model with `-c model=`.** Without it, Codex uses the model in its config file, which
-  can differ from the one the user picked. When the user names another model, put its name in place
-  of `gpt-6.2-sol`.
+  can differ from the one the user picked. When the user names another family, such as astra, luna
+  or terra, put it in place of `sol` in the `jq` line. When the user names a model ID, such as
+  `gpt-6.2-sol`, set `model` to that ID and skip the `jq` line. When `model` comes back empty, the
+  cache has no model of that family: count the run as a failure.
 - **Run the `codex` CLI itself.** A plugin that wraps Codex inside another agent can default to
   write mode in your working tree.
 
