@@ -47,7 +47,9 @@ after it merges, to the next PR on the work. Add a record for a designer's call 
 With no design doc, the builder adds each record to the PR that builds the work item.
 
 Write one decision per record, and link no design from it: the agent that
-[closes out](./design-doc.md#close-out-a-design-doc) the design deletes the design doc.
+[closes out](./design-doc.md#close-out-a-design-doc) the design deletes the design doc. Link at most
+one architecture doc, the one that covers how the decision is carried out, so the record can leave
+the how out. Link another record only when this one rests on it.
 
 1. Run `git log --all --name-only --format= -- docs/decisions/` to list every file name the folder
    has held, deleted records included. Take the number after the highest one. Start at `0001` when
@@ -61,7 +63,12 @@ Write one decision per record, and link no design from it: the agent that
 5. List each option that the owner or the designer weighed and turned down. When you don't know
    which options the owner weighed, ask the owner. When nobody weighed another option, write no
    record.
-6. When Consequences would only repeat the Decision section, delete Consequences.
+6. Below the header, state only the decision, why the owner or designer made it, and one short
+   reason they rejected each option from step 5. State the decision as the choice, in a few
+   sentences, and leave out how the code carries it out. Leave out plans and progress too, because
+   they go stale. Keep the record under about 300 words, so it reads in one screen. Date each fact
+   that can change, such as a measurement, a price or the state of a library. For example, write
+   "(measured 2026-10)".
 7. When the design doc stays, end the choice's line in Decisions or in Designer's calls and
    assumptions with a link to the record. Delete the choice's entry in Open questions, if it has
    one.
@@ -80,20 +87,17 @@ email provider.
 
 ## Why
 
-- Password reset emails waited up to an hour behind the weekly newsletter (measured over 30 days).
+- Password reset emails waited up to an hour behind the weekly newsletter (measured over 30 days,
+  2026-02).
 - One queue keeps one rate limit with the email provider.
 
 ## Rejected alternatives
 
-| Option                    | Why not                                                         |
-| ------------------------- | --------------------------------------------------------------- |
-| a second queue for urgent | two senders can't keep one rate limit with the provider         |
-| a second email provider   | a second bill, and a new sender reputation to build             |
-| a slower newsletter       | the newsletter takes 9 hours, and a reset still waits behind it |
-
-## Consequences
-
-- A large batch of urgent emails delays the newsletter.
+| Option                             | Why not                                               |
+| ---------------------------------- | ----------------------------------------------------- |
+| a second queue with its own sender | the two senders would need a rate limiter they share  |
+| a second email provider            | a new sender reputation to build                      |
+| a slower newsletter                | a reset still waited behind the 9-hour send (2026-02) |
 ```
 
 `Status` stays `decided` for the life of the record. Cite a record with a relative link to its file.
@@ -101,29 +105,31 @@ That way, `chex links` fails on a citation of a record that is gone.
 
 ## Change a record
 
+When a claim in a record no longer matches the code, correct the claim, or cut it when the decision
+still holds without it. Bring the rest of the record to the shape in
+[Write a record](#write-a-record) at the same time. Leave the decision itself as it is when the code
+hasn't caught up with it yet: a record states what the owner decided, and a later record can change
+an earlier one before the code does.
+
 When the owner changes the decision, or overrules a designer's call, edit the record in place. For
 an overruled call, set `Decided by` to the owner, and name the old decision in Rejected alternatives
 as the designer's call:
 
-1. Rewrite the title, Decision, Why and Consequences to state the new decision. Keep the file name,
-   even when its slug no longer matches the title. Links to the record keep working.
-2. On the first change, add an `Updated` line under `Date`. Set it to the day of the change.
-3. Move the old decision into Rejected alternatives, as an option with the reason it lost.
-4. On the first change, add a `## Changes` section at the end. On each change, add a dated line to
-   it. A reader who remembers the old decision then sees when it changed. History stays out of
-   `docs/`, except this list, by the rules in the
-   [docs/ tree](../../docs-writing/references/docs-tree.md) reference of docs-writing.
+1. Rewrite the title, Decision and Why for the new decision. Follow the format and dating rules in
+   [Write a record](#write-a-record). Keep the file name so links to the record still work, even
+   when the slug no longer matches the title.
+2. Set `Updated` to the date of the change. Add the line under `Date` when you first change the
+   record.
+3. Move the old decision into Rejected alternatives and say why the owner dropped it, with a date on
+   any fact in the reason that can change. If you find the new decision in the table, remove its
+   row. To see the rest of the record's history, run `git log` on the file.
+4. Move any consequence that still describes the system to the relevant architecture doc. Then
+   delete any `## Consequences` or `## Changes` section from the older record.
 
 ```markdown
 - Date: 2026-03-01
 - Updated: 2026-04-10
 - Status: decided
-
-…
-
-## Changes
-
-- 2026-04-10: urgent emails moved to a queue of their own.
 ```
 
 ## Remove a record
