@@ -5,7 +5,8 @@ its date. Keep these kinds of doc in it too:
 
 - a design for work not yet built, and the spikes in its folder, which you delete with the design
   once its code is built;
-- a decision record, which states one decision, why, and why each rejected option lost.
+- a decision record for one choice, with the reasons for making it and for rejecting each
+  alternative.
 
 Keep every other plan, research write-up and history out of `docs/`. Put each kind of doc in the
 folder that the table after the contents list names.
@@ -65,8 +66,8 @@ the cap and leaves it harder to use, so don't do them:
 Load the [design-docs](../../design-docs/SKILL.md) skill before you write a design or a decision
 record. It sets where a design lives, its shape, and when a decision record is written and how it
 changes. Keep a design in `docs/design/<work>.md`, or in `docs/design/<work>/` once it is split or
-has a spike. Delete it once its code is built. Keep a decision record until its decision is dropped
-or the owner removes it.
+has a spike. Delete it once its code is built. Keep a decision record until the design-docs skill's
+steps to remove a record apply.
 
 ## Spikes
 
