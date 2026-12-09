@@ -47,7 +47,9 @@ after it merges, to the next PR on the work. Add a record for a designer's call 
 With no design doc, the builder adds each record to the PR that builds the work item.
 
 Write one decision per record, and link no design from it: the agent that
-[closes out](./design-doc.md#close-out-a-design-doc) the design deletes the design doc.
+[closes out](./design-doc.md#close-out-a-design-doc) the design deletes the design doc. Link at most
+one architecture doc, the one that covers how the decision is carried out, so the record can leave
+the how out. Link another record only when this one rests on it.
 
 1. Run `git log --all --name-only --format= -- docs/decisions/` to list every file name the folder
    has held, deleted records included. Take the number after the highest one. Start at `0001` when
@@ -62,9 +64,11 @@ Write one decision per record, and link no design from it: the agent that
    which options the owner weighed, ask the owner. When nobody weighed another option, write no
    record.
 6. Below the header, state only the decision, why the owner or designer made it, and one short
-   reason they rejected each option from step 5. Leave out implementation details, plans and
-   progress because they go stale. Date each fact that can change, such as a measurement, a price or
-   the state of a library. For example, write "(measured 2026-10)".
+   reason they rejected each option from step 5. State the decision as the choice, in a few
+   sentences, and leave out how the code carries it out. Leave out plans and progress too, because
+   they go stale. Keep the record under about 300 words, so it reads in one screen. Date each fact
+   that can change, such as a measurement, a price or the state of a library. For example, write
+   "(measured 2026-10)".
 7. When the design doc stays, end the choice's line in Decisions or in Designer's calls and
    assumptions with a link to the record. Delete the choice's entry in Open questions, if it has
    one.
@@ -100,6 +104,10 @@ email provider.
 That way, `chex links` fails on a citation of a record that is gone.
 
 ## Change a record
+
+When a claim in a record no longer matches the code, correct the claim, or cut it when the decision
+still holds without it. Bring the rest of the record to the shape in
+[Write a record](#write-a-record) at the same time.
 
 When the owner changes the decision, or overrules a designer's call, edit the record in place. For
 an overruled call, set `Decided by` to the owner, and name the old decision in Rejected alternatives
