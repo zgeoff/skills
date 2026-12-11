@@ -17,7 +17,7 @@ Contents: [where content goes](#where-each-kind-of-content-goes) · [length](#le
 | Folder               | Holds                                                                                       |
 | -------------------- | ------------------------------------------------------------------------------------------- |
 | `docs/README.md`     | the index                                                                                   |
-| `docs/architecture/` | how each concept works and what a change must keep: `overview.md`, then one doc per concept |
+| `docs/architecture/` | `overview.md`, then one doc per concept on how it works and what code changes must preserve |
 | `docs/guides/`       | the steps a user takes, one doc per user task                                               |
 | `docs/runbooks/`     | operator and contributor procedures, development and releasing included                     |
 | `docs/reference/`    | generated reference only, such as the schema for the config file                            |

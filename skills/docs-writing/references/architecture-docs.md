@@ -1,10 +1,10 @@
 # Architecture docs
 
-A reader opens an architecture doc in `docs/architecture/` before they change the code it covers,
-with that code open beside it. Each doc but the overview covers one concept that a reader gets wrong
-from reading part of the code, such as how a job's lease passes between workers, however many
-packages implement it. Write what the code can't show that reader: how the concept behaves, why it
-behaves that way, and what a change must keep true. Leave out what copies the code. Follow the
+Write architecture docs in `docs/architecture/` for readers who have the code open and are about to
+change it. Outside the overview, give each doc one concept a reader could misunderstand by reading
+only part of the code, such as how workers pass a job's lease between them. Cover the whole concept
+across package boundaries. Explain how the concept works, why it works that way, and what a change
+must preserve. Leave out details readers can see in the code. Follow the
 [docs-writing skill](../SKILL.md) throughout, and the rules on the opening and on diagrams in
 [Doc files](./doc-files.md).
 
@@ -246,14 +246,14 @@ After the rewrites, run one cold read and one deslop across the change as
   belongs to, such as the data. Leave out what the product is and who it's for. The root README
   covers that.
 
-- **Write one architecture doc per concept that a reader gets wrong from reading part of the code.**
-  The concept is a rule that cuts across the code, such as rate limits or error handling, or a flow
-  that spans several parts and must be read whole, such as how progress made offline is settled on
-  reconnect. A reader changing it needs all of it in one place.
-- **Write no doc for a package, a service or a feature.** Give a feature built on a concept, such as
-  one more connector, a section or a sentence in the concept's doc when it bends one of the
-  concept's rules, and nothing otherwise.
-- **Size each doc to its concept.** A cross-cutting rule may need half a page, and a flow may need
-  several pages to stay whole.
+- **Write one architecture doc per concept a reader could misunderstand by reading only part of the
+  code.** Cover rules that span the code, such as rate limits or error handling, and flows readers
+  need to see end to end, such as how the system settles offline progress on reconnect. Put the
+  whole rule or flow in one place so readers can see what their change affects.
+- **Skip separate docs for packages, services and features.** Give a feature built on a concept,
+  such as another connector, a section or sentence in the concept's doc only if the feature changes
+  how one of the concept's rules applies.
+- **Size each doc to its concept.** Use half a page if that covers a rule that spans the code, and
+  use several pages if you need them to explain a whole flow.
 - **Draw a diagram** for the overview's request path, and another for its topology. Every other doc
   follows the diagram rule in [Doc files](./doc-files.md).
