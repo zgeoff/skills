@@ -257,6 +257,8 @@ one cold read and one deslop across the change as [Check it](../SKILL.md#check-i
   as another connector, in the concept's doc only where a reader needs it to follow the flow or to
   see how one of the concept's rules applies.
 - **Size each doc to its concept.** Use half a page if that covers a rule that spans the code, and
-  use several pages if you need them to explain a whole flow.
+  use several pages if you need them to explain a whole flow. Give a small cross-cutting rule, such
+  as how feature flags are read, its own short doc. Folded into a larger doc, it's lost to a reader
+  who changes code elsewhere.
 - **Draw a diagram** for the overview's request path, and another for its topology. Every other doc
   follows the diagram rule in [Doc files](./doc-files.md).
