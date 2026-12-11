@@ -1,10 +1,10 @@
 # Architecture docs
 
 A reader opens an architecture doc in `docs/architecture/` before they change the code it covers,
-with that code open beside it. Each doc covers one concept that a reader gets wrong from reading
-part of the code, such as how a job's lease passes between workers, however many packages implement
-it. Write what the code can't show that reader: how the concept behaves, why it behaves that way,
-and what a change must keep true. Leave out what copies the code. Follow the
+with that code open beside it. Each doc but the overview covers one concept that a reader gets wrong
+from reading part of the code, such as how a job's lease passes between workers, however many
+packages implement it. Write what the code can't show that reader: how the concept behaves, why it
+behaves that way, and what a change must keep true. Leave out what copies the code. Follow the
 [docs-writing skill](../SKILL.md) throughout, and the rules on the opening and on diagrams in
 [Doc files](./doc-files.md).
 
