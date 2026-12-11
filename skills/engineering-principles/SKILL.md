@@ -41,10 +41,11 @@ right, accept the risk. Make that recovery cheap, and let the system do it when 
 rest. When you fix a rare path by adding code, you give the next review new code to find faults in.
 
 Before you prevent a failure, ask whether something outside your work already stops it, such as a
-provider's quota, a database constraint or a card's limit. When something does, treat that as the
-barrier, and build nothing to defend it. A limit you add on your side of it is a convenience, such
-as a budget for one task. Build it from the numbers you're given, and accept that it may be a little
-wrong: don't estimate, cross-check or guard those numbers.
+provider's quota, a database constraint or a card's limit. When something does, rely on it, and
+build no guard of your own. Add a limit on your side only when it does a job the outside one can't,
+such as a budget for one task under a quota for the whole account. Treat that limit as a
+convenience. Build it from the numbers you're given, and accept that it may be a little wrong. Don't
+estimate, cross-check or guard those numbers.
 
 Count each step a prevention adds to everyday use. Don't add a step to every use to stop a rare
 failure that someone would notice and could put right.
