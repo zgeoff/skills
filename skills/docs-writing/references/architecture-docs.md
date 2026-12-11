@@ -1,10 +1,11 @@
 # Architecture docs
 
 Write architecture docs in `docs/architecture/` for readers who have the code open and are about to
-change it. Outside the overview, give each doc one concept a reader could misunderstand by reading
-only part of the code, such as how workers pass a job's lease between them. Cover the whole concept
-across package boundaries. Explain how the concept works, why it works that way, and what a change
-must preserve. Leave out details readers can see in the code. Follow the
+change it. Give each doc one concept a reader could misunderstand by reading only part of the code,
+such as how workers pass a job's lease between them. The
+[overview](#shape-the-set-of-docs-around-concepts) is the one doc that covers the whole system.
+Cover the whole concept, wherever the code implements it. Explain how the concept works, why it
+works that way, and what a change must preserve. Leave out what copies the code. Follow the
 [docs-writing skill](../SKILL.md) throughout, and the rules on the opening and on diagrams in
 [Doc files](./doc-files.md).
 
@@ -228,9 +229,10 @@ the rewrite can start from them. To rewrite:
    new doc its new path, and delete the old doc. Search the repo for links to the old doc and to its
    headings, and point each at the doc, the heading or the code that now holds what it linked to.
 
-When most docs in the set copy the code, have one writer rewrite each doc that meets the test above.
-After the rewrites, run one cold read and one deslop across the change as
-[Check it](../SKILL.md#check-it) says.
+When most docs in the set copy the code, set the docs again from the code, as
+[Shape the set of docs around concepts](#shape-the-set-of-docs-around-concepts) says, and never from
+the old docs' list. Then have one writer write each doc. After the rewrites, run one cold read and
+one deslop across the change as [Check it](../SKILL.md#check-it) says.
 
 ## Shape the set of docs around concepts
 
@@ -250,9 +252,9 @@ After the rewrites, run one cold read and one deslop across the change as
   code.** Cover rules that span the code, such as rate limits or error handling, and flows readers
   need to see end to end, such as how the system settles offline progress on reconnect. Put the
   whole rule or flow in one place so readers can see what their change affects.
-- **Skip separate docs for packages, services and features.** Give a feature built on a concept,
-  such as another connector, a section or sentence in the concept's doc only if the feature changes
-  how one of the concept's rules applies.
+- **Write no doc for a package, a service or a feature.** Mention a feature built on a concept, such
+  as another connector, in the concept's doc only where a reader needs it to follow the flow or to
+  see how one of the concept's rules applies.
 - **Size each doc to its concept.** Use half a page if that covers a rule that spans the code, and
   use several pages if you need them to explain a whole flow.
 - **Draw a diagram** for the overview's request path, and another for its topology. Every other doc
