@@ -231,8 +231,9 @@ the rewrite can start from them. To rewrite:
 
 When most docs in the set copy the code, set the docs again from the code, as
 [Shape the set of docs around concepts](#shape-the-set-of-docs-around-concepts) says, and never from
-the old docs' list. Then have one writer write each doc. After the rewrites, run one cold read and
-one deslop across the change as [Check it](../SKILL.md#check-it) says.
+the old docs' list. Delete every old doc in the same change, and have one writer write each new doc.
+Point each link to an old doc at the new doc that covers what it linked to. After the rewrites, run
+one cold read and one deslop across the change as [Check it](../SKILL.md#check-it) says.
 
 ## Shape the set of docs around concepts
 
