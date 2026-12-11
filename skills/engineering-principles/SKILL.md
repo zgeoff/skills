@@ -27,9 +27,10 @@ the other way only for a reason you write down.
 8. Let a failure show, instead of hiding it behind a quiet fallback.
 9. Make a refusal say how to get past it.
 10. Define each piece of data once, so no copy can drift from it.
-11. Keep each dependency visible in the code that uses it.
-12. Write code that doesn't need to know who calls it, and give an agent every action a person has.
-13. Build systems that keep themselves running, instead of waiting for a person to step in.
+11. Leave a limit to the system that enforces it, instead of building a second copy in yours.
+12. Keep each dependency visible in the code that uses it.
+13. Write code that doesn't need to know who calls it, and give an agent every action a person has.
+14. Build systems that keep themselves running, instead of waiting for a person to step in.
 
 ## Risks
 
@@ -38,6 +39,13 @@ risk. For every other failure that could happen, even one you can reproduce, ask
 whether they would notice, and whether it can be undone. When they would notice and could put it
 right, accept the risk. Make that recovery cheap, and let the system do it when it can. Prevent the
 rest. When you fix a rare path by adding code, you give the next review new code to find faults in.
+
+Before you prevent a failure, ask whether something outside your work already stops it, such as a
+provider's quota, a database constraint or a card's limit. When something does, rely on it, and
+build no guard of your own. Add a limit on your side only when it does a job the outside one can't,
+such as a budget for one task under a quota for the whole account. Treat that limit as a
+convenience. Build it from the numbers you're given, and accept that it may be a little wrong. Don't
+estimate, cross-check or guard those numbers.
 
 Count each step a prevention adds to everyday use. Don't add a step to every use to stop a rare
 failure that someone would notice and could put right.
@@ -48,8 +56,8 @@ failure that someone would notice and could put right.
   When what you build changes whom the failure reaches, whether they would notice, or whether it can
   be undone, apply the test again.
 - When you review, report each risk with whom it reaches, whether they would notice, whether it can
-  be undone, and the steps its fix would add to everyday use. Then say whether to accept it and
-  write it down, or to prevent it.
+  be undone, what outside the work already stops it, and the steps its fix would add to everyday
+  use. Then say whether to accept it and write it down, or to prevent it.
 - When the work has no design, apply the same test to each risk yourself, and write down the ones
   you accept.
 
