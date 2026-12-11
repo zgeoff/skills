@@ -1,11 +1,12 @@
 # Architecture docs
 
-A reader opens an architecture doc in `docs/architecture/` before they change a subsystem, with the
-code open beside it. A subsystem is one concept, such as how a job's lease passes between workers,
-however many packages implement it. Write what the code can't show that reader: how the subsystem
-behaves, why it behaves that way, and what a change must keep true. Leave out what copies the code.
-Follow the [docs-writing skill](../SKILL.md) throughout, and the rules on the opening and on
-diagrams in [Doc files](./doc-files.md).
+A reader opens an architecture doc in `docs/architecture/` before they change the code it covers,
+with that code open beside it. Each doc covers one concept that a reader gets wrong from reading
+part of the code, such as how a job's lease passes between workers, however many packages implement
+it. Write what the code can't show that reader: how the concept behaves, why it behaves that way,
+and what a change must keep true. Leave out what copies the code. Follow the
+[docs-writing skill](../SKILL.md) throughout, and the rules on the opening and on diagrams in
+[Doc files](./doc-files.md).
 
 Contents: [the shape](#write-the-doc-in-this-shape) · [revising](#revise-the-draft-once) ·
 [an example](#an-example) · [what stays out](#cut-what-copies-the-code) ·
@@ -18,9 +19,9 @@ Contents: [the shape](#write-the-doc-in-this-shape) · [revising](#revise-the-dr
 Copy this template, and replace each part in angle brackets:
 
 ```markdown
-# <The subsystem's plain name>
+# <The concept's plain name>
 
-<What the subsystem does, in the domain's words, in three to six sentences. State the one idea the rest follows from, and what follows from it.>
+<What the concept does, in the domain's words, in three to six sentences. State the one idea the rest follows from, and what follows from it.>
 
 <One mermaid diagram, when the doc is about one pipeline, state machine or topology, as [Doc files](./doc-files.md#diagrams-for-pipelines-state-machines-and-topologies) says.>
 
@@ -28,7 +29,7 @@ Copy this template, and replace each part in angle brackets:
 
 <What the neighbouring docs own, with a link to each.>
 
-## <A noun from the subsystem>
+## <A noun from the concept>
 
 <How this part behaves, where it meets another part, and which part owns each piece of state it keeps, as prose. Join each fact to what follows from it.>
 
@@ -38,13 +39,13 @@ Copy this template, and replace each part in angle brackets:
 ```
 
 - **Give the title the name people already use,** such as "Queues" or "The stock ledger". A reader
-  looks for the subsystem by that name.
+  looks for the concept by that name.
 - **Open in the domain's words.** The reader thinks in the domain's terms before they know the code,
-  so name a package only by what it does, never by its path. Open with what the subsystem does and
-  the one idea the rest of the design follows from.
-- **Name each section for a thing in the subsystem,** such as "Reservations" or "Where a count comes
+  so name a package only by what it does, never by its path. Open with what the concept does and the
+  one idea the rest of the design follows from.
+- **Name each section for a thing in the concept,** such as "Reservations" or "Where a count comes
   from". Use no heading that would fit any doc, such as "Invariants", "Structure" or "How it works",
-  because the doc then takes the heading's shape and loses the subsystem's.
+  because the doc then takes the heading's shape and loses the concept's.
 - **Write each section as prose that joins a fact to what follows from it,** with "so" or "because":
   "A job stays in the database until a worker finishes it, so a job that waits between two drains is
   never lost." The reader learns the behaviour and the rule it gives in one sentence. A sentence
@@ -63,13 +64,13 @@ Copy this template, and replace each part in angle brackets:
 - **Give a part a section only when a reader with its code open would still change it wrongly.**
   Before you write a section, name the wrong change it stops, such as writing a row that the next
   rebuild deletes. When you can name none, leave the part out: the code describes it. Cover only the
-  parts that mislead, so a subsystem with 12 parts may get 5 sections.
+  parts that mislead, so a concept with 12 parts may get 5 sections.
 - **Leave out a fact that nothing follows from.** After you draft a section, read each sentence and
   ask what a reader does differently for knowing it. Give the sentence its reason or its
   consequence, or cut it. Keep a bare fact that a change could break, as
   [Revise the draft once](#revise-the-draft-once) says. When a section has only such sentences, cut
   the section.
-- **Keep the doc short.** A small subsystem gets a doc under a page. When
+- **Keep the doc short.** A small concept gets a doc under a page. When
   [the length check](./docs-tree.md#length) flags yours, cut the sections that stop no wrong change
   before you split it.
 
@@ -95,10 +96,10 @@ steps are what the code shows. After you draft, go through the doc once, paragra
    trace in the code counts as a reason, such as a lock that keeps a reader from seeing half a
    write. Give no reason the code doesn't support. Keep such a bare fact only when a change could
    break it.
-4. Define each term a reader new to the subsystem can't resolve, by what it does. Define it in the
+4. Define each term a reader new to the concept can't resolve, by what it does. Define it in the
    sentence where the doc first uses it. Define a term from the opening in the terms paragraph that
    the template puts after the opening and its diagram. Define a term the code coined, such as a
-   kind of key, and a part another doc owns, such as a runner that a neighbouring subsystem
+   kind of key, and a part another doc owns, such as a runner that another part of the system
    provides. For a part another doc owns, link that doc as well. When the doc uses a term once,
    describe the thing and drop the term.
 5. List each sentence that says "every", "never", "only", "always", "nothing", "each" or "no", or
@@ -182,7 +183,7 @@ Each of these fails one of the questions, or has another owner:
   path the reader types, a state, a config key, an environment variable, a record type, a tool name,
   a route or an error code. Keep the real name of a library or product. When you document the repo
   layout, keep the package names you describe.
-- **A procedure,** such as how to add a part to the subsystem. Move it to a runbook in
+- **A procedure,** such as how to add a part to the concept. Move it to a runbook in
   `docs/runbooks/`, and write that runbook when the repo has none for it.
 - **What someone who uses the product sees and does.** Put it in a guide, in `docs/guides/`.
 - **Design the code doesn't implement yet.** Put it where the
@@ -199,7 +200,7 @@ Edit an architecture doc when your change does one of these:
 
 Leave the doc alone for every other change: a fix inside what the doc already says, a new option or
 failure path, a rename, a tuned value. Most changes leave the design as it is, and need no edit to
-the doc. When most changes to a subsystem edit its doc, the doc copies the code, and it needs
+the doc. When most changes to a concept edit its doc, the doc copies the code, and it needs
 [a rewrite](#rewrite-a-doc-that-copies-the-code).
 
 When your change adds an exception to a rule, give the exception a sentence of its own after the
@@ -214,7 +215,7 @@ rewrite it, because line edits keep the shape the doc took from the code. When t
 section, cut that section instead. A review of such a doc gives the idea and the rules it found, so
 the rewrite can start from them. To rewrite:
 
-1. Read the code, not the old doc, for what the subsystem does and the rules it keeps. Look at what
+1. Read the code, not the old doc, for what the concept does and the rules it keeps. Look at what
    the tests name, and at each place the code refuses a caller.
 2. Write the doc from the template in a new file. Follow
    [Revise the draft once](#revise-the-draft-once).
@@ -223,7 +224,7 @@ the rewrite can start from them. To rewrite:
 4. Use [second-opinion](../../second-opinion/SKILL.md) to get one review of the new doc against the
    code. Follow
    [Act on the findings](../../second-opinion/references/doc-review.md#act-on-the-findings).
-5. Move the new doc to the old doc's path, replacing it. When the subsystem's name changed, give the
+5. Move the new doc to the old doc's path, replacing it. When the concept's name changed, give the
    new doc its new path, and delete the old doc. Search the repo for links to the old doc and to its
    headings, and point each at the doc, the heading or the code that now holds what it linked to.
 
@@ -241,14 +242,18 @@ After the rewrites, run one cold read and one deslop across the change as
   - each concern that cuts across the system.
 
   When you add an architecture doc, add a paragraph and a link for it to the overview, and write the
-  overview first when the repo has none. Put that paragraph under the overview item that its
-  subsystem belongs to, such as the data. Leave out what the product is and who it's for. The root
-  README covers that.
+  overview first when the repo has none. Put that paragraph under the overview item that its concept
+  belongs to, such as the data. Leave out what the product is and who it's for. The root README
+  covers that.
 
-- **Write one architecture doc per subsystem, not per package and not per feature.** A subsystem can
-  span several packages, and a reader changing it needs all of it in one place. Give a feature built
-  on a subsystem, such as one more connector, no doc of its own. When it bends one of the
-  subsystem's rules, give it a section or a sentence in the subsystem's doc. Split a doc at a
-  concept boundary.
+- **Write one architecture doc per concept that a reader gets wrong from reading part of the code.**
+  The concept is a rule that cuts across the code, such as rate limits or error handling, or a flow
+  that spans several parts and must be read whole, such as how progress made offline is settled on
+  reconnect. A reader changing it needs all of it in one place.
+- **Write no doc for a package, a service or a feature.** Give a feature built on a concept, such as
+  one more connector, a section or a sentence in the concept's doc when it bends one of the
+  concept's rules, and nothing otherwise.
+- **Size each doc to its concept.** A cross-cutting rule may need half a page, and a flow may need
+  several pages to stay whole.
 - **Draw a diagram** for the overview's request path, and another for its topology. Every other doc
   follows the diagram rule in [Doc files](./doc-files.md).
