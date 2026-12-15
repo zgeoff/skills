@@ -78,7 +78,7 @@ Make each fix this way:
     [Step scripts](../../ci-design/SKILL.md#step-scripts) in the ci-design skill says.
   - Add a lefthook job that runs the same command under `pre-push` in the repo's `lefthook.yml`.
     Give it a name that doesn't start with `chex-`. Each
-    [pre-push baseline](https://github.com/zgeoff/tools/blob/main/docs/architecture/pre-push-baseline.md#limits-of-the-baseline)
+    [pre-push baseline](https://github.com/zgeoff/tools/blob/2855d0d5/docs/architecture/pre-push-baseline.md#limits-of-the-baseline)
     job has a `chex-` name, and a baseline job replaces the repo's lefthook job of the same name.
 
 Measure a test's time in the log of a CI run. `bun run test` runs `bun test` through rig, and
@@ -157,7 +157,7 @@ column names the `rig` command that each `bun run` script calls.
 which leaves out every file that another command runs. Outside CI, pass each command the test files
 you're working on. The pre-push hook runs only the `bun run test` files that a branch's changes
 reach, and leaves every other command to CI, as the
-[pre-push baseline](https://github.com/zgeoff/tools/blob/main/docs/architecture/pre-push-baseline.md#the-related-tests)
+[pre-push baseline](https://github.com/zgeoff/tools/blob/2855d0d5/docs/architecture/pre-push-baseline.md#the-related-tests)
 describes. For the CI job that runs each command, see the ci-design skill.
 
 - rig runs a file with a suffix only under that suffix's command, wherever the file sits, `e2e/`

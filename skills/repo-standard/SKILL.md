@@ -124,7 +124,7 @@ Then:
    lists it, in the [GitHub settings](#github-settings) step.
    [Files](./references/files.md#packagejson) gives each command.
 2. Take the pre-push baseline from chex with
-   [Taking the baseline from chex](https://github.com/zgeoff/tools/blob/main/docs/runbooks/downstream-repo-setup.md#taking-the-baseline-from-chex)
+   [Taking the baseline from chex](https://github.com/zgeoff/tools/blob/main/docs/runbooks/downstream-repo-setup.md#take-the-chex-baseline)
    in the tools runbook. It adds the baseline to your `lefthook.yml`, and adds `check:docs`. The
    baseline holds no commit-msg hook and no pre-commit fixer, so keep the ones your `lefthook.yml`
    already runs.
@@ -170,7 +170,7 @@ Check: the command's output shows each setting.
 ## Sync and updates
 
 1. Do every step of
-   [Wiring up a downstream repo](https://github.com/zgeoff/tools/blob/main/docs/runbooks/downstream-repo-setup.md#wiring-up-a-downstream-repo)
+   [Wiring up a downstream repo](https://github.com/zgeoff/tools/blob/main/docs/runbooks/downstream-repo-setup.md)
    in the tools runbook. Set its two secrets with the guarded commands in
    [GitHub](./references/github.md#repo-sync-secrets). In the `include` list of `repo-sync.yml`, opt
    in to `workflow-pr`, `workflow-audit-fix`, `knip-runner` and `hook-start`. The sync pull request

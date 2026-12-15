@@ -32,7 +32,7 @@ Give any other function any verb that fits, except the banned verbs below.
 | stored state put in place for a test, through the production module when the module can make that state   | `seed`                       | may do I/O; test code only ([seeding rules](../../testing/references/seeding.md)) |
 
 - Keep a pure function pure all the way down: a `build` that calls a `read` does I/O. The
-  [`zgeoff/verb-contract`](https://github.com/zgeoff/tools/blob/main/docs/architecture/oxlint-config-code-style.md)
+  [`zgeoff/verb-contract`](https://github.com/zgeoff/tools/blob/2855d0d5/docs/architecture/oxlint-config-code-style.md)
   rule in `@zgeoff/oxlint-config` checks the verbs, but it can't see I/O inside an npm package or
   behind a helper whose name hides it. Check those by hand.
 - Start a boolean function with `is`, `has`, `can` or `should` even when another verb reads well,
