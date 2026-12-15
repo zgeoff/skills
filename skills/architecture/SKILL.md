@@ -58,8 +58,8 @@ metadata:
 ## Ports and adapters
 
 Reach every outside system through a port, whether a database, an HTTP API, the file system, a
-subprocess such as `git`, the clock or a model API. Do it even when only one real adapter exists.
-The fake you write for tests is the second adapter. Code in `testing/` may call them directly.
+subprocess such as `git`, the clock or a model API. Do it even with one real adapter. The fake you
+write for tests is the second adapter. Code in `testing/` may skip the port.
 
 - Declare a port as an interface in the module that calls it, never in a shared lib. Type the clock
   as `Clock` from `@zgeoff/std`, the one port that a shared package declares.
@@ -164,7 +164,7 @@ The fake you write for tests is the second adapter. Code in `testing/` may call 
 - Build the test app on the same composition root, through a helper such as `startTestServer`. Pass
   in a fake for each port whose system can't run in a test, and keep the real database and the
   adapters that MSW answers, as the [testing](../testing/SKILL.md) skill says.
-- Put a harness that several packages share under `testing/`, and keep a port's fake in its module's
+- In an app repo, put a shared harness under `testing/`, and keep a port's fake in its module's
   `src/test-utils/`, even when shared.
 - Give each port one shared contract suite in the owning module's `src/test-utils/`, and run it
   against both the fake and every real adapter.
