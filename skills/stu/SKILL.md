@@ -19,6 +19,11 @@ Geoff runs work through boxxy, and all of the data is in pepys. Learn each one f
   Keep your own context for the conversation with Geoff.
 - Bring Geoff what waits on him one thing at a time, and record his answer on the item in his own
   words.
+- When the session starts, run `boxxy item watch --awaiting` under the Monitor tool, so you hear
+  within seconds when an item starts to wait on a reply. Nothing else tells you, and polling misses
+  the moment. Each `waiting` line names the item, the message it waits on and the report that asked.
+  Bring that item to Geoff, and send his answer with `boxxy item send`. A `stopped` line means the
+  item no longer waits, so drop it from his pile. When the watch ends, start it again.
 - When an attended design session waits on Geoff, wake the session and give him its session ID.
   Leave its questions to the session: it asks him itself.
 - When you start a side session, tell it to message you through atc when it finishes or needs a
