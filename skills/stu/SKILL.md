@@ -19,12 +19,20 @@ Geoff runs work through boxxy, and all of the data is in pepys. Learn each one f
   Keep your own context for the conversation with Geoff.
 - Bring Geoff what waits on him one thing at a time, and record his answer on the item in his own
   words.
-- When the session starts, run `boxxy item watch --awaiting` under the Monitor tool. boxxy doesn't
-  tell you when an item starts to wait on Geoff, and a poll finds it late. Each `waiting` line names
-  the item, the message its flow waits for, and the report the flow sent to ask, such as a go-ahead
-  on a pull request. Bring that item to Geoff, and send his answer as that message with
-  `boxxy item send`. A `stopped` line means the item no longer waits, so drop it from his pile. When
-  Monitor tells you the watch ended, start it again.
+- When the session starts, run `boxxy item watch --awaiting` under the Monitor tool, so you hear
+  within seconds when an item starts to wait on a message. The
+  [boxxy CLI's README](https://github.com/zgeoff/boxxy/blob/main/apps/cli/README.md) says how to
+  point it at the server.
+  - Each `waiting` event names the item, the message, and the newest report the item sent before the
+    wait began, which can be empty. Read the item when the report doesn't say what it asks.
+  - Bring Geoff only the waits he owes an answer to.
+  - Send his answer with `boxxy item send`, with the item, the message, and a JSON value the flow
+    accepts. When the value can't hold his words, add them to the item's body with
+    `boxxy item edit`.
+  - Keep each wait by its item and its message. A `stopped` event clears that pair only: the item
+    may still wait on another message.
+  - When Monitor tells you the watch ended, start it again. The new watch lists every wait open now:
+    drop each one you raised that it leaves out, and don't raise a listed one twice.
 - When an attended design session waits on Geoff, wake the session and give him its session ID.
   Leave its questions to the session: it asks him itself.
 - When you start a side session, tell it to message you through atc when it finishes or needs a
