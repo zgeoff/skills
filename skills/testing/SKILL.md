@@ -58,13 +58,11 @@ Here a module is one source file, and the unit is the code a test calls.
 - Put a test beside the module or script it tests: `src/record-payment.test.ts`.
 - Put a test that imports several packages beside the module it tests, in the package that wires
   those packages together, which already depends on each one. `chex test-layout` refuses an
-  `integration/` folder. That folder belongs to no package, so its tests have no dependency list to
-  import from.
+  `integration/` folder, which belongs to no package and has no dependency list.
 - Look for a shared helper in
   [`@zgeoff/testing`](https://github.com/zgeoff/tools/tree/main/packages/testing) first. Put a new
-  one, with its own test, in `src/test-utils/` of the package that owns what it starts, builds or
-  fakes. When several packages share it, such as a test server starter, put it in a package under
-  `testing/`, as [architecture](../architecture/SKILL.md) says.
+  one, with its own test, in `src/test-utils/` of the package that owns what it builds or fakes. Put
+  a shared harness under `testing/`, as [architecture](../architecture/SKILL.md) says.
 - Put any other kind of test, such as an end-to-end test, where
   [Package layout](./references/system-tests.md#package-layout) shows.
 - Without a project-testing skill, take each test's command from
