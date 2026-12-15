@@ -7,7 +7,8 @@ Add an exception only for a reason you give in the pull request, such as a fix t
   [Release-age excludes](#release-age-excludes) says, and add no exclude. The age gate lets that
   release through.
 - When `bun audit` reports an advisory for the package, and the repo's `.github/workflows/` holds
-  the [audit-fix workflow](https://github.com/zgeoff/tools/blob/main/docs/architecture/overview.md),
+  the
+  [audit-fix workflow](https://github.com/zgeoff/tools/blob/2855d0d5/docs/architecture/dependency-updates.md#the-audit-fix-workflow),
   wait for it. The workflow opens a pull request that adds the exclude or the ignore.
 - Otherwise, add the exception by hand: an exclude as [Release-age excludes](#release-age-excludes)
   says, an override as [Overrides](#overrides) says, and an ignore as
@@ -27,7 +28,7 @@ bumps each one as soon as it publishes, and `bun install` refuses a release youn
   `minimumReleaseAgeExcludes`, by its full name, such as `@zgeoff/std`.
 - Never write a scope, such as `@zgeoff/*`. Bun accepts it with no warning and lets nothing through.
 - Never write a [removal comment](#release-age-excludes) for a first-party package. The
-  [audit-fix workflow](https://github.com/zgeoff/tools/blob/main/docs/architecture/overview.md)
+  [audit-fix workflow](https://github.com/zgeoff/tools/blob/2855d0d5/docs/architecture/dependency-updates.md#the-audit-fix-workflow)
   deletes the exclude of each package a removal comment names, on its removal date.
 - Add a missing exclude in a pull request of its own into `main`. Renovate drops a commit you push
   to its branch. Once yours merges, tick the rebase checkbox in each red Renovate pull request.
