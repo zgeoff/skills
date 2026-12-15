@@ -1,7 +1,7 @@
 # An event in the same transaction
 
 Void an invoice and record why in one transaction. Write the event only after the change happened,
-and return the expected failure as a value. Read [SKILL.md](../SKILL.md#data-and-state) first.
+and return the expected failure as a value.
 
 ```ts
 return withWriteTransaction(db, async (tx) => {

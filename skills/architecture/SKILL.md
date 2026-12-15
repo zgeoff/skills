@@ -35,7 +35,7 @@ metadata:
   `exports` lists, never a path into its `src/`.
 - Pin every outside version once, exactly, in the root `workspaces.catalog`. Write `catalog:` and
   `workspace:*` in each package.
-- Release every package at one version through release-please.
+- Release every package but `testing/` ones at one version through release-please.
 - Split a large service into ordered layer folders, each of which imports only itself and the layers
   below it. Give each new folder its slot in the order.
 
@@ -73,7 +73,7 @@ The fake you write for tests is the second adapter.
 - Pass each outside power an adapter uses, such as `fetch`, the clock or the ID source, into its
   factory. Never read `Date.now()`, `new Date()`, the global `fetch` or `Bun.spawn` in an app or a
   service outside its `src/main.ts` or `src/start-<name>.ts`. Enforce this with the
-  `zgeoff/no-unported-call` lint rule.
+  `zgeoff/no-unported-call` lint rule. Both skip `testing/`.
 - Let a provider declare what it can do, and refuse config that asks for more. Never branch on a
   provider's ID outside the composition root.
 
@@ -144,7 +144,7 @@ The fake you write for tests is the second adapter.
 ## Data and state
 
 - Keep each service's state in one database, reached through Kysely and opened by one adapter
-  package. Pick the engine that fits, such as Postgres, or SQLite on `bun:sqlite` with the dialect
+  package. Pick the engine that fits, such as Postgres or SQLite on `bun:sqlite` with the dialect
   from
   [`@zgeoff/kysely-bun-sqlite`](https://github.com/zgeoff/tools/tree/main/packages/kysely-bun-sqlite).
 - Hold the state in ordinary tables, and write an event row in the same transaction as each change,
@@ -166,7 +166,7 @@ The fake you write for tests is the second adapter.
   in a fake for each port whose system can't run in a test, and keep the real database and the
   adapters that MSW answers, as the [testing](../testing/SKILL.md) skill says.
 - Put a harness that several packages share under `testing/`, and keep a port's fake in its module's
-  `src/test-utils/`, even when several packages use it.
+  `src/test-utils/`, even when shared.
 - Give each port one shared contract suite in the owning module's `src/test-utils/`, and run it
   against both the fake and every real adapter.
 - Never import a test helper from production code. Enforce this with `zgeoff/import-zones` edges
