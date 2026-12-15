@@ -43,8 +43,7 @@ metadata:
 
 - Let a module depend on modules and libs, an adapter on the one module whose port it implements and
   on libs, and a lib on libs. Let an app or a service depend on any of those, never on another app
-  or service. Let a `testing/` package depend on any package, and let other packages import it only
-  from their tests.
+  or service. Let a `testing/` package depend on any package, and import it only from test code.
 - Never form a cycle. When a module needs work from a module that depends on it, declare a port in
   the caller, and pass the work in from the composition root.
 - Tag every package, and list the allowed edges between packages in `turbo boundaries`. List the
@@ -60,7 +59,7 @@ metadata:
 
 Reach every outside system through a port, whether a database, an HTTP API, the file system, a
 subprocess such as `git`, the clock or a model API. Do it even when only one real adapter exists.
-The fake you write for tests is the second adapter.
+The fake you write for tests is the second adapter. Code in `testing/` may call them directly.
 
 - Declare a port as an interface in the module that calls it, never in a shared lib. Type the clock
   as `Clock` from `@zgeoff/std`, the one port that a shared package declares.
@@ -170,8 +169,8 @@ The fake you write for tests is the second adapter.
 - Give each port one shared contract suite in the owning module's `src/test-utils/`, and run it
   against both the fake and every real adapter.
 - Never import a test helper from production code. Enforce this with `zgeoff/import-zones` edges
-  that allow `**/test-utils/**` and `testing/` packages only from test files, the test preload and
-  `testing/` packages. Keep a script that needs a harness in `testing/`.
+  that allow `**/test-utils/**` and `testing/` packages only from test code: test files, helpers in
+  `**/test-utils/**`, the test preload and `testing/` itself.
 
 ## Generated code
 
