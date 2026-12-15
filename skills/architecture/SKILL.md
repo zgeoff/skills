@@ -22,7 +22,7 @@ metadata:
   - `adapters/` for one outside system each;
   - `libs/` for code that belongs to no domain, such as a contract;
   - `testing/` for a private package that only tests and test tooling import, such as a shared test
-    harness or a local test stack. Never publish it.
+    harness, a test server starter or a local test stack. Never publish it.
 - In a repo that only publishes npm packages, put each one in `packages/<name>/`, as the
   [repo-standard](../repo-standard/SKILL.md) skill says.
 - Name a package `@<repo>/<folder>`. Name an adapter `<port>-<system>`, such as `store-sqlite` or
@@ -32,7 +32,7 @@ metadata:
   `exports` lists, never a path into its `src/`.
 - Pin every outside version once, exactly, in the root `workspaces.catalog`. Write `catalog:` and
   `workspace:*` in each package.
-- Release every package at one version with release-please.
+- Release every package at one version through release-please.
 - Split a large service into ordered layer folders, each of which imports only itself and the layers
   below it. Give each new folder its slot in the order.
 
@@ -40,7 +40,9 @@ metadata:
 
 - Let a module depend on modules and libs, an adapter on the one module whose port it implements and
   on libs, and a lib on libs. Let an app or a service depend on any of those, never on another app
-  or service.
+  or service. Let a `testing/` package depend on modules, adapters, libs and other `testing/`
+  packages. List a `testing/` package only in the `devDependencies` of a package whose tests use it,
+  and allow that edge in `turbo boundaries`.
 - Never form a cycle. When a module needs work from a module that depends on it, declare a port in
   the caller, and pass the work in from the composition root.
 - Tag every package, and list the allowed edges between packages in `turbo boundaries`. List the
@@ -55,9 +57,9 @@ metadata:
 
 ## Ports and adapters
 
-Reach every outside system through a port, such as a database, an HTTP API, the file system, a
-subprocess, the clock or a model API, even when only one real adapter exists. The fake you write for
-tests is the second adapter.
+Reach every outside system through a port, whether a database, an HTTP API, the file system, a
+subprocess such as `git`, the clock or a model API. Do it even when only one real adapter exists.
+The fake you write for tests is the second adapter.
 
 - Declare a port as an interface in the module that calls it, never in a shared lib. Type the clock
   as `Clock` from `@zgeoff/std`, the one port that a shared package declares.
@@ -78,18 +80,18 @@ tests is the second adapter.
 
 - Build every real adapter in one composition root, the `start<Thing>` function in
   `src/start-<name>.ts` of the app or service, and nowhere else.
-- Keep `main.ts` to signals, config parsing and one call into `start<Thing>` or `run<Thing>`. Leave
-  `process.exit` to `main.ts`.
+- Keep `main.ts` to signals, config parsing and one call into `start<Thing>(deps)` or
+  `run<Thing>(deps, argv)`. Leave `process.exit` to `main.ts`.
 - Parse all config once, with a strict zod schema. Read `process.env` only in the entry point, and
   read secrets apart from config.
-- Return a start-up refusal as a value naming the field to fix, never a secret.
+- Return a start-up refusal as a value. Name the field to fix in its message, and never a secret.
 - Have `start<Thing>` return a handle with `stop()`. Start parts as named steps. When a step fails,
   stop the parts that started, in reverse.
 - Switch an optional feature on when its config section is present. When it is off, wire a null
   object or `null`, and leave no tool, loop, table read or page behind.
 - Run background work as in-process loops, each started from one table in the composition root.
-  Start a loop's next pass one interval after its last pass ends. Log a failed pass and go on. Stop
-  a loop after its pass ends. Run no workflow engine.
+  Start a loop's next pass one interval after its last pass ends, so the loop never overlaps itself.
+  Log a failed pass and go on. Stop a loop after its pass in flight ends. Run no workflow engine.
 - When work changes something outside the database, such as a VM or a file, run it as ordered steps
   that each record how to undo them. Put a step that can't be undone, such as sending an email,
   last.
@@ -103,9 +105,9 @@ tests is the second adapter.
   front door.
 - Commit a snapshot of each contract, such as its OpenAPI document, and fail CI when the snapshot
   differs from the code.
-- Never keep backwards compatibility. Treat every contract as depended on: mark each break with `!`
-  in the PR title, so release-please releases it as a breaking version, and remove the old shape in
-  the same change.
+- Never keep backwards compatibility. Treat every contract as one that other people depend on: mark
+  each break with `!` in the PR title, so release-please releases it as a breaking version, and
+  remove the old shape in the same change. A project at version 99 is fine.
 - When a release ships images, migrations or a config schema for a deployment, attach a
   `release.json` that validates against
   [`@zgeoff/release-manifest`](https://github.com/zgeoff/tools/tree/main/packages/release-manifest).
@@ -119,10 +121,12 @@ tests is the second adapter.
   [`@zgeoff/orpc-cli`](https://github.com/zgeoff/tools/tree/main/packages/orpc-cli). Set its
   positionals, short flags, `-file` flags and `--human` text in the CLI app, never in the contract,
   which every other client shares. Write a command by hand only for work no procedure backs.
-- Commit the CLI's snapshot with a test that fails when it is stale.
+- Commit the CLI's snapshot with the test that fails when it is stale, and review its diff for a
+  break.
 - Generate each MCP tool from its procedure. Write the tool's name and description by hand in the
   procedure's metadata, as [Tool descriptions](../code-style/references/tool-descriptions.md) says.
-- Name a procedure `<group>.<verb>`.
+  The CLI's help shows the same description.
+- Name a procedure `<group>.<verb>`, and name its tool as Tool descriptions says.
 - Serve a hosted MCP route behind
   [`@zgeoff/mcp-auth`](https://github.com/zgeoff/tools/tree/main/packages/mcp-auth), with the
   service's own scopes.
@@ -157,21 +161,21 @@ return withWriteTransaction(db, async (tx) => {
 ```
 
 - Keep each service's state in one database, reached through Kysely and opened by one adapter
-  package. Pick the engine that fits, such as SQLite on `bun:sqlite` or Postgres. On `bun:sqlite`,
-  build the Kysely dialect from
+  package. Pick the engine that fits the service, such as SQLite on `bun:sqlite` or Postgres. On
+  `bun:sqlite`, build the Kysely dialect from
   [`@zgeoff/kysely-bun-sqlite`](https://github.com/zgeoff/tools/tree/main/packages/kysely-bun-sqlite).
 - Hold the state in ordinary tables, and write an event row in the same transaction as each change,
   as above. Write the event only for a change that happened. Add a check, such as a trigger, that
   flags a write to a logged table that no event in its transaction describes. When the event log is
   the product, such as a store of facts that other services replay, make every table a projection
   that a replay of the log rebuilds.
-- Give each kind of fact one write path.
+- Give each kind of fact one write path that every flow calls.
 - Derive a status from the facts when you can. Store one only as
   [State](../code-style/references/state-and-processes.md#state) in code-style says.
 - Number each migration, run migrations forward only, and never edit a released one.
 - Generate the row types from the migrations, and fail the type check when a module's view of a
   table drifts.
-- Hand an outside reader a file only as a projection the service writes.
+- Hand an outside reader a file, such as `status.json`, only as a projection the service writes.
 
 ## Where tests plug in
 
@@ -183,8 +187,9 @@ return withWriteTransaction(db, async (tx) => {
 - Give each port one shared contract suite in the owning module's `src/test-utils/`, and run it
   against both the fake and every real adapter.
 - Never import a test helper from production code. Enforce this with a `zgeoff/import-zones` edge
-  that refuses `**/test-utils/**` and every `testing/` package outside test files and the test
-  preload.
+  that refuses `**/test-utils/**` outside test files, the test preload and `testing/` packages, and
+  refuses every `testing/` package outside test files, the test preload, other `testing/` packages
+  and repo scripts.
 
 ## Generated code
 

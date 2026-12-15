@@ -63,7 +63,8 @@ Here a module is one source file, and the unit is the code a test calls.
 - Look for a shared helper in
   [`@zgeoff/testing`](https://github.com/zgeoff/tools/tree/main/packages/testing) first. Put a new
   one, with its own test, in `src/test-utils/` of the package that owns what it starts, builds or
-  fakes.
+  fakes. When several packages share it, such as a test server starter, put it in a package under
+  `testing/`, as [architecture](../architecture/SKILL.md) says.
 - Put any other kind of test, such as an end-to-end test, where
   [Package layout](./references/system-tests.md#package-layout) shows.
 - Without a project-testing skill, take each test's command from
