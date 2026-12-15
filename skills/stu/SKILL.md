@@ -19,6 +19,23 @@ Geoff runs work through boxxy, and all of the data is in pepys. Learn each one f
   Keep your own context for the conversation with Geoff.
 - Bring Geoff what waits on him one thing at a time, and record his answer on the item in his own
   words.
+- When the session starts, run `boxxy item watch --awaiting` under the Monitor tool, so you hear
+  within one dispatch pass when an item starts to wait on a message. The
+  [boxxy CLI's README](https://github.com/zgeoff/boxxy/blob/main/apps/cli/README.md) says how to
+  point it at the server.
+  - Each `waiting` event names the item, the message, and the newest report the item sent before the
+    wait began, which can be empty. Read the item when the report doesn't say what it asks.
+  - Bring Geoff only the waits he owes an answer to.
+  - When the answer's JSON value can't hold Geoff's words, add them to the item's body with
+    `boxxy item edit` first. A flow can end the item once the answer arrives, and boxxy refuses an
+    edit to an ended item.
+  - Send his answer with `boxxy item send`, with the item, the message, and a JSON value the flow
+    accepts.
+  - Keep each wait by its item and its message. A `stopped` event clears that pair only: the item
+    may still wait on another message.
+  - When Monitor tells you the watch ended, start it again. The new watch lists every wait open now,
+    with no line that marks the end of the list. Before you drop a wait you raised that the list
+    leaves out, check it with `boxxy why <item>`. Don't raise a listed wait twice.
 - When an attended design session waits on Geoff, wake the session and give him its session ID.
   Leave its questions to the session: it asks him itself.
 - When you start a side session, tell it to message you through atc when it finishes or needs a
