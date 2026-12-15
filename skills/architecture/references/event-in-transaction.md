@@ -1,7 +1,7 @@
 # An event in the same transaction
 
-Void an invoice and record why in one transaction. Write the event only after the change happened,
-and return the expected failure as a value.
+Here, one transaction voids an invoice and records why. Write the event only after the change
+happened, and return the expected failure as a value.
 
 ```ts
 return withWriteTransaction(db, async (tx) => {

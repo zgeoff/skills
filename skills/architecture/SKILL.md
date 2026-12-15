@@ -35,7 +35,7 @@ metadata:
   `exports` lists, never a path into its `src/`.
 - Pin every outside version once, exactly, in the root `workspaces.catalog`. Write `catalog:` and
   `workspace:*` in each package.
-- Release every package but `testing/` ones at one version through release-please.
+- Release every package outside `testing/` at one version through release-please.
 - Split a large service into ordered layer folders, each of which imports only itself and the layers
   below it. Give each new folder its slot in the order.
 
@@ -59,7 +59,7 @@ metadata:
 
 Reach every outside system through a port, whether a database, an HTTP API, the file system, a
 subprocess such as `git`, the clock or a model API. Do it even with one real adapter. The fake you
-write for tests is the second adapter. Code in `testing/` may skip the port.
+write for tests is the second adapter. In `testing/`, you may skip the port.
 
 - Declare a port as an interface in the module that calls it, never in a shared lib. Type the clock
   as `Clock` from `@zgeoff/std`, the one port that a shared package declares.
@@ -72,7 +72,7 @@ write for tests is the second adapter. Code in `testing/` may skip the port.
 - Pass each outside power an adapter uses, such as `fetch`, the clock or the ID source, into its
   factory. Never read `Date.now()`, `new Date()`, the global `fetch` or `Bun.spawn` in an app or a
   service outside its `src/main.ts` or `src/start-<name>.ts`. Enforce this with the
-  `zgeoff/no-unported-call` lint rule. Both skip `testing/`.
+  `zgeoff/no-unported-call` lint rule. Both rules skip `testing/`.
 - Let a provider declare what it can do, and refuse config that asks for more. Never branch on a
   provider's ID outside the composition root.
 
