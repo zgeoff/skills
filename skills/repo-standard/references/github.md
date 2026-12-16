@@ -17,9 +17,7 @@ Expect: `[true,false,false,true,true]`.
 
 Repo-sync and Renovate merge their pull requests with auto-merge. The second command makes the
 workflow token read-only by default, and keeps workflows from opening or approving pull requests.
-The release App's token opens the release pull request, so no job needs that permission. See the
-[GitHub App section](https://github.com/zgeoff/tools/blob/main/RELEASING.md#github-app-required-for-the-automated-chain)
-of the tools release doc.
+The release App's token opens the release pull request, so no job needs that permission.
 
 ## Repo-sync secrets
 
