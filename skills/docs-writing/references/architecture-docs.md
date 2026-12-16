@@ -41,6 +41,11 @@ Copy this template, and replace each part in angle brackets:
 
 - **Give the title the name people already use,** such as "Queues" or "The stock ledger". A reader
   looks for the concept by that name.
+- **Describe the system, with the system as its subject.** Say what each part does and why: "The
+  verifier claims the oldest unsettled position, so two verifiers never settle the same one." A doc
+  of orders, such as "Claim the oldest position", hides whether the code already does it, and
+  teaches the rule without the machine behind it. This rule replaces "Lead with what the reader
+  does" from the docs-writing skill.
 - **Open in the domain's words.** The reader thinks in the domain's terms before they know the code,
   so name a package only by what it does, never by its path. Open with what the concept does and the
   one idea the rest of the design follows from.
@@ -54,8 +59,9 @@ Copy this template, and replace each part in angle brackets:
 - **State a rule where it applies,** in the section about the thing it governs. When several rules
   govern one thing, list them under that thing's heading, each as one sentence followed by what it
   guarantees or how it holds. Write no section that collects the rules of the whole doc.
-- **Tell the reader what a change must do,** as an instruction, in the place it applies: "Make each
-  handler's effects safe to repeat with the job's ID."
+- **State what a change must preserve as a property of the system,** in the place it applies: "Each
+  handler's effects are safe to repeat with the job's ID, because a crash can run a job twice." The
+  reader works out the change from the property and its reason.
 - **Give a reason beside the fact it explains,** as a clause or one short sentence. Write no
   paragraph that defends a choice. Keep a rejected alternative only when it stops a reader making a
   tempting wrong change. Put the alternatives you rejected in a decision record when the choice

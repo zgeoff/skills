@@ -71,19 +71,19 @@ its hash on the Deslop line: the PR-body check fails an older hash.
 ## What to fix
 
 The rules behind these faults live in the [skill-writing](../skill-writing/SKILL.md) skill, under
-"Write it plainly". Fix every fault below in one pass, line by line, in every kind of text: a skill,
-a doc, AGENTS.md, a PR description, an issue, a commit message or a code comment.
+"Write it plainly". Fix every fault below in one pass, in every kind of text, a code comment
+included.
 
 Items 1 to 5 leave the reader unsure what a sentence means, so never leave one of them in place.
 Items 6 to 10 are cleanup.
 
 1. **Make a person or the reader the subject.** A thing that acts like a person hides who does the
    work. So does a sentence that states a rule as what "a [noun]" does, such as "a new bed fails
-   when…". Start each such sentence with what the reader does. To test a sentence, look at its
-   subject. When the subject is a thing, such as a file, a table, a rule or a step, and the verb is
-   something a person does, such as "says", "gives", "lets" or "decides", the sentence fails,
-   however quiet the verb. Keep a definition of a term the reader already uses, and a fact about
-   what a program does when it runs.
+   when…". Outside an architecture doc or a decision record, start each such sentence with what the
+   reader does. To test a sentence, look at its subject. When the subject is a thing, such as a
+   file, a table, a rule or a step, and the verb is something a person does, such as "says",
+   "gives", "lets" or "decides", the sentence fails. Keep a definition of a term the reader already
+   uses, and a fact about what a program does when it runs.
 
    ```diff
    - The seed packet decides how deep each seed goes.
@@ -114,7 +114,8 @@ Items 6 to 10 are cleanup.
    + - Water early in the morning, at the roots.
    ```
 
-4. **Turn a described process into the instruction.**
+4. **Turn a described process into the instruction,** except a program's process in an architecture
+   doc or a decision record.
 
    ```diff
    - A second gardener walks the bed and notes each plant that gets too little sun.
