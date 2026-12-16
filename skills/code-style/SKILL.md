@@ -71,7 +71,7 @@ metadata:
   - Make a pure function that takes the values read and returns what to do. Give it a verb from a
     no-I/O row of the [verb table](./references/function-names.md), such as `collect` or `pick`, so
     the
-    [`zgeoff/verb-contract`](https://github.com/zgeoff/tools/blob/main/docs/architecture/oxlint-config-code-style.md)
+    [`zgeoff/verb-contract`](https://github.com/zgeoff/tools/blob/2855d0d5/docs/architecture/oxlint-config-code-style.md)
     lint rule keeps I/O out of it;
   - Make a thin function that does the reads, calls the pure one, and acts on its result. Give it
     the I/O verb that fits, such as `run`, `write` or `remove`, and no decision of its own.
