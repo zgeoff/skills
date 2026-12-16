@@ -117,7 +117,8 @@ and an expiry when the exemption can end, such as the 90 days that the
 
 ## House rules
 
-**Say who does what.** Name the actor. Let a program act: "the check denies the call". When anything
+**Say who does what.** Name the actor. Let a program act: "the check denies the call". In an
+[architecture doc](./references/architecture-docs.md), the system acts throughout. When anything
 else acts ("the field says"), lead with what the reader wants: "The port is in `config.toml`".
 
 **Lead with what the reader does.** Open a paragraph or a bullet with the instruction or the fact
@@ -185,8 +186,7 @@ When the repo has a `check:docs` script, run the checks it lists in place of thi
 
 Fix each failure in a file you changed, then run the checks again. When a check flags a sentence you
 want to keep, rewrite it until the check passes. In your reply, name each failure in a file you
-didn't change, and leave it: it belongs to another change. Outside a repo, or when chex can't run,
-skip the checks and say so in your reply.
+didn't change, and leave it. Outside a repo, or when chex can't run, skip the checks and say so.
 
 `chex prose` also prints "Candidates": lines that need a person's judgment. Fix each one that's a
 real fault. To check prose outside the files it covers, such as AGENTS.md, run
