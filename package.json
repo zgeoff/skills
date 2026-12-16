@@ -12,7 +12,7 @@
   },
   "devDependencies": {
     "@commitlint/cli": "21.3.0",
-    "@zgeoff/chex": "0.10.0",
+    "@zgeoff/chex": "0.10.5",
     "@zgeoff/commitlint-config": "0.1.2",
     "@zgeoff/diet": "0.3.13",
     "@zgeoff/rig": "0.3.17",
