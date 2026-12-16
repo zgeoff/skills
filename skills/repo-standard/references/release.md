@@ -76,10 +76,7 @@ npm expires an unused trusted publisher after 2 days, so do steps 3 to 6 within 
    ```
 
    Expect `gh variable list -R <owner>/<repo>` to list `RELEASE_APP_ID`, and
-   `gh secret list -R <owner>/<repo>` to list `RELEASE_APP_PRIVATE_KEY`. For what the App needs,
-   read the
-   [GitHub App section](https://github.com/zgeoff/tools/blob/main/RELEASING.md#github-app-required-for-the-automated-chain)
-   of the tools release doc.
+   `gh secret list -R <owner>/<repo>` to list `RELEASE_APP_PRIVATE_KEY`.
 
 2. Merge the release config and `main.yml` in a pull request.
 3. Publish `0.0.1` by hand with a trusted publisher for `main.yml`, as npm-publish says. Expect
@@ -97,6 +94,4 @@ When the release pull request's checks outlast the release job's wait, the job l
 the next push run tries the merge again.
 
 When the publish fails, follow [What goes wrong](../../npm-publish/SKILL.md#what-goes-wrong) in
-npm-publish. When the release pull request stays open or a merged one stays untagged, use
-[Troubleshooting](https://github.com/zgeoff/tools/blob/main/RELEASING.md#troubleshooting) in the
-tools release doc.
+npm-publish.
