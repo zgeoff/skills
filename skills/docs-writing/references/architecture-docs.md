@@ -45,7 +45,7 @@ Copy this template, and replace each part in angle brackets:
   verifier claims the oldest unsettled position, so two verifiers never settle the same one." A doc
   of orders, such as "Claim the oldest position", hides whether the code already does it, and
   teaches the rule without the machine behind it. This rule replaces "Lead with what the reader
-  does" from the docs-writing skill.
+  does" and "Say who does what" from the docs-writing skill.
 - **Open in the domain's words.** The reader thinks in the domain's terms before they know the code,
   so name a package only by what it does, never by its path. Open with what the concept does and the
   one idea the rest of the design follows from.
@@ -139,8 +139,8 @@ the deliveries that add stock.
 
 A reader sums the entries up to a sequence number, so two readers at the same number get the same
 count. The ledger keeps a running total per product as a cache, and rebuilds it from the entries
-when the two differ. Fix a wrong total by rebuilding it. Fix a wrong entry by appending a correcting
-entry, never by editing the total, because the next rebuild would undo the edit.
+when the two differ. A wrong entry gets a correcting entry after it, and the total is never edited,
+because the next rebuild would undo the edit.
 
 Entries order by sequence number and never by time. The loading dock and the receiving desk write to
 the same ledger on clocks that can disagree by seconds, and a count ordered by clock would let a

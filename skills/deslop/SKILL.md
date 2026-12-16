@@ -79,11 +79,11 @@ Items 6 to 10 are cleanup.
 
 1. **Make a person or the reader the subject.** A thing that acts like a person hides who does the
    work. So does a sentence that states a rule as what "a [noun]" does, such as "a new bed fails
-   when…". Outside an architecture doc or a decision record, start each such sentence with what the
-   reader does. To test a sentence, look at its subject. When the subject is a thing, such as a
-   file, a table, a rule or a step, and the verb is something a person does, such as "says",
-   "gives", "lets" or "decides", the sentence fails. Keep a definition of a term the reader already
-   uses, and a fact about what a program does when it runs.
+   when…". Start each such sentence with what the reader does. To test a sentence, look at its
+   subject. When the subject is a thing, such as a file, a table, a rule or a step, and the verb is
+   something a person does, such as "says", "gives", "lets" or "decides", the sentence fails. Keep a
+   definition of a term the reader already uses, and a fact about what a program does when it runs.
+   Skip this item in an architecture doc or a decision record.
 
    ```diff
    - The seed packet decides how deep each seed goes.
