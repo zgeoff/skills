@@ -118,12 +118,13 @@ and an expiry when the exemption can end, such as the 90 days that the
 ## House rules
 
 **Say who does what.** Name the actor. Let a program act: "the check denies the call". In an
-[architecture doc](./references/architecture-docs.md), the system acts throughout. When anything
-else acts ("the field says"), lead with what the reader wants: "The port is in `config.toml`".
+[architecture doc](./references/architecture-docs.md), the system acts. When anything else acts
+("the field says"), lead with what the reader wants: "The port is in `config.toml`".
 
-**Lead with what the reader does.** Open a paragraph or a bullet with the instruction or the fact
-the reader acts on. A definition first ("A heavy check is a job that…") or a label and a colon
-("Private:") leaves the reader to work out what to do. Keep these labelled lines:
+**Lead with what the reader does.** Outside an architecture doc, open a paragraph or a bullet with
+the instruction or the fact the reader acts on. A definition first ("A heavy check is a job that…")
+or a label and a colon ("Private:") leaves the reader to work out what to do. Keep these labelled
+lines:
 
 - in a skill, the ones skill-writing asks for: the Key rules lines, the References lines and the
   `**Reply:**` line;
@@ -184,9 +185,9 @@ bun x @zgeoff/chex prose length links readmes skill
 
 When the repo has a `check:docs` script, run the checks it lists in place of this command.
 
-Fix each failure in a file you changed, then run the checks again. When a check flags a sentence you
-want to keep, rewrite it until the check passes. In your reply, name each failure in a file you
-didn't change, and leave it. Outside a repo, or when chex can't run, skip the checks and say so.
+Fix each failure in a file you changed, then run the checks again. Rewrite a flagged sentence you
+want to keep until the check passes. In your reply, name each failure in a file you didn't change,
+and leave it. Outside a repo, or when chex can't run, skip the checks and say so.
 
 `chex prose` also prints "Candidates": lines that need a person's judgment. Fix each one that's a
 real fault. To check prose outside the files it covers, such as AGENTS.md, run
