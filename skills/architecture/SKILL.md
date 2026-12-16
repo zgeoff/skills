@@ -13,14 +13,19 @@ metadata:
 
 # Architecture
 
+## References
+
+- [Event in a transaction](./references/event-in-transaction.md): writing an event.
+
 ## Layout
 
-- In a repo that runs an app or a service, put each package in one of five folders:
+- In a repo that runs an app or a service, put each package in one of six folders:
   - `apps/` for a client a person or an agent runs, such as a CLI or a web app;
   - `services/` for a deployed server or daemon;
   - `modules/` for one domain area each, with no I/O;
   - `adapters/` for one outside system each;
-  - `libs/` for code that belongs to no domain, such as a contract.
+  - `libs/` for code that belongs to no domain, such as a contract;
+  - `testing/` for a private package only tests import, such as a test harness or a local stack.
 - In a repo that only publishes npm packages, put each one in `packages/<name>/`, as the
   [repo-standard](../repo-standard/SKILL.md) skill says.
 - Name a package `@<repo>/<folder>`. Name an adapter `<port>-<system>`, such as `store-sqlite` or
@@ -30,7 +35,7 @@ metadata:
   `exports` lists, never a path into its `src/`.
 - Pin every outside version once, exactly, in the root `workspaces.catalog`. Write `catalog:` and
   `workspace:*` in each package.
-- Release every package at one version through release-please.
+- Release every package outside `testing/` at one version through release-please.
 - Split a large service into ordered layer folders, each of which imports only itself and the layers
   below it. Give each new folder its slot in the order.
 
@@ -38,7 +43,7 @@ metadata:
 
 - Let a module depend on modules and libs, an adapter on the one module whose port it implements and
   on libs, and a lib on libs. Let an app or a service depend on any of those, never on another app
-  or service.
+  or service. Let a `testing/` package depend on any package, and import it only from test code.
 - Never form a cycle. When a module needs work from a module that depends on it, declare a port in
   the caller, and pass the work in from the composition root.
 - Tag every package, and list the allowed edges between packages in `turbo boundaries`. List the
@@ -47,15 +52,14 @@ metadata:
   package that wraps it. Enforce this with a `zgeoff/import-zones` entry, and write the reason in
   it.
 - Keep modules and libs free of I/O, time and randomness, so a test drives their rules with plain
-  values: no `node:` I/O module, `fetch`, `process`, `Date`, or Bun call that reads a file, the
-  network, the clock or a random source. Enforce this with the `zgeoff/no-domain-io` lint rule. The
-  rule lets `node:crypto` through, so take each ID and random value from the ID source passed in.
+  values. Enforce this with the `zgeoff/no-domain-io` lint rule. It lets `node:crypto` through, so
+  take each ID and random value from the ID source passed in.
 
 ## Ports and adapters
 
 Reach every outside system through a port, whether a database, an HTTP API, the file system, a
-subprocess such as `git`, the clock or a model API. Do it even when only one real adapter exists.
-The fake you write for tests is the second adapter.
+subprocess such as `git`, the clock or a model API. Do it even with one real adapter. The fake you
+write for tests is the second adapter. In `testing/`, you may skip the port.
 
 - Declare a port as an interface in the module that calls it, never in a shared lib. Type the clock
   as `Clock` from `@zgeoff/std`, the one port that a shared package declares.
@@ -68,7 +72,7 @@ The fake you write for tests is the second adapter.
 - Pass each outside power an adapter uses, such as `fetch`, the clock or the ID source, into its
   factory. Never read `Date.now()`, `new Date()`, the global `fetch` or `Bun.spawn` in an app or a
   service outside its `src/main.ts` or `src/start-<name>.ts`. Enforce this with the
-  `zgeoff/no-unported-call` lint rule.
+  `zgeoff/no-unported-call` lint rule. Both rules skip `testing/`.
 - Let a provider declare what it can do, and refuse config that asks for more. Never branch on a
   provider's ID outside the composition root.
 
@@ -138,33 +142,15 @@ The fake you write for tests is the second adapter.
 
 ## Data and state
 
-```ts
-return withWriteTransaction(db, async (tx) => {
-  const voided = await tx
-    .updateTable('invoices')
-    .set({ voidedAt: nowMs })
-    .where('id', '=', invoiceID)
-    .executeTakeFirst();
-
-  if (voided.numUpdatedRows === 0n) {
-    return { kind: 'not-found' } as const;
-  }
-
-  await writeEvent(tx, { kind: 'invoice-voided', invoiceID, reason });
-
-  return { kind: 'voided' } as const;
-});
-```
-
 - Keep each service's state in one database, reached through Kysely and opened by one adapter
-  package. Pick the engine that fits the service, such as SQLite on `bun:sqlite` or Postgres. On
-  `bun:sqlite`, build the Kysely dialect from
+  package. Pick the engine that fits, such as Postgres or SQLite on `bun:sqlite` with the dialect
+  from
   [`@zgeoff/kysely-bun-sqlite`](https://github.com/zgeoff/tools/tree/main/packages/kysely-bun-sqlite).
 - Hold the state in ordinary tables, and write an event row in the same transaction as each change,
-  as above. Write the event only for a change that happened. Add a check, such as a trigger, that
-  flags a write to a logged table that no event in its transaction describes. When the event log is
-  the product, such as a store of facts that other services replay, make every table a projection
-  that a replay of the log rebuilds.
+  as [this example](./references/event-in-transaction.md) shows. Write the event only for a change
+  that happened. Add a check, such as a trigger, that flags a write to a logged table that no event
+  in its transaction describes. When the event log is the product, such as a store of facts that
+  other services replay, make every table a projection the log rebuilds.
 - Give each kind of fact one write path that every flow calls.
 - Derive a status from the facts when you can. Store one only as
   [State](../code-style/references/state-and-processes.md#state) in code-style says.
@@ -178,10 +164,13 @@ return withWriteTransaction(db, async (tx) => {
 - Build the test app on the same composition root, through a helper such as `startTestServer`. Pass
   in a fake for each port whose system can't run in a test, and keep the real database and the
   adapters that MSW answers, as the [testing](../testing/SKILL.md) skill says.
+- In an app repo, put a shared harness under `testing/`, and keep a port's fake in its module's
+  `src/test-utils/`, even when shared.
 - Give each port one shared contract suite in the owning module's `src/test-utils/`, and run it
   against both the fake and every real adapter.
-- Never import a test helper from production code. Enforce this with a `zgeoff/import-zones` edge
-  that refuses `**/test-utils/**` outside test files and the test preload.
+- Never import a test helper from production code. Enforce this with `zgeoff/import-zones` edges
+  that allow `**/test-utils/**` and `testing/` packages only from test code: test files, helpers in
+  `**/test-utils/**`, the test preload and `testing/` itself.
 
 ## Generated code
 
