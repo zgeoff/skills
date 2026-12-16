@@ -34,9 +34,9 @@ description, hand back the changes and leave the source alone.
 
 - [Text you wrote](#text-you-wrote): one fresh subagent, one pass over the whole change, and you
   check its work.
-- [What to fix](#what-to-fix): in every file, make the reader the subject, use plain names, turn
-  lead-ins and described processes into instructions, fix a "so" that doesn't follow, and do the
-  cleanup.
+- [What to fix](#what-to-fix): make the reader the subject outside architecture docs and records,
+  use plain names, turn lead-ins and described processes into instructions, fix a "so" that doesn't
+  follow, and do the cleanup.
 - [Leave these alone](#leave-these-alone): formats, commands, the form of the frontmatter, and lines
   that already work.
 - [Check each rewrite](#check-each-rewrite): read it on its own, and run the prose check.
@@ -71,8 +71,7 @@ its hash on the Deslop line: the PR-body check fails an older hash.
 ## What to fix
 
 The rules behind these faults live in the [skill-writing](../skill-writing/SKILL.md) skill, under
-"Write it plainly". Fix every fault below in one pass, in every kind of text, a code comment
-included.
+"Write it plainly". Fix every fault below in one pass, in any text, code comments included.
 
 Items 1 to 5 leave the reader unsure what a sentence means, so never leave one of them in place.
 Items 6 to 10 are cleanup.

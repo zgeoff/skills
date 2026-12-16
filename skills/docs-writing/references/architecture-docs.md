@@ -42,10 +42,10 @@ Copy this template, and replace each part in angle brackets:
 - **Give the title the name people already use,** such as "Queues" or "The stock ledger". A reader
   looks for the concept by that name.
 - **Describe the system, with the system as its subject.** Say what each part does and why: "The
-  verifier claims the oldest unsettled position, so two verifiers never settle the same one." A doc
-  of orders, such as "Claim the oldest position", hides whether the code already does it, and
-  teaches the rule without the machine behind it. This rule replaces "Lead with what the reader
-  does" and "Say who does what" from the docs-writing skill.
+  verifier claims the oldest unsettled position, so two verifiers never settle the same one." Write
+  no orders such as "Claim the oldest position": the reader can't tell whether the code already does
+  it, and learns the rule without the machine behind it. In an architecture doc, follow this in
+  place of "Lead with what the reader does" and "Say who does what" from the docs-writing skill.
 - **Open in the domain's words.** The reader thinks in the domain's terms before they know the code,
   so name a package only by what it does, never by its path. Open with what the concept does and the
   one idea the rest of the design follows from.
