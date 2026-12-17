@@ -34,9 +34,9 @@ description, hand back the changes and leave the source alone.
 
 - [Text you wrote](#text-you-wrote): one fresh subagent, one pass over the whole change, and you
   check its work.
-- [What to fix](#what-to-fix): in every file, make the reader the subject, use plain names, turn
-  lead-ins and described processes into instructions, fix a "so" that doesn't follow, and do the
-  cleanup.
+- [What to fix](#what-to-fix): use plain names, turn lead-ins into sentences, fix a "so" that
+  doesn't follow, and do the cleanup. Outside architecture docs and decision records, make the
+  reader the subject and turn processes into instructions.
 - [Leave these alone](#leave-these-alone): formats, commands, the form of the frontmatter, and lines
   that already work.
 - [Check each rewrite](#check-each-rewrite): read it on its own, and run the prose check.
@@ -71,19 +71,19 @@ its hash on the Deslop line: the PR-body check fails an older hash.
 ## What to fix
 
 The rules behind these faults live in the [skill-writing](../skill-writing/SKILL.md) skill, under
-"Write it plainly". Fix every fault below in one pass, line by line, in every kind of text: a skill,
-a doc, AGENTS.md, a PR description, an issue, a commit message or a code comment.
+"Write it plainly". Fix every fault below in one pass, in any text, unless its item exempts the
+text.
 
-Items 1 to 5 leave the reader unsure what a sentence means, so never leave one of them in place.
-Items 6 to 10 are cleanup.
+Items 1 to 5 leave the reader unsure what a sentence means, so never leave one in place. Items 6 to
+10 are cleanup.
 
 1. **Make a person or the reader the subject.** A thing that acts like a person hides who does the
    work. So does a sentence that states a rule as what "a [noun]" does, such as "a new bed fails
    when…". Start each such sentence with what the reader does. To test a sentence, look at its
    subject. When the subject is a thing, such as a file, a table, a rule or a step, and the verb is
-   something a person does, such as "says", "gives", "lets" or "decides", the sentence fails,
-   however quiet the verb. Keep a definition of a term the reader already uses, and a fact about
-   what a program does when it runs.
+   something a person does, such as "says", "gives", "lets" or "decides", the sentence fails. Keep a
+   definition of a term the reader already uses, and a fact about what a program does when it runs.
+   Skip this item in architecture docs and decision records.
 
    ```diff
    - The seed packet decides how deep each seed goes.
@@ -114,7 +114,8 @@ Items 6 to 10 are cleanup.
    + - Water early in the morning, at the roots.
    ```
 
-4. **Turn a described process into the instruction.**
+4. **Turn a described process into the instruction,** except in architecture docs and decision
+   records.
 
    ```diff
    - A second gardener walks the bed and notes each plant that gets too little sun.

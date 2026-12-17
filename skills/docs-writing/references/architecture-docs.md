@@ -41,6 +41,12 @@ Copy this template, and replace each part in angle brackets:
 
 - **Give the title the name people already use,** such as "Queues" or "The stock ledger". A reader
   looks for the concept by that name.
+- **Describe the system, with the system as its subject.** Say what each part does and why: "A
+  verifier settles a position only while it holds that position's exclusive claim, so two verifiers
+  never settle the same one." Write no orders such as "Claim the oldest position": the reader can't
+  tell whether the code already does it, and learns the rule without the machine behind it. In an
+  architecture doc, follow this in place of "Lead with what the reader does" and "Say who does what"
+  from the docs-writing skill.
 - **Open in the domain's words.** The reader thinks in the domain's terms before they know the code,
   so name a package only by what it does, never by its path. Open with what the concept does and the
   one idea the rest of the design follows from.
@@ -54,8 +60,9 @@ Copy this template, and replace each part in angle brackets:
 - **State a rule where it applies,** in the section about the thing it governs. When several rules
   govern one thing, list them under that thing's heading, each as one sentence followed by what it
   guarantees or how it holds. Write no section that collects the rules of the whole doc.
-- **Tell the reader what a change must do,** as an instruction, in the place it applies: "Make each
-  handler's effects safe to repeat with the job's ID."
+- **State what a change must preserve as a property of the system,** in the place it applies: "Each
+  handler's effects are safe to repeat with the job's ID, because a crash can run a job twice." The
+  reader works out the change from the property and its reason.
 - **Give a reason beside the fact it explains,** as a clause or one short sentence. Write no
   paragraph that defends a choice. Keep a rejected alternative only when it stops a reader making a
   tempting wrong change. Put the alternatives you rejected in a decision record when the choice
@@ -133,8 +140,8 @@ the deliveries that add stock.
 
 A reader sums the entries up to a sequence number, so two readers at the same number get the same
 count. The ledger keeps a running total per product as a cache, and rebuilds it from the entries
-when the two differ. Fix a wrong total by rebuilding it. Fix a wrong entry by appending a correcting
-entry, never by editing the total, because the next rebuild would undo the edit.
+when the two differ. A correction is a new entry at the end of the ledger, because the next rebuild
+would undo an edit to the cached total.
 
 Entries order by sequence number and never by time. The loading dock and the receiving desk write to
 the same ledger on clocks that can disagree by seconds, and a count ordered by clock would let a
