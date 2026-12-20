@@ -2,10 +2,10 @@
 name: ecosystem
 description:
   "Maps the owner's projects: which repos are in scope, what each one is, where its docs start, and
-  how the projects work together around him, from a request he makes to a merged change. Load it
-  before you decide which repo owns a piece of work, when a request names a machine, a service or a
-  tool that the current repo doesn't hold, when you triage or design work that crosses repos, and
-  before you explain how his tools fit together."
+  how the projects work together around him, from a request he makes to a merged change. Agents load
+  it before they decide which repo owns a piece of work, when a request names a machine, a service
+  or a tool that the current repo doesn't hold, when they triage or design work that crosses repos,
+  and before they explain how his tools fit together."
 ---
 
 # Ecosystem
@@ -13,8 +13,8 @@ description:
 Use this map to find which of the owner's projects holds a thing before you decide where work goes,
 and before you ask him. Once you've found the project, read its own docs for the detail.
 
-You hand back nothing. You're done when you know which project owns the thing and you've read its
-docs, or when you've asked the owner where it lives.
+You're done when you know which project owns the thing and you've read its docs, or when you've
+asked the owner where it lives.
 
 ## Key rules
 
@@ -53,13 +53,14 @@ and in no other repo. To check which repos boxxy manages, read `managedRepos` in
 
 ## How the projects work together
 
-An idea from the owner takes this path to a merged change:
+Work the owner asks for takes this path to a merged change:
 
 1. The owner asks Stu for the work. Stu files it as an item in boxxy, or starts a side session that
    shapes the item and files it.
-2. boxxy runs the item through hq's flows. An idea runs triage, which files the item it becomes. A
-   feature gets a design first, and a build item runs rounds of build and review until a merge lands
-   it. A design or an investigation ends with its design and builds nothing. For each flow, read
+2. boxxy runs the item through hq's flows. An idea runs triage, which files the item it becomes,
+   ends it as a duplicate, or asks the owner. A feature gets a design first, and a build item runs
+   rounds of build and review until a merge lands it. A design or an investigation ends with its
+   design and builds nothing. For each flow, read
    [hq's flows doc](https://github.com/zgeoff/hq/blob/main/docs/architecture/flows.md).
 3. For each agent step, hq's atc plug-in runs a headless Claude Code turn through atc, on an imp on
    the cloud host. Triage can read every repo the GitHub App covers, and the other steps can write
@@ -67,17 +68,20 @@ An idea from the owner takes this path to a merged change:
    [hq's atc doc](https://github.com/zgeoff/hq/blob/main/docs/architecture/atc.md) for the roles.
 4. noslop reviews the pull request the build opens. boxxy merges the head that noslop and
    changed-paths passed, once the repo's required checks pass. Before it merges a change to a file
-   the owner holds, such as a skill or a README, boxxy also waits for his go-ahead. Most repos take
-   their CI from the shared workflows in tools, and many prove a change with a `verify` CLI built on
-   wringer.
+   the owner holds, such as a skill or a README, or a change whose list of changed paths GitHub cut
+   short, boxxy also waits for his go-ahead, which holds for that pull request and head only. Most
+   repos take their CI from the shared workflows in tools, and many prove a change with a `verify`
+   CLI built on wringer.
 5. hq sends each attempt's facts to pepys, which answers queries on boxxy's history and the costs it
    knows.
 
-Work also starts in two other ways. When a repo's `main.yml` fails on its default branch, hq's
-red-main source reads it from pepys's feed, and boxxy files a bug for it. And when an item needs the
-owner, for a question, a design or a go-ahead, boxxy sends a report and waits. Stu sees the wait and
-brings it to him. For a design, Stu starts one design session at a time, which does its research,
-asks the owner its own questions and sends boxxy the design. The
+Work also starts from a broken main. When a managed repo's `main.yml` fails on its default branch,
+hq's
+[red-main source](https://github.com/zgeoff/hq/blob/main/docs/architecture/flows.md#the-red-main-source)
+reads it from pepys's feed, and boxxy files a bug for it. Work also waits: when a running item needs
+the owner, for a question, a design or a go-ahead, boxxy sends a report and waits. Stu sees the wait
+and brings it to him. For a design, Stu starts one design session at a time, which does its
+research, asks the owner its own questions and sends boxxy the design with its acceptance lines. The
 [stu skill](https://github.com/zgeoff/skills/blob/main/skills/stu/SKILL.md) holds the rest.
 
 mindbutter holds the owner's decisions, so check it before you ask him something or decide for him.
@@ -91,8 +95,8 @@ runs, so make a change to how boxxy works for the owner in hq.
   find it in a project's line in the table or in a step of the path. Read that project's docs before
   you decide where the work goes. Each repo is public, so read its docs on GitHub when you have no
   checkout.
-- When a request spans several projects, find each project's part. File one item for each part that
-  can land on its own, in that part's repo.
+- When a request spans several projects, find each project's part. Keep one outcome in one item, as
+  the `work-items` skill says, and name each project's part in it.
 - When a thing matches no project here, say so, and ask the owner where it lives. boxxy can't build
   in a repo the table leaves out, so hand that work to the owner with what you found.
 
