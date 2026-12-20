@@ -18,9 +18,9 @@ metadata:
 Judge every metric, rule, route and dashboard against these. Record each departure, with its reason,
 in the repo's project-observability-design skill.
 
-1. Add a signal only when a rule or a panel reads it, and a rule only when someone acts on it.
+1. Add a signal only when a rule or a panel reads it. Send an alert only to someone who acts on it.
 2. Measure what the service delivers, and alert on what its users feel. Show the cause beside it.
-3. Send each alert to whoever can act on it first, and to nobody else.
+3. Send each alert to an agent first: one that fixes it, or one that brings in the person who can.
 4. Take each threshold from a written target or a declared schedule.
 5. Treat missing data as a fault, and let something outside the stack report the stack's death.
 6. Keep every rule, route, dashboard and error project in code, and check the live copy for drift.
@@ -41,7 +41,7 @@ in the repo's project-observability-design skill.
 
 - For each thing the service exists to deliver, such as a report sent or a backup written, emit the
   time it last succeeded, beside the longest gap allowed. A technical metric can stay green while
-  nothing gets delivered.
+  nothing ships.
 - Name counters with `_total` and read them with `rate()` or `increase()`. Record durations and
   sizes as histograms, never as averages.
 - Keep every label to a small, known set of values, such as a route, an outcome or a version. Never
@@ -55,8 +55,10 @@ in the repo's project-observability-design skill.
 
 ## Alert rules
 
-Check each rule against these five tests before it ships, and record the answers in its pull
-request:
+Check each rule that reaches someone, labelled `agent` or `person` as
+[Who hears an alert](#who-hears-an-alert) says, against these five tests before it ships. Record the
+answers in its pull request. A rule that fails them spends an agent's paid work on noise. The
+heartbeat in [Missing data](#missing-data) is exempt from Clears and Rare.
 
 | Test       | Passes when                                                                      |
 | ---------- | -------------------------------------------------------------------------------- |
@@ -82,16 +84,12 @@ Route each alert by who can act on it. Label every rule with one of three values
 - `agent`: an agent can fix it. File it as a work item in the queue an agent works from, once per
   fault. Include the summary, the first step and a link to the evidence.
 - `person`: only a person can act, because the fix needs a decision, an authority or hands that no
-  agent has, such as a payment or a credential only the owner holds. Send it to the agent that
-  speaks for that person. That agent checks the fault, does what it can, and brings the person only
-  what is left.
+  agent has, such as a payment. Send it to the agent that speaks for that person, which brings the
+  person only what it can't settle.
 - `none`: context. Keep it on a dashboard and in the alert history. Nobody hears it.
 
-Never make a person the first to hear an alert. When an agent working a fault finds that it needs a
-person, it asks through the same agent that speaks for them.
-
-Before you label a rule `agent`, check that it passes all five tests. Each firing starts paid work,
-so a rule that fires on noise spends money on nothing.
+Never make a person the first to hear an alert. An agent that finds a fault needs a person asks
+through that same agent.
 
 ## Thresholds
 
@@ -123,19 +121,21 @@ so a rule that fires on noise spends money on nothing.
   zero on a normal day. When it goes over, fix or delete the rules that spent it.
 - Measure what each `agent` rule costs: how many work items it filed, and how many ended with no
   change.
-- Review every rule once a month. Rewrite or delete a rule that fired with nobody acting on it two
-  reviews in a row, and a rule that stayed silenced across two reviews.
+- Review every `agent` and `person` rule once a month. Rewrite or delete a rule that fired with
+  nobody acting on it at two reviews in a row, and a rule whose silence was renewed at the last
+  review.
 
 ## Silences
 
 - Give every silence a reason and a link to the change that fixes the rule, or to the maintenance it
   covers.
-- End each silence by the next monthly review. A silence that never ends hides a broken rule.
+- End each silence by the next monthly review. A silence that never ends hides a broken rule. Renew
+  one only once, at a review, while its fix is still open.
 
 ## Error tracking
 
 - Send every service's unexpected exceptions to an error tracker that groups them into issues, with
-  the release, the environment and the trace ID or request ID attached.
+  the release, the environment and the trace or request ID attached.
 - Give each application one project per environment, so a bug first seen in staging still opens an
   issue in production.
 - Let the tracker notify once for each new issue, each regression and each issue that goes past its
