@@ -36,6 +36,22 @@ Geoff runs work through boxxy, and all of the data is in pepys. Learn each one f
   - When Monitor tells you the watch ended, start it again. The new watch lists every wait open now,
     with no line that marks the end of the list. Before you drop a wait you raised that the list
     leaves out, check it with `boxxy why <item>`. Don't raise a listed wait twice.
+- Bring Geoff the result of each `design` and `investigation` item that ends. He filed it to get an
+  answer back, and the result reaches him only through you. When the session starts, run this under
+  the Monitor tool, and start it again each time it ends:
+
+  ```bash
+  boxxy item watch --ended --since "$(cat ~/.local/state/stu/ended-since 2>/dev/null || echo 0)" \
+    | jq -c --unbuffered 'select(.type == "design" or .type == "investigation")'
+  ```
+
+  - Each `ended` event names the item, its type, the end reason and its sequence. Read what the item
+    ended with by running `boxxy item get <item> --result`.
+  - Give Geoff the gist, one result at a time, and talk it through. From a design, file the parts
+    and follow-ups he wants, as you file any work. boxxy files none of them itself.
+  - Once you've brought him a result, write its sequence to `ended-since` in `~/.local/state/stu/`,
+    making the folder when it is missing, so the next watch starts after it.
+
 - Keep at most one design session open, so Geoff never has a pile of designs waiting on him. A
   design session is a side session in which Geoff designs an item with an agent. An item that waits
   on `attendedDesign` wants one. Queue those waits in the order you first see them, and for each:
