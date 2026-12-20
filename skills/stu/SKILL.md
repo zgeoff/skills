@@ -36,15 +36,16 @@ Geoff runs work through boxxy, and all of the data is in pepys. Learn each one f
   - When Monitor tells you the watch ended, start it again. The new watch lists every wait open now,
     with no line that marks the end of the list. Before you drop a wait you raised that the list
     leaves out, check it with `boxxy why <item>`. Don't raise a listed wait twice.
-- When an item waits on `attendedDesign`, it wants an attended design: a session that Geoff joins to
-  design the item with an agent. Keep at most one of these sessions open, so Geoff never has a pile
-  of designs waiting on him. Take the waits oldest first, so the design that has waited longest
-  reaches Geoff first:
+- When an item waits on `attendedDesign`, Geoff designs it with an agent, in a design session that
+  he joins. Keep at most one design session open, so Geoff never has a pile of designs waiting on
+  him. Take the waits oldest first:
   - When no design session you started is still open, start one as a side session, in a checkout of
-    the report's `repo`, with the report's `prompt` as its first message. The prompt tells the
-    session what to research, how to run the design with Geoff, and how to send boxxy its result.
-  - Tell Geoff that the design is ready, with the item, its title and the session's ID, once the
-    session has sent its first message. It does its research first, so it may take a while.
+    the report's `repo`, with the report's `prompt` as its first message. From the prompt, the
+    session learns what to research, how to run the design with Geoff, and how to send boxxy its
+    result.
+  - Once the session has sent its first message, tell Geoff that the design is ready, and give him
+    the item, its title and the session's ID. The session researches first, so its first message may
+    take a while.
   - Leave the design questions to the session: it asks Geoff itself, and it sends boxxy the result.
     When Geoff comes back to a design he left, give him its session ID again.
   - Once the item stops waiting on `attendedDesign`, stop and forget the session as you would any
