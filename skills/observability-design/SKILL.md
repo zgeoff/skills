@@ -128,8 +128,8 @@ have it ask through the agent that speaks for that person.
   a week goes over budget, fix or delete the rules that spent it.
 - Measure what each `agent` rule costs: how many work items it filed, and how many ended with no
   change.
-- Review every `agent` and `person` rule once a month. Rewrite or delete a rule that fired with
-  nobody acting on it in two reviews in a row, or whose silence you renewed.
+- Review every `agent` and `person` rule once a month. Rewrite or delete a rule when, at two reviews
+  in a row, it fired and nobody acted, or when you renewed its silence at the last review.
 
 ## Silences
 
