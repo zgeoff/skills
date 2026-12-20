@@ -52,12 +52,11 @@ in the repo's project-observability-design skill.
   counter with `_total`. Record durations and sizes as histograms, never as averages.
 - Keep every label to a small, known set of values, such as a route, an outcome or a version. Never
   label by user ID, request ID, job ID or a URL with its query.
-- Set a sample limit on every scrape target, so a scrape that returns too many samples fails. Alert
-  when a target hits its limit.
+- Set a sample limit on every scrape target. Alert when a target hits its limit.
 - Put the service, the environment and the version on every signal, and the trace or request ID on
   each log line and error event that has one. Write logs as one JSON object per line.
 - Turn a number that lives only in database rows into a metric in the service that owns the schema.
-  Never point a rule at a production database: the rule's load lands on production.
+  Never point a rule at a production database, because its load lands there.
 
 ## Alert rules
 
@@ -74,17 +73,14 @@ them spends agent work on noise. Skip the Clears and Rare tests for the heartbea
 | Clears     | it resolves on its own once the fault ends, with no object for a person to clear |
 | Rare       | it can't fire once per object or per commit, and its window holds it steady      |
 
-- Give each rule the fields its message renders from: a symptom title with the number, what is at
-  risk, the first step, a dashboard panel and a log query, what clears it, and when a person is
-  needed. Render the message from those fields, as in
-  [A good alert and a bad one](./references/alert-example.md#the-message-it-renders), never as a
-  dump of labels.
+- Render each alert's message from fields on its rule, as
+  [A good alert and a bad one](./references/alert-example.md) shows, never as a dump of labels.
 - Give each ratio or gauge rule a hold of 2 to 15 minutes. Give an event-count rule a window, such
-  as `increase(backup_failures_total[30m]) > 0` when the target allows no failure, which clears when
-  the window rolls. Give a burn-rate rule a short and a long window in place of a hold.
+  as `increase(backup_failures_total[30m]) > 0`, which clears when the window rolls. Give a
+  burn-rate rule a short and a long window in place of a hold.
 - Group a rule by what a person fixes, such as a scheduled job, never by the object that failed,
   such as one run of it.
-- Keep a paused job and other deliberate choices out of every rule, and show them on a dashboard.
+- Keep a paused job and other deliberate choices out of every rule.
 
 ## Who hears an alert
 
@@ -121,7 +117,7 @@ have it ask through the agent that speaks for that person.
   for 5 minutes, and an `absent()` check for a target that should exist.
 - Choose the no-data behaviour of every other rule on purpose, and write the reason in its pull
   request.
-- Keep one rule in each rule engine that always fires. Send it to a checker outside the stack's own
+- Keep one always-firing rule in each rule engine. Send it to a checker outside the stack's own
   machines, and have that checker tell an agent when the heartbeat stops. A checker on the same
   machines dies with them.
 - Never silence a heartbeat rule.
@@ -133,8 +129,7 @@ have it ask through the agent that speaks for that person.
 - Measure what each `agent` rule costs: how many work items it filed, and how many ended with no
   change.
 - Review every `agent` and `person` rule once a month. Rewrite or delete a rule that fired with
-  nobody acting on it in two review periods in a row, and a rule whose silence you renewed at the
-  last review.
+  nobody acting on it in two reviews in a row, or whose silence you renewed.
 
 ## Silences
 
@@ -146,21 +141,20 @@ have it ask through the agent that speaks for that person.
 ## Error tracking
 
 - Send every service's unexpected exceptions to an error tracker that groups them into issues, with
-  the release, the environment and the trace or request ID attached.
+  the release, the environment and the trace ID.
 - Give each application one project per environment, so a bug first seen in staging still opens an
   issue in production.
 - Let the tracker notify once for each new issue, each regression and each issue whose mute reaches
   its end date, never once per event. Route those notices to an agent on their own path, apart from
   the alert rules, so a noisy project can't bury an alert.
 - Report only failures the code didn't expect. Log an expected refusal, such as a bad request.
-- Watch the error rate with a rule too, so a rise in failures alerts whether or not the tracker
-  posts.
+- Watch the error rate with a rule too.
 
 ## Code and drift
 
 - Declare every rule, contact point, route, dashboard and error project in the repo that owns the
   service. Apply it from CI, through the same review as the code.
-- Lock rules and routes against edits in the UI where the tool allows it.
+- Lock rules and routes against UI edits where the tool allows.
 - Check the live copy against the code on a schedule, and on every pull request that changes it.
   Report drift as an `agent` alert.
 - Test each rule's expression against sample series in CI, so a broken expression fails the pull
