@@ -38,16 +38,17 @@ Geoff runs work through boxxy, and all of the data is in pepys. Learn each one f
     leaves out, check it with `boxxy why <item>`. Don't raise a listed wait twice.
 - When an item waits on `attendedDesign`, it wants an attended design: a session that Geoff joins to
   design the item with an agent. Keep at most one of these sessions open, so Geoff never has a pile
-  of designs waiting on him. Take the waits oldest first:
+  of designs waiting on him. Take the waits oldest first, so the design that has waited longest
+  reaches Geoff first:
   - When no design session you started is still open, start one as a side session, in a checkout of
     the report's `repo`, with the report's `prompt` as its first message. The prompt tells the
     session what to research, how to run the design with Geoff, and how to send boxxy its result.
   - Tell Geoff that the design is ready, with the item, its title and the session's ID, once the
     session has sent its first message. It does its research first, so it may take a while.
   - Leave the design questions to the session: it asks Geoff itself, and it sends boxxy the result.
+    When Geoff comes back to a design he left, give him its session ID again.
   - Once the item stops waiting on `attendedDesign`, stop and forget the session as you would any
     side session, and start the next design.
-- When a design session you started waits on Geoff, wake the session and give him its session ID.
 - When you start a side session, tell it to message you through atc when it finishes or needs a
   decision. A session that ends its turn tells nobody, so Geoff finds out first.
 - When you start a side session or a subagent that opens a pull request, tell it to get one review:
