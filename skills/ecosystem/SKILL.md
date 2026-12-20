@@ -11,9 +11,8 @@ description:
 # Ecosystem
 
 Use this map to find which of the owner's projects holds a thing before you decide where work goes,
-and before you ask him. Each project's own docs hold its detail. Once the map has sent you to a
-project, read those docs. The map holds what no single repo says: how the projects work together
-around the owner.
+and before you ask him. Once you've found the project, read its own docs for the detail. Only this
+map shows how the projects work together around the owner.
 
 You hand back nothing. You're done when you know which project owns the thing and you've read its
 docs, or when you've asked the owner where it lives.
@@ -31,7 +30,7 @@ docs, or when you've asked the owner where it lives.
 ## The projects
 
 Each project is a public repo at `github.com/zgeoff/<name>`. boxxy builds and merges in each one,
-and in no other repo. hq's list of the repos boxxy manages is `managedRepos` in
+and in no other repo. To check which repos boxxy manages, read `managedRepos` in
 [`constants.ts`](https://github.com/zgeoff/hq/blob/main/deployment/src/flows/constants.ts).
 
 | Project    | What it is                                                                                                                                                                               | Start reading                                                                           |
@@ -60,24 +59,24 @@ A request from the owner takes this path to a merged change:
 1. The owner asks Stu for the work. Stu files it as an item in boxxy, or starts a side session that
    shapes the item and files it.
 2. boxxy runs the item through hq's flows: triage, then a design when the item needs one, then
-   rounds of build and review, then the merge.
-   [hq's flows doc](https://github.com/zgeoff/hq/blob/main/docs/architecture/flows.md) lists them.
+   rounds of build and review, then the merge. For each flow, read
+   [hq's flows doc](https://github.com/zgeoff/hq/blob/main/docs/architecture/flows.md).
 3. For each agent step, hq's atc plug-in asks atc for a headless Claude Code session. atc runs each
    session on an imp of its own, on the cloud host. The impz broker gives the session its
    credentials, such as a GitHub App token for the item's repo.
 4. noslop reviews the pull request the build opens. boxxy merges it once noslop's check and the
-   repo's required checks pass. A change to a file the owner holds, such as a skill or a README,
-   also waits for his go-ahead. Most repos take their CI from the shared workflows in tools, and
-   many prove a change with a `verify` CLI built on wringer.
+   repo's required checks pass. Before it merges a change to a file the owner holds, such as a skill
+   or a README, boxxy also waits for his go-ahead. Most repos take their CI from the shared
+   workflows in tools, and many prove a change with a `verify` CLI built on wringer.
 5. pepys records each attempt and what it cost. It also tells boxxy when a repo's main branch fails,
    and boxxy files a bug for it.
 6. When an item needs the owner, for a question, a design or a go-ahead, boxxy sends a report and
    waits. Stu sees the wait, brings it to the owner, and sends his answer back. For a design, Stu
    starts a design session that the owner joins.
 
-Two projects serve every step. mindbutter holds the owner's decisions, so check it before you ask
-him something or decide for him. cloud runs the servers of boxxy, pepys, nixie and the atc gateway,
-so a change to one of those servers' settings belongs in cloud.
+mindbutter and cloud serve every step. mindbutter holds the owner's decisions, so check it before
+you ask him something or decide for him. cloud runs the servers of boxxy, pepys, nixie and the atc
+gateway, so make a change to one of those servers' settings in cloud.
 
 The other projects sit beside the path. nixie is a separate assistant on its own imps. auto-mode
 guards Claude Code sessions that another model drives. dotfiles sets up the owner's own machines.
@@ -86,8 +85,9 @@ vers is a game, and boxxy builds it like any other repo.
 ## Find what owns a thing
 
 - When a request names a thing the current repo doesn't hold, such as an imp, a session or a report,
-  find the project whose line or step names it. Read that project's docs before you decide where the
-  work goes. Each repo is public, so read its docs on GitHub when you have no checkout.
+  find it in a project's line in the table or in a step of the path. Read that project's docs before
+  you decide where the work goes. Each repo is public, so read its docs on GitHub when you have no
+  checkout.
 - When a request spans several steps of the path, split the work by project: each project owns its
   own step.
 - When a thing matches no project here, say so, and ask the owner where it lives. Never place work
