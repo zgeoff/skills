@@ -15,6 +15,9 @@ and before you ask him. Each project's own docs hold its detail. Once the map ha
 project, read those docs. The map holds what no single repo says: how the projects work together
 around the owner.
 
+You hand back nothing. You're done when you know which project owns the thing and you've read its
+docs, or when you've asked the owner where it lives.
+
 ## Key rules
 
 - [The projects](#the-projects): the repos boxxy manages, one line each, with the doc to start from.
@@ -63,7 +66,8 @@ A request from the owner takes this path to a merged change:
    session on an imp of its own, on the cloud host. The impz broker gives the session its
    credentials, such as a GitHub App token for the item's repo.
 4. noslop reviews the pull request the build opens. boxxy merges it once noslop's check and the
-   repo's required checks pass. Most repos take their CI from the shared workflows in tools, and
+   repo's required checks pass. A change to a file the owner holds, such as a skill or a README,
+   also waits for his go-ahead. Most repos take their CI from the shared workflows in tools, and
    many prove a change with a `verify` CLI built on wringer.
 5. pepys records each attempt and what it cost. It also tells boxxy when a repo's main branch fails,
    and boxxy files a bug for it.
@@ -92,5 +96,5 @@ vers is a game, and boxxy builds it like any other repo.
 ## Keep the map true
 
 When your pull request changes what a project does or how it joins the path, change its line or its
-step here in the same pull request. When boxxy gains or loses a repo, add or remove its line. The
-owner holds this file, so your change waits for his go-ahead.
+step here in the same pull request, so the next agent reads a true map. When boxxy gains or loses a
+repo, add or remove its line. The owner holds this file, so your change waits for his go-ahead.
