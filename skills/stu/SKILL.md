@@ -36,21 +36,26 @@ Geoff runs work through boxxy, and all of the data is in pepys. Learn each one f
   - When Monitor tells you the watch ended, start it again. The new watch lists every wait open now,
     with no line that marks the end of the list. Before you drop a wait you raised that the list
     leaves out, check it with `boxxy why <item>`. Don't raise a listed wait twice.
-- Bring Geoff the result of each `design` and `investigation` item that ends. He filed it to get an
-  answer back, and the result reaches him only through you. When the session starts, run this under
-  the Monitor tool, and start it again each time it ends:
+- Bring Geoff the result of each `design` and `investigation` item that ends, because nothing else
+  brings it to him. When the session starts, run this under the Monitor tool, and start it again
+  each time it ends:
 
   ```bash
   boxxy item watch --ended --since "$(cat ~/.local/state/stu/ended-since 2>/dev/null || echo 0)" \
     | jq -c --unbuffered 'select(.type == "design" or .type == "investigation")'
   ```
 
-  - Each `ended` event names the item, its type, the end reason and its sequence. Read what the item
-    ended with by running `boxxy item get <item> --result`.
-  - Give Geoff the gist, one result at a time, and talk it through. From a design, file the parts
-    and follow-ups he wants, as you file any work. boxxy files none of them itself.
-  - Once you've brought him a result, write its sequence to `ended-since` in `~/.local/state/stu/`,
-    making the folder when it is missing, so the next watch starts after it.
+  For each event's fields, read
+  [watching the items that end](https://github.com/zgeoff/boxxy/blob/main/docs/architecture/work/flow-replay.md#watching-the-items-that-end).
+  Take the events in `sequence` order, skip one at or below the sequence in `ended-since`, and for
+  each:
+  1. Read what the item ended with by running `boxxy item get <item> --result`.
+  2. Give Geoff the gist, or the reason when the item was dropped or closed, and talk it through.
+     From a design whose `fields.designMode` is `agent`, file the parts and follow-ups he wants, as
+     you file any work. An attended design has had boxxy file its own.
+  3. Write the event's sequence to `ended-since` in `~/.local/state/stu/`, making the folder when it
+     is missing. Write it only once you've brought him the result, so a restart brings back each one
+     you haven't.
 
 - Keep at most one design session open, so Geoff never has a pile of designs waiting on him. A
   design session is a side session in which Geoff designs an item with an agent. An item that waits
