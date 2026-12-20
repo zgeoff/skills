@@ -13,6 +13,11 @@ metadata:
 
 # Observability design
 
+## References
+
+- [A good alert and a bad one](./references/alert-example.md): writing or reviewing an alert rule,
+  or the message it renders.
+
 ## Principles
 
 Judge every metric, rule, route and dashboard against these. Record each departure, with its reason,
@@ -69,6 +74,11 @@ them spends agent work on noise. Skip the Clears and Rare tests for the heartbea
 | Clears     | it resolves on its own once the fault ends, with no object for a person to clear |
 | Rare       | it can't fire once per object or per commit, and its window holds it steady      |
 
+- Give each rule the fields its message renders from: a symptom title with the number, what is at
+  risk, the first step, a dashboard panel and a log query, what clears it, and when a person is
+  needed. Render the message from those fields, as in
+  [A good alert and a bad one](./references/alert-example.md#the-message-it-renders), never as a
+  dump of labels.
 - Give each ratio or gauge rule a hold of 2 to 15 minutes. Give an event-count rule a window, such
   as `increase(backup_failures_total[30m]) > 0` when the target allows no failure, which clears when
   the window rolls. Give a burn-rate rule a short and a long window in place of a hold.
