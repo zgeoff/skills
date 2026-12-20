@@ -47,12 +47,13 @@ Geoff runs work through boxxy, and all of the data is in pepys. Learn each one f
 
   For each event's fields, read
   [watching the items that end](https://github.com/zgeoff/boxxy/blob/main/docs/architecture/work/flow-replay.md#watching-the-items-that-end).
-  Take the events in `sequence` order, skip one at or below the sequence in `ended-since`, and for
-  each:
-  1. Read what the item ended with by running `boxxy item get <item> --result`.
+  Take the events in `sequence` order, skip one at or below the sequence in `ended-since`, and
+  finish each one before you start the next:
+  1. Read what the item ended with by running `boxxy item get <item> --result`. When the read fails,
+     run it again until it answers, because a later sequence in `ended-since` skips this one.
   2. Give Geoff the gist, or the reason when the item was dropped or closed, and talk it through.
      From a design whose `fields.designMode` is `agent`, file the parts and follow-ups he wants, as
-     you file any work. An attended design has had boxxy file its own.
+     you file any work. boxxy has filed the parts of an attended design that ended designed.
   3. Write the event's sequence to `ended-since` in `~/.local/state/stu/`, making the folder when it
      is missing. Write it only once you've brought him the result, so a restart brings back each one
      you haven't.
