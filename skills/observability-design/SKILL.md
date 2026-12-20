@@ -22,7 +22,7 @@ in the repo's project-observability-design skill.
 2. Measure what the service delivers, and alert on what its users feel. Show the cause beside it.
 3. Send each alert to an agent first: one that fixes it, or one that brings in the person who can.
 4. Take each threshold from a written target or a declared schedule.
-5. Treat missing data as a fault, and let something outside the stack report the stack's death.
+5. Treat missing data as a fault, and have a checker outside the stack report when the stack dies.
 6. Keep every rule, route, dashboard and error project in code, and check the live copy for drift.
 
 ## Signals
@@ -46,8 +46,8 @@ in the repo's project-observability-design skill.
   sizes as histograms, never as averages.
 - Keep every label to a small, known set of values, such as a route, an outcome or a version. Never
   label by user ID, request ID, job ID or a URL with its query.
-- Set a sample limit on every scrape target, so one bad release can't flood the store. Alert on the
-  limit being hit.
+- Set a sample limit on every scrape target, so one bad release can't flood the store. Alert when a
+  target hits its limit.
 - Put the same identifiers on every signal: the service, the environment, the version, and a trace
   ID or a request ID. Write logs as one JSON object per line, with those identifiers on each line.
 - Turn a number that lives only in database rows into a metric in the service that owns the schema.
@@ -55,16 +55,16 @@ in the repo's project-observability-design skill.
 
 ## Alert rules
 
-Check each rule that reaches someone, labelled `agent` or `person` as
-[Who hears an alert](#who-hears-an-alert) says, against these five tests before it ships. Record the
-answers in its pull request. A rule that fails them spends an agent's paid work on noise. The
-heartbeat in [Missing data](#missing-data) is exempt from Clears and Rare.
+Before you ship a rule labelled `agent` or `person`, as [Who hears an alert](#who-hears-an-alert)
+says, check it against these five tests. Record the answers in its pull request. When a rule fails
+them, an agent spends paid work on noise. Skip the Clears and Rare tests for the heartbeat rule in
+[Missing data](#missing-data).
 
 | Test       | Passes when                                                                      |
 | ---------- | -------------------------------------------------------------------------------- |
-| First step | its summary names the first thing to do, and "nothing" is never the answer       |
+| First step | it names the first thing to do, and that is never "nothing"                      |
 | Symptom    | it watches what a user feels, or it sits beside a symptom rule as context        |
-| Owner      | its labels name who acts, and a route exists for that value                      |
+| Owner      | its label matches who acts, and a route exists for that label                    |
 | Clears     | it resolves on its own once the fault ends, with no object for a person to clear |
 | Rare       | it can't fire once per object or per commit, and its window holds it steady      |
 
@@ -79,17 +79,17 @@ heartbeat in [Missing data](#missing-data) is exempt from Clears and Rare.
 
 ## Who hears an alert
 
-Route each alert by who can act on it. Label every rule with one of three values:
+Route each alert by who can act on it. Label every rule `agent`, `person` or `none`:
 
 - `agent`: an agent can fix it. File it as a work item in the queue an agent works from, once per
   fault. Include the summary, the first step and a link to the evidence.
 - `person`: only a person can act, because the fix needs a decision, an authority or hands that no
-  agent has, such as a payment. Send it to the agent that speaks for that person, which brings the
-  person only what it can't settle.
+  agent has, such as a payment. Send it to the agent that speaks for that person. That agent brings
+  the person only what it can't settle itself.
 - `none`: context. Keep it on a dashboard and in the alert history. Nobody hears it.
 
-Never make a person the first to hear an alert. An agent that finds a fault needs a person asks
-through that same agent.
+Never make a person the first to hear an alert. When an agent finds that a fault needs a person,
+have it ask through the agent that speaks for that person.
 
 ## Thresholds
 
@@ -111,19 +111,19 @@ through that same agent.
 - Choose the no-data behaviour of every other rule on purpose, and write the reason in its pull
   request.
 - Keep one rule in each rule engine that always fires. Send it to a checker outside the stack's own
-  machines, which raises an alarm when the heartbeat stops. A checker on the same machines dies with
-  them, and a quiet channel looks the same as a dead one.
+  machines, and have that checker raise an alarm when the heartbeat stops. A checker on the same
+  machines dies with them.
 - Never silence a heartbeat rule.
 
 ## Volume and review
 
-- Set a budget for what reaches a person, counted each day over a week, and measure it. Keep it near
-  zero on a normal day. When it goes over, fix or delete the rules that spent it.
+- Count the alerts that reach a person each day. Keep the count near zero on a normal day, and when
+  a week goes over budget, fix or delete the rules that spent it.
 - Measure what each `agent` rule costs: how many work items it filed, and how many ended with no
   change.
 - Review every `agent` and `person` rule once a month. Rewrite or delete a rule that fired with
-  nobody acting on it at two reviews in a row, and a rule whose silence was renewed at the last
-  review.
+  nobody acting on it in two review periods in a row, and a rule whose silence you renewed at the
+  last review.
 
 ## Silences
 

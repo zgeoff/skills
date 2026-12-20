@@ -35,8 +35,8 @@ npx skills add zgeoff/skills
 - [`code-style`](./skills/code-style): TypeScript style, with the function-name verb table.
 - [`testing`](./skills/testing): where tests live, what they look like and which to run.
 - [`ci-design`](./skills/ci-design): workflows, jobs, budgets and dependency gates.
-- [`observability-design`](./skills/observability-design): metrics, logs, errors and alert rules
-  that someone acts on.
+- [`observability-design`](./skills/observability-design): metrics, logs, errors, alert rules and
+  who hears each alert.
 - [`repo-standard`](./skills/repo-standard): sets up a new repo the way the others are.
 - [`npm-publish`](./skills/npm-publish): a first npm publish, then trusted publishing from CI.
 - [`github-app`](./skills/github-app): a GitHub App for an agent, with no secret on screen.
