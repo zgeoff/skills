@@ -5,8 +5,8 @@ description:
   each kind of service emits, the tests an alert rule passes, who hears each alert, where thresholds
   come from, missing data, the stack's own heartbeat, noise budgets, silences and drift. Load it
   before you add, change, review or port a metric, a log field, an alert rule, a contact point, a
-  dashboard or an error tracker project. Load the repo's project-observability-design skill beside
-  it; where they disagree, the project skill wins."
+  dashboard or an error tracker project. Load the repo's project-observability-design skill too, if
+  any; where they disagree, the project skill wins."
 metadata:
   kind: rule-set
 ---
@@ -43,17 +43,16 @@ in the repo's project-observability-design skill.
 - For each thing the service exists to deliver, such as a report sent or a backup written, emit the
   time it last succeeded, beside the longest gap allowed. A technical metric can stay green while
   nothing ships.
-- Name each metric with its base unit, such as `_seconds` or `_bytes`, and each counter with
-  `_total`. Record durations and sizes as histograms, never as averages.
+- In Prometheus, name each metric with its base unit, such as `_seconds` or `_bytes`, and each
+  counter with `_total`. Record durations and sizes as histograms, never as averages.
 - Keep every label to a small, known set of values, such as a route, an outcome or a version. Never
   label by user ID, request ID, job ID or a URL with its query.
-- Set a sample limit on every scrape target, so a scrape that returns too many series fails. Alert
+- Set a sample limit on every scrape target, so a scrape that returns too many samples fails. Alert
   when a target hits its limit.
 - Put the service, the environment and the version on every signal, and the trace or request ID on
-  each log line and error event. Write logs as one JSON object per line.
+  each log line and error event that has one. Write logs as one JSON object per line.
 - Turn a number that lives only in database rows into a metric in the service that owns the schema.
-  Never point a rule at a production database: the rule's load lands on production, and its query
-  lives outside the repo that owns the schema.
+  Never point a rule at a production database: the rule's load lands on production.
 
 ## Alert rules
 
@@ -71,8 +70,8 @@ them spends agent work on noise. Skip the Clears and Rare tests for the heartbea
 | Rare       | it can't fire once per object or per commit, and its window holds it steady      |
 
 - Give each ratio or gauge rule a hold of 2 to 15 minutes. Give an event-count rule a window, such
-  as `increase(backup_failures_total[30m]) > 0`, which clears when the window rolls. Give a
-  burn-rate rule a short and a long window in place of a hold.
+  as `increase(backup_failures_total[30m]) > 0` when the target allows no failure, which clears when
+  the window rolls. Give a burn-rate rule a short and a long window in place of a hold.
 - Group a rule by what a person fixes, such as a scheduled job, never by the object that failed,
   such as one run of it.
 - Keep a paused job and other deliberate choices out of every rule, and show them on a dashboard.
@@ -99,12 +98,12 @@ have it ask through the agent that speaks for that person.
   the rule.
 - Read a schedule's interval from the schedule itself, such as a cron expression or a config value,
   and fire once the last success is older than its declared deadline, by default 1.5 times the
-  interval. Never infer an interval or a threshold from the metric's own history: a healthy but
+  longest gap the schedule allows. Never infer a threshold from the metric's history: a healthy but
   uneven series then looks the same as a real miss.
 - When a service has no target, write one before you add the rule, and review it after a month of
   real alerts.
-- Alert on an availability target through its burn rate over the target's budget period. A burn that
-  would spend the budget within a day is urgent.
+- Alert on an availability target through its burn rate, measured over a short and a long window. A
+  burn that would spend the period's budget within a day is urgent.
 
 ## Missing data
 
@@ -131,8 +130,8 @@ have it ask through the agent that speaks for that person.
 
 - Give every silence a reason and a link to the change that fixes the rule, or to the maintenance it
   covers.
-- End each silence by the next monthly review. A silence that never ends hides a broken rule. Renew
-  one only once, at a review, while its fix is still open.
+- End each silence by the next monthly review. Renew one only once, at a review, while its fix is
+  still open.
 
 ## Error tracking
 
@@ -140,9 +139,9 @@ have it ask through the agent that speaks for that person.
   the release, the environment and the trace or request ID attached.
 - Give each application one project per environment, so a bug first seen in staging still opens an
   issue in production.
-- Let the tracker notify once for each new issue, each regression and each issue whose mute ends,
-  never once per event. Route those notices to an agent on their own path, apart from the alert
-  rules, so a noisy project can't bury an alert.
+- Let the tracker notify once for each new issue, each regression and each issue whose mute reaches
+  its end date, never once per event. Route those notices to an agent on their own path, apart from
+  the alert rules, so a noisy project can't bury an alert.
 - Report only failures the code didn't expect. Log an expected refusal, such as a bad request.
 - Watch the error rate with a rule too, so a rise in failures alerts whether or not the tracker
   posts.
