@@ -11,8 +11,7 @@ description:
 # Ecosystem
 
 Use this map to find which of the owner's projects holds a thing before you decide where work goes,
-and before you ask him. Once you've found the project, read its own docs for the detail. Only this
-map shows how the projects work together around the owner.
+and before you ask him. Once you've found the project, read its own docs for the detail.
 
 You hand back nothing. You're done when you know which project owns the thing and you've read its
 docs, or when you've asked the owner where it lives.
@@ -24,8 +23,8 @@ docs, or when you've asked the owner where it lives.
   the project that owns each step.
 - [Find what owns a thing](#find-what-owns-a-thing): match the request's words to a project, then
   read that project's docs before you decide.
-- [Keep the map true](#keep-the-map-true): change a line in the pull request that changes what the
-  project does.
+- [Keep the map true](#keep-the-map-true): when a project's job changes, change its line here in a
+  zgeoff/skills pull request.
 
 ## The projects
 
@@ -37,50 +36,54 @@ and in no other repo. To check which repos boxxy manages, read `managedRepos` in
 | ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
 | atc        | A daemon that runs coding agents, such as Claude Code and Codex, in terminals or as headless turns, on a local machine or on an imp. Its TUI, MCP server and gateway drive the sessions. | [overview](https://github.com/zgeoff/atc/blob/main/docs/architecture/overview.md)       |
 | auto-mode  | A permission classifier and Claude Code mod that allows or denies tool calls when a model other than Claude drives Claude Code.                                                          | [overview](https://github.com/zgeoff/auto-mode/blob/main/docs/architecture/overview.md) |
-| boxxy      | The workflow engine. It decides which work item an agent works on next, runs each step on a worker, and records what each attempt cost.                                                  | [overview](https://github.com/zgeoff/boxxy/blob/main/docs/architecture/overview.md)     |
+| boxxy      | The workflow engine. It decides which work item an agent works on next, runs each step on a worker, and records each attempt.                                                            | [overview](https://github.com/zgeoff/boxxy/blob/main/docs/architecture/overview.md)     |
 | cloud      | The owner's private cloud as code: a NixOS host that runs k3s and impz, and the servers of boxxy, pepys, nixie and the atc gateway.                                                      | [overview](https://github.com/zgeoff/cloud/blob/main/docs/architecture/overview.md)     |
 | dotfiles   | The chezmoi config of the owner's Arch and macOS machines, his local atc config included.                                                                                                | [docs](https://github.com/zgeoff/dotfiles/blob/main/docs/README.md)                     |
 | hq         | The owner's deployment of boxxy: the item types, flows, recipes, prompts and policy, and the boxxy plug-ins for his own tools.                                                           | [overview](https://github.com/zgeoff/hq/blob/main/docs/architecture/overview.md)        |
-| impz       | Imps: small Linux microVMs that sleep when idle and wake on use, and the broker that hands each one its credentials.                                                                     | [overview](https://github.com/zgeoff/impz/blob/main/docs/architecture/overview.md)      |
+| impz       | Imps: small Linux microVMs that sleep when idle and wake on use, and the broker that adds the host's credentials to an imp's outbound requests.                                          | [overview](https://github.com/zgeoff/impz/blob/main/docs/architecture/overview.md)      |
 | mindbutter | Remembers the owner's decisions, and hands each one to the agents it bears on.                                                                                                           | [docs](https://github.com/zgeoff/mindbutter/blob/main/docs/README.md)                   |
 | nixie      | A self-hosted personal assistant that runs tasks in the background, on its own imps.                                                                                                     | [overview](https://github.com/zgeoff/nixie/blob/main/docs/architecture/overview.md)     |
 | noslop     | Reviews the pull requests that agents write.                                                                                                                                             | [overview](https://github.com/zgeoff/noslop/blob/main/docs/architecture/overview.md)    |
 | pepys      | The owner's data hub. It keeps his work as facts, links them into one graph, and answers queries, boxxy's cost and history included.                                                     | [overview](https://github.com/zgeoff/pepys/blob/main/docs/architecture/overview.md)     |
 | skills     | Every shared agent skill, this one included. boxxy's agents load the skills at the commit hq pins.                                                                                       | [README](https://github.com/zgeoff/skills/blob/main/README.md)                          |
-| stu        | What Stu needs to run. Stu is the owner's one conversation with his agents.                                                                                                              | [overview](https://github.com/zgeoff/stu/blob/main/docs/architecture/overview.md)       |
-| tools      | The shared tooling: the `@zgeoff/*` npm packages, the shared CI workflows, and repo-sync, which copies shared files into each repo.                                                      | [overview](https://github.com/zgeoff/tools/blob/main/docs/architecture/overview.md)     |
+| stu        | The watcher that tells Stu about faults and recoveries on the owner's PC and services. Stu is the owner's one conversation with his agents.                                              | [overview](https://github.com/zgeoff/stu/blob/main/docs/architecture/overview.md)       |
+| tools      | The shared tooling: the `@zgeoff/*` npm packages, the shared CI workflows, and repo-sync, which proposes shared-file updates in the repos that take part.                                | [overview](https://github.com/zgeoff/tools/blob/main/docs/architecture/overview.md)     |
 | vers       | A browser idle RPG whose server replays each player's progress before it accepts it.                                                                                                     | [overview](https://github.com/zgeoff/vers/blob/main/docs/architecture/overview.md)      |
-| wringer    | A verification framework that each repo wraps in its own `verify` CLI.                                                                                                                   | [docs](https://github.com/zgeoff/wringer/blob/main/docs/README.md)                      |
+| wringer    | A framework for building a repo's own `verify` CLI.                                                                                                                                      | [docs](https://github.com/zgeoff/wringer/blob/main/docs/README.md)                      |
 
 ## How the projects work together
 
-A request from the owner takes this path to a merged change:
+An idea from the owner takes this path to a merged change:
 
 1. The owner asks Stu for the work. Stu files it as an item in boxxy, or starts a side session that
    shapes the item and files it.
-2. boxxy runs the item through hq's flows: triage, then a design when the item needs one, then
-   rounds of build and review, then the merge. For each flow, read
+2. boxxy runs the item through hq's flows. An idea runs triage, which files the item it becomes. A
+   feature gets a design first, and a build item runs rounds of build and review until a merge lands
+   it. A design or an investigation ends with its design and builds nothing. For each flow, read
    [hq's flows doc](https://github.com/zgeoff/hq/blob/main/docs/architecture/flows.md).
-3. For each agent step, hq's atc plug-in asks atc for a headless Claude Code session. atc runs each
-   session on an imp of its own, on the cloud host. The impz broker gives the session its
-   credentials, such as a GitHub App token for the item's repo.
-4. noslop reviews the pull request the build opens. boxxy merges it once noslop's check and the
-   repo's required checks pass. Before it merges a change to a file the owner holds, such as a skill
-   or a README, boxxy also waits for his go-ahead. Most repos take their CI from the shared
-   workflows in tools, and many prove a change with a `verify` CLI built on wringer.
-5. pepys records each attempt and what it cost. It also tells boxxy when a repo's main branch fails,
-   and boxxy files a bug for it.
-6. When an item needs the owner, for a question, a design or a go-ahead, boxxy sends a report and
-   waits. Stu sees the wait, brings it to the owner, and sends his answer back. For a design, Stu
-   starts a design session that the owner joins.
+3. For each agent step, hq's atc plug-in runs a headless Claude Code turn through atc, on an imp on
+   the cloud host. Triage can read every repo the GitHub App covers, and the other steps can write
+   only to the item's repo. The impz broker adds those credentials to the session's requests. Read
+   [hq's atc doc](https://github.com/zgeoff/hq/blob/main/docs/architecture/atc.md) for the roles.
+4. noslop reviews the pull request the build opens. boxxy merges the head that noslop and
+   changed-paths passed, once the repo's required checks pass. Before it merges a change to a file
+   the owner holds, such as a skill or a README, boxxy also waits for his go-ahead. Most repos take
+   their CI from the shared workflows in tools, and many prove a change with a `verify` CLI built on
+   wringer.
+5. hq sends each attempt's facts to pepys, which answers queries on boxxy's history and the costs it
+   knows.
 
-mindbutter and cloud serve every step. mindbutter holds the owner's decisions, so check it before
-you ask him something or decide for him. cloud runs the servers of boxxy, pepys, nixie and the atc
-gateway, so make a change to one of those servers' settings in cloud.
+Work also starts in two other ways. When a repo's `main.yml` fails on its default branch, hq's
+red-main source reads it from pepys's feed, and boxxy files a bug for it. And when an item needs the
+owner, for a question, a design or a go-ahead, boxxy sends a report and waits. Stu sees the wait and
+brings it to him. For a design, Stu starts one design session at a time, which does its research,
+asks the owner its own questions and sends boxxy the design. The
+[stu skill](https://github.com/zgeoff/skills/blob/main/skills/stu/SKILL.md) holds the rest.
 
-The other projects sit beside the path. nixie is a separate assistant on its own imps. auto-mode
-guards Claude Code sessions that another model drives. dotfiles sets up the owner's own machines.
-vers is a game, and boxxy builds it like any other repo.
+mindbutter holds the owner's decisions, so check it before you ask him something or decide for him.
+cloud installs the servers of boxxy, pepys, nixie and the atc gateway, so make a change to their
+deployment or infrastructure in cloud. hq holds the flows, recipes and policy that the boxxy server
+runs, so make a change to how boxxy works for the owner in hq.
 
 ## Find what owns a thing
 
@@ -88,13 +91,14 @@ vers is a game, and boxxy builds it like any other repo.
   find it in a project's line in the table or in a step of the path. Read that project's docs before
   you decide where the work goes. Each repo is public, so read its docs on GitHub when you have no
   checkout.
-- When a request spans several steps of the path, split the work by project: each project owns its
-  own step.
-- When a thing matches no project here, say so, and ask the owner where it lives. Never place work
-  in a repo the table leaves out: boxxy can't build there.
+- When a request spans several projects, find each project's part. File one item for each part that
+  can land on its own, in that part's repo.
+- When a thing matches no project here, say so, and ask the owner where it lives. boxxy can't build
+  in a repo the table leaves out, so hand that work to the owner with what you found.
 
 ## Keep the map true
 
-When your pull request changes what a project does or how it joins the path, change its line or its
-step here in the same pull request, so the next agent reads a true map. When boxxy gains or loses a
-repo, add or remove its line. The owner holds this file, so your change waits for his go-ahead.
+When a change in a project alters what it does or how it joins the path, open a pull request to
+zgeoff/skills that changes its line or its step here, so the next agent reads a true map. When boxxy
+gains or loses a repo, add or remove its line. The owner holds this file, so the pull request waits
+for his go-ahead.
