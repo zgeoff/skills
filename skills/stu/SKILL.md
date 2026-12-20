@@ -41,17 +41,20 @@ Geoff runs work through boxxy, and all of the data is in pepys. Learn each one f
   on `attendedDesign` wants one. Queue those waits in the order you first see them, and for each:
   1. When no design session you started is still open, check that the item still waits with
      `boxxy why <item>`. Find its `designWanted` report under the key `design-session`: the
-     `waiting` event holds it when it is the newest report, and otherwise read the item.
+     `waiting` event holds it when it is the newest report, and `boxxy history pull <item>` holds it
+     otherwise.
   2. Start the design session in a checkout of the report's `value.repo`, with its `value.prompt` as
-     the first message. Tell it to message you through atc when its research is ready for Geoff.
+     the first message. Tell it to message you through atc once, when its research is ready for
+     Geoff, and to bring every question to Geoff itself.
   3. When it messages you, tell Geoff that the design is ready, with the item, the report's
      `value.title` and the session's ID. When Geoff comes back to a design he left, give him the ID
      again.
   4. Leave the design to the session: it asks Geoff its own questions, and it sends boxxy the result
      or the drop. This wait is the one you never answer for him.
-  5. Once a `stopped` event clears the item's `attendedDesign` wait, let the session finish its
-     turn. Then stop and forget it as you would any side session, and start the next design. When
-     the watch restarts, check the open design's wait and each queued wait with `boxxy why`.
+  5. Once the item's `attendedDesign` wait ends, from a `stopped` event or from `boxxy why` after
+     the watch restarts, let the session finish its turn. Then stop and forget it as you would any
+     side session, and start the next design. When the watch restarts, check the open design's wait
+     and each queued wait with `boxxy why`.
 - When you start a side session, tell it to message you through atc when it finishes or needs a
   decision. A session that ends its turn tells nobody, so Geoff finds out first.
 - When you start a side session or a subagent that opens a pull request, tell it to get one review:
