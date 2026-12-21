@@ -185,9 +185,8 @@ directly only where [Seeding](./references/seeding.md) allows.
 - Test each error that the unit throws or returns on purpose. For a throw that can't happen in
   production, delete the branch, or write `invariant()` from `tiny-invariant`.
 - Never assert in a `try`/`catch`: when nothing throws, nothing is asserted.
-- Always `await` `.rejects`, `.resolves`, `toResolve()` and `toReject()`: each returns a promise. On
-  a promise that waits on a Worker, use
-  [`toSettledResult`](./references/matchers.md#a-promise-that-waits-on-a-worker).
+- Always `await` `.rejects`, `.resolves`, `toResolve()`, `toReject()`, and `toThrow()` on an async
+  function: each returns a promise.
 
 ## Narrowing
 

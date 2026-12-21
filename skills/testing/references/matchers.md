@@ -44,40 +44,14 @@ Pick a matcher by the kind of value it checks. The jest-extended matchers reach 
 | Error and promise | `toResolve`                       |
 | Error and promise | `toReject`                        |
 
-- Always `await` Bun's own `.rejects` and `.resolves`, and the package's `toResolve()` and
-  `toReject()`. Each returns a promise. When the test doesn't await that promise, the code after it
-  runs first, and the test can end before the check runs.
-- When the promise waits on a Worker, use none of `.rejects`, `.resolves`, `toResolve()` and
-  `toReject()`. Follow [A promise that waits on a Worker](#a-promise-that-waits-on-a-worker).
+- Always `await` Bun's own `.rejects` and `.resolves`, `toThrow()` on an async function, and the
+  package's `toResolve()` and `toReject()`. Each returns a promise. When the test doesn't await that
+  promise, the code after it runs first, and the test can end before the check runs.
 - For a field the test doesn't decide, put an asymmetric matcher in the value you pass to
   `toStrictEqual`, such as `status: expect.toBeOneOf(['open', 'held'])`.
 - Pass `toPartiallyContain` an object, and `toIncludeAllPartialMembers` an array of objects. When
   you pass `expect.toStartWith('a')` in place of the object, either matcher matches any non-empty
   array. To find an element by a matcher, use `toContainEqual(expect.toStartWith('a'))`.
-
-## A promise that waits on a Worker
-
-Pass each promise that waits on a message from a Worker to `toSettledResult` from `@zgeoff/std`, and
-assert on the result. Assert a rejection's code with `toMatchObject`:
-
-```ts
-const started = await toSettledResult(startIndexer(ctx.worker));
-
-expect(started).toMatchObject({ status: 'rejected', reason: { code: 'INDEX_UNREADABLE' } });
-```
-
-Assert a resolved value with `toStrictEqual`, such as
-`toStrictEqual({ status: 'fulfilled', value: { entries: 3 } })`.
-
-Once the Worker has answered one message, `.rejects`, `.resolves`, `toReject()` and `toResolve()`
-can miss its next one, and the test times out, with or without `await`. Whether they miss it depends
-on what else runs in the process: a second Worker made the hang go away in a probe. With a Worker
-from `new Worker()`, the `bun test` process also keeps running after the timeout, so CI waits for
-the job's own time limit. A test whose Worker answers nothing first can pass, then hang when a
-change to `setupTest()` sends the Worker a message.
-
-Keep `.rejects` for a promise that waits on a file read, a `fetch` or a subprocess. It settles
-those.
 
 ## A value that may be missing
 
