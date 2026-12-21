@@ -91,8 +91,8 @@ When you write or edit a skill of this repo's own, such as a project skill:
   break.
 - `bun run format` fixes formatting.
 - lefthook fixes the staged files before a commit. Before a push, it runs the chex baseline, which
-  lints the files you changed, typechecks the packages they change, and runs the docs checks. Fix
-  what it reports. Run the docs checks when a skill you load says to.
+  lints the files you changed, typechecks the packages they change, runs their related tests and
+  runs the docs checks. Fix what it reports. Run the docs checks when a skill you load says to.
 - A bare `bun run lint` or `bun run typecheck` refuses outside CI. To check your work before a push,
   lint named files with `bun run lint <file>...`, or run `bun run typecheck` in one package's
   folder.
