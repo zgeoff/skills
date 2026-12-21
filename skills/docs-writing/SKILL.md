@@ -100,11 +100,10 @@ tells them nothing new, delete the whole paragraph. Keep a fact that shows only 
 files.
 
 **After a code change, edit a doc only when the change makes it wrong or changes the design it
-states.** Rewrite the sentence the change made false. For an architecture doc, edit only for the
-changes listed in
-[Architecture docs](./references/architecture-docs.md#edit-the-doc-only-when-the-design-changes).
-Add no paragraph for a detail the code holds, such as a new failure case, an option or a tuned
-value. A doc that grows a paragraph per change turns into a changelog.
+states.** Rewrite only the sentences the change made false, and leave every other sentence as it is.
+For an architecture doc, edit only for the changes listed in
+[Architecture docs](./references/architecture-docs.md#edit-the-doc-only-when-the-design-changes). A
+doc that grows a paragraph per change turns into a changelog.
 
 **Give each doc one job, and each fact one doc that owns it.** Write each doc for one reader doing
 one task. Explain each fact, with its reason, in one doc, and link to that doc from the others. When
@@ -195,9 +194,9 @@ real fault. To check prose outside the files it covers, such as AGENTS.md, run
 
 Then run the `cold-read` skill once, across every doc and skill file the change touches, and fix
 everything it finds. Then run the `deslop` skill once, across the same files. Run no second pass of
-either. When a later commit changes a doc or a skill, deslop its lines as the `deslop` skill asks.
-Skip both for a code comment. Then run the checks again. You're done when they pass for the files
-you changed, or you skipped them.
+either. When you edit an existing doc, or a later commit changes one, skip the cold read, and deslop
+only the changed lines as the `deslop` skill asks. Skip both for a code comment. Then run the checks
+again. You're done when they pass for the files you changed, or you skipped them.
 
 **Reply:** for writing, the files you changed, the check output and what the cold read found; for a
 review, each finding with its line and the quoted rule.
