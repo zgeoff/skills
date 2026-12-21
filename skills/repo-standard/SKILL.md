@@ -31,7 +31,7 @@ next step.
   commit straight to `main`.
 - [Workspace and package](#workspace-and-package): Bun pinned twice, the gates in `bunfig.toml`, and
   a workspace with one catalog, even for one package.
-- [Checks and hooks](#checks-and-hooks): the shared configs from zgeoff/tools, the seven scripts CI
+- [Checks and hooks](#checks-and-hooks): the shared configs from zgeoff/tools, the six scripts CI
   runs, and the chex baseline.
 - [Agent files and docs](#agent-files-and-docs): `AGENTS.md` and `CLAUDE.md` from the template, and
   a README by the docs-writing rules.

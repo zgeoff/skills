@@ -80,10 +80,11 @@ Give the root `package.json` these fields:
     `@zgeoff/bun-test-extended`, `knip` and `lefthook`;
   - TypeScript: `tsrs`, `typescript`, `@tsconfig/strictest` and `@types/bun`.
 
-Give it these scripts. Write each one yourself, except `check:docs`, which `chex init` writes, and
-`test`, which `rig init` writes. Outside CI, `chex ci-only` refuses a `lint` or `typecheck` run over
-the whole repo, because a whole-repo run is slow on a small host. It allows `lint` on named files
-and `typecheck` from inside one package's folder, and the pre-push hook's jobs set its override.
+Give it these scripts. Write each one yourself, except `check:docs` and `lint`, which `chex init`
+writes, and `test`, which `rig init` writes. Outside CI, `chex ci-only` refuses a `lint` or
+`typecheck` run over the whole repo, because a whole-repo run is slow on a small host. It allows
+`lint` on named files and `typecheck` from inside one package's folder, and the pre-push hook's jobs
+set its override.
 
 | Script         | Command                                                                                          |
 | -------------- | ------------------------------------------------------------------------------------------------ |
