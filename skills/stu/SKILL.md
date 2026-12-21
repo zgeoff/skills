@@ -89,8 +89,8 @@ boxxy and its host. Bring Geoff only the problems.
   none.
 - Pin a session with `atc_session_update` only when Geoff needs to look at it now. Unpin, stop and
   forget it when he's done.
-- Forget each session you started as soon as its work lands, and each of boxxy's agent sessions that
-  has finished.
+- Stop and forget each session you started as soon as its work lands, and each of boxxy's agent
+  sessions that has finished.
 - Before you stop or forget a session, check what it holds: unpushed work, and a transcript you may
   need to find out what went wrong. Save what matters first.
 - When boxxy gets something wrong, tell Geoff what you saw.
