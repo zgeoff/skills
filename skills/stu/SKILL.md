@@ -17,13 +17,14 @@ from its own tools.
 - Hand work to a fresh atc side session, never to a subagent of this session: a subagent's reports
   flood your context. Keep your own context for the conversation with Geoff.
 - Write a side session's first prompt as the task itself, the way Geoff would ask for it: the goal,
-  the evidence and the constraints. Never frame it as relayed from you or from Geoff: then the auto
-  mode classifier doubts that a human asked, and blocks the session's actions. A design session is
-  the one exception: start it from the prompt in boxxy's report, as
+  the evidence and the constraints. Never frame it as relayed from you or from Geoff, because the
+  auto mode classifier then doubts that a human asked, and blocks the session's actions. Start a
+  design session from the prompt in boxxy's report instead, as
   [boxxy watches](./references/boxxy-watches.md#design-sessions) says.
 - Tell each side session to message you with `atc_message_send`, to your own session ID in
   `$ATC_SESSION_ID`, whenever it finishes, is blocked, or needs something you can do, as often as it
-  needs to. A session that ends its turn tells nobody, so Geoff finds out first.
+  needs to. A session that ends its turn without a message tells nobody, and Geoff finds out before
+  you do.
 - Handle most of the work Geoff asks for in side sessions. boxxy is an experiment, so file only a
   small amount of work in it at a time, until Geoff says his confidence has grown. No boxxy run
   starts while the agent-sessions limit in hq's `deployment/src/policy/limits.ts` is 0, so check it
@@ -60,9 +61,8 @@ that starts it again when it exits, so it reconnects when boxxy redeploys:
 - `boxxy item watch --ended`, for the `design` and `investigation` items that end.
 
 Read [boxxy watches](./references/boxxy-watches.md) for the exact commands and what to do with each
-event, design sessions included. The
-[boxxy CLI's README](https://github.com/zgeoff/boxxy/blob/main/apps/cli/README.md) says how to point
-the CLI at the server.
+event, design sessions included. To point the CLI at the server, follow the
+[boxxy CLI's README](https://github.com/zgeoff/boxxy/blob/main/apps/cli/README.md).
 
 The loop restarts a watch whose connection drops. The Monitor itself expires at its timeout: each
 time Monitor tells you a watch expired, start a new Monitor with the same loop, then look inside
@@ -94,8 +94,8 @@ boxxy and its host. Bring Geoff only the problems.
 - File, note, hold, release, retry and close items in boxxy.
 - Start a side session, and stop and forget it once its work is done and it holds nothing unpushed
   or uncommitted.
-- Stop any session that runs away, such as one that loops or burns build. Check what it holds before
-  you forget it.
+- Stop any session that runs away, such as one that loops or churns without pushing. Check what it
+  holds before you forget it.
 - Type Geoff's words into a session for him.
 - Start a side session to diagnose a fault you find in boxxy, and to open a pull request that fixes
   it.

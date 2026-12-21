@@ -50,8 +50,8 @@ each one before you start the next:
 ## Design sessions
 
 Keep at most one design session open, so Geoff never has a pile of designs waiting on him. A design
-session is a side session in which Geoff designs an item with an agent. An item that waits on
-`attendedDesign` wants one. Queue those waits in the order you first see them, and for each:
+session is a side session in which Geoff designs an item with an agent. Start one for each item that
+waits on `attendedDesign`. Queue those waits in the order you first see them, and for each:
 
 1. When no design session you started is still open, check that the item still waits with
    `boxxy why <item>`. Find its `designWanted` report under the key `design-session`: the `waiting`
@@ -63,7 +63,7 @@ session is a side session in which Geoff designs an item with an agent. An item 
    item, the report's `value.title` and the session's ID. When Geoff comes back to a design he left,
    give him the ID again.
 4. Leave the design to the session: it asks Geoff its own questions, and it sends boxxy the result
-   or the drop. This wait is the one you never answer for him.
+   or the drop. Never answer this wait for him.
 5. Once the item's `attendedDesign` wait ends, from a `stopped` event or from `boxxy why` after a
    new watch starts, let the session finish its turn. Then unpin, stop and forget it, and start the
    next design. When a new watch starts, check the open design's wait and each queued wait with
