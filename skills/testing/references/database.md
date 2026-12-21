@@ -105,17 +105,14 @@ const row = await ctx.db
 expect(row.archived_at).toBeValidDate();
 ```
 
-Before you read the database after a call you expect to reject, settle the call with `.catch()`.
-Until the call settles, its transaction can still be rolling back, and your read races the rollback.
-Then assert the rejection with the rules in the testing skill's [Errors](../SKILL.md#errors) and in
-[Matchers](./matchers.md), then read:
+Before you read the database after a call you expect to reject, await the assertion on its
+rejection, as the testing skill's [Errors](../SKILL.md#errors) says. Until the call settles, its
+transaction can still be rolling back, and your read races the rollback:
 
 ```ts
-const request = ctx.service.archiveNote({ noteID: 'missing' });
-
-await request.catch(() => {});
-
-expect(request).rejects.toMatchObject({ code: 'NOT_FOUND' });
+await expect(ctx.service.archiveNote({ noteID: 'missing' })).rejects.toMatchObject({
+  code: 'NOT_FOUND',
+});
 
 expect(await ctx.service.listNotes()).toStrictEqual([]);
 ```
@@ -125,19 +122,15 @@ rejection into a value as [Failure branches](./boundaries.md#failure-branches) s
 final state back. In this example, a job gives up after its third failed run:
 
 ```ts
-const runJobOnce = () =>
-  ctx.service.runJob({ jobID: 'job_1' }).then(
-    () => null,
-    (error: unknown) => error,
-  );
+const runJobOnce = () => toSettledResult(ctx.service.runJob({ jobID: 'job_1' }));
 
 const outcomes = [await runJobOnce(), await runJobOnce(), await runJobOnce()];
 const job = await ctx.service.readJob({ jobID: 'job_1' });
 
 expect(outcomes).toMatchObject([
-  { code: 'WRITE_FAILED' },
-  { code: 'WRITE_FAILED' },
-  { code: 'GAVE_UP' },
+  { status: 'rejected', reason: { code: 'WRITE_FAILED' } },
+  { status: 'rejected', reason: { code: 'WRITE_FAILED' } },
+  { status: 'rejected', reason: { code: 'GAVE_UP' } },
 ]);
 expect(job.status).toBe('failed');
 ```

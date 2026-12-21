@@ -75,10 +75,12 @@ async function op(args: readonly string[]) {
 }
 
 async function exists(path: string) {
-  return stat(path).then(
-    () => true,
-    () => false,
-  );
+  try {
+    await stat(path);
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 // Checked before the human clicks: the code works once, so a store that fails after the

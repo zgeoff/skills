@@ -168,6 +168,6 @@ Also write an `e2e/` test that loads a route whose handler reads the request. Ad
 request through the stand-in above, so this test is the one place where a real request reaches the
 handler.
 
-Assert a thrown redirect on the rejection itself, with no `await`, as [Matchers](./matchers.md)
-says: `expect(promise).rejects.toMatchObject({ options: { href: '/login' } })`. For the branch
+Assert a thrown redirect on the rejection itself, as [Matchers](./matchers.md) says:
+`await expect(promise).rejects.toMatchObject({ options: { href: '/login' } })`. For the branch
 without a redirect, assert the resolved value.

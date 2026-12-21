@@ -44,10 +44,9 @@ Pick a matcher by the kind of value it checks. The jest-extended matchers reach 
 | Error and promise | `toResolve`                       |
 | Error and promise | `toReject`                        |
 
-- Write Bun's own `.rejects` and `.resolves` without `await`. Bun settles the promise inside the
-  matcher, so an `await` adds nothing.
-- Always `await` the package's `toResolve()` and `toReject()`. Each returns a promise. When the test
-  doesn't await that promise, the test ends before the check runs.
+- Always `await` Bun's own `.rejects` and `.resolves`, and the package's `toResolve()` and
+  `toReject()`. Each returns a promise. When the test doesn't await that promise, the code after it
+  runs first, and the test can end before the check runs.
 - When the promise waits on a Worker, use none of `.rejects`, `.resolves`, `toResolve()` and
   `toReject()`. Follow [A promise that waits on a Worker](#a-promise-that-waits-on-a-worker).
 - For a field the test doesn't decide, put an asymmetric matcher in the value you pass to
@@ -58,11 +57,11 @@ Pick a matcher by the kind of value it checks. The jest-extended matchers reach 
 
 ## A promise that waits on a Worker
 
-Pass each promise that waits on a message from a Worker to `Promise.allSettled`, and assert on the
-result. Assert a rejection's code with `toMatchObject`:
+Pass each promise that waits on a message from a Worker to `toSettledResult` from `@zgeoff/std`, and
+assert on the result. Assert a rejection's code with `toMatchObject`:
 
 ```ts
-const [started] = await Promise.allSettled([startIndexer(ctx.worker)]);
+const started = await toSettledResult(startIndexer(ctx.worker));
 
 expect(started).toMatchObject({ status: 'rejected', reason: { code: 'INDEX_UNREADABLE' } });
 ```

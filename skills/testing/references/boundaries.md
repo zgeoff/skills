@@ -62,9 +62,9 @@ Reach a failure branch with a real failure: an address where nothing listens, an
 returns the error, or a conflicting row. When no real failure reaches the branch, pass the code a
 `mock()` that throws.
 
-To test how code recovers after several calls fail, turn each call's rejection into a value with
-`.then(() => null, (error: unknown) => error)`. Then assert the list of errors and the final state
-in the same test. When you leave a rejection as it is, the test stops at the first failed call.
+To test how code recovers after several calls fail, turn each call's outcome into a value with
+`toSettledResult` from `@zgeoff/std`. Then assert the list of outcomes and the final state in the
+same test. When you leave a rejection as it is, the test stops at the first failed call.
 
 ## Module mocks
 
