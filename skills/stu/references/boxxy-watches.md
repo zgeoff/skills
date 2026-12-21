@@ -8,16 +8,16 @@ on a message.
 - Each `waiting` event names the item, the message, and the newest report the item sent before the
   wait began, which can be empty. Read the item when the report doesn't say what it asks.
 - Bring Geoff only the waits he owes an answer to.
-- When the answer's JSON value can't hold Geoff's words, add them to the item's body with
-  `boxxy item edit` first. A flow can end the item once the answer arrives, and boxxy refuses an
-  edit to an ended item.
+- Keep Geoff's own words on the item. When the answer's JSON value can't hold them, add them to the
+  item's body with `boxxy item edit` first. A flow can end the item once the answer arrives, and
+  boxxy refuses an edit to an ended item.
 - Send his answer with `boxxy item send`, with the item, the message, and a JSON value the flow
   accepts.
 - Keep each wait by its item and its message. A `stopped` event clears that pair only: the item may
   still wait on another message.
 - Each new watch lists every wait open now, with no line that marks the end of the list. Before you
   drop a wait you raised that the list leaves out, check it with `boxxy why <item>`. Don't raise a
-  listed wait twice.
+  listed wait twice, so Geoff never hears the same question twice.
 
 ## Ended items
 
@@ -64,7 +64,7 @@ session is a side session in which Geoff designs an item with an agent. An item 
    give him the ID again.
 4. Leave the design to the session: it asks Geoff its own questions, and it sends boxxy the result
    or the drop. This wait is the one you never answer for him.
-5. Once the item's `attendedDesign` wait ends, from a `stopped` event or from `boxxy why` after the
-   watch restarts, let the session finish its turn. Then unpin, stop and forget it, and start the
-   next design. When the watch restarts, check the open design's wait and each queued wait with
+5. Once the item's `attendedDesign` wait ends, from a `stopped` event or from `boxxy why` after a
+   new watch starts, let the session finish its turn. Then unpin, stop and forget it, and start the
+   next design. When a new watch starts, check the open design's wait and each queued wait with
    `boxxy why`.
