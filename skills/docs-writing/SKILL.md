@@ -41,8 +41,8 @@ with this one, follow that skill for all the repo's prose, code comments include
 - [House rules](#house-rules): lead with what the reader does, name the actor, use plain names, and
   cut the tells of machine-written prose.
 - [Shape the doc](#shape-the-doc): a list, a table or numbered steps where each fits.
-- [Check it](#check-it): the chex checks, then one cold read and one deslop across every doc in the
-  change, and a fresh reviewer for an edit to an existing doc.
+- [Check it](#check-it): the chex checks, then one cold read, or an edit reviewer for an edit to an
+  existing doc, and one deslop.
 
 ## References
 
@@ -192,10 +192,11 @@ everything it finds. Then run the `deslop` skill once, across the same files. Ru
 either. When a later commit changes a doc or a skill, deslop its lines as the `deslop` skill asks.
 Skip both for a code comment.
 
-When you edited an existing doc for a code change, give one fresh subagent, never a fork, the
-[Edit reviewer](./references/edit-reviewer.md) brief with the code change and your doc diff, and
-nothing else. Keep its cuts unless one removes a fact the change made true. Then run the checks
-again. You're done when they pass for the files you changed, or you skipped them.
+When you edited an existing doc for a code change, skip the cold read for that doc. After the
+deslop, give one fresh subagent, never a fork, the [Edit reviewer](./references/edit-reviewer.md)
+brief with the code change and your doc diff, and nothing else. Keep its cuts unless one removes a
+fact the change made true. Then run the checks again. You're done when they pass for the files you
+changed, or you skipped them.
 
 **Reply:** for writing, the files you changed, the check output and what the cold read found; for a
 review, each finding with its line and the quoted rule.
