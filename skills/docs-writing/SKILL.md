@@ -41,8 +41,8 @@ with this one, follow that skill for all the repo's prose, code comments include
 - [House rules](#house-rules): outside architecture docs, lead with what the reader does; name the
   actor; use plain names, and cut the tells of machine-written prose.
 - [Shape the doc](#shape-the-doc): a list, a table or numbered steps where each fits.
-- [Check it](#check-it): the chex checks, then one cold read, or an edit reviewer for an edit after
-  a code change, and one deslop.
+- [Check it](#check-it): chex, one cold read and one deslop; for an edit after a code change, short
+  of a rewrite, an edit reviewer after the deslop in place of the cold read.
 
 ## References
 
@@ -71,7 +71,7 @@ can cause issues".
   - "you", and the present tense;
   - the condition before the instruction;
   - the common case first;
-  - never "simply" or "easy" in a procedure. A reader who is stuck reads them as blame.
+  - never "simply" or "easy" in a procedure: a stuck reader reads them as blame.
 - **[ASD-STE100](https://www.asd-ste100.org/), for instructions only**, meaning numbered steps and
   sentences that tell the reader what to do. Keep STE out of explanation and reference, where its
   short sentences read like orders.
@@ -187,13 +187,12 @@ and leave it. Outside a repo, or when chex can't run, skip the checks and say so
 Fix each real fault among the "Candidates" that `chex prose` prints. To check a file it doesn't
 cover, such as AGENTS.md, run `bun x @zgeoff/chex prose <path>`.
 
-Then run the `cold-read` skill once, across every doc and skill file the change touches, and fix
-everything it finds. Then run the `deslop` skill once, across the same files. Run no second pass of
-either. When a later commit changes a doc or a skill, deslop its lines as the `deslop` skill asks.
-Skip both for a code comment.
+Then run the `cold-read` skill once, and fix what it finds. Then run the `deslop` skill once, across
+every doc and skill file the change touches. Run neither twice. When a later commit changes a doc or
+a skill, deslop its lines as the `deslop` skill asks. Skip both for a code comment.
 
-When you edited an existing doc for a code change, short of a rewrite, skip the cold read for that
-doc. After the deslop, give a fresh subagent, never a fork, only the
+When you edited an existing doc for a code change, short of a rewrite, the cold read leaves that doc
+out. After the deslop, give a fresh subagent, never a fork, only the
 [Edit reviewer](./references/edit-reviewer.md) brief, the code change and your doc diff. Keep its
 cuts unless one removes a fact the change made true.
 
