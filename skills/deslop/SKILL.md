@@ -65,8 +65,8 @@ yourself when it still has a fault from What to fix. Then read each fault it kep
 and fix each one whose reason doesn't hold.
 
 Then run the prose check, and move on with no second pass. When a later commit changes a doc or a
-skill, deslop only the lines it changes yourself, and edit nothing outside them, before you commit
-it. Put its hash on the Deslop line: the PR-body check fails an older hash.
+skill, such as a review fix, deslop only the lines it changes yourself, before you commit it. Put
+its hash on the Deslop line: the PR-body check fails an older hash.
 
 ## What to fix
 
