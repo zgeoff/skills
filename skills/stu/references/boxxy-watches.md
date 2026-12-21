@@ -2,8 +2,16 @@
 
 ## Waits
 
-Run `boxxy item watch --awaiting`, so you hear within one dispatch pass when an item starts to wait
-on a message.
+Run this loop, so you hear within one dispatch pass when an item starts to wait on a message. It
+prints a `restart` line each time it starts a new watch:
+
+```bash
+while true; do
+  echo '{"type":"restart"}'
+  boxxy item watch --awaiting
+  sleep 5
+done
+```
 
 - Each `waiting` event names the item, the message, and the newest report the item sent before the
   wait began, which can be empty. Read the item when the report doesn't say what it asks.
@@ -15,8 +23,9 @@ on a message.
   accepts.
 - Keep each wait by its item and its message. A `stopped` event clears that pair only: the item may
   still wait on another message.
-- Each new watch lists every wait open now, with no line that marks the end of the list. Before you
-  drop a wait you raised that the list leaves out, check it with `boxxy why <item>`. Don't raise a
+- Each new watch lists every wait open now, with no line that marks the end of the list. The list
+  can hold a wait that has ended, so check each wait with `boxxy why <item>` before you raise it.
+  Check a wait you raised that the list leaves out the same way before you drop it. Don't raise a
   listed wait twice, so Geoff never hears the same question twice.
 
 ## Ended items
@@ -57,14 +66,15 @@ waits on `attendedDesign`. Queue those waits in the order you first see them, an
    `boxxy why <item>`. Find its `designWanted` report under the key `design-session`: the `waiting`
    event holds it when it is the newest report, and `boxxy history pull <item>` holds it otherwise.
 2. Start the design session in a checkout of the report's `value.repo`, with its `value.prompt` as
-   the first message. Tell it to message you whenever its research is ready for Geoff or it needs
-   something you can do, and to bring every design question to Geoff itself.
+   the first message. Tell it to message you when its research is ready for Geoff, and whenever it
+   finishes, is blocked or needs something you can do, and to bring every design question to Geoff
+   itself.
 3. When its research is ready, pin the session, and tell Geoff that the design is ready, with the
    item, the report's `value.title` and the session's ID. When Geoff comes back to a design he left,
    give him the ID again.
 4. Leave the design to the session: it asks Geoff its own questions, and it sends boxxy the result
    or the drop. Never answer this wait for him.
 5. Once the item's `attendedDesign` wait ends, from a `stopped` event or from `boxxy why` after a
-   new watch starts, let the session finish its turn. Then unpin, stop and forget it, and start the
-   next design. When a new watch starts, check the open design's wait and each queued wait with
+   `restart` line, let the session finish its turn. Then unpin, stop and forget it, and start the
+   next design. At each `restart` line, check the open design's wait and each queued wait with
    `boxxy why`.
