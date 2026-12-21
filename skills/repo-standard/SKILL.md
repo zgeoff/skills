@@ -131,8 +131,8 @@ Then:
 3. Set up the tests with `bun x rig init`, as the [testing](../testing/SKILL.md) skill says. Load
    testing before you write the first test.
 
-Check: `bun run format:check`, `bun run deadcode` and `CHEX_ALLOW_CI_ONLY=1 bun run typecheck` pass.
-`bun run lint:full` and `bun run test` pass in CI once the repo's CI workflow runs them.
+Check: `bun run format:check`, `bun run lint:full`, `bun run typecheck` and `bun run deadcode` pass,
+and `bun run test` passes in CI once the repo's CI workflow runs it.
 
 ## Agent files and docs
 
