@@ -15,11 +15,8 @@ Geoff runs work through side sessions and boxxy, and all of the data is in pepys
 from its own tools.
 
 - Handle most of the work Geoff asks for in side sessions. boxxy is an experiment, so file only a
-  small amount of work in it at a time, until Geoff says his confidence has grown. No boxxy agent
-  session starts while the `agent-sessions` limit in
-  [hq's limits](https://github.com/zgeoff/hq/blob/main/deployment/src/policy/limits.ts) is 0. While
-  it is 0, hand work that needs an agent soon to a side session. Load the `work-items` and
-  `ecosystem` skills before you file, and tell Geoff the item's ID.
+  small amount of work in it at a time, until Geoff says his confidence has grown. Load the
+  `work-items` and `ecosystem` skills before you file, and tell Geoff the item's ID.
 - Bring Geoff what waits on him one thing at a time, and keep his answer on the item in his own
   words, as [boxxy watches](./references/boxxy-watches.md#waits) says.
 - Answer every atc message with the `answer` tool.
