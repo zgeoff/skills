@@ -80,7 +80,11 @@ Give the root `package.json` these fields:
     `@zgeoff/bun-test-extended`, `knip` and `lefthook`;
   - TypeScript: `tsrs`, `typescript`, `@tsconfig/strictest` and `@types/bun`.
 
-Give it these scripts. `chex init` writes `check:docs`, and `rig init` writes `test`.
+Give it these scripts. Write each one yourself, except `check:docs` and `lint`, which `chex init`
+writes, and `test`, which `rig init` writes. Outside CI, `chex ci-only` refuses a `lint` or
+`typecheck` run over the whole repo, because a whole-repo run is slow on a small host. It allows
+`lint` on named files and `typecheck` from inside one package's folder, and the pre-push hook's jobs
+set its override.
 
 | Script         | Command                                                                                          |
 | -------------- | ------------------------------------------------------------------------------------------------ |
@@ -89,9 +93,9 @@ Give it these scripts. `chex init` writes `check:docs`, and `rig init` writes `t
 | `deadcode`     | `knip`, then `bash scripts/run-knip.sh` once the knip runner is synced                           |
 | `format`       | `oxfmt . && format-codemod --quiet .`                                                            |
 | `format:check` | `oxfmt --check . && format-codemod --check --quiet .`                                            |
-| `lint`         | `oxlint`                                                                                         |
+| `lint`         | `chex ci-only lint -- oxlint`                                                                    |
 | `lint:full`    | `TSRS_FAST=1 oxlint --type-aware --type-check --report-unused-disable-directives-severity error` |
-| `typecheck`    | `bun run --filter '*' typecheck && tsrs --fast -p .`                                             |
+| `typecheck`    | `chex ci-only typecheck -- tsrs --fast -p . && bun run --filter '*' typecheck`                   |
 | `test`         | `rig unit`                                                                                       |
 | `check:docs`   | `chex prose length links readmes skill`                                                          |
 
