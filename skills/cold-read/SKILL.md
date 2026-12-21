@@ -15,7 +15,7 @@ you wrote it, the repo when you didn't. So you can't tell how it reads to someon
 Write down what each file should tell a reader, hand the files to a fresh subagent, the cold reader,
 and compare its answers with yours. Fix each place they differ.
 
-Give a change one cold read, across every doc and skill file the change touches, at one commit. Fix
+Give a change one cold read, at one commit, across the files that [Run it](#run-it) names. Fix
 everything it finds, then go on to deslop. Never read again after the fixes, even when a later
 commit changes a file: a fresh reader always finds something, so a second read would never end.
 
@@ -29,8 +29,8 @@ Hand back:
 
 ## Key rules
 
-- [Run it](#run-it): your answers first, then one fresh subagent that gets every file in the change,
-  told nothing about the change.
+- [Run it](#run-it): your answers first, then one fresh subagent that gets the change's files, minus
+  a doc edited for a code change, told nothing about the change.
 - [Act on it](#act-on-it): turn each finding into a change in the repo: a fix to the file or the
   rules file, or a rule that closes a gap. When another session or a person owns the file, hand the
   finding to them.
@@ -77,7 +77,8 @@ Hand back:
    change touches. A skill's SKILL.md and each of its references are separate files. When the change
    touches more than 20 files, split them across several subagents of 20 files or fewer, and spawn
    them together: past 20 files, one reader's context grows too large. Never use a fork: a fork
-   inherits your conversation.
+   inherits your conversation. Leave out an existing doc that you edited for a code change, short of
+   a rewrite: docs-writing checks it with an edit reviewer.
 6. Give each subagent this prompt and nothing else. `<skill_dir>` is the absolute path of the folder
    this SKILL.md is in.
 

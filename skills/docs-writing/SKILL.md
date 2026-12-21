@@ -18,13 +18,13 @@ Check for these on purpose:
 - padding, such as a paragraph that defends a decision nobody attacked;
 - prose that keeps every rule and still reads like a machine wrote it.
 
-When you write, run the checks, one cold read and one deslop, as [Check it](#check-it) says, and
-hand back the files you changed, the check output and what the cold read found. When you review, run
-only the chex command. List the facts each changed file states, and check each against the code or
-the doc that owns it, then against [What goes in](#what-goes-in). Then read the file against every
-other section, and hand back each finding with its line and the quoted rule. For an architecture doc
-that needs [a rewrite](./references/architecture-docs.md#rewrite-a-doc-that-copies-the-code), hand
-back only that finding.
+When you write, run the steps in [Check it](#check-it), and hand back what the `**Reply:**` line
+lists. When you review, run only the chex command. List the facts each changed file states, and
+check each against the code or the doc that owns it, then against [What goes in](#what-goes-in).
+Then read the file against every other section, and hand back each finding with its line and the
+quoted rule. For an architecture doc that needs
+[a rewrite](./references/architecture-docs.md#rewrite-a-doc-that-copies-the-code), hand back only
+that finding.
 
 When the `skill-writing` skill disagrees with this one about a skill, or `design-docs` about a
 design or a decision record, follow that skill. When a repo's `project-docs-writing` skill disagrees
@@ -38,11 +38,11 @@ with this one, follow that skill for all the repo's prose, code comments include
   for one reading per sentence.
 - [What goes in](#what-goes-in): the present system, nothing a reader can get from the code, an edit
   only when a code change makes the doc wrong or changes the design, one doc per fact.
-- [House rules](#house-rules): lead with what the reader does, name the actor, use plain names, and
-  cut the tells of machine-written prose.
+- [House rules](#house-rules): outside architecture docs, lead with what the reader does; name the
+  actor; use plain names, and cut the tells of machine-written prose.
 - [Shape the doc](#shape-the-doc): a list, a table or numbered steps where each fits.
-- [Check it](#check-it): the chex checks, then one cold read and one deslop across every doc in the
-  change.
+- [Check it](#check-it): chex, one cold read and one deslop; for an edit after a code change, short
+  of a rewrite, an edit reviewer after the deslop in place of the cold read.
 
 ## References
 
@@ -52,6 +52,7 @@ with this one, follow that skill for all the repo's prose, code comments include
 - [The docs/ tree](./references/docs-tree.md): deciding where a doc goes, or writing a spike. For a
   design or a decision record, load the [design-docs](../design-docs/SKILL.md) skill.
 - [READMEs](./references/readmes.md): writing or reviewing a README, with Doc files open too.
+- [Edit reviewer](./references/edit-reviewer.md): checking an edit to a doc after a code change.
 
 ## Cut words, keep it readable
 
@@ -70,7 +71,7 @@ can cause issues".
   - "you", and the present tense;
   - the condition before the instruction;
   - the common case first;
-  - never "simply" or "easy" in a procedure. A reader who is stuck reads them as blame.
+  - never "simply" or "easy" in a procedure: a stuck reader reads them as blame.
 - **[ASD-STE100](https://www.asd-ste100.org/), for instructions only**, meaning numbered steps and
   sentences that tell the reader what to do. Keep STE out of explanation and reference, where its
   short sentences read like orders.
@@ -111,22 +112,19 @@ one task. Explain each fact, with its reason, in one doc, and link to that doc f
 two docs disagree, check the owning doc against the code, and replace the other copy with a link.
 
 **In a code comment,** write why the code is the way it is, and follow the rules in this section and
-the house rules. A comment on an exemption from a check is the one exception: give the PR's link,
-and an expiry when the exemption can end, such as the 90 days that the
-[correct](../correct/SKILL.md) skill sets.
+the house rules. On an exemption in a check's config, give the PR's link, and an expiry when the
+exemption can end.
 
 ## House rules
 
-**Say who does what.** Name the actor. Let a program act: "the check denies the call". When anything
-else acts ("the field says"), lead with what the reader wants: "The port is in `config.toml`".
+**Say who does what.** Name the actor. Let a program act: "the check denies the call". In an
+[architecture doc](./references/architecture-docs.md), the system acts. When anything else acts
+("the field says"), lead with what the reader wants: "The port is in `config.toml`".
 
-**Lead with what the reader does.** Open a paragraph or a bullet with the instruction or the fact
-the reader acts on. A definition first ("A heavy check is a job that…") or a label and a colon
-("Private:") leaves the reader to work out what to do. Keep these labelled lines:
-
-- in a skill, the ones skill-writing asks for: the Key rules lines, the References lines and the
-  `**Reply:**` line;
-- in a published package README, the Features bullets.
+**Lead with what the reader does.** Outside an architecture doc, open a paragraph or a bullet with
+the instruction or the fact the reader acts on. Put a definition, or a label and a colon, after it.
+Keep the labelled lines that skill-writing asks for in a skill, and the Features bullets in a
+published package README.
 
 **Use the plain name.** Call a thing what the reader already calls it. A label you made up, such as
 "a negative" for a failed check, reads as a term they should know.
@@ -170,8 +168,7 @@ A short line that sums up a rule is fine when the rule sits next to it in full.
 - **Formatting.** Tag every code block with a language. Link relative to the file, except where
   [READMEs](./references/readmes.md#the-header) asks for a full URL. Name each placeholder for what
   it holds, such as `<service_id>`, never `xxx`.
-- **Line breaks.** When the repo's pre-commit hook runs a formatter that wraps prose, such as oxfmt,
-  write each paragraph as one line, and let the hook wrap it.
+- **Line breaks.** When a pre-commit formatter wraps prose, write each paragraph as one line.
 
 ## Check it
 
@@ -183,20 +180,24 @@ bun x @zgeoff/chex prose length links readmes skill
 
 When the repo has a `check:docs` script, run the checks it lists in place of this command.
 
-Fix each failure in a file you changed, then run the checks again. When a check flags a sentence you
-want to keep, rewrite it until the check passes. In your reply, name each failure in a file you
-didn't change, and leave it: it belongs to another change. Outside a repo, or when chex can't run,
-skip the checks and say so in your reply.
+Fix each failure in a file you changed, then run the checks again. Rewrite a flagged sentence you
+want to keep until the check passes. In your reply, name each failure in a file you didn't change,
+and leave it. Outside a repo, or when chex can't run, skip the checks and say so.
 
-`chex prose` also prints "Candidates": lines that need a person's judgment. Fix each one that's a
-real fault. To check prose outside the files it covers, such as AGENTS.md, run
-`bun x @zgeoff/chex prose <path>`.
+Fix each real fault among the "Candidates" that `chex prose` prints. To check a file it doesn't
+cover, such as AGENTS.md, run `bun x @zgeoff/chex prose <path>`.
 
-Then run the `cold-read` skill once, across every doc and skill file the change touches, and fix
-everything it finds. Then run the `deslop` skill once, across the same files. Run no second pass of
-either. When a later commit changes a doc or a skill, deslop its lines as the `deslop` skill asks.
-Skip both for a code comment. Then run the checks again. You're done when they pass for the files
-you changed, or you skipped them.
+Then run the `cold-read` skill once, and fix what it finds. Then run the `deslop` skill once, across
+every doc and skill file the change touches. Run neither twice. When a later commit changes a doc or
+a skill, deslop its lines as the `deslop` skill asks. Skip both for a code comment.
 
-**Reply:** for writing, the files you changed, the check output and what the cold read found; for a
-review, each finding with its line and the quoted rule.
+When you edited an existing doc for a code change, short of a rewrite, the cold read leaves that doc
+out. After the deslop, give a fresh subagent, never a fork, only the
+[Edit reviewer](./references/edit-reviewer.md) brief, the code change and your doc diff. Keep its
+cuts unless one removes a fact the change made true.
+
+Then run the checks again. You're done when they pass for the files you changed, or you skipped
+them.
+
+**Reply:** for writing, the files you changed, the check output and what the cold read or edit
+reviewer found; for a review, each finding with its line and the quoted rule.

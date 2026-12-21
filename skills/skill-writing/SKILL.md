@@ -159,11 +159,10 @@ handoff doc, write each lesson as the instruction to follow, with its reason.
    change, and leave it: it belongs to another change. Outside a repo, or when chex can't run, skip
    the checks and say so.
 
-2. Commit the draft. Run the `cold-read` skill once, on that commit, across every doc and skill file
-   the change touches, and fix everything it finds.
-3. Run the `deslop` skill once, across every section you wrote or changed in those files, the
-   cold-read fixes included. A cold-read fix adds words, and the checks in step 4 don't catch
-   padding.
+2. Commit the draft. Run the `cold-read` skill once, on that commit, and fix everything it finds.
+3. Run the `deslop` skill once, across every section you wrote or changed in the change's doc and
+   skill files, the cold-read fixes included. A cold-read fix adds words, and the checks in step 4
+   don't catch padding.
 4. Run the checks again, and commit. Run no second cold read or deslop. Build the PR description
    from the repo's `PULL_REQUEST_TEMPLATE.md` in `.github/`. Tick two lines in its `## Checks`
    section, each with the short hash of the commit it checked:
