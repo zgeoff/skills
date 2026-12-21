@@ -45,8 +45,8 @@ not Postgres transaction isolation levels such as `SERIALIZABLE`:
   - uses database-wide state, such as advisory locks, `LISTEN`/`NOTIFY` or DDL statements;
   - opens its own connection, which you point at the clone.
 
-In a file that uses `clone`, name the code that needs it in a comment, such as
-`// claimJob commits the claim before it runs the job`.
+In a file that uses `clone`, say in a comment what the code under test does that needs it, such as
+`// the job commits its claim before it runs`.
 
 ## SQLite isolation
 
