@@ -77,7 +77,8 @@ Hand back:
    change touches. A skill's SKILL.md and each of its references are separate files. When the change
    touches more than 20 files, split them across several subagents of 20 files or fewer, and spawn
    them together: past 20 files, one reader's context grows too large. Never use a fork: a fork
-   inherits your conversation.
+   inherits your conversation. Leave out an existing doc that you edited for a code change, short of
+   a rewrite: docs-writing checks it with an edit reviewer.
 6. Give each subagent this prompt and nothing else. `<skill_dir>` is the absolute path of the folder
    this SKILL.md is in.
 

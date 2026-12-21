@@ -43,10 +43,10 @@ Copy this template, and replace each part in angle brackets:
   looks for the concept by that name.
 - **Describe the system, with the system as its subject.** Say what each part does and why: "A
   verifier settles a position only while it holds that position's exclusive claim, so two verifiers
-  never settle the same one." Write no orders such as "Claim the oldest position": the reader can't
-  tell whether the code already does it, and learns the rule without the machine behind it. In an
-  architecture doc, follow this in place of "Lead with what the reader does" and "Say who does what"
-  from the docs-writing skill.
+  never settle the same one at once." Write no orders such as "Claim the oldest position": the
+  reader can't tell whether the code already does it, and learns the rule without the machine behind
+  it. In an architecture doc, follow this in place of "Lead with what the reader does" and "Say who
+  does what" from the docs-writing skill.
 - **Open in the domain's words.** The reader thinks in the domain's terms before they know the code,
   so name a package only by what it does, never by its path. Open with what the concept does and the
   one idea the rest of the design follows from.
@@ -140,8 +140,8 @@ the deliveries that add stock.
 
 A reader sums the entries up to a sequence number, so two readers at the same number get the same
 count. The ledger keeps a running total per product as a cache, and rebuilds it from the entries
-when the two differ. A correction is a new entry at the end of the ledger, because the next rebuild
-would undo an edit to the cached total.
+when the two differ. A correction is a new entry, never an edit to the cached total, because the
+next rebuild would undo that edit.
 
 Entries order by sequence number and never by time. The loading dock and the receiving desk write to
 the same ledger on clocks that can disagree by seconds, and a count ordered by clock would let a
