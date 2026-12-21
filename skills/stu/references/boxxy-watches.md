@@ -1,0 +1,70 @@
+# boxxy watches
+
+## Waits
+
+Run `boxxy item watch --awaiting`, so you hear within one dispatch pass when an item starts to wait
+on a message.
+
+- Each `waiting` event names the item, the message, and the newest report the item sent before the
+  wait began, which can be empty. Read the item when the report doesn't say what it asks.
+- Bring Geoff only the waits he owes an answer to.
+- When the answer's JSON value can't hold Geoff's words, add them to the item's body with
+  `boxxy item edit` first. A flow can end the item once the answer arrives, and boxxy refuses an
+  edit to an ended item.
+- Send his answer with `boxxy item send`, with the item, the message, and a JSON value the flow
+  accepts.
+- Keep each wait by its item and its message. A `stopped` event clears that pair only: the item may
+  still wait on another message.
+- Each new watch lists every wait open now, with no line that marks the end of the list. Before you
+  drop a wait you raised that the list leaves out, check it with `boxxy why <item>`. Don't raise a
+  listed wait twice.
+
+## Ended items
+
+Bring Geoff the result of each `design` and `investigation` item that ends, because nothing else
+brings it to him. Read `ended-since` inside the loop, so each new watch starts after the last result
+you brought:
+
+```bash
+while true; do
+  boxxy item watch --ended --since "$(cat ~/.local/state/stu/ended-since 2>/dev/null || echo 0)" \
+    | jq -c --unbuffered 'select(.type == "design" or .type == "investigation")'
+  sleep 5
+done
+```
+
+For each event's fields, read
+[watching the items that end](https://github.com/zgeoff/boxxy/blob/main/docs/architecture/work/flow-replay.md#watching-the-items-that-end).
+Take the events in `sequence` order, skip one at or below the sequence in `ended-since`, and finish
+each one before you start the next:
+
+1. Read what the item ended with by running `boxxy item get <item> --result`. When the read fails,
+   run it again until it answers, because a later sequence in `ended-since` skips this one.
+2. Give Geoff the gist, or the reason when the item was dropped or closed, and talk it through. From
+   a design whose `fields.designMode` is `agent`, file the parts and follow-ups he wants, as you
+   file any work. boxxy has filed the parts of an attended design that ended designed.
+3. Write the event's sequence to `ended-since` in `~/.local/state/stu/`, making the folder when it
+   is missing. Write it only once you've brought him the result, so a restart brings back each one
+   you haven't.
+
+## Design sessions
+
+Keep at most one design session open, so Geoff never has a pile of designs waiting on him. A design
+session is a side session in which Geoff designs an item with an agent. An item that waits on
+`attendedDesign` wants one. Queue those waits in the order you first see them, and for each:
+
+1. When no design session you started is still open, check that the item still waits with
+   `boxxy why <item>`. Find its `designWanted` report under the key `design-session`: the `waiting`
+   event holds it when it is the newest report, and `boxxy history pull <item>` holds it otherwise.
+2. Start the design session in a checkout of the report's `value.repo`, with its `value.prompt` as
+   the first message. Tell it to message you whenever its research is ready for Geoff or it needs
+   something you can do, and to bring every design question to Geoff itself.
+3. When its research is ready, pin the session, and tell Geoff that the design is ready, with the
+   item, the report's `value.title` and the session's ID. When Geoff comes back to a design he left,
+   give him the ID again.
+4. Leave the design to the session: it asks Geoff its own questions, and it sends boxxy the result
+   or the drop. This wait is the one you never answer for him.
+5. Once the item's `attendedDesign` wait ends, from a `stopped` event or from `boxxy why` after the
+   watch restarts, let the session finish its turn. Then unpin, stop and forget it, and start the
+   next design. When the watch restarts, check the open design's wait and each queued wait with
+   `boxxy why`.
