@@ -34,8 +34,8 @@ bash <skill_dir>/scripts/codex-model.sh sol
 Then run Codex, with that ID as `<model>`:
 
 ```bash
-codex exec -s read-only -c model=<model> -c model_reasoning_effort=medium \
-  -o <reply.md> - < <prompt.md>
+codex exec -s read-only -c approval_policy=never -c model=<model> \
+  -c model_reasoning_effort=medium -o <reply.md> - < <prompt.md>
 ```
 
 `<prompt.md>` is the prompt file. `-` makes Codex read it from stdin, and `-o` writes Codex's last
@@ -45,6 +45,8 @@ message to `<reply.md>`.
   or `--base`. Name the diff command in the prompt instead.
 - **`git diff HEAD` skips untracked files.** Run `git add -N <file>` on each new file first, so the
   diff shows it. The entry stays in the index until you commit or `git reset <file>`.
+- **Keep `-c approval_policy=never`.** Without it, Codex can ask to run a command outside the
+  read-only sandbox, and the user's config can approve that with nobody asked.
 - **Outside a git repo,** add `--skip-git-repo-check`.
 - **Pass the model with `-c model=`.** Without it, Codex uses the model in its config file, which
   can differ from the one the user picked. When the user names another Codex model, such as astra,
