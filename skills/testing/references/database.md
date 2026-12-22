@@ -2,12 +2,20 @@
 
 Test a package that owns tables, through its migrations or its queries, against the real engine:
 Postgres for a Postgres package, SQLite for a SQLite package. Never use an engine reimplemented in
-JavaScript, such as `pg-mem`: it misses SQL errors, constraint violations and migration mistakes. An
+JavaScript, such as `pg-mem`. SQL errors, constraint violations, migration mistakes and
+query-builder edge cases are the defects these tests catch, and a reimplementation misses them. An
 in-memory SQLite database (`:memory:`) is the real engine.
+
+Give each test a database whose rows no other test sees, and pass its connection into the code under
+test. When the code opens its own connection, point that connection at the test's database, as
+[Postgres isolation](#postgres-isolation) and [SQLite isolation](#sqlite-isolation) say. Follow the
+testing skill's rules on [setupTest](../SKILL.md#setuptest), [Cleanup](../SKILL.md#cleanup) and
+[Test data](../SKILL.md#test-data) here too.
 
 - [Postgres isolation](#postgres-isolation)
 - [SQLite isolation](#sqlite-isolation)
 - [Booting a service](#booting-a-service)
+- [Seeding rows](#seeding-rows)
 - [Reading results back](#reading-results-back)
 - [Timestamps and order](#timestamps-and-order)
 - [Access rules](#access-rules)
@@ -42,11 +50,12 @@ In a file that uses `clone`, comment on what the code under test does that needs
 
 ## SQLite isolation
 
-Give each test a copy of a migrated template file.
+Give each test a copy of a migrated template file, so no test spends its time on migrations.
 
-In the test-database helper, migrate the template once per run. Before any test copies the template,
-close the helper's connection to the template or checkpoint the template's write-ahead log.
-Otherwise a copy of the main file misses the changes still in the log, migrations included.
+The test-database helper migrates the template once per run. Before any test copies the template,
+the helper closes its connection to the template or checkpoints the template's write-ahead log. When
+you copy the main file alone, the copy misses the changes that are still in the log, migrations
+included. When you write such a helper, do the same.
 
 Choose how the test gets its copy:
 
@@ -55,23 +64,33 @@ Choose how the test gets its copy:
 - When the code takes the connection as an argument, load the template's bytes into an in-memory
   database with `Database.deserialize` from `bun:sqlite`.
 
-Open SQLite with `synchronous = off` in the helper, because a sync on each commit costs time. In a
-test of what survives a crash, use production's setting.
+Open SQLite with `synchronous = off` in the helper. Your tests never need their writes to survive a
+power loss, and a sync on each commit costs time. In a test of what survives a crash, use
+production's setting.
 
 ## Booting a service
 
 Give a service one function that builds it, such as `createNotesService({ db })`, and call it from
-the production entrypoint and from every test. Never copy the service's configuration into a test's
-setup: the copy drifts from production.
+the production entrypoint and from every test. In a test, pass in only the I/O that you may replace
+under the testing skill's [Boundaries](../SKILL.md#boundaries) rules, such as the database and the
+clock. Never copy the service's configuration into a test's setup. The copy drifts from production.
 
-In `setupTest()`, boot the service through that function. When the service refuses to start until
-its data exists, boot it in the test body, after the test creates that data.
+In `setupTest()`, get the test database and boot the service through that function. Create no data
+there, as in the [testing skill](../SKILL.md#setuptest). When the service refuses to start until its
+data exists, boot it in the test body, after the test creates that data.
+
+## Seeding rows
+
+Follow [Seeding](./seeding.md) when you write a seed, and in the tests of the module that creates
+the rows. In every other test, seed the rows as the testing skill's
+[Stored state](../SKILL.md#stored-state) says.
 
 ## Reading results back
 
-In the tests of the module that creates the rows, query the table directly. With Kysely, read a row
-that must exist with `executeTakeFirstOrThrow()`, and select only the column under test when only
-that column matters. Assert absence with `executeTakeFirst()` and `toBeUndefined()`.
+Read a row back as the testing skill's [Stored state](../SKILL.md#stored-state) says. In the tests
+of the module that creates the rows, query the table directly. With Kysely, read a row that must
+exist with `executeTakeFirstOrThrow()`, and select only the column under test when only that column
+matters. Assert absence with `executeTakeFirst()` and `toBeUndefined()`.
 
 ```ts
 // archive-note.test.ts, in the module that creates notes
@@ -86,9 +105,21 @@ const row = await ctx.db
 expect(row.archived_at).toBeValidDate();
 ```
 
-To test several failed calls, make them one after another in one test, and turn each rejection into
-a value as [Failure branches](./boundaries.md#failure-branches) shows. Then read the final state
-back. In this example, a job gives up after its third failed run:
+Before you read the database after a call you expect to reject, await the assertion on its
+rejection, as the testing skill's [Errors](../SKILL.md#errors) says. Until the call settles, its
+transaction can still be rolling back, and your read races the rollback:
+
+```ts
+await expect(ctx.service.archiveNote({ noteID: 'missing' })).rejects.toMatchObject({
+  code: 'NOT_FOUND',
+});
+
+expect(await ctx.service.listNotes()).toStrictEqual([]);
+```
+
+To test several failed calls, make the calls one after another in one test. Turn each call's
+rejection into a value as [Failure branches](./boundaries.md#failure-branches) shows, then read the
+final state back. In this example, a job gives up after its third failed run:
 
 ```ts
 const runJobOnce = () => toSettledResult(ctx.service.runJob({ jobID: 'job_1' }));
@@ -117,18 +148,21 @@ Give the tie its own test, with two rows that share the timestamp.
 
 ## Access rules
 
-Write the tests that [Access rules](./schemas-and-access.md#access-rules) lists. In the test body,
-build the client the caller calls through, such as an API client signed in as that user, or the
-test's connection switched to that Postgres role.
+Write the tests that [Access rules](./schemas-and-access.md#access-rules) lists, with one caller in
+each test. Seed that caller's user or role. In the test body, build the client the caller calls
+through, such as an API client signed in as that user, or the test's connection switched to that
+Postgres role.
 
 To test as a Postgres role under `transaction` isolation, run `SET LOCAL ROLE` on the test's
-connection, with one role per test. Never open a second connection as the role: it can't see the
-rows that the test's open transaction seeded.
+connection, with one role per test. Never open a second connection as the role. The test's
+transaction never commits the rows it seeded, so a second connection can't see them.
 
 ## Configuration stored in the database
 
-When a service reads its configuration from a table, seed the configuration rows, and never stub the
-read. Which row wins, such as the most specific match, is the behaviour under test.
+When a service reads its configuration from a table, seed the configuration rows through the seeds
+of the module that creates the table's rows, and let the real query pick the row that applies. Never
+stub the configuration read. Which row wins, such as the most specific match, is the behaviour under
+test.
 
 ## SQL built from identifiers
 

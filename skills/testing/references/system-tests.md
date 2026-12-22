@@ -1,7 +1,14 @@
 # System tests
 
 Never sleep to let a service settle. Wait on a condition. Never overwrite, truncate, mount or delete
-a host resource that this run didn't create.
+a host resource that this run didn't create. Never put `#[ignore]` on a Rust test that needs a real
+system: give it the module and the nextest profile from
+[Rust tests that need a real system](#rust-tests-that-need-a-real-system). Every profile skips an
+ignored test, and nothing reports that the test stopped running.
+
+These rules add to the [testing skill](../SKILL.md). They cover where each kind of test lives, a
+test that runs a whole program, a browser or a VM, and a test that touches something the whole host
+shares, such as a kernel timer or a fixed path.
 
 - [Package layout](#package-layout)
 - [End-to-end suites](#end-to-end-suites)
@@ -41,17 +48,22 @@ packages/ledger/
     └── import-statement.bench.ts   benchmark of the running program
 ```
 
+Export the helpers from `package.json` as `"./test-utils/*": "./src/test-utils/*.ts"`, so other
+packages' tests import them.
+
 | The test                                                                                                                        | Put it                                                                                                             |
 | ------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
 | starts, as a process, a program that `rig.config.ts` declares for [rig](https://github.com/zgeoff/tools/tree/main/packages/rig) | in `e2e/` of the package that builds the program, named with a prefix from [End-to-end suites](#end-to-end-suites) |
 | scores a corpus                                                                                                                 | in `evals/<name>/` of the package whose code it scores, as [Evaluation suites](#evaluation-suites) shows           |
 | measures a running program                                                                                                      | in `bench/` of the package that builds the program, as [Benchmarks](#benchmarks) shows                             |
 | needs a real system, such as a browser or a container                                                                           | where [Where each test runs](./slow-tests.md#where-each-test-runs) says, with the command it names                 |
+| imports several packages                                                                                                        | beside the module it tests, in the package that wires them together, never in `integration/`                       |
+| does anything else                                                                                                              | beside the module or script it tests                                                                               |
 
 ## End-to-end suites
 
 An `e2e/` test runs a program from the test's own package as a separate process, and drives the
-program from outside.
+program from outside. Start each file name with a prefix from [E2e prefixes](#e2e-prefixes).
 
 ### Start the program through rig
 
@@ -77,11 +89,13 @@ program from outside.
      program in a pseudo-terminal.
 4. Run the tests with `bun run test:e2e <file>`, the script that runs `rig e2e`. When `package.json`
    lacks the script, `git add` your first `e2e/` test file, then run `bun x rig init`. It adds the
-   script only once git tracks a test file for it. `rig e2e` builds each program once. Under a plain
-   `bun test`, `resolveProgram` gives the command that runs the source, and in CI it throws when
-   nothing built the program.
+   script only once git tracks a test file for it. `rig e2e` builds each program once, and
+   `resolveProgram` gives the command that runs the built file. When you run one `e2e/` file with
+   `bun test` on your machine, `resolveProgram` gives the command that runs the source. In CI,
+   `resolveProgram` throws when nothing built the program.
 
-This test needs no `setupTest`, because `await using` stops the program when the test ends:
+This test needs no `setupTest`, because `await using` stops the program when the test ends. After an
+explicit `stop`, the disposal finds no running process and does nothing:
 
 ```ts
 // packages/ledger/e2e/stop-on-signal.test.ts, in a made-up repo
@@ -127,9 +141,12 @@ test of the code that the case reaches.
 
 ### Files and shared hosts
 
-Never share a `setupTest` or a cleanup between `e2e/` test files. A file's own `setupTest` may call
-a shared helper from `src/test-utils/`, such as the reset helper below. Inside an `e2e/` test, you
-may chain acts, and assert after each one. Each act needs the state that the act before it left.
+Never share a `setupTest` or a cleanup between `e2e/` test files: when a file needs one, give it its
+own. A file's own `setupTest` may call a shared helper from `src/test-utils/`, such as the reset
+helper below. Inside an `e2e/` test, you may chain acts, and assert after each one. Each act needs
+the state that the act before it left. Outside `e2e/`, give each test one act, as
+[Test shape](../SKILL.md#test-shape) says, apart from a property test that applies generated
+operations, as [Property tests](#property-tests) allows.
 
 To share a slow service, such as a VM or a database container, across the `e2e/` tests:
 
@@ -147,13 +164,16 @@ To share a slow service, such as a VM or a database container, across the `e2e/`
    `bun run test:e2e`. rig runs each module once each time `bun run test:e2e` runs, outside the test
    files.
 
-Leave the `.docker` suffix off the `e2e/` test files that connect to the service. `bun run test:e2e`
-skips a file that has it.
+Leave the `.docker` suffix off the `e2e/` test files that connect to the service. The suffix is for
+a test that starts a container itself, and `bun run test:e2e` skips a file that has it.
 
 - Never start a shared service in the `[test] preload` of `bunfig.toml`. `bun run test` loads that
-  file too, and would start the service for nothing, or fail on a machine without it.
+  file too, and would start the service for nothing, or fail on a machine without it. Wire
+  everything else a test needs in each file's own `setupTest`, as [setupTest](../SKILL.md#setuptest)
+  says. Skip `setupTest` in a test that needs only a program it starts with `await using`.
 - Reset the shared service to its starting state in each file's `setupTest`, through one reset
-  helper in `src/test-utils/`. When the service has no reset, make the helper rebuild its state.
+  helper in `src/test-utils/`. When the service has no reset, make the helper rebuild its state,
+  such as by recreating the database.
 - Give the reset helper its own test file in `src/test-utils/`. Test that the reset reaches the
   starting state from what a test changed, from what a test left when it failed midway, and from
   what the test process left when it got a `SIGINT`.
@@ -164,16 +184,18 @@ skips a file that has it.
 ## Real applications and transport
 
 Test a client that the repo ships, such as a CLI or an SDK, against the real service from the same
-repo. Use a stand-in only for a system that the test can't run, such as a remote service, or for a
-program that the repo's code starts in another process and drives over the program's own protocol,
-as [Stateful stand-ins](#stateful-stand-ins) says. Never run a VM or change a setting of the host's
+repo. Give each test its own data. Use a stand-in only for a system that the test can't run, such as
+a remote service, or for a program that the repo's code starts in another process and drives over
+the program's own protocol. Run that program in its own suite, as
+[Stateful stand-ins](#stateful-stand-ins) says. Never run a VM or change a setting of the host's
 kernel in a test that `bun run test` runs. An `e2e/` test can use a VM that
 [Files and shared hosts](#files-and-shared-hosts) shares.
 
 In a test that `bun run test` runs, call the service in the test's process, such as through its
 request handler or an in-memory RPC link, as [the cause table](./slow-tests.md#causes-and-fixes)
 says. When the client runs as a child process, start the service on a real port, so the child
-reaches it, and put the test in `e2e/`.
+reaches it, and put the test in `e2e/`. Name the test with the prefix for what it checks, such as
+`cli-` for a command's wiring or `compat-` for an older client.
 
 For a remote HTTP service, use MSW, as in [Boundaries](../SKILL.md#boundaries). Write a stand-in
 server on a real socket only when MSW can't intercept the call, such as:
@@ -184,6 +206,8 @@ server on a real socket only when MSW can't intercept the call, such as:
 
 Try MSW on the call first, with the version the repo installs. In a stand-in server:
 
+- Route each request by its method and path, as the real service does.
+- Encode each response in the real service's format, such as JSON with its field names.
 - Parse the server's stored state with a zod schema.
 - Fail loudly on each call it doesn't expect.
 
@@ -200,12 +224,13 @@ stateful stand-in of the program:
 - Run the real program only in the program's own suite, so the tests of the driving code start no
   process.
 
-Never write a stand-in that each test scripts: it accepts a message the real program refuses, so a
-bug in the driving code passes.
+Write a stand-in with state, never one that each test scripts. With a scripted stand-in, each test
+writes out the program's behaviour again, and the stand-in accepts a message the real program
+refuses, so a bug in the driving code passes.
 
-In this made-up example, a build server drives a worker process that caches checked-out
-repositories. When the server skips the checkout for a repository the worker evicted, the stand-in
-refuses the build, as the real worker does:
+In this made-up example, a build server sends jobs to a worker process that keeps a cache of
+checked-out repositories. When the server skips the checkout for a repository the worker evicted,
+the stand-in refuses the build, as the real worker does:
 
 ```ts
 test('it checks a repository out again after the worker evicts it', async () => {
@@ -226,8 +251,13 @@ test('it checks a repository out again after the worker evicts it', async () => 
 });
 ```
 
-Keep the stand-in in `src/test-utils/` as `start-stub-<program>.ts`, with its own tests. In each of
-those tests, check one behaviour the stand-in copies from the real program.
+A scripted worker answers the second `build` with whatever its script holds, so a server that never
+sends the second `checkout` still passes.
+
+Keep the stand-in in `src/test-utils/`, the test helper folder that
+[Where a test lives](../SKILL.md#where-a-test-lives) describes, as `start-stub-<program>.ts`, with
+its own tests. In each of those tests, check one behaviour the stand-in copies from the real
+program, such as the refusal for an evicted repository.
 
 When the stand-in makes up a value, such as a fake hash or a fake signature, assert only its
 properties: its shape, that the same input gives the same output, and that different inputs give
@@ -258,6 +288,7 @@ the type checker and the linter check it.
   `ReferenceError` in the page.
 - Parse the result with a zod schema, with no cast. The parse also fails a result that JSON can't
   carry, such as a `Blob`, which arrives as `{}`.
+- Leave a one-line `view.evaluate` call as it is.
 
 ### Time and helpers
 
@@ -265,13 +296,16 @@ the type checker and the linter check it.
   test to another command because it is slow.
 - When a browser test runs longer, find its cause in
   [the cause table](./slow-tests.md#causes-and-fixes). Move a build out of the test and into the
-  `build:browser` script, which rig runs once each time `bun run test:browser` runs. Split a browser
-  test of a whole user flow into a test per component or page. A `journey-` test in `e2e/` keeps its
-  whole flow.
+  `build:browser` script, which rig runs once each time `bun run test:browser` runs. Replace a fixed
+  wait with a wait for the element or the event. Split a browser test of a whole user flow into a
+  test per component or page. A `journey-` test in `e2e/` keeps its whole flow.
 - Test navigation across the web app's routes in a browser suite.
+- Give each browser helper that the repo writes, such as one that opens a view, its own test file.
 - Keep every test that needs no page out of a browser suite, so `bun run test` runs it fast.
 
 ## Native timers and scenario delays
+
+Find which kind of timer your test waits on, then follow the rules under its heading.
 
 ### A timer the runtime or the kernel runs
 
@@ -281,11 +315,14 @@ the type checker and the linter check it.
   alone, with the setting. When the only setting is one for the whole host, such as a kernel
   parameter, put the test where [Where each test runs](./slow-tests.md#where-each-test-runs) puts a
   test that needs the host kernel.
-- Check that the timer fires. A keep-alive, such as a ping, resets the timer, so add a second test
-  that stops the keep-alive and checks that the timeout then ends the operation.
+- Check that the timer fires. A keep-alive, such as a ping, resets the timer, so a test that only
+  sets a short value never sees it fire. Add a second test that stops the keep-alive and checks that
+  the timeout then ends the operation.
 - Test the default value in its own test. Wait out the real default only when the runtime has no
   shorter setting that behaves the same. Wait for the timeout's event with `waitFor` from
-  `@zgeoff/testing`, with a `timeoutMs` above the default's length.
+  `@zgeoff/testing`, with a `timeoutMs` above the default's length. When the test runs past the
+  limit of its command, split it or rewrite it, as
+  [A test over its limit](./slow-tests.md#a-test-over-its-limit) says.
 
 ### A timer inside a library
 
@@ -298,7 +335,14 @@ the type checker and the linter check it.
 
 When the repo's code sets a deadline in a process the test spawns, such as how long a crash-test
 harness waits for writes to settle, take its length from an option of that code or from a constant
-the code exports. Never copy the number into the test.
+the code exports. Never copy the number into the test. Wait on a condition that the test checks or
+the process reports.
+
+### A deadline in the test's own process
+
+When the repo's code sets a deadline in the test's own process, including with a `setTimeout`, pass
+the time in as an argument or an injected clock, in the order
+[Time and waiting](../SKILL.md#time-and-waiting) gives.
 
 ### Delays in a scenario
 
@@ -319,9 +363,13 @@ You may assert in a loop in two cases:
 - over the cases that fast-check generates, awaiting each one.
 
 Use fast-check when the combinations of generated inputs or of operation sequences matter. For a
-fixed list of cases, use `test.each`. Inside the property runner and the function that applies each
-generated operation, you may loop over operations, branch on the expected outcome, and check
-invariants after each operation.
+fixed list of cases, use `test.each`. Await an async `fc.assert`, so a failed property fails the
+test.
+
+Inside the property runner and the function that applies each generated operation, you may loop over
+operations, branch on the expected outcome, and check invariants after each operation. In every
+other test, follow the testing skill's rules on loops and branches. Write one act per test, except
+in an `e2e/` test, where you may chain acts.
 
 - Check the transitions that matter, as well as the final state. Let an unexpected error fail the
   property. Never catch it in a branch for an expected outcome.
@@ -330,7 +378,9 @@ invariants after each operation.
 - Start each generated case from clean state, and release its resources before the next case. Get
   them from a tested helper that cleans up inside the case, on success and on failure.
   `onTestFinished` runs once, after the whole Bun test, so it can't keep the generated cases apart.
-- When a failure's counterexample shows behaviour the suite must keep, add a fixed test with it.
+- When a property fails, fast-check prints the seed, the path and the shrunk counterexample. Replay
+  the failure by passing that `seed` and `path` to `fc.assert`. When the counterexample shows
+  behaviour the suite must keep, add a fixed test with it.
 - Never cut generated cases to make a suite faster. Fix the cause from
   [the cause table](./slow-tests.md#causes-and-fixes).
 
@@ -350,7 +400,8 @@ When the scoring runs offline, make the test replay the corpus through the produ
 compare the result with `report.json`. When the scoring needs a live model, the test can't replay
 it: make the test build the parts of the report that the code decides, and compare those. Such parts
 include the prompt that the code sends for each case, and the score that it gives each recorded
-answer. Never write a test that only reads `report.json`: it still passes after the code changes.
+answer. A test that only reads `report.json` passes after the code changes and the report goes
+stale.
 
 - Read the committed corpus or report through one tested loader. Never copy its cases into the test
   as literals.
@@ -377,7 +428,8 @@ answer. Never write a test that only reads `report.json`: it still passes after 
   `rig.config.ts` to that command's `rig` name, such as `'e2e'` for `bun run test:e2e`. `rig bench`
   then runs that command's `start` module before the first benchmark, and its `stop` module after
   the last.
-- Return the handle from `setup`. `rig bench` disposes of it after the runs.
+- Return the handle from `setup`. `rig bench` disposes of it after the runs, which stops the
+  program.
 
 ```ts
 // packages/ledger/bench/import-statement.bench.ts, in a made-up repo
@@ -409,8 +461,8 @@ golden test and a determinism test when the output depends only on the input. Pu
 code's module:
 
 - In each golden test, write one input by hand as a literal, and pin the full output in an inline
-  snapshot. Never build the input with a factory call: updating the snapshot would hide a change to
-  the factory.
+  snapshot. Never build the input with a factory call. A change to the factory would change the
+  input, and updating the snapshot would hide that.
 - When the output is a file the repo commits, such as an OpenAPI document, compare the output with
   that file in place of an inline snapshot.
 - In the determinism test, assert that the same input gives equal outputs:
@@ -424,11 +476,14 @@ point, name the program or the spec that fixes it in a comment.
 - Run the program so that its fixed path lands inside something the test created, such as a temp
   directory, a mount namespace or a container. Check that the path is inside it before you write
   there. When you can't check that, use a VM or a container that only this run uses.
+- Create each test's own files and records in that test, and clean them up.
 - Give a resource that the whole machine shares a name that sets this run apart, the way `mkdtemp`
   does.
 - Before you overwrite, truncate, mount or delete a resource, check that this run created it, such
   as from a list the run keeps of what it made. Never trust a generated name alone.
-- Release only what this run acquired.
+- Register cleanup right after you acquire a resource, and release only what this run acquired. Make
+  the cleanup safe to run after a partial failure, an interrupt, or a shutdown that already released
+  the resource.
 
 ## Rust tests that need a real system
 
@@ -436,8 +491,8 @@ Run a Rust test that needs a real system through its own cargo-nextest profile, 
 [Where each test runs](./slow-tests.md#where-each-test-runs). Put the test in a top-level module
 named for the profile, such as `mod e2e` or `mod host`, in its crate or test binary. nextest names
 each test by its module path, so a test in `mod e2e` starts with `e2e::`. Select each profile's
-tests by that prefix in its `default-filter`. Define the profiles in `nextest.toml`, in the repo's
-`.config/` folder, as in this made-up example:
+tests by that prefix in its `default-filter`, as a folder or a file suffix selects them for Bun.
+Define the profiles in `nextest.toml`, in the repo's `.config/` folder, as in this made-up example:
 
 ```toml
 [profile.default]
@@ -449,10 +504,12 @@ default-filter = "test(/^e2e::/)"
 slow-timeout = { period = "15s", terminate-after = 1 }
 ```
 
-- Give each other profile its prefix in `default-filter` and its timeout in `slow-timeout`. Run it
-  with `cargo nextest run --profile <profile>`.
-- Never put `#[ignore]` on a test that needs a real system. Every profile skips an ignored test, and
-  nothing reports that the test stopped running.
+- Run the tests that need no real system with `cargo nextest run`, which uses the default profile.
+  Its `slow-timeout` ends a test at 5 s, and its `default-filter` leaves out every other profile's
+  prefix.
+- Give each other profile its prefix in `default-filter` and its timeout in `slow-timeout`. A
+  profile takes every setting it doesn't set from `default`. Run it with
+  `cargo nextest run --profile <profile>`, such as `cargo nextest run --profile e2e`.
 - Never give one test a longer `slow-timeout` in an override, because the override hides the test's
   cost. Split or rewrite a test over its profile's timeout, and raise a profile's timeout only as
   [A test over its limit](./slow-tests.md#a-test-over-its-limit) says for a lane.

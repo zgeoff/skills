@@ -2,16 +2,20 @@
 
 Test a package that calls a remote service over HTTP or RPC by running its real client against MSW
 handlers. The handlers answer from `@msw/data` collections that hold the service's state. Seed that
-state in the test. Add a per-test handler only in the cases that
-[Per-test handlers](#per-test-handlers) lists.
+state in the test, and let the client's own requests, serialisation, retries and error handling run.
+Add a per-test handler only in the cases that [Per-test handlers](#per-test-handlers) lists.
 
 Never use MSW's `setupServer` under Bun. It intercepts at Node's sockets, which Bun's native `fetch`
 never opens, so its handlers miss every request
 ([mswjs/msw#2811](https://github.com/mswjs/msw/issues/2811)).
 
-For a whole program tested against an application in the same repo, or a call MSW can't reach, such
-as one from a child process, see
-[Real applications and transport](./system-tests.md#real-applications-and-transport).
+This file covers a client inside the package under test. See
+[Real applications and transport](./system-tests.md#real-applications-and-transport) for:
+
+- a whole program, such as a CLI or a server, tested against an application in the same repo;
+- a call MSW can't reach, such as one from a child process.
+
+Contents:
 
 - [The test network](#the-test-network)
 - [Stateful handlers](#stateful-handlers)
@@ -24,7 +28,8 @@ as one from a child process, see
 ## The test network
 
 Mock `fetch` with `createTestNetwork` from `@zgeoff/testing/fetch`, never with a hand-written MSW
-server.
+server. It builds the test process's one MSW network and patches the global `fetch`. Its hooks turn
+the network on before the tests, reset it after each test, and turn it off at the end.
 
 1. Create a `network.ts` file in a `mocks/` folder.
 2. In it, call `createTestNetwork`, and export what it returns as `network`. In its `handlers`
@@ -32,7 +37,8 @@ server.
    `billingHandlers`.
 3. List the file under `[test] preload` in `bunfig.toml`, beside the
    [test preload](./cleanup.md#the-test-preload), so the network covers every test file.
-4. In a test, add a handler with `network.use(...)`. The network resets itself after each test.
+4. In a test, add a handler with `network.use(...)`. The reset after the test removes it and keeps
+   the default handlers.
 
 Expect a test to fail after it ends when it sends a request that no handler matches. The failure
 lists each such request's URL.
@@ -47,10 +53,20 @@ export const network = createTestNetwork({
 });
 ```
 
-Never create a second network: `createTestNetwork` throws when the process has one already.
+Never create a second network. `createTestNetwork` throws when the process has one already. Two
+networks would patch the same `fetch`.
 
-The network lets calls to `127.0.0.1`, `[::1]` and `localhost` through to Bun's own `fetch`. To use
-another list, pass `passthroughHosts`, which replaces that list.
+When a suite starts its own HTTP server on the loopback interface and sends real requests to it, the
+network lets calls to `127.0.0.1`, `[::1]` and `localhost` through to Bun's own `fetch`. To use
+another list, pass `passthroughHosts`, which replaces that list:
+
+```ts
+export const network = createTestNetwork({
+  handlers: [...billingHandlers],
+  // the e2e suites call a stub server on this host
+  passthroughHosts: ['127.0.0.1', 'localhost', 'stub.internal.test'],
+});
+```
 
 ## Stateful handlers
 
@@ -64,14 +80,15 @@ collections and call the client.
   never add a per-test handler for them.
 - Shape each collection with a zod schema (`new Collection({ schema })`). Give every field a
   `.default()`, nested fields included, and use `@faker-js/faker` where the value is arbitrary.
-  Leave the default off a discriminator, such as `type`. Never restate a default in a `.create()`
-  call.
+  Leave the default off a discriminator. A discriminator is a field whose value tells one kind of
+  record from another, such as `type`. Never restate a default in a `.create()` call.
 - Never use `factory()`. Version 1 of `@msw/data` replaced it with `Collection`.
 - Type each handler's response with the type the client reads, such as a type generated from the
-  service's OpenAPI document, or the contract's output type for an oRPC service.
+  service's OpenAPI document, or the contract's output type for an oRPC service. The typecheck then
+  fails on the mock when the real API changes.
 - Register a literal route, such as `/notes/archived`, before a parameterised sibling, such as
-  `/notes/:noteID`. MSW matches handlers in registration order. Say in a comment above the handler
-  array that the order is deliberate.
+  `/notes/:noteID`. MSW matches handlers in registration order, so the sibling would match first.
+  Say in a comment above the handler array that the order is deliberate.
 
 Keep records and their relationships in collections, and write to the collections from the handlers.
 Use something else only in these cases:
@@ -83,14 +100,17 @@ Use something else only in these cases:
 
 From the module that holds the collections, export a `reset()` function that clears every
 collection, and call it in the test preload's `afterEach`. In `reset()`, clear a collection whose
-records reference another collection before the one it references, and say in a comment that the
-order is deliberate.
+records reference another collection before the one it references, so no record points at a record
+already cleared. Say in a comment that the order is deliberate.
 
 From each handler module, export the base URL constant that its routes start with, such as
 `NOTES_API_URL`, so a per-test handler can build the same route.
 
-For a side effect, also export the resolver function that builds the response, so a test can wrap
-it.
+For a side effect, export each of these on its own, so a test can read the array or wrap the
+resolver:
+
+- the array;
+- the resolver function that builds the response.
 
 Never call `mock()` in a handler module. A dev server or a story can load the module too, in a
 runtime that can't import `bun:test`.
@@ -106,11 +126,13 @@ Add a handler with `network.use(...)` in a test only for one of these:
 
 For a sequence, import `makeAnswerQueue` from `@zgeoff/testing/mocks`, and build
 `const answer = makeAnswerQueue([unavailable, ok])` from `HttpResponse` values. Return `answer()`
-from the handler.
+from the handler. `answer()` throws on a request past the last answer, as
+[Stand-ins](./boundaries.md#stand-ins) says.
 
 Keep logic out of a per-test handler. Return a fixed response, or one looked up by one request
-parameter. Put any other response that depends on the request in the default handlers. When you
-capture input in a handler, you may still return the fixed success response the client needs:
+parameter. Put any other response that depends on the request in the default handlers, and never
+re-implement the service's success path in a test. When you capture input in a handler, you may
+still return the fixed success response the client needs:
 
 ```ts
 const received = mock<(input: unknown) => void>();
@@ -157,15 +179,17 @@ wrapper into the code.
 
 In a test, build the real wrapper, and pass it an in-memory stand-in for the vendor's client. When
 the service has an emulator that behaves like the real one, point the wrapper at the emulator in
-place of the stand-in. Enqueue through the real code, then inspect, drain or advance the messages
-the stand-in holds. Put the drain and advance logic in a helper, as
+place of the stand-in. The code that decides what to enqueue, and when, then runs for real. Keep the
+messages in the stand-in, where a test can read them: enqueue through the real code, then inspect,
+drain or advance what the stand-in holds. Put the drain and advance logic in a helper, as
 [Stand-ins](./boundaries.md#stand-ins) says. A stub that only records a call can't show what was
-enqueued. Clear the stand-in's state in the test preload.
+enqueued or what the receiver does with it. Clear the stand-in's state in the test preload.
 
 ## Auth tokens
 
 - To test token verification, sign the tokens with a test key pair, and give the real verifier the
-  test public key through its normal configuration.
+  test public key through its normal configuration. Let it check the signature and the claims.
 - When a mock needs only the caller's identity, such as a mock backend that scopes records to a
   user, you may read the token's claims without checking the signature.
-- Never add a flag that turns verification off for tests.
+- Never add a flag that turns verification off for tests. It is a production code path that only
+  tests use.

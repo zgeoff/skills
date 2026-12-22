@@ -11,19 +11,42 @@ Pick a matcher by the kind of value it checks. The jest-extended matchers reach 
 - When `tsc` reports a matcher as unknown, add the package to `compilerOptions.types` in
   `tsconfig.json`.
 
-| Value             | Matchers                                                                                                          |
-| ----------------- | ----------------------------------------------------------------------------------------------------------------- |
-| Array             | `toIncludeAllMembers`, `toIncludeSameMembers`, `toIncludeAllPartialMembers`, `toPartiallyContain`, `toSatisfyAll` |
-| Object            | `toContainEntry`, `toContainEntries`, `toContainAllKeys`, `toBeFrozen`                                            |
-| String            | `toStartWith`, `toEndWith`, `toInclude`, `toEqualCaseInsensitive`, `toEqualIgnoringWhitespace`                    |
-| Number            | `toBeWithin`                                                                                                      |
-| Any value         | `toBeNil`, `toBeOneOf`, `toSatisfy`, `toBeEmpty`                                                                  |
-| Date              | `toBeAfter`, `toBeBefore`, `toBeBetween`, `toBeValidDate`                                                         |
-| Mock              | `toHaveBeenCalledOnce`, `toHaveBeenCalledExactlyOnceWith`, `toHaveBeenCalledBefore`, `toHaveBeenCalledAfter`      |
-| Error and promise | `toThrowWithMessage`, `toResolve`, `toReject`                                                                     |
+| Value             | Matcher                           |
+| ----------------- | --------------------------------- |
+| Array             | `toIncludeAllMembers`             |
+| Array             | `toIncludeSameMembers`            |
+| Array             | `toIncludeAllPartialMembers`      |
+| Array             | `toPartiallyContain`              |
+| Array             | `toSatisfyAll`                    |
+| Object            | `toContainEntry`                  |
+| Object            | `toContainEntries`                |
+| Object            | `toContainAllKeys`                |
+| Object            | `toBeFrozen`                      |
+| String            | `toStartWith`                     |
+| String            | `toEndWith`                       |
+| String            | `toInclude`                       |
+| String            | `toEqualCaseInsensitive`          |
+| String            | `toEqualIgnoringWhitespace`       |
+| Number            | `toBeWithin`                      |
+| Any value         | `toBeNil`                         |
+| Any value         | `toBeOneOf`                       |
+| Any value         | `toSatisfy`                       |
+| Any value         | `toBeEmpty`                       |
+| Date              | `toBeAfter`                       |
+| Date              | `toBeBefore`                      |
+| Date              | `toBeBetween`                     |
+| Date              | `toBeValidDate`                   |
+| Mock              | `toHaveBeenCalledOnce`            |
+| Mock              | `toHaveBeenCalledExactlyOnceWith` |
+| Mock              | `toHaveBeenCalledBefore`          |
+| Mock              | `toHaveBeenCalledAfter`           |
+| Error and promise | `toThrowWithMessage`              |
+| Error and promise | `toResolve`                       |
+| Error and promise | `toReject`                        |
 
 - Always `await` Bun's own `.rejects` and `.resolves`, `toThrow()` on an async function, and the
-  package's `toResolve()` and `toReject()`. Each returns a promise.
+  package's `toResolve()` and `toReject()`. Each returns a promise. When the test doesn't await that
+  promise, the code after it runs first, and the test can end before the check runs.
 - For a field the test doesn't decide, put an asymmetric matcher in the value you pass to
   `toStrictEqual`, such as `status: expect.toBeOneOf(['open', 'held'])`.
 - Pass `toPartiallyContain` an object, and `toIncludeAllPartialMembers` an array of objects. When
@@ -37,6 +60,6 @@ When you assert on a field of a value that may be missing:
 - With `toBeUndefined`, `toBeFalsy`, `toBeNil` or a `.not` matcher, write `invariant(value)` first,
   then assert on `value.field`. These matchers pass on `undefined`, so `value?.field` hides a
   missing value.
-- With any other matcher, assert on `value?.field`.
+- With any other matcher, assert on `value?.field`. A missing value fails that matcher.
 
 To check that the value is absent, assert on it, with no `invariant`.

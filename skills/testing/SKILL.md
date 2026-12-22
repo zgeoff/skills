@@ -15,9 +15,6 @@ metadata:
 
 # Testing
 
-The shared lint config enforces many of these rules. When a `zgeoff/*` rule fails, follow its
-message. Open a reference only when your test needs its topic.
-
 ## References
 
 - [Seeding](./references/seeding.md): seeds, seeders, and direct row writes.
@@ -44,8 +41,9 @@ message. Open a reference only when your test needs its topic.
 ## Principles
 
 - Write each test so a reader understands it from its body alone.
-- Test each behaviour you add or change through the function that the unit's callers call. Check
-  that the test fails when you revert the change, or when you break the code it covers.
+- Test each behaviour you add or change through the function that the unit's callers call, so a
+  refactor that keeps the behaviour leaves the test green. Check that the test fails when you revert
+  the change, or when you break the code it covers.
 - Bring each test you edit in line with these rules.
 - Never cut a test that checks behaviour.
 - Write no test for a branch that only a huge input reaches, and cut one you find, as
@@ -85,9 +83,10 @@ Here a module is one source file, and the unit is the code a test calls.
   `it rejects a title longer than 120 characters`. In a file that tests several units, write `#` and
   the unit's name in place of `it`: `#archiveNote rejects …`.
 - Arrange, act, assert. Write one act per test, except in an `e2e/` test, as
-  [Files and shared hosts](./references/system-tests.md#files-and-shared-hosts) says, and in a test
-  of [several failed calls](./references/boundaries.md#failure-branches). Treat an earlier act the
-  test depends on as arrangement, and don't assert on it.
+  [Files and shared hosts](./references/system-tests.md#files-and-shared-hosts) says, in a test of
+  [several failed calls](./references/boundaries.md#failure-branches), and in a
+  [property test](./references/system-tests.md#property-tests). Treat an earlier act the test
+  depends on as arrangement, and don't assert on it.
 - Use `test.each` only for cases that differ in values, with rows of plain data or
   [seed functions](./references/seeding.md#table-driven-tests).
 - Never loop over assertions, beyond the cases
@@ -105,9 +104,10 @@ Here a module is one source file, and the unit is the code a test calls.
   The reader must see that in the test.
 - Create each test's data in the test, even when every test needs the same. Set the time in each
   test whose code reads it.
-- Declare only imports, `setupTest()`, tests and a
-  [probe that `skipIf` reads](./references/boundaries.md#containers) at module level.
-- Bind the result of `setupTest()` to one `const ctx`, and never destructure it.
+- Declare only imports, `setupTest()` and tests at module level, plus the
+  [Docker probe](./references/boundaries.md#containers) in a file whose `skipIf` reads it.
+- Write one `setupTest()` per file, and never share it. Bind its result to one `const ctx`, never
+  destructured.
 
 Both helpers below live in `src/test-utils/`.
 
@@ -134,7 +134,7 @@ test('it lists the notes of a user with none as empty', async () => {
 - Reset state that outlives a test, such as a cache or a changed process setting, as
   [The test preload](./references/cleanup.md#the-test-preload) says. Change an environment variable
   only with `updateEnv` from `@zgeoff/testing`.
-- Give each test its own temp folder, and its own database from the repo's
+- Give each test its own temp folder, and keep its rows apart with the repo's
   [test-database helper](./references/database.md).
 
 ## Test data
@@ -195,17 +195,19 @@ directly only where [Seeding](./references/seeding.md) allows.
   3. fake timers, to move time forward in code the repo doesn't own, restored in `onTestFinished`.
 - When you can't pass in a time the code records, assert a range around `Date.now()`, such as
   `toBeWithin`.
-- Wait on a condition with `waitFor` from `@zgeoff/testing`. Sleep only as
-  [Delays in a scenario](./references/system-tests.md#delays-in-a-scenario) allows. When the code
-  has nothing to wait on, add a signal, such as an event.
+- Wait on a condition with `waitFor` from `@zgeoff/testing`. Never sleep to wait for one. A delay
+  that is part of the scenario follows
+  [Delays in a scenario](./references/system-tests.md#delays-in-a-scenario). When the code has
+  nothing to wait on, add a signal, such as an event.
 
 ## Boundaries
 
 - Answer a remote service's requests with [MSW](./references/http.md), and run database code against
   a [real database](./references/database.md).
 - Never stub `fetch`, an HTTP client, or a service from the repo that the unit calls. Stub only an
-  SDK client's single `send` method, as [Boundaries](./references/boundaries.md) says, or a queue
-  vendor's client, as [HTTP mocking](./references/http.md) says. Use MSW for any other SDK client.
+  SDK client's single `send` method, as [Boundaries](./references/boundaries.md) says, or the vendor
+  client of a queue, a pub/sub or a job service, as [HTTP mocking](./references/http.md) says. Use
+  MSW for any other SDK client.
 - Reach a failure branch with a real failure, as
   [Failure branches](./references/boundaries.md#failure-branches) shows.
 - Never call `mock.module` in a test file. It leaks into every later file in the worker.
