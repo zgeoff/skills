@@ -20,10 +20,10 @@ it after the test, and pass:
 - `args`: one array element for each argument, with no quoting of your own;
 - `tempDirectory`: the test's folder. The script starts there unless you pass `cwd`. Its `HOME` and
   `TMPDIR` are folders inside it;
-- `stubDirectory`: a `bin` folder inside the test's folder, for the stand-ins. It is the script's
-  whole `PATH`;
-- `commands`: each real program the script calls, such as `git` or `jq`. A program that the test
-  neither names nor stands in for fails as `command not found`;
+- `stubDirectory`: a `bin` folder inside the test's folder, which `createStubBin` writes the
+  stand-in programs into. It is the script's whole `PATH`;
+- `commands`: each real program the script calls, such as `git` or `jq`. Any other program without a
+  stand-in fails as `command not found`;
 - `env`: every environment variable the script needs. The script sees none of the test process's;
 - `stdin`: the text the script reads on standard input, when it reads any.
 
