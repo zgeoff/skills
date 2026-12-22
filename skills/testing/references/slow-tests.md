@@ -85,10 +85,11 @@ Make each fix this way:
     [pre-push baseline](https://github.com/zgeoff/tools/blob/2855d0d5/docs/architecture/pre-push-baseline.md#limits-of-the-baseline)
     job has a `chex-` name, and a baseline job replaces the repo's lefthook job of the same name.
 
-- To test a lint rule that the repo writes, run it in the test process through ESLint's `Linter`.
-  Start the real linter only for what the process can't show, such as the shipped config, plugin
-  loading, disable comments and `--fix`. Lint every example that shares a config in one run, and
-  assert the full map of file to reports, so a failure names its example.
+- When the repo writes its own lint rules, test each rule's logic in the test process, through
+  ESLint's `Linter`. Such a repo may start the real linter in a test, but only for what the process
+  can't show: the shipped config, plugin loading, disable comments and `--fix`. Lint every example
+  that shares a config in one run, and assert the full map of file to reports, so a failure names
+  its example.
 
 Measure a test's time in the log of a CI run. `bun run test` runs `bun test` through rig, and
 `bun test` prints each test's time. A host that swaps memory or shares its cores runs the same test
