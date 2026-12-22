@@ -31,7 +31,8 @@ metadata:
 - Put each type or constant just above its first use. Put the main export's types and constants
   between the imports and the main export, and its helpers below it.
 - When two or more non-test files use a type, put it in `types.ts` in the nearest folder that holds
-  them all. Create that `types.ts` when the folder has none.
+  them all. Create that `types.ts` when the folder has none. Keep a type that one file uses in that
+  file.
 - Write a class only for a custom error: `class QuotaError extends Error`.
 
 ## Names
@@ -108,9 +109,9 @@ export function collectDueReminders(tasks: readonly Task[], nowMs: number): Task
   the case to the config option named in the rule's message.
 - Write a `//` comment only to give the reason for an inline disable of any other rule or for a
   config exemption, or to say why the obvious alternative is wrong when the cause sits outside the
-  file: a library bug, a runtime quirk, a measured number. In a comment on a config exemption, give
-  the PR's link, and an expiry when the exemption can end, such as the 90 days in the
-  [correct](../correct/SKILL.md) skill.
+  file: a library bug, a runtime quirk, a measured number. Put it beside the code it explains. In a
+  comment on a config exemption, give the PR's link, and an expiry date when the exemption can end,
+  as the [correct](../correct/SKILL.md) skill says.
 - Put what callers rely on in a test name, such as `it returns null for an unknown ID`. When code in
   another package depends on an invariant of yours, also state it in the doc under `docs/` for that
   part of the system.
