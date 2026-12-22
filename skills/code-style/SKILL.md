@@ -31,8 +31,8 @@ message.
 - Give each file one main export, and name the file after it: `parse-cli-args.ts` exports
   `parseCLIArgs`. `index.ts`, `types.ts` and `constants.ts` are exempt from both. When a file has
   only a side effect, name it for what it does: `augment-bun-test.ts`.
-- Put each type or constant just above its first use: the main export's types and constants go
-  between the imports and the main export, and its helpers go below it.
+- Put each type or constant just above its first use. Put the main export's types and constants
+  between the imports and the main export, and its helpers below it.
 - When two or more non-test files use a type, put it in `types.ts` in the nearest folder that holds
   them all. Create that `types.ts` when the folder has none.
 - Write a class only for a custom error: `class QuotaError extends Error`.
@@ -52,16 +52,16 @@ message.
 
 - Branch on a union with `match(value)…exhaustive()` from `ts-pattern`, never `switch`, so a new
   member fails the type check.
-- End with `.otherwise()` in only two cases:
-  - for an open value, such as a string from outside the program;
-  - for a fixed list of kinds that a library sets, such as an SDK's event kinds. Name only the kinds
-    the code handles, and make the `.otherwise()` do nothing.
+- End with `.otherwise()` only for:
+  - an open value, such as a string from outside the program;
+  - a fixed list of kinds that a library sets, such as an SDK's event kinds. Name only the kinds the
+    code handles, and make the `.otherwise()` do nothing.
 
 ## Types
 
-- Never write a type assertion, except `as const`: it claims a type the compiler can't check. Use a
-  type guard, an annotation, `satisfies` or a schema parse. When none of those works, call or add a
-  helper in `@zgeoff/std`, in a folder whose lint config allows an assertion.
+- Never write a type assertion, except `as const`: the compiler doesn't check that the type is
+  right. Use a type guard, an annotation, `satisfies` or a schema parse. When none of those works,
+  call or add a helper in `@zgeoff/std`, in a folder whose lint config allows an assertion.
 
 ## Structure
 
@@ -108,12 +108,12 @@ export function collectDueReminders(tasks: readonly Task[], nowMs: number): Task
 - Never disable a `zgeoff/*` rule, `typescript/consistent-type-assertions` or
   `typescript/ban-ts-comment`, inline or in a repo config: the shared lint config refuses the inline
   comment, and the `lint-overrides` check of `@zgeoff/chex` fails the config. Fix the code, or add
-  the case to the config option that the rule's message names.
+  the case to the config option named in the rule's message.
 - Write a `//` comment only to give the reason for an inline disable of any other rule or for a
   config exemption, or to say why the obvious alternative is wrong when the cause sits outside the
   file: a library bug, a runtime quirk, a measured number. In a comment on a config exemption, give
-  the PR's link, and an expiry when the exemption can end, such as the 90 days that the
-  [correct](../correct/SKILL.md) skill sets.
+  the PR's link, and an expiry when the exemption can end, such as the 90 days in the
+  [correct](../correct/SKILL.md) skill.
 - Put what callers rely on in a test name, such as `it returns null for an unknown ID`. When code in
   another package depends on an invariant of yours, also state it in the doc under `docs/` for that
   part of the system.
