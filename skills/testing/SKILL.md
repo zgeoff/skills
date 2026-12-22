@@ -84,9 +84,9 @@ Here a module is one source file, and the unit is the code a test calls.
   `it rejects a title longer than 120 characters`. In a file that tests several units, write `#` and
   the unit's name in place of `it`: `#archiveNote rejects …`.
 - Arrange, act, assert, with no phase comments. Write one act per test, except in an `e2e/` test, as
-  [Files and shared hosts](./references/system-tests.md#files-and-shared-hosts) says. Treat an
-  earlier act the test depends on, such as saving the note it archives, as arrangement, and don't
-  assert on it.
+  [Files and shared hosts](./references/system-tests.md#files-and-shared-hosts) says, and in a test
+  of [several failed calls](./references/boundaries.md#failure-branches). Treat an earlier act the
+  test depends on as arrangement, and don't assert on it.
 - Use `test.each` only for cases that differ in values, with rows of plain data or
   [seed functions](./references/seeding.md#table-driven-tests). Put the value that varies in the
   title.
@@ -185,9 +185,8 @@ directly only where [Seeding](./references/seeding.md) allows.
 - Test each error that the unit throws or returns on purpose. For a throw that can't happen in
   production, delete the branch, or write `invariant()` from `tiny-invariant`.
 - Never assert in a `try`/`catch`: when nothing throws, nothing is asserted.
-- Write `.rejects` and `.resolves` without `await`, and always `await` `toResolve()` and
-  `toReject()`. On a promise that waits on a Worker, use
-  [`Promise.allSettled`](./references/matchers.md#a-promise-that-waits-on-a-worker).
+- Always `await` `.rejects`, `.resolves`, `toResolve()`, `toReject()`, and `toThrow()` on an async
+  function: each returns a promise.
 
 ## Narrowing
 

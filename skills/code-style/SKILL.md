@@ -156,6 +156,9 @@ writing your own. Find every helper in its `src/index.ts` and in the `exports` o
 - Type the clock you pass in as `Clock`, and wire `systemClock` in the composition root.
 - In production code, wait for a value to change with `waitUntil`, which takes a change subscription
   and a done check. In a test, use `waitFor`, as the testing skill says.
+- Turn a promise's failure into a value with `toSettledResult`, and branch on its `status`. Never
+  pass `.then` a second handler, and never use `.catch()` for this: `.catch()` also catches a throw
+  in the success handler.
 - Read a file's text with `readOptionalText`, which returns `undefined` when the file doesn't exist.
 - Hand an entry point's output writer to the code it runs with `writeStdout`.
 - Lock a separate lock file, never the data file itself, with `withFileLock` from
