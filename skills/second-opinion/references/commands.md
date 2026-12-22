@@ -22,7 +22,7 @@ For every model:
 Family: OpenAI. In the user's runs, Codex answered a question in 40 seconds to 2 minutes, and a
 review in 3 to 9 minutes.
 
-Get the model ID first, unless your caller gave you one. Run
+Get the model ID first, unless a calling skill gave you one. Run
 [`codex-model.sh`](../scripts/codex-model.sh), where `<skill_dir>` is the folder that holds the
 second-opinion SKILL.md. It prints the newest model the `codex` CLI lists under a name, such as sol,
 and passes a model ID through unchanged:
@@ -46,9 +46,12 @@ message to `<reply.md>`.
   or `--base`. Name the diff command in the prompt instead.
 - **`git diff HEAD` skips untracked files.** Run `git add -N <file>` on each new file first, so the
   diff shows it. The entry stays in the index until you commit or `git reset <file>`.
-- **Keep `--ignore-user-config` and `--ignore-rules`.** They stop Codex from loading the config and
-  the command rules of the user and of the repo you review, which can both loosen the read-only
-  sandbox. The user's sign-in still works.
+- **Keep `--ignore-user-config` and `--ignore-rules`.** A repo's own `.codex` folder and the user's
+  config can both loosen the read-only sandbox. With these flags, Codex skips the user's config,
+  every command rule, and the config of a repo that only the user's config trusts.
+- **Repeat the user's own limits.** Codex skips their config, so when it sets
+  `web_search = "disabled"`, add `-c web_search=disabled`. When it keeps the sign-in in the system
+  keyring, add `-c cli_auth_credentials_store=keyring`.
 - **Keep `--disable apps`.** Codex turns the user's connected apps on by default, and a review needs
   none of them.
 - **Keep `-c approval_policy=never`.** Codex then never asks to run a command outside the read-only
@@ -68,11 +71,13 @@ Family: Anthropic.
 
 ```bash
 claude -p --model claude-opus-5-5 --effort medium --permission-mode plan \
-  < <prompt.md> > <reply.md>
+  --setting-sources user < <prompt.md> > <reply.md>
 ```
 
 - **Plan mode keeps Claude read-only.** It reads files and runs commands that only read, and refuses
   to change a file.
+- **Keep `--setting-sources user`.** Without it, Claude runs the hooks and the MCP servers that the
+  repo you review sets up, and plan mode doesn't stop them.
 - **Pass the full model ID.** The alias `opus` moves to each new Opus model when it ships. When the
   user names another model, put its ID in place of `claude-opus-5-5`.
 
