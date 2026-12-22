@@ -47,8 +47,8 @@ message to `<reply.md>`.
 - **`git diff HEAD` skips untracked files.** Run `git add -N <file>` on each new file first, so the
   diff shows it. The entry stays in the index until you commit or `git reset <file>`.
 - **Keep `--ignore-user-config` and `--ignore-rules`.** A repo's own `.codex` folder and the user's
-  config can both loosen the read-only sandbox. With these flags, Codex skips the user's config,
-  every command rule, and the config of a repo that only the user's config trusts.
+  config can both loosen the read-only sandbox. With these flags, Codex skips the user's config, the
+  command rules of both, and the config of a repo that only the user's config trusts.
 - **Repeat the user's own limits.** Codex skips their config, so when they set
   `web_search = "disabled"` there, add `-c web_search=disabled`. When they keep the sign-in in the
   system keyring, add `-c cli_auth_credentials_store=keyring`.
