@@ -93,7 +93,7 @@ function send(input: SendEmail): Promise<QueuedEmail | UnknownTemplate>; // the 
 
 ## Out of scope
 
-<!-- What a reader might expect this work to do, and it doesn't. -->
+<!-- Only what the owner or the request excludes. Invent no limit. -->
 
 - The wording of the reset email.
 ````
