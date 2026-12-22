@@ -64,9 +64,9 @@ Make each fix this way:
   [A test over its limit](#a-test-over-its-limit) says.
 - When the code has nothing to wait on, add an event, a log marker or a state flag, and wait on
   that.
-- When a test waits on code that has only a stub clock or a stub service in its way, pass
-  `intervalMs: 1` to `waitFor`. That code is done within a millisecond or two, and the default
-  interval of 20 ms then makes up most of the test's time.
+- When a test waits on code whose clock and services are all stubs, pass `intervalMs: 1` to
+  `waitFor`. The code finishes almost at once, and the default interval of 20 ms then makes up most
+  of the test's time.
 - To prove that something does not happen, wait for an event that comes only after it could have
   happened, such as the reply to a second request sent after the first.
 - Look for a stateful stand-in in `src/test-utils/` of the package that owns the program it fakes.
