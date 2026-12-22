@@ -50,7 +50,7 @@ metadata:
 
 - Branch on a union with `match(value)…exhaustive()` from `ts-pattern`, never `switch`, so a new
   member fails the type check.
-- End with `.otherwise()` only for:
+- End with `.otherwise()` in place of `.exhaustive()` only for:
   - an open value, such as a string from outside the program;
   - a fixed list of kinds, such as an SDK's event kinds. Name only the kinds the code handles, and
     make the `.otherwise()` do nothing.
@@ -110,8 +110,9 @@ export function collectDueReminders(tasks: readonly Task[], nowMs: number): Task
 - Write a `//` comment only to give the reason for an inline disable of any other rule or for a
   config exemption, or to say why the obvious alternative is wrong when the cause sits outside the
   file: a library bug, a runtime quirk, a measured number. Put it beside the code it explains. In a
-  comment on a config exemption, give the PR's link, and an expiry date when the exemption can end,
-  as the [correct](../correct/SKILL.md) skill says.
+  comment on a config exemption, give the PR's link, and the expiry date that the
+  [correct](../correct/SKILL.md) skill sets. Leave the date out only when the exemption can never
+  end.
 - Put what callers rely on in a test name, such as `it returns null for an unknown ID`. When code in
   another package depends on an invariant of yours, also state it in the doc under `docs/` for that
   part of the system.
@@ -125,8 +126,10 @@ export function collectDueReminders(tasks: readonly Task[], nowMs: number): Task
 ## Shared helpers
 
 Use these from [`@zgeoff/std`](https://github.com/zgeoff/tools/tree/main/packages/std) instead of
-writing your own. Find every helper in its `src/index.ts` and in the `exports` of its
-`package.json`.
+writing your own. Find the helpers in its
+[root export file](https://github.com/zgeoff/tools/blob/main/packages/std/src/index.ts).
+`withFileLock` has an export path of its own, listed in the
+[`package.json`](https://github.com/zgeoff/tools/blob/main/packages/std/package.json).
 
 - Narrow an `unknown`, such as parsed JSON, to a keyed object with `isRecord` before you index it.
 - Narrow a string from outside the program to a literal union with `isOneOf`, with no cast.
@@ -143,12 +146,12 @@ writing your own. Find every helper in its `src/index.ts` and in the `exports` o
 - In production code, wait for a value to change with `waitUntil`, which takes a change subscription
   and a done check. In a test, use `waitFor`, as the testing skill says.
 - Turn a promise's failure into a value with `toSettledResult`, and branch on its `status`. Never
-  pass `.then` a second handler, and never use `.catch()` for this: `.catch()` also catches a throw
-  in the success handler.
+  pass `.then` a second handler, which `zgeoff/no-then-rejection-handler` refuses, and never use
+  `.catch()` for this: `.catch()` also catches a throw in the success handler.
 - Read a file's text with `readOptionalText`, which returns `undefined` when the file doesn't exist.
 - Hand an entry point's output writer to the code it runs with `writeStdout`.
 - Lock a separate lock file, never the data file itself, with `withFileLock` from
-  `@zgeoff/std/with-file-lock`. The lock writes its owner into the file it locks.
+  `@zgeoff/std/with-file-lock`. The lock erases the file it locks, then writes its owner there.
 
 ## Function names
 
