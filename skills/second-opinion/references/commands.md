@@ -22,7 +22,7 @@ For every model:
 Family: OpenAI. In the user's runs, Codex answered a question in 40 seconds to 2 minutes, and a
 review in 3 to 9 minutes.
 
-Get the model ID first, unless your caller gave you one. Run
+Get the model ID first, unless a calling skill gave you one. Run
 [`codex-model.sh`](../scripts/codex-model.sh), where `<skill_dir>` is the folder that holds the
 second-opinion SKILL.md. It prints the newest model the `codex` CLI lists under a name, such as sol,
 and passes a model ID through unchanged:
@@ -34,8 +34,9 @@ bash <skill_dir>/scripts/codex-model.sh sol
 Then run Codex, with that ID as `<model>`:
 
 ```bash
-codex exec -s read-only -c approval_policy=never -c model=<model> \
-  -c model_reasoning_effort=medium -o <reply.md> - < <prompt.md>
+codex exec -s read-only --ignore-user-config --ignore-rules --disable apps \
+  -c approval_policy=never -c model=<model> -c model_reasoning_effort=medium \
+  -o <reply.md> - < <prompt.md>
 ```
 
 `<prompt.md>` is the prompt file. `-` makes Codex read it from stdin, and `-o` writes Codex's last
@@ -45,13 +46,21 @@ message to `<reply.md>`.
   or `--base`. Name the diff command in the prompt instead.
 - **`git diff HEAD` skips untracked files.** Run `git add -N <file>` on each new file first, so the
   diff shows it. The entry stays in the index until you commit or `git reset <file>`.
-- **Keep `-c approval_policy=never`.** Without it, Codex can ask to run a command outside the
-  read-only sandbox, and the user's config can approve that with nobody asked.
+- **Keep `--ignore-user-config` and `--ignore-rules`.** A repo's own `.codex` folder and the user's
+  config can both loosen the read-only sandbox. With these flags, Codex skips the user's config, the
+  command rules of both, and the config of a repo that only the user's config trusts.
+- **Repeat the user's own limits.** Codex skips their config, so when they set
+  `web_search = "disabled"` there, add `-c web_search=disabled`. When they keep the sign-in in the
+  system keyring, add `-c cli_auth_credentials_store=keyring`.
+- **Keep `--disable apps`.** Codex turns the user's connected apps on by default, and a review needs
+  none of them.
+- **Keep `-c approval_policy=never`.** Codex then never asks to run a command outside the read-only
+  sandbox.
 - **Outside a git repo,** add `--skip-git-repo-check`.
-- **Pass the model with `-c model=`.** Without it, Codex uses the model in its config file, which
-  can differ from the one the user picked. When the user names another Codex model, such as astra,
-  luna or terra, or a model ID, such as `gpt-6.2-sol`, pass it to `codex-model.sh` in place of
-  `sol`. When `codex-model.sh` fails, skip Codex: count the run as a failure, and go on as
+- **Pass the model with `-c model=`.** Without it, Codex picks its own default, which can differ
+  from the model the user picked. When the user names another Codex model, such as astra, luna or
+  terra, or a model ID, such as `gpt-6.2-sol`, pass it to `codex-model.sh` in place of `sol`. When
+  `codex-model.sh` fails, skip Codex: count the run as a failure, and go on as
   [Who to ask](../SKILL.md#who-to-ask) says.
 - **Run the `codex` CLI itself.** A plugin that wraps Codex inside another agent can default to
   write mode in your working tree.
@@ -62,11 +71,13 @@ Family: Anthropic.
 
 ```bash
 claude -p --model claude-opus-5-5 --effort medium --permission-mode plan \
-  < <prompt.md> > <reply.md>
+  --setting-sources user < <prompt.md> > <reply.md>
 ```
 
 - **Plan mode keeps Claude read-only.** It reads files and runs commands that only read, and refuses
   to change a file.
+- **Keep `--setting-sources user`.** Without it, Claude runs the hooks and the MCP servers that the
+  repo you review sets up, and plan mode doesn't stop them.
 - **Pass the full model ID.** The alias `opus` moves to each new Opus model when it ships. When the
   user names another model, put its ID in place of `claude-opus-5-5`.
 
