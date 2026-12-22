@@ -8,8 +8,8 @@ For every model:
 
 - Write the prompt to a file in your scratch folder. The command writes the reply to a file beside
   it.
-- Pass the prompt on stdin, from the file. Linux refuses a command with an argument over 128 KB, and
-  a prompt that holds a repo's rules or a diff can pass that.
+- Pass the prompt on stdin, from the file. Linux limits the size of one argument, and a prompt that
+  holds a repo's rules or a diff can go past the limit.
 - Keep the model read-only, so it can't change your working tree. A test that writes files can't run
   in read-only mode. Ask the model for the test command, and run the test yourself.
 - Run the command in the background if your tool allows it. It's done when the job exits and the
