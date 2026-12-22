@@ -6,7 +6,7 @@
       "name": "skills",
       "devDependencies": {
         "@commitlint/cli": "21.3.0",
-        "@zgeoff/chex": "0.10.10",
+        "@zgeoff/chex": "0.10.12",
         "@zgeoff/commitlint-config": "0.1.2",
         "@zgeoff/diet": "0.3.13",
         "@zgeoff/rig": "0.3.21",
@@ -144,7 +144,7 @@
 
     "@zgeoff/agent-hooks": ["@zgeoff/agent-hooks@0.3.24", "", { "bin": { "agent-hooks": "dist/cli.js" } }, "sha512-M7dB1v/T7RM/aOukwJHE0MQhStl4k0rAps6yhPN3KEfh/RKKUpAj0PVjzQRYmhH2kBaEa5JnVhJkdzrCqjbUkg=="],
 
-    "@zgeoff/chex": ["@zgeoff/chex@0.10.10", "", { "dependencies": { "@zgeoff/commitlint-config": "0.1.2", "@zgeoff/std": "0.8.2", "oxc-parser": "0.162.0", "ts-pattern": "5.9.2", "yaml": "2.9.1" }, "bin": { "chex": "src/cli.ts" } }, "sha512-J9ZmKtPq4vh7coud/dwVEi8g25hv9nPVBjYHWtv9c0Yu4LttCyInuDYK1uNxwTWu0ElzMCb4RB8tFfdBnmFjQQ=="],
+    "@zgeoff/chex": ["@zgeoff/chex@0.10.12", "", { "dependencies": { "@zgeoff/commitlint-config": "0.1.2", "@zgeoff/std": "0.8.3", "oxc-parser": "0.162.0", "ts-pattern": "5.9.2", "yaml": "2.9.1" }, "bin": { "chex": "src/cli.ts" } }, "sha512-AngvycKC0cNZc/DktN0HQj6UjPeQB4wMTIfd7ylKPpjuSGPfR+YYEWFQReBDe4IAEFjRM4wj34e+5w23mdgETw=="],
 
     "@zgeoff/commitlint-config": ["@zgeoff/commitlint-config@0.1.2", "", { "peerDependencies": { "@commitlint/cli": ">=21.0.0" } }, "sha512-D5OJIMD4wBDJ4ad1z8LubHoRQNYDRtwu3LCGZj9m2TLmnpLuuN82/myTx6U7pBSteUGpqH19EJhTIthLCi1Vvg=="],
 
@@ -154,7 +154,7 @@
 
     "@zgeoff/skill-gate": ["@zgeoff/skill-gate@0.2.58", "", { "dependencies": { "@zgeoff/agent-hooks": "0.3.24" } }, "sha512-DhjhxSCh0a8Qc/OYUgBSDr5o4VSFPDWGIfgVsCb/oImPZ/NIC0W7/qyY71BogOcNIuryvOunQ1LIaixqupoN1A=="],
 
-    "@zgeoff/std": ["@zgeoff/std@0.8.2", "", {}, "sha512-3GwQndxinmtbsNq8VWFFYSgtcYgBtg5PjPUNw9XyZXFqpyulndaxYaGrHr36VCN92l0NtbxDDzcnCTpflDYKFQ=="],
+    "@zgeoff/std": ["@zgeoff/std@0.8.3", "", {}, "sha512-8qCneUgLNCZ3SvEFglo/paai18nbc8KsdD2hjLWxbkBDsuS29YYDEt3egMql96QaQ92pxcARFB6kMf/ZG5/xVw=="],
 
     "@zgeoff/testing": ["@zgeoff/testing@0.5.8", "", { "dependencies": { "@zgeoff/std": "0.8.2", "bun-pty": "0.6.0" }, "peerDependencies": { "@mswjs/interceptors": ">=0.45.11 <0.46", "msw": ">=3.0.4 <4" }, "optionalPeers": ["@mswjs/interceptors", "msw"] }, "sha512-Fb5JaALcSUSFO329edR3xyfy/EDHqxfOSXsQtEuNRNUEAS+4msWziNyQ811Pp1HmLE30Tl31lYFk9lb5pNns1A=="],
 
@@ -289,6 +289,10 @@
     "yargs-parser": ["yargs-parser@22.0.0", "", {}, "sha512-rwu/ClNdSMpkSrUb+d6BRsSkLUq1fmfsY6TOpYzTwvwkg1/NRG85KBy3kq++A8LKQwX6lsu+aWad+2khvuXrqw=="],
 
     "zod": ["zod@4.6.7", "", {}, "sha512-g8W2D2kU6a8untc053fX1uVBKzM7yqAxW/3zwk83+6RyF2+SKOuV+c0wBDhUwzV1PaGapmZH+rmcUzPf+3CGwg=="],
+
+    "@zgeoff/rig/@zgeoff/std": ["@zgeoff/std@0.8.2", "", {}, "sha512-3GwQndxinmtbsNq8VWFFYSgtcYgBtg5PjPUNw9XyZXFqpyulndaxYaGrHr36VCN92l0NtbxDDzcnCTpflDYKFQ=="],
+
+    "@zgeoff/testing/@zgeoff/std": ["@zgeoff/std@0.8.2", "", {}, "sha512-3GwQndxinmtbsNq8VWFFYSgtcYgBtg5PjPUNw9XyZXFqpyulndaxYaGrHr36VCN92l0NtbxDDzcnCTpflDYKFQ=="],
 
     "cliui/string-width": ["string-width@7.2.0", "", { "dependencies": { "emoji-regex": "^10.3.0", "get-east-asian-width": "^1.0.0", "strip-ansi": "^7.1.0" } }, "sha512-tsaTIkKW9b4N+AEj+SVA+WhJzV7/zMhcSu78mLKWSk7cXMOSHsBKFWUs0fWwq8QyK3MgJBQRX6Gbi4kYbdvGkQ=="],
 
