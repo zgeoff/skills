@@ -119,11 +119,10 @@ Install each shared config with the line in its README in zgeoff/tools, and writ
 
 Then:
 
-1. Define the six scripts that CI runs: `audit`, `deadcode`, `format:check`, `lint:full`,
-   `typecheck` and `test`. Define `lint` too, for a quick lint with no type check. CI runs
-   `lint:full`, the type-aware lint, once `.github/ci.yml` lists it, in
-   [Sync and updates](#sync-and-updates). [Files](./references/files.md#packagejson) gives each
-   command.
+1. Define the scripts that CI runs: `audit`, `deadcode`, `format:check`, `lint:full`, `typecheck`
+   and `test`. Define `lint` too, for a quick lint with no type check. CI runs `lint:full`, the
+   type-aware lint, once `.github/ci.yml` lists it, in [Sync and updates](#sync-and-updates). Take
+   each command from [Files](./references/files.md#packagejson).
 2. Take the pre-push baseline from chex with
    [Taking the baseline from chex](https://github.com/zgeoff/tools/blob/main/docs/runbooks/downstream-repo-setup.md#take-the-chex-baseline)
    in the tools runbook. It adds the baseline to your `lefthook.yml`, and adds `check:docs`. The

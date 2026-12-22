@@ -52,9 +52,10 @@ the shared workflows from another repo as yours does:
   [`npm-publish.yml`](https://github.com/zgeoff/tools/blob/main/.github/workflows/npm-publish.yml)
   at a pinned commit, with the `artifact` name and the `packed` list from `pack`. Grant the job
   `id-token: write`. The job runs in the `release` environment, and publishes a version only when
-  its release tag points at the run's commit. ci-design puts every publish in the `release` job. An
-  npm package is the exception, because GitHub runs a shared workflow only as a job of its own. Copy
-  the `chex-allow` comments from hq's file, which exempt the jobs from the `chex workflows` check.
+  its release tag points at the run's commit. Keep this job apart from `release`, where ci-design
+  tells you to put every other publish, because GitHub runs a shared workflow only as a job of its
+  own. Copy the `chex-allow` comments from hq's file, which exempt the jobs from the
+  `chex workflows` check.
 
 Load [ci-design](../../ci-design/SKILL.md) before you write the file, for the concurrency groups,
 timeouts and step scripts. Then run `bun x @zgeoff/chex workflows`.
@@ -67,8 +68,8 @@ npm expires an unused trusted publisher after 2 days, so do steps 3 to 6 within 
    private key are in the `release-github-app` item of the `agents` 1Password vault. Create the
    `release` environment as
    [ci-design](../../ci-design/references/workflow-files.md#the-release-environment) says. Then set
-   them as the repo's `RELEASE_APP_ID` variable and the environment's `RELEASE_APP_PRIVATE_KEY`
-   secret. Each command sets nothing when its read fails:
+   the client ID as the repo's `RELEASE_APP_ID` variable and the private key as the environment's
+   `RELEASE_APP_PRIVATE_KEY` secret. Each command sets nothing when its read fails:
 
    ```bash
    id=$(op read 'op://agents/release-github-app/client-id') && gh variable set RELEASE_APP_ID -R <owner>/<repo> --body "$id"
