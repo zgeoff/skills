@@ -350,7 +350,7 @@ When the scoring runs offline, make the test replay the corpus through the produ
 compare the result with `report.json`. When the scoring needs a live model, the test can't replay
 it: make the test build the parts of the report that the code decides, and compare those. Such parts
 include the prompt that the code sends for each case, and the score that it gives each recorded
-answer. Never write a test that only reads `report.json`: it passes after the code changes.
+answer. Never write a test that only reads `report.json`: it still passes after the code changes.
 
 - Read the committed corpus or report through one tested loader. Never copy its cases into the test
   as literals.

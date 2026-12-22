@@ -44,8 +44,8 @@ In a file that uses `clone`, comment on what the code under test does that needs
 
 Give each test a copy of a migrated template file.
 
-The test-database helper migrates the template once per run. Before any test copies the template,
-the helper closes its connection to the template or checkpoints the template's write-ahead log.
+In the test-database helper, migrate the template once per run. Before any test copies the template,
+close the helper's connection to the template or checkpoint the template's write-ahead log.
 Otherwise a copy of the main file misses the changes still in the log, migrations included.
 
 Choose how the test gets its copy:

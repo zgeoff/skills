@@ -2,8 +2,8 @@
 
 `onTestFinished` hooks run first-in, first-out, after every `afterEach` hook, the resets in the
 [test preload](#the-test-preload) included. An `AsyncDisposableStack` runs its callbacks last-in,
-first-out. A test that runs past its timeout still runs its cleanup. A run that something outside
-stops, such as a CI job timeout, runs none.
+first-out. A test that runs past its timeout still runs its cleanup. No cleanup runs when something
+outside stops the run, such as a CI job timeout.
 
 - [The test preload](#the-test-preload)
 - [Helpers that register cleanup](#helpers-that-register-cleanup)
@@ -125,7 +125,7 @@ own PID namespace can share the temp folder, and there the same PID belongs to a
 Then sweep at the start of each run, in the repo's test script before `bun test` starts, so the
 sweep runs once per run. Remove each leftover from the sweep's own namespace whose PID no longer
 runs, and never touch a leftover from another namespace. When `process.kill(pid, 0)` throws anything
-but `ESRCH`, such as `EPERM`, treat the process as still running. The sweep removes:
+but `ESRCH`, such as `EPERM`, treat the process as still running. In the sweep, remove:
 
 - temp folders, such as a test's `HOME`;
 - the database clones that the test-database helper makes, as

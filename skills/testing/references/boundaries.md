@@ -1,6 +1,6 @@
 # Boundaries
 
-Give the test what the row for its boundary lists.
+Find each boundary your test crosses in this table, and use what's beside it.
 
 | Boundary                                                                                             | The test uses                                                                                                                         |
 | ---------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |

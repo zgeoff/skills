@@ -151,8 +151,8 @@ Return the deps and the seeds from each `setupTest()` that calls `buildSeeder`:
 
 ## Calls that stay in the test
 
-Use a seed only when the test needs the record to be in a state. Make each call whose effect the
-test checks in the test body. For example, to test what archiving does to a note's search entry,
+Use a seed only when the test needs the record to be in a state. In the test body, make each call
+whose effect the test checks. For example, to test what archiving does to a note's search entry,
 call `seedNote`, then `archiveNote`, and never call `seedArchivedNote`. Never call `expect` inside a
 seed. Check only a write function's result there, with `invariant()`.
 
@@ -160,7 +160,7 @@ seed. Check only a write function's result there, with `invariant()`.
 
 In a test over several states, put the unbound seed functions in the rows, and pass `ctx`, which
 holds the deps, to each. In a test with two databases, pass the deps that the module's seeds take in
-place of `ctx`. Never look a seed up by its label in a map you build: put the function in the row.
+place of `ctx`. Never look a seed up by its label in a map you build.
 
 ```ts
 test.each([

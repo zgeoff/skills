@@ -107,7 +107,7 @@ Here a module is one source file, and the unit is the code a test calls.
   test whose code reads it.
 - Declare only imports, `setupTest()`, tests and a
   [probe that `skipIf` reads](./references/boundaries.md#containers) at module level.
-- Bind its result to one `const ctx`, never destructured.
+- Bind the result of `setupTest()` to one `const ctx`, and never destructure it.
 
 Both helpers below live in `src/test-utils/`.
 
