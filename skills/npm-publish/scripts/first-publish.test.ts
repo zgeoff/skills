@@ -716,3 +716,106 @@ test('it skips a matching publisher without --replace', async () => {
     argv: ['trust list @acme/kettle --json'],
   });
 });
+
+test('it refuses a publisher whose name only starts the name of an org member', async () => {
+  const ctx = await setupTest();
+  await writeTreeFiles(ctx.directory, {
+    'packages/kettle/package.json': JSON.stringify({ name: '@acme/kettle', version: '1.0.0' }),
+  });
+  createStubBin(ctx.binDirectory, 'npm', {
+    answers: [
+      { args: ['whoami'], stdout: 'ada\n' },
+      { args: ['org', 'ls', 'acme', '--json'], stdout: '{\n  "ada-bot": "developer"\n}\n' },
+      // without --json, npm lists each member as "<user> - <role>"
+      { args: ['org', 'ls', 'acme'], stdout: 'ada-bot - developer\n' },
+    ],
+  });
+  const npx = createStubBin(ctx.binDirectory, 'npx', { answers: [] });
+
+  const result = await ctx.runWithInput('', 'trust', 'packages/kettle', 'main.yml');
+
+  expect({ exitCode: result.exitCode, stderr: result.stderr }).toStrictEqual({
+    exitCode: 1,
+    stderr:
+      '✗ ada is not a member of the @acme org. An owner adds you at https://www.npmjs.com/settings/acme/members',
+  });
+  expect(npx.readCalls()).toStrictEqual([]);
+});
+
+test('it lets an org member through when the org also has a member whose name starts with theirs', async () => {
+  const ctx = await setupTest();
+  await writeTreeFiles(ctx.directory, {
+    'packages/kettle/package.json': JSON.stringify({ name: '@acme/kettle', version: '1.0.0' }),
+  });
+  createStubBin(ctx.binDirectory, 'npm', {
+    answers: [
+      { args: ['whoami'], stdout: 'ada\n' },
+      {
+        args: ['org', 'ls', 'acme', '--json'],
+        stdout: '{\n  "ada-bot": "developer",\n  "ada": "owner"\n}\n',
+      },
+      { args: ['org', 'ls', 'acme'], stdout: 'ada - owner\nada-bot - developer\n' },
+    ],
+  });
+  createStubBin(ctx.binDirectory, 'npx', {
+    answers: [
+      { args: [...ctx.trustCommand, 'list'], stdout: '' },
+      { args: [...ctx.trustCommand, 'github'] },
+    ],
+  });
+
+  const result = await ctx.runWithInput('', 'trust', 'packages/kettle', 'main.yml');
+
+  expect({
+    exitCode: result.exitCode,
+    stderr: result.stderr,
+    member: result.stdout.includes('ada is a member of @acme'),
+  }).toStrictEqual({ exitCode: 0, stderr: '', member: true });
+});
+
+test('it shows the npm error, not a membership refusal, when the org list fails', async () => {
+  const ctx = await setupTest();
+  await writeTreeFiles(ctx.directory, {
+    'packages/kettle/package.json': JSON.stringify({ name: '@acme/kettle', version: '1.0.0' }),
+  });
+  createStubBin(ctx.binDirectory, 'npm', {
+    answers: [
+      { args: ['whoami'], stdout: 'ada\n' },
+      {
+        args: ['org', 'ls', 'acme'],
+        exitCode: 1,
+        stderr: 'npm error code ECONNRESET\n',
+      },
+    ],
+  });
+
+  const result = await ctx.runWithInput('', 'trust', 'packages/kettle', 'main.yml');
+
+  expect({ exitCode: result.exitCode, stderr: result.stderr }).toStrictEqual({
+    exitCode: 1,
+    stderr:
+      "npm error code ECONNRESET\n\n  ✗ npm org ls @acme failed, with npm's error above. Check npm login and the network, then run this again",
+  });
+});
+
+test('it shows the error npm printed on stdout when the org list fails', async () => {
+  const ctx = await setupTest();
+  await writeTreeFiles(ctx.directory, {
+    'packages/kettle/package.json': JSON.stringify({ name: '@acme/kettle', version: '1.0.0' }),
+  });
+  createStubBin(ctx.binDirectory, 'npm', {
+    answers: [
+      { args: ['whoami'], stdout: 'ada\n' },
+      // with loglevel silent, npm writes nothing to stderr
+      { args: ['org', 'ls', 'acme'], exitCode: 1, stdout: '{ "error": { "code": "E503" } }\n' },
+    ],
+  });
+
+  const result = await ctx.runWithInput('', 'trust', 'packages/kettle', 'main.yml');
+
+  expect({ exitCode: result.exitCode, stderr: result.stderr }).toStrictEqual({
+    exitCode: 1,
+    stderr:
+      '{ "error": { "code": "E503" } }\n\n  ✗ npm org ls @acme failed, with npm\'s error above. Check npm login and the network, then run this again',
+  });
+});
