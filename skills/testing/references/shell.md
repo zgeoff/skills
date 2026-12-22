@@ -50,8 +50,8 @@ When the stand-in must run its own logic, pass `{ script }` in place of `answers
 stand-in's own shell script.
 
 `runBashScript` stands in for `ssh`, `scp`, `sftp`, `rsync` and `tailscale` itself when the test
-doesn't, and its stand-in exits 97. It refuses any of them in `commands`, because OpenSSH reads your
-own config whatever `HOME` holds.
+doesn't, and its stand-in exits 97. `runBashScript` refuses any of them in `commands`, because
+OpenSSH reads your own config whatever `HOME` holds.
 
 When the script waits, such as between polls, make it read the wait from an environment variable,
 with the real wait as the default. In the test, set the variable to `0`, so the test never waits in
