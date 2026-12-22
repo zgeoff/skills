@@ -5,23 +5,25 @@ Find the boundary your code talks to in this table, and give the test what its r
 one exception is an SDK client that makes every call through one `send(command)` method, such as an
 AWS SDK v3 client. Give that client a stand-in `send`.
 
-| Boundary                                                       | The test uses                                                    |
-| -------------------------------------------------------------- | ---------------------------------------------------------------- |
-| A CLI the code runs, from the repo or installed, such as `git` | The real binary, spawned                                         |
-| A shell script                                                 | The real script, through bats or Bun's `$` ([Shell](./shell.md)) |
-| The filesystem                                                 | A real temp folder per test, made with `createTempDir`           |
-| A database                                                     | The real engine, isolated per test ([Database](./database.md))   |
-| A remote HTTP or RPC service                                   | MSW handlers ([HTTP mocking](./http.md))                         |
-| A service that runs in a container, such as Redis              | The real service in a container                                  |
-| An SDK client that makes every call through one `send` method  | A stand-in `send`                                                |
-| A worker the repo spawns and talks to over its own messages    | A stateful stand-in ([System tests](./system-tests.md))          |
+| Boundary                                                       | The test uses                                                                                                                         |
+| -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| A CLI the code runs, from the repo or installed, such as `git` | The real binary, spawned, or a stand-in on `PATH` for one that calls a remote service ([Shell](./shell.md#programs-the-script-calls)) |
+| A shell script                                                 | The real script, through `runBashScript` ([Shell](./shell.md))                                                                        |
+| The filesystem                                                 | A real temp folder per test, made with `createTempDir`                                                                                |
+| A database                                                     | The real engine, isolated per test ([Database](./database.md))                                                                        |
+| A remote HTTP or RPC service                                   | MSW handlers ([HTTP mocking](./http.md))                                                                                              |
+| A service that runs in a container, such as Redis              | The real service in a container                                                                                                       |
+| An SDK client that makes every call through one `send` method  | A stand-in `send`                                                                                                                     |
+| A worker the repo spawns and talks to over its own messages    | A stateful stand-in ([System tests](./system-tests.md))                                                                               |
 
 ## Stand-ins
 
 - When the code builds an SDK client or another dependency itself, change it to take the dependency
   from its caller. Then pass the stand-in in.
 - Never spy on a real method to make it fail.
-- Build a stand-in from data only. Use one of these:
+- Build a stand-in from data only, unless it has to keep state, as a
+  [stateful stand-in](./system-tests.md#stateful-stand-ins) does, or run a shell script of its own,
+  as [Shell](./shell.md#programs-the-script-calls) says. Use one of these:
   - a fixed answer;
   - `mock()`;
   - a no-op;
