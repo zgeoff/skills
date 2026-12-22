@@ -52,9 +52,10 @@ message.
 
 - Branch on a union with `match(value)…exhaustive()` from `ts-pattern`, never `switch`, so a new
   member fails the type check.
-- End with `.otherwise()` only for an open value, such as a string from outside the program.
-- When a match covers a fixed list of kinds, such as an SDK's event kinds, name only the kinds the
-  code handles, and send every other kind to one `.otherwise()` that does nothing.
+- End with `.otherwise()` in only two cases:
+  - for an open value, such as a string from outside the program;
+  - for a fixed list of kinds that a library sets, such as an SDK's event kinds. Name only the kinds
+    the code handles, and make the `.otherwise()` do nothing.
 
 ## Types
 
@@ -73,7 +74,8 @@ message.
 - Test the pure function with one `test.each` row of plain data per edge case. In one combined
   function, each case needs a stand-in for every read and write, so edges go untested.
 - Reach I/O through dependencies the caller passes in. Create real clients only in the composition
-  root, as the [architecture](../architecture/SKILL.md) skill says.
+  root, as the [architecture](../architecture/SKILL.md) skill says. Import `withFileLock` directly,
+  as [File locks](./references/state-and-processes.md#file-locks) says.
 - Never add an option, parameter or extension point before a caller uses it.
 
 ```ts
@@ -141,7 +143,8 @@ own. Find every helper in its `src/index.ts` and in the `exports` of its `packag
 
 ## Function names
 
-- Start a function's name with the verb in its job's row of
-  [Function names](./references/function-names.md), or with `resolve`, and keep the row's guarantee.
+- When a function's job has a row in [Function names](./references/function-names.md), start its
+  name with that row's verb, or with `resolve`, and keep the row's guarantee. Otherwise use any verb
+  that fits.
 - Never start a name with a verb on the reference's banned list, such as `process`, `manage` or
   `perform`.
