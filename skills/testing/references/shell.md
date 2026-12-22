@@ -1,9 +1,9 @@
 # Shell script testing
 
 Write a `<script>.test.ts` file beside the script, which runs the real script through
-`runBashScript` from `@zgeoff/testing/bin`, as [Running the script](#running-the-script) says. The
-rules in [SKILL.md](../SKILL.md) cover it like any other test. Write a stand-in for each program the
-script calls and the test can't use, such as `gh` against GitHub.
+`runBashScript` from `@zgeoff/testing/bin`, as [Running the script](#running-the-script) says.
+Follow the rules in [SKILL.md](../SKILL.md) for it, as for any other test. Write a stand-in for each
+program the script calls and the test can't use, such as `gh` against GitHub.
 
 Never add bats, ShellSpec or a hand-written runner, which is a `test-*.sh` file that runs cases and
 counts failures itself. Each one is a second test tool to install, time out and keep in CI. Check
