@@ -105,7 +105,8 @@ Here a module is one source file, and the unit is the code a test calls.
   The reader must see that in the test.
 - Create each test's data in the test, even when every test needs the same. Set the time in each
   test whose code reads it.
-- Declare only imports, `setupTest()` and tests at module level.
+- Declare only imports, `setupTest()`, tests and a
+  [probe that `skipIf` reads](./references/boundaries.md#containers) at module level.
 - Bind its result to one `const ctx`, never destructured.
 
 Both helpers below live in `src/test-utils/`.
@@ -180,7 +181,8 @@ directly only where [Seeding](./references/seeding.md) allows.
 
 ## Narrowing
 
-- Never branch in a test body. Give each path its own test.
+- Never branch in a test body, beyond the cases
+  [Property tests](./references/system-tests.md#property-tests) allows. Give each path its own test.
 - Assert on `value?.field` when the value may be missing. With a matcher that passes on `undefined`,
   call `invariant(value)` first, as [Matchers](./references/matchers.md#a-value-that-may-be-missing)
   says.
@@ -193,16 +195,17 @@ directly only where [Seeding](./references/seeding.md) allows.
   3. fake timers, to move time forward in code the repo doesn't own, restored in `onTestFinished`.
 - When you can't pass in a time the code records, assert a range around `Date.now()`, such as
   `toBeWithin`.
-- Wait on a condition with `waitFor` from `@zgeoff/testing`, never a sleep. When the code has
-  nothing to wait on, add a signal, such as an event.
+- Wait on a condition with `waitFor` from `@zgeoff/testing`. Sleep only as
+  [Delays in a scenario](./references/system-tests.md#delays-in-a-scenario) allows. When the code
+  has nothing to wait on, add a signal, such as an event.
 
 ## Boundaries
 
 - Answer a remote service's requests with [MSW](./references/http.md), and run database code against
   a [real database](./references/database.md).
 - Never stub `fetch`, an HTTP client, or a service from the repo that the unit calls. Stub only an
-  SDK client's single `send` method, as [Boundaries](./references/boundaries.md) says, and use MSW
-  for any other SDK client.
+  SDK client's single `send` method, as [Boundaries](./references/boundaries.md) says, or a queue
+  vendor's client, as [HTTP mocking](./references/http.md) says. Use MSW for any other SDK client.
 - Reach a failure branch with a real failure, as
   [Failure branches](./references/boundaries.md#failure-branches) shows.
 - Never call `mock.module` in a test file. It leaks into every later file in the worker.
