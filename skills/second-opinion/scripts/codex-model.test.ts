@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test';
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createStubBin, linkCommands } from '@zgeoff/testing/bin';
@@ -18,16 +18,16 @@ async function setupTest() {
   await mkdir(binDirectory);
 
   // PATH holds this folder alone, so no test reaches the machine's own codex.
-  linkCommands(binDirectory, ['bash', 'jq', 'sleep', 'timeout']);
+  linkCommands(binDirectory, ['bash', 'jq', 'rm', 'sleep', 'timeout']);
 
   const writeCache = (models: readonly CachedModel[]) =>
     writeFile(cachePath, JSON.stringify({ models }));
 
   const scriptPath = fileURLToPath(new URL('codex-model.sh', import.meta.url));
 
-  const run = async (name: string) => {
+  const run = async (name: string, timeoutSeconds = '1') => {
     const result = await $`bash ${scriptPath} ${name}`
-      .env({ PATH: binDirectory, CODEX_HOME: codexHome, CODEX_MODEL_TIMEOUT: '1' })
+      .env({ PATH: binDirectory, CODEX_HOME: codexHome, CODEX_MODEL_TIMEOUT: timeoutSeconds })
       .nothrow()
       .quiet();
     return {
@@ -104,8 +104,11 @@ test('it leaves an existing cache alone, without calling codex', async () => {
     script: '#!/bin/sh\necho overwritten > "$CODEX_HOME/models_cache.json"\n',
   });
 
-  await ctx.run('nova');
-
+  expect(await ctx.run('comet')).toStrictEqual({
+    exitCode: 0,
+    stdout: 'gpt-4.9-comet\n',
+    stderr: '',
+  });
   expect(codex.readCalls()).toStrictEqual([]);
   expect(await Bun.file(ctx.cachePath).json()).toStrictEqual({
     models: [{ slug: 'gpt-4.9-comet', visibility: 'list' }],
@@ -122,6 +125,48 @@ test('it fails when there is no cache and no codex', async () => {
   });
 });
 
+test('it fails when there is no cache and no timeout command to bound codex with', async () => {
+  const ctx = await setupTest();
+  const codex = createStubBin(ctx.binDirectory, 'codex', { answers: [] });
+  await rm(join(ctx.binDirectory, 'timeout'));
+
+  expect(await ctx.run('comet')).toStrictEqual({
+    exitCode: 1,
+    stdout: '',
+    stderr: `codex-model: no model cache at ${ctx.cachePath}, and no timeout on PATH to build it\n`,
+  });
+  expect(codex.readCalls()).toStrictEqual([]);
+});
+
+test('it refuses a wait of 0, which would never end', async () => {
+  const ctx = await setupTest();
+  const codex = createStubBin(ctx.binDirectory, 'codex', { answers: [] });
+
+  expect(await ctx.run('comet', '0')).toStrictEqual({
+    exitCode: 1,
+    stdout: '',
+    stderr: 'codex-model: CODEX_MODEL_TIMEOUT must be a whole number of seconds above 0\n',
+  });
+  expect(codex.readCalls()).toStrictEqual([]);
+});
+
+test('it fails and removes the broken cache when codex stops partway through writing it', async () => {
+  const ctx = await setupTest();
+  createStubBin(ctx.binDirectory, 'codex', {
+    script: `#!/bin/sh
+printf '{"models":[' > "$CODEX_HOME/models_cache.json"
+exit 2
+`,
+  });
+
+  expect(await ctx.run('comet')).toStrictEqual({
+    exitCode: 1,
+    stdout: '',
+    stderr: `codex-model: no model cache at ${ctx.cachePath}, and 'codex debug models' exited 2\n`,
+  });
+  expect(await Bun.file(ctx.cachePath).exists()).toBe(false);
+});
+
 test('it fails when codex caches nothing, as it does signed out', async () => {
   const ctx = await setupTest();
   createStubBin(ctx.binDirectory, 'codex', {
@@ -131,7 +176,7 @@ test('it fails when codex caches nothing, as it does signed out', async () => {
   expect(await ctx.run('comet')).toStrictEqual({
     exitCode: 1,
     stdout: '',
-    stderr: `codex-model: no model cache at ${ctx.cachePath}, and 'codex debug models' cached nothing; check that codex is signed in and online\n`,
+    stderr: `codex-model: no model cache at ${ctx.cachePath}, and 'codex debug models' cached no model list; check that codex is signed in and online\n`,
   });
 });
 

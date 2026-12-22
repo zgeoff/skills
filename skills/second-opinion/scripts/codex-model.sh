@@ -15,20 +15,31 @@ fi
 # The codex CLI keeps its model list here, and CODEX_HOME moves its whole folder.
 cache="${CODEX_HOME:-$HOME/.codex}/models_cache.json"
 if [ ! -e "$cache" ]; then
-  if ! command -v codex > /dev/null; then
-    echo "codex-model: no model cache at $cache, and no codex on PATH to build it" >&2
+  for tool in codex jq timeout; do
+    if ! command -v "$tool" > /dev/null; then
+      echo "codex-model: no model cache at $cache, and no $tool on PATH to build it" >&2
+      exit 1
+    fi
+  done
+
+  # timeout reads 0 as no limit.
+  wait_seconds="${CODEX_MODEL_TIMEOUT:-30}"
+  if [[ ! "$wait_seconds" =~ ^[1-9][0-9]*$ ]]; then
+    echo "codex-model: CODEX_MODEL_TIMEOUT must be a whole number of seconds above 0" >&2
     exit 1
   fi
 
   # This command fetches the account's list and caches it, with no model turn. Signed out, it prints
   # the list built into the CLI, exits 0 and caches nothing, so only the file shows that it worked.
-  wait_seconds="${CODEX_MODEL_TIMEOUT:-30}"
   status=0
   timeout -k 5 "$wait_seconds" codex debug models < /dev/null > /dev/null || status=$?
 
-  if [ ! -e "$cache" ]; then
+  if ! jq -e '.models | arrays' "$cache" > /dev/null 2>&1; then
+    # Codex writes the cache in place, so a write cut short leaves a broken file. Remove it, or no
+    # later run would build the cache.
+    rm -f "$cache"
     case "$status" in
-      0) reason="cached nothing; check that codex is signed in and online" ;;
+      0) reason="cached no model list; check that codex is signed in and online" ;;
       124 | 137) reason="didn't finish in ${wait_seconds}s" ;;
       *) reason="exited $status" ;;
     esac
