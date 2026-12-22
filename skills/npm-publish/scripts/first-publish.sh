@@ -120,7 +120,15 @@ login() {
 
 check_member() {
   [[ -z $scope || $scope == "$user" ]] && return
-  npm org ls "$scope" 2> /dev/null | grep -qw "$user" ||
+  local members
+  members=$(npm org ls "$scope" --json) || {
+    # under --json npm also prints the error on stdout, its only copy when loglevel is silent
+    [[ -z $members ]] || printf '%s\n' "$members" >&2
+    die "npm org ls @$scope failed, with npm's error above. Check npm login and the network, then run this again"
+  }
+  # --json prints {"<user>": "<role>"}, so has() matches the whole name: grep -w would let ada
+  # through when the only member is ada-bot, because it splits words at a hyphen
+  jq -e --arg user "$user" 'has($user)' <<< "$members" > /dev/null ||
     die "$user is not a member of the @$scope org. An owner adds you at https://www.npmjs.com/settings/$scope/members"
   ok "$user is a member of @$scope"
 }
