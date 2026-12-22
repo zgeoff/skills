@@ -23,10 +23,10 @@ After step 7, search for the other side, as investigator.md says, then stop.
    ```
 
    `--reverse` lists the oldest commit first. Read from the top: the newest commit may only move or
-   rename the code. Run both commands, with the target's name and with its whole line. Run each
-   command once for each of the target's files. Skip a commit that only moves, renames or formats
-   the code. When the history stops at a move, `git show --stat <hash>` on the move shows the old
-   path. Search again there.
+   rename the code. For each of the target's files, run both commands twice: with the target's name,
+   then with its whole line. `-G` also finds a line that changed while the count of the name stayed
+   the same. Skip a commit that only moves, renames or formats the code. When the history stops at a
+   move, `git show --stat <hash>` on the move shows the old path. Search again there.
 
 3. Read each commit with `git show <hash>`. The other files it changed, and the names of its tests,
    can show why. Report what they show as indirect evidence.

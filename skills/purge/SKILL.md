@@ -125,7 +125,8 @@ For a replacement, update what quoted the old form, such as a snapshot.
    hits you left and reported.
 3. When the target has a name, search each repo for the name as plain text, docs and config
    included. Remove or replace each hit that isn't an exception and that nothing else uses.
-4. Run each repo's checks where its docs say, such as in CI for a slow test suite.
+4. Run each repo's checks where its docs say, such as in CI for a slow test suite. Fix each failure
+   your edits caused, and run them again.
 
 ## Open the pull requests
 

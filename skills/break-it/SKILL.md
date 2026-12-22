@@ -52,10 +52,12 @@ use the [read-back](../read-back/SKILL.md) skill.
 
 ## Send the subagents
 
-1. Remove what an earlier run left behind: each worktree under `.worktrees/` named `break-it-*`,
-   with `git worktree remove --force`, then the branch, with `git branch -D break-it-scratch`. Then
-   make a temporary branch, `break-it-scratch`, and leave the user's working tree as it is: the user
-   may still be editing in it.
+1. Remove what an earlier run left behind. `git worktree remove --force` deletes uncommitted work,
+   so first run `git worktree list`, and pick only the worktrees under `.worktrees/` that are named
+   `break-it-*` and that it lists as detached. A worktree on a branch is someone's work. When
+   another break-it run may still be using them, ask the user. Remove the ones you picked, then the
+   branch, with `git branch -D break-it-scratch`. Then make a temporary branch, `break-it-scratch`,
+   and leave the user's working tree as it is: the user may still be editing in it.
    - **The current branch:** branch from a stash of the uncommitted changes. `git stash create`
      leaves out untracked files. Copy those in the next step.
 

@@ -4,9 +4,9 @@ Set up releases for one package in `packages/<name>/`. Load
 [npm-publish](../../npm-publish/SKILL.md) before you start: it covers the first publish and the
 trusted publisher.
 
-The push run of `main.yml` does the whole release. It packs the package, opens or updates the
-release pull request, and merges it once its checks pass. The push run of that merge tags the
-release and publishes the tarball it packed.
+A release takes two push runs of `main.yml`. The first opens or updates the release pull request,
+and with `merge: true` and the release App's token, merges it once its checks pass. The push run of
+that merge tags the release and publishes the tarball it packed.
 
 ## The release config
 
@@ -44,18 +44,19 @@ the shared workflows from another repo as yours does:
   at a pinned commit, with the `RELEASE_APP_ID` variable and the `RELEASE_APP_PRIVATE_KEY` secret.
   Run it only when the `RELEASE_ENABLED` repo variable is `true`, so no release opens before the
   first publish. Pass `merge` as [Release and publish](../SKILL.md#release-and-publish) says, which
-  is `merge: true` for a package that starts at `0.0.1`. With `merge: true`, pass
+  is `merge: true` for a package that starts at `0.0.1`. Pass
   `release-branch: release-please--branches--main--components--@<scope>/<name>` too. release-please
-  names the release pull request's branch after the package's component, and the job merges only the
-  pull request on the branch you pass.
+  names the release pull request's branch after the package's component, and the job repairs and
+  merges only the pull request on the branch you pass. List every check and test job of the file in
+  the job's `needs`.
 - In `publish`, after `release` and `pack` succeed, call
   [`npm-publish.yml`](https://github.com/zgeoff/tools/blob/main/.github/workflows/npm-publish.yml)
   at a pinned commit, with the `artifact` name and the `packed` list from `pack`. Grant the job
   `id-token: write`. The job runs in the `release` environment, and publishes a version only when
   its release tag points at the run's commit. Keep this job apart from `release`, where ci-design
   tells you to put every other publish, because GitHub runs a shared workflow only as a job of its
-  own. Copy the `chex-allow` comments from hq's file, which exempt the jobs from the
-  `chex workflows` check.
+  own. Above each job, copy the `chex-allow` comment that hq's file has there. Each one exempts that
+  job from one rule of `chex workflows`, with the reason.
 
 Load [ci-design](../../ci-design/SKILL.md) before you write the file, for the concurrency groups,
 timeouts and step scripts. Then run `bun x @zgeoff/chex workflows`.
@@ -91,8 +92,11 @@ npm expires an unused trusted publisher after 2 days, so do steps 3 to 6 within 
    `merge: false`, merge it yourself, as the owner's instructions allow. Expect
    `npm view @<scope>/<name> version` to print the new version, which CI published with provenance.
 
-When the release pull request's checks outlast the release job's wait, the job leaves it open, and
-the next push run tries the merge again.
+When the release pull request's checks outlast the release job's wait, the job leaves it open. It
+turns on auto-merge when a ruleset requires every check that is still running. Otherwise the next
+push run tries the merge again.
 
-When the publish fails, follow [What goes wrong](../../npm-publish/SKILL.md#what-goes-wrong) in
-npm-publish.
+When the publish fails, fix the cause as
+[What goes wrong](../../npm-publish/SKILL.md#what-goes-wrong) in npm-publish says, then rerun the
+failed jobs of that run. A later run publishes nothing for the release, because the release tag
+points at the first run's commit.

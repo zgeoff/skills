@@ -169,12 +169,13 @@ Check: the command's output shows each setting.
 
 ## Sync and updates
 
-1. Do every step of
+1. Follow
    [Setting up a downstream repo](https://github.com/zgeoff/tools/blob/main/docs/runbooks/downstream-repo-setup.md)
-   in the tools runbook. Set its two secrets with the guarded commands in
-   [GitHub](./references/github.md#repo-sync-secrets). In the `include` list of `repo-sync.yml`, opt
-   in to `workflow-pr`, `workflow-audit-fix`, `knip-runner` and `hook-start`. The sync pull request
-   brings `pr.yml`, the PR template, `socket.yml` and `.editorconfig`. Add `.github/ci.yml` holding
+   in the tools runbook, on the path the owner chose: central sync, or a caller workflow in the
+   repo. For a caller workflow, set the repo's two secrets with the guarded commands in
+   [GitHub](./references/github.md#repo-sync-secrets). In the `include` list of that path, opt in to
+   `workflow-pr`, `workflow-audit-fix`, `knip-runner` and `hook-start`. The sync pull request brings
+   `pr.yml`, the PR template, `socket.yml` and `.editorconfig`. Add `.github/ci.yml` holding
    `scripts: [deadcode, format:check, lint:full, typecheck, test]`.
 
 2. Opt in to the agent hooks and the knip runner with the runbook's "Enable agent hooks" and "Enable
@@ -182,8 +183,8 @@ Check: the command's output shows each setting.
 3. Add `renovate.json` with only `{ "extends": ["github>zgeoff/tools"] }`, and ask the owner to
    install the Renovate GitHub App on the repo. Renovate skips a repo without both.
 
-Any other pull request opened before `pr.yml` reached `main` gets no `pr / checks` until its branch
-moves. Run `gh pr update-branch <number> -R <owner>/<repo>` on each one.
+An open pull request that predates `pr.yml` on `main` can lack `pr / checks`. Run
+`gh pr update-branch <number> -R <owner>/<repo>` on each one that does.
 
 Check: the sync pull request merged, and `pr / checks` passed on it.
 

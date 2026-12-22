@@ -154,8 +154,7 @@ A message that asks for a decision goes in this order:
 7. One question, with the choices named, so the user can answer in a word.
 
 Put each quote from [Show the source](#show-the-source) next to the claim it supports, such as in
-step 2 or step 5. Put the recommendation just before the question, so the user answers with your
-reason in view.
+step 2 or step 5.
 
 Put one decision in a message, so the user answers each on its own, and a later decision can build
 on the answer. When there are several, number them ("Decision 2 of 4"), and send the next one after

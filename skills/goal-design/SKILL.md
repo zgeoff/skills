@@ -13,10 +13,10 @@ description:
 
 Write the text of a `/goal` that the user pastes into a Claude Code session. A `/goal` sets a Stop
 hook: after each turn, a small model reads the goal and the conversation and decides whether the
-condition holds. The session keeps going until it does, until that model judges it impossible, or
-until a limit written in the goal, such as "or stop after 20 turns". The session agent then works
-for hours with nobody to ask, so the goal is its contract. Write it for an agent that obeys each
-word and guesses at each gap.
+condition holds. When it doesn't, the session goes on to another turn. The goal ends when the
+condition holds, when that model judges it impossible, or at a limit you write into it, such as "or
+stop after 20 turns". The session agent can work for hours with nobody to ask, so the goal is its
+contract. Write it for an agent that obeys each word and guesses at each gap.
 
 Hand back the goal as one `text` block that starts with `/goal `, its character count from
 [Fit the limit](#fit-the-limit), whether it replaces a running goal, and each question for the user.
