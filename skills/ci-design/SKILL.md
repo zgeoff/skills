@@ -47,7 +47,7 @@ the repo's project-ci-design skill.
 
 Each repo has two workflows: `pr.yml` runs on each pull request, and `main.yml` on each merge, once
 a day and on dispatch. In a repo with no jobs of its own, never edit
-[`pr.yml`](https://github.com/zgeoff/tools/blob/main/sync/src/workflow-callers/pr.yml):
+[`pr.yml`](https://github.com/zgeoff/tools/blob/main/sync/src/workflow-callers/pr-checks.yml):
 [repo-sync](https://github.com/zgeoff/tools/blob/main/docs/architecture/repo-sync.md) copies it from
 zgeoff/tools and overwrites your change.
 

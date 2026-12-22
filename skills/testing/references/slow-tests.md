@@ -192,11 +192,10 @@ describes. For the CI job that runs each command, see the ci-design skill.
   a repo with no `rig.config.ts`, run `rig init` first, which writes a starter config. Declare the
   lane under `lanes` in `rig.config.ts`, keyed by the command's name without `test:`, such as `kvm`.
   Give it its `suffix` and its timeout in `limit`, such as `'15s'`, as the
-  [rig README](https://github.com/zgeoff/tools/tree/main/packages/rig#configuration) shows. The
-  repo's lint rules read each timeout from `rig.config.ts`. Then run `rig init`, which adds the
-  `test:<name>` script. List the suffix, its command and its timeout in the Facts table of the
-  repo's project-testing skill. Put the measured test times in the pull request that adds the
-  suffix.
+  [rig README](https://github.com/zgeoff/tools/tree/main/packages/rig) shows. The repo's lint rules
+  read each timeout from `rig.config.ts`. Then run `rig init`, which adds the `test:<name>` script.
+  List the suffix, its command and its timeout in the Facts table of the repo's project-testing
+  skill. Put the measured test times in the pull request that adds the suffix.
 - Put the code that starts the real system, such as the code that starts a VM, in a helper with its
   own test beside it. Keep the helper in `src/test-utils/` of the package that owns what it starts,
   as [Where a test lives](../SKILL.md#where-a-test-lives) says.

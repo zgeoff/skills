@@ -21,10 +21,6 @@ You're done when `npm view` finds each package, or you've said which ones still 
 cleaned up. After a move, you're done when the publisher says `trust --replace` ran without an
 error.
 
-Every local check passes, and the first CI release still fails, when someone else owns the scope,
-the trusted publisher allows only `npm stage publish`, or the trusted publisher expired before CI
-used it.
-
 ## Key rules
 
 - [Prep, then hand off one line](#prep-then-hand-off-one-line): you run `check`; the publisher runs

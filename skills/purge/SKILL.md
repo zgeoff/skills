@@ -63,7 +63,6 @@ example fits several tests.
 
 Ask nothing after this step:
 
-- When a check fails because of your edits, fix it.
 - When a check also fails on the base commit, leave it, and report it.
 - When you can't change a hit without changing more than the target, leave the hit, and report it.
 

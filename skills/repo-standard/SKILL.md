@@ -170,15 +170,15 @@ Check: the command's output shows each setting.
 ## Sync and updates
 
 1. Do every step of
-   [Wiring up a downstream repo](https://github.com/zgeoff/tools/blob/main/docs/runbooks/downstream-repo-setup.md)
+   [Setting up a downstream repo](https://github.com/zgeoff/tools/blob/main/docs/runbooks/downstream-repo-setup.md)
    in the tools runbook. Set its two secrets with the guarded commands in
    [GitHub](./references/github.md#repo-sync-secrets). In the `include` list of `repo-sync.yml`, opt
    in to `workflow-pr`, `workflow-audit-fix`, `knip-runner` and `hook-start`. The sync pull request
    brings `pr.yml`, the PR template, `socket.yml` and `.editorconfig`. Add `.github/ci.yml` holding
    `scripts: [deadcode, format:check, lint:full, typecheck, test]`.
 
-2. Opt in to the agent hooks and the knip runner with the two sections that follow it in the
-   runbook.
+2. Opt in to the agent hooks and the knip runner with the runbook's "Enable agent hooks" and "Enable
+   the knip runner" sections.
 3. Add `renovate.json` with only `{ "extends": ["github>zgeoff/tools"] }`, and ask the owner to
    install the Renovate GitHub App on the repo. Renovate skips a repo without both.
 

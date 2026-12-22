@@ -53,9 +53,9 @@ use the [read-back](../read-back/SKILL.md) skill.
 ## Send the subagents
 
 1. Remove what an earlier run left behind: each worktree under `.worktrees/` named `break-it-*`,
-   `rerun-*` or `default-*`, with `git worktree remove --force`, then the branch, with
-   `git branch -D break-it-scratch`. Then make a temporary branch, `break-it-scratch`, and leave the
-   user's working tree as it is: the user may still be editing in it.
+   with `git worktree remove --force`, then the branch, with `git branch -D break-it-scratch`. Then
+   make a temporary branch, `break-it-scratch`, and leave the user's working tree as it is: the user
+   may still be editing in it.
    - **The current branch:** branch from a stash of the uncommitted changes. `git stash create`
      leaves out untracked files. Copy those in the next step.
 
@@ -102,14 +102,15 @@ without it, and say so under Dropped.
 ## Check each bug
 
 Rerun each bug in a fresh detached worktree from `break-it-scratch`, one per bug, numbered like
-`.worktrees/rerun-1`. Copy in the files in the bug's Command item, from the subagent's worktree or
-its reply, and any untracked files you copied before. Run the command there. When the subagent gave
-a count, such as 7/20, the bug shows only in some runs: run it 20 times, and report your own count.
+`.worktrees/break-it-rerun-1`. Copy in the files in the bug's Command item, from the subagent's
+worktree or its reply, and any untracked files you copied before. Run the command there. When the
+subagent gave a count, such as 7/20, the bug shows only in some runs: run it 20 times, and report
+your own count.
 
 Keep a bug when your rerun shows it at least once, and it breaks what the change is meant to do.
-Drop the rest, with the reason. Then rerun each kept bug in `.worktrees/default-<n>`, a detached
-worktree of the default branch, with the same files copied in. When the bug also fails there, keep
-it, and mark it as there before the change.
+Drop the rest, with the reason. Then rerun each kept bug in `.worktrees/break-it-default-<n>`, a
+detached worktree of the default branch, with the same files copied in. When the bug also fails
+there, keep it, and mark it as there before the change.
 
 When two bugs fail at the same line or the same assertion, merge them into one, and list every
 subagent that found it.

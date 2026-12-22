@@ -30,7 +30,7 @@ asked the owner where it lives.
 
 Each project is a public repo at `github.com/zgeoff/<name>`. boxxy builds and merges in each one,
 and in no other repo. To check which repos boxxy manages, read `managedRepos` in
-[`constants.ts`](https://github.com/zgeoff/hq/blob/main/deployment/src/flows/constants.ts).
+[`constants.ts`](https://github.com/zgeoff/hq/blob/main/deployment/src/policy/constants.ts).
 
 | Project    | What it is                                                                                                                                                                               | Start reading                                                                           |
 | ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |

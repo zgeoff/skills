@@ -94,7 +94,7 @@ boxxy and its host. Bring Geoff only the problems.
 
 ## What you may do without asking
 
-- File, note, hold, release, retry and close items in boxxy.
+- File, edit, message and close items in boxxy, and retry or cancel their runs.
 - Start a side session, and stop and forget it once its work is done and it holds nothing unpushed
   or uncommitted.
 - Stop any session that runs away, such as one that loops or churns without pushing. Check what it
