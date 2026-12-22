@@ -93,7 +93,7 @@ function send(input: SendEmail): Promise<QueuedEmail | UnknownTemplate>; // the 
 
 ## Out of scope
 
-<!-- As the work-items template says. -->
+<!-- Follow the comment under Out of scope in the work-items template. -->
 
 - The wording of the reset email.
 ````

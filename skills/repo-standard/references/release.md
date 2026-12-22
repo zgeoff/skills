@@ -6,7 +6,8 @@ trusted publisher.
 
 A release takes two push runs of `main.yml`. The first opens or updates the release pull request,
 and with `merge: true` and the release App's token, merges it once its checks pass. The push run of
-that merge tags the release and publishes the tarball it packed.
+that merge normally tags the release and publishes the tarball it packed. When only a later run can
+tag it, that run publishes nothing, because the tag points at the merge commit.
 
 ## The release config
 
@@ -93,8 +94,8 @@ npm expires an unused trusted publisher after 2 days, so do steps 3 to 6 within 
    `npm view @<scope>/<name> version` to print the new version, which CI published with provenance.
 
 When the release pull request's checks outlast the release job's wait, the job leaves it open. It
-turns on auto-merge when a ruleset requires every check that is still running. Otherwise the next
-push run tries the merge again.
+tries to turn on auto-merge when GitHub Actions has started its checks and a ruleset requires each
+one still running. Without auto-merge, the next push run tries the merge again.
 
 When the publish fails, fix the cause as
 [What goes wrong](../../npm-publish/SKILL.md#what-goes-wrong) in npm-publish says, then rerun the

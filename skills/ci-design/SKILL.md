@@ -50,7 +50,8 @@ a day and on dispatch. In a repo with no jobs of its own, never edit `pr.yml`:
 [repo-sync](https://github.com/zgeoff/tools/blob/main/docs/architecture/repo-sync.md) copies it from
 zgeoff/tools and overwrites your change. A repo that opts in to `workflow-pr` gets
 [this template](https://github.com/zgeoff/tools/blob/main/sync/src/workflow-callers/pr-checks.yml),
-which reads `.github/ci.yml`.
+which reads `.github/ci.yml`. For any other opt-in, find the template in the
+[sync manifest](https://github.com/zgeoff/tools/blob/main/sync/manifest.json).
 
 - Add CI work as a package script, and name it under `scripts` in `.github/ci.yml`. With no
   `scripts` key, the shared
