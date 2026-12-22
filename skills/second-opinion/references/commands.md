@@ -8,7 +8,8 @@ For every model:
 
 - Write the prompt to a file in your scratch folder. The command writes the reply to a file beside
   it.
-- Redirect stdin from `/dev/null`. With stdin open, the command waits for input forever.
+- Pass the prompt on stdin, from the file. Linux limits the size of one argument, and a prompt that
+  holds a repo's rules or a diff can go past the limit.
 - Keep the model read-only, so it can't change your working tree. A test that writes files can't run
   in read-only mode. Ask the model for the test command, and run the test yourself.
 - Run the command in the background if your tool allows it. It's done when the job exits and the
@@ -34,10 +35,11 @@ Then run Codex, with that ID as `<model>`:
 
 ```bash
 codex exec -s read-only -c model=<model> -c model_reasoning_effort=medium \
-  -o <reply.md> "$(cat <prompt.md>)" < /dev/null
+  -o <reply.md> - < <prompt.md>
 ```
 
-`<prompt.md>` is the prompt file, and `-o` writes Codex's last message to `<reply.md>`.
+`<prompt.md>` is the prompt file. `-` makes Codex read it from stdin, and `-o` writes Codex's last
+message to `<reply.md>`.
 
 - **Use `codex exec` for a review too.** `codex review` refuses a prompt alongside `--uncommitted`
   or `--base`. Name the diff command in the prompt instead.
@@ -57,8 +59,8 @@ codex exec -s read-only -c model=<model> -c model_reasoning_effort=medium \
 Family: Anthropic.
 
 ```bash
-claude -p --model claude-opus-5-5 --effort medium --permission-mode plan "$(cat <prompt.md>)" \
-  < /dev/null > <reply.md>
+claude -p --model claude-opus-5-5 --effort medium --permission-mode plan \
+  < <prompt.md> > <reply.md>
 ```
 
 - **Plan mode keeps Claude read-only.** It reads files and runs commands that only read, and refuses
@@ -71,8 +73,7 @@ claude -p --model claude-opus-5-5 --effort medium --permission-mode plan "$(cat 
 Ask the user where the new model goes in the order, and add its section there. Give:
 
 - its family;
-- one command that takes the prompt file and writes the reply to a file, with stdin from
-  `/dev/null`;
+- one command that reads the prompt file on stdin and writes the reply to a file;
 - how the command keeps the model read-only;
 - how to set its model and its effort;
 - the rules for running it, and how long it takes to answer, once you've measured it.
