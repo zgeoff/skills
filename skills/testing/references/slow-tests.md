@@ -29,7 +29,7 @@ because it is slow.
 | waits for a deadline, an idle limit or a retry delay that the repo's code sets | a real timer                  | Make the delay an option, and pass a short one.                                                                                      |
 | sleeps to let something settle                                                 | no signal to wait on          | Wait on a condition with `waitFor` from `@zgeoff/testing`.                                                                           |
 | proves that something does not happen                                          | it waits out a timeout        | Wait for a later event.                                                                                                              |
-| migrates a database or builds a bundle                                         | a fixture built in each test  | Use a [per-run template](#per-run-templates).                                                                                        |
+| migrates a database, builds a bundle or makes certificates or keys             | a fixture built in each test  | Use a [per-run template](#per-run-templates).                                                                                        |
 | drives a program the repo starts, such as a VM guest agent or a worker         | a real process start          | Use a [stateful stand-in](./system-tests.md#stateful-stand-ins): a fake of the program that keeps its state and speaks its protocol. |
 | runs a linter or checker binary over text the code builds                      | a real process start          | Check the text with a script in `scripts/`.                                                                                          |
 | needs a real system that `bun run test` can't host                             | a VM, the kernel or a browser | Put it where [Where each test runs](#where-each-test-runs) says.                                                                     |
@@ -64,6 +64,9 @@ Make each fix this way:
   [A test over its limit](#a-test-over-its-limit) says.
 - When the code has nothing to wait on, add an event, a log marker or a state flag, and wait on
   that.
+- When a test waits on code whose clock and services are all stubs, pass `intervalMs: 1` to
+  `waitFor`. The code finishes almost at once, and the default interval of 20 ms then makes up most
+  of the test's time.
 - To prove that something does not happen, wait for an event that comes only after it could have
   happened, such as the reply to a second request sent after the first.
 - Look for a stateful stand-in in `src/test-utils/` of the package that owns the program it fakes.
@@ -81,6 +84,11 @@ Make each fix this way:
     Give it a name that doesn't start with `chex-`. Each
     [pre-push baseline](https://github.com/zgeoff/tools/blob/2855d0d5/docs/architecture/pre-push-baseline.md#limits-of-the-baseline)
     job has a `chex-` name, and a baseline job replaces the repo's lefthook job of the same name.
+
+- When the repo has its own lint rules, test each rule's logic in the test process, through ESLint's
+  `Linter`. Start the real linter in a test only for what the test process can't show: the shipped
+  config, plugin loading, disable comments and `--fix`. In one run, lint every example that shares a
+  config, and assert the full map of file to reports, so a failure names its example.
 
 Measure a test's time in the log of a CI run. `bun run test` runs `bun test` through rig, and
 `bun test` prints each test's time. A host that swaps memory or shares its cores runs the same test
@@ -103,9 +111,9 @@ Put such a test in the folder, or give it the file suffix, that
 
 ## Per-run templates
 
-When a fixture costs more to build than a test costs to run, such as a migrated database or a built
-bundle, build it once per run as a template. Copy it in each test that writes to it. Read it in
-place in each test that only reads it.
+When a fixture costs more to build than a test costs to run, such as a migrated database, a built
+bundle or a set of certificates and keys, build it once per run as a template. Copy it in each test
+that writes to it. Read it in place in each test that only reads it.
 
 - Build it in the first worker that needs it. Take a lock first: create a lock file with
   `open(path, 'wx')` from `node:fs/promises`, which fails when the file exists. Write the prefix
