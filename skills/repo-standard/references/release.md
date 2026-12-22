@@ -52,7 +52,9 @@ the shared workflows from another repo as yours does:
   [`npm-publish.yml`](https://github.com/zgeoff/tools/blob/main/.github/workflows/npm-publish.yml)
   at a pinned commit, with the `artifact` name and the `packed` list from `pack`. Grant the job
   `id-token: write`. The job runs in the `release` environment, and publishes a version only when
-  its release tag points at the run's commit.
+  its release tag points at the run's commit. ci-design puts every publish in the `release` job. An
+  npm package is the exception, because GitHub runs a shared workflow only as a job of its own. Copy
+  the `chex-allow` comments from hq's file, which exempt the jobs from the `chex workflows` check.
 
 Load [ci-design](../../ci-design/SKILL.md) before you write the file, for the concurrency groups,
 timeouts and step scripts. Then run `bun x @zgeoff/chex workflows`.

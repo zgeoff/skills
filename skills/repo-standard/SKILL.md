@@ -119,10 +119,11 @@ Install each shared config with the line in its README in zgeoff/tools, and writ
 
 Then:
 
-1. Define the scripts that CI runs: `audit`, `deadcode`, `format:check`, `lint`, `lint:full`,
-   `typecheck` and `test`. `lint:full` is the type-aware lint, which CI runs once `.github/ci.yml`
-   lists it, in the [GitHub settings](#github-settings) step.
-   [Files](./references/files.md#packagejson) gives each command.
+1. Define the six scripts that CI runs: `audit`, `deadcode`, `format:check`, `lint:full`,
+   `typecheck` and `test`. Define `lint` too, for a quick lint with no type check. CI runs
+   `lint:full`, the type-aware lint, once `.github/ci.yml` lists it, in
+   [Sync and updates](#sync-and-updates). [Files](./references/files.md#packagejson) gives each
+   command.
 2. Take the pre-push baseline from chex with
    [Taking the baseline from chex](https://github.com/zgeoff/tools/blob/main/docs/runbooks/downstream-repo-setup.md#take-the-chex-baseline)
    in the tools runbook. It adds the baseline to your `lefthook.yml`, and adds `check:docs`. The
@@ -182,8 +183,8 @@ Check: the command's output shows each setting.
 3. Add `renovate.json` with only `{ "extends": ["github>zgeoff/tools"] }`, and ask the owner to
    install the Renovate GitHub App on the repo. Renovate skips a repo without both.
 
-A pull request opened before `pr.yml` reached `main` gets no `pr / checks` until its branch moves.
-Run `gh pr update-branch <number> -R <owner>/<repo>` on each one.
+Any other pull request opened before `pr.yml` reached `main` gets no `pr / checks` until its branch
+moves. Run `gh pr update-branch <number> -R <owner>/<repo>` on each one.
 
 Check: the sync pull request merged, and `pr / checks` passed on it.
 

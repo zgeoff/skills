@@ -49,8 +49,9 @@ folder named after the working directory where the session started, with each `/
 by `-`. In Codex, it's a `rollout-*.jsonl` file somewhere under `~/.codex/sessions/`; search it
 recursively. Find the file that holds a short phrase from this session's first user message with
 `grep -l`, which prints file names and nothing else. When several match, take the newest. Pass its
-path to the reviewers, and don't read it yourself. It can be longer than your context holds, and
-each reviewer reads it whole. Open only that file. The others hold the user's other conversations.
+path to the reviewers, and don't read it yourself: it can be longer than your context holds, and
+each reviewer reads it whole. Open no other transcript there, because the others hold the user's
+other conversations.
 
 When you can't find it, write a summary of this session as a numbered list: each correction from the
 user, each mistake, and each tool or command that cost time. Paste it into each reviewer's
