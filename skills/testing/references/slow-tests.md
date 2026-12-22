@@ -49,10 +49,11 @@ Make each fix this way:
   [End-to-end suites](./system-tests.md#end-to-end-suites) says.
 
   The test of a script is the exception: it starts its script as a process outside `e2e/`. Keep it
-  beside its script, where it runs in `bun run test` under the 5 s timeout. Start the script with
-  Bun's `$`:
-  - for a shell script, as [Running the script](./shell.md#running-the-script) says;
-  - for a TypeScript script that a CI step runs, as
+  beside its script, where it runs in `bun run test` under the 5 s timeout. Start the script this
+  way:
+  - a shell script, with `runBashScript`, as [Running the script](./shell.md#running-the-script)
+    says;
+  - a TypeScript script that a CI step runs, with Bun's `$`, as
     [Test the step through its script](./workflows.md#test-the-step-through-its-script) says.
 
 - To shorten a timer that the repo's code sets, make the delay an option of the code that sets it,
