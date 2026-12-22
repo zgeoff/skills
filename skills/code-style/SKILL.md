@@ -12,9 +12,6 @@ metadata:
 
 # Code style
 
-The shared lint config enforces many of these rules. When a `zgeoff/*` rule fails, follow its
-message.
-
 ## References
 
 - [State, waiting and processes](./references/state-and-processes.md): code that saves or sends a
@@ -54,8 +51,8 @@ message.
   member fails the type check.
 - End with `.otherwise()` only for:
   - an open value, such as a string from outside the program;
-  - a fixed list of kinds that a library sets, such as an SDK's event kinds. Name only the kinds the
-    code handles, and make the `.otherwise()` do nothing.
+  - a fixed list of kinds, such as an SDK's event kinds. Name only the kinds the code handles, and
+    make the `.otherwise()` do nothing.
 
 ## Types
 
@@ -71,8 +68,9 @@ message.
     no-I/O row of the [verb table](./references/function-names.md), such as `collect` or `pick`.
   - Make a thin function that does the reads, calls the pure one, and acts on its result. Give it
     the I/O verb that fits, such as `run`, `write` or `remove`, and no decision of its own.
-- Test the pure function with one `test.each` row of plain data per edge case. In one combined
-  function, each case needs a stand-in for every read and write, so edges go untested.
+- Write and test the pure function before the thin one, with one `test.each` row of plain data per
+  edge case. In one combined function, each case needs a stand-in for every read and write, so edges
+  go untested.
 - Reach I/O through dependencies the caller passes in. Create real clients only in the composition
   root, as the [architecture](../architecture/SKILL.md) skill says. Import `withFileLock` directly,
   as [File locks](./references/state-and-processes.md#file-locks) says.
@@ -100,8 +98,7 @@ export function collectDueReminders(tasks: readonly Task[], nowMs: number): Task
 - Log failures, state changes and slow calls. A call to the network, a database, a disk or a
   subprocess is slow past its latency target, or past 1 second without one. Log a slow call's
   duration and what it called.
-- In per-request or per-item code, put the request or item ID in each log line, a slow call's
-  included.
+- In per-request or per-item code, put the request or item ID in each log line.
 
 ## Comments
 
@@ -126,20 +123,31 @@ export function collectDueReminders(tasks: readonly Task[], nowMs: number): Task
 
 ## Shared helpers
 
-Use [`@zgeoff/std`](https://github.com/zgeoff/tools/tree/main/packages/std) instead of writing your
-own. Find every helper in its `src/index.ts` and in the `exports` of its `package.json`.
+Use these from [`@zgeoff/std`](https://github.com/zgeoff/tools/tree/main/packages/std) instead of
+writing your own. Find every helper in its `src/index.ts` and in the `exports` of its
+`package.json`.
 
-- Narrow with `isRecord` and `isOneOf`, and type with `toTagged` for an ID, `toReadonlyDeep` for
-  plain data, `toRows` for untyped database rows and `machineTypes` for an xstate `setup()`.
-- Reshape an object with `pick`, `mergeDeep` for a deep partial, `toExactOptional` to drop
-  `undefined` keys, and `buildPathProxy` for typed keys.
+- Narrow an `unknown`, such as parsed JSON, to a keyed object with `isRecord` before you index it.
+- Narrow a string from outside the program to a literal union with `isOneOf`, with no cast.
+- Copy only the listed keys of an object with `pick`.
+- Merge a deep partial, such as a test's overrides, over a whole object with `mergeDeep`.
+- Drop the `undefined` keys of a plain object with `toExactOptional`, so it fits a type with
+  optional keys.
+- Type plain data as readonly all the way down with `toReadonlyDeep`. It freezes nothing.
+- Type a string, number or bigint as a tagged type, such as an ID, with `toTagged`.
+- Type the rows a database driver hands back untyped with `toRows`.
+- Fill the `types` value of an xstate `setup()` with `machineTypes`, with no cast.
+- Build an object whose nodes each stand for a path, such as typed keys, with `buildPathProxy`.
 - Type the clock you pass in as `Clock`, and wire `systemClock` in the composition root.
+- In production code, wait for a value to change with `waitUntil`, which takes a change subscription
+  and a done check. In a test, use `waitFor`, as the testing skill says.
 - Turn a promise's failure into a value with `toSettledResult`, and branch on its `status`. Never
-  use `.catch()` for this: it also catches a throw in the success handler.
+  pass `.then` a second handler, and never use `.catch()` for this: `.catch()` also catches a throw
+  in the success handler.
 - Read a file's text with `readOptionalText`, which returns `undefined` when the file doesn't exist.
 - Hand an entry point's output writer to the code it runs with `writeStdout`.
-- When a read, a decision and a write must be one step across processes, lock a separate lock file
-  with `withFileLock`, as [File locks](./references/state-and-processes.md#file-locks) says.
+- Lock a separate lock file, never the data file itself, with `withFileLock` from
+  `@zgeoff/std/with-file-lock`. The lock writes its owner into the file it locks.
 
 ## Function names
 
