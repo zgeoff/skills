@@ -34,8 +34,9 @@ bash <skill_dir>/scripts/codex-model.sh sol
 Then run Codex, with that ID as `<model>`:
 
 ```bash
-codex exec -s read-only -c approval_policy=never -c model=<model> \
-  -c model_reasoning_effort=medium -o <reply.md> - < <prompt.md>
+codex exec -s read-only --ignore-user-config --ignore-rules --disable apps \
+  -c approval_policy=never -c model=<model> -c model_reasoning_effort=medium \
+  -o <reply.md> - < <prompt.md>
 ```
 
 `<prompt.md>` is the prompt file. `-` makes Codex read it from stdin, and `-o` writes Codex's last
@@ -45,13 +46,18 @@ message to `<reply.md>`.
   or `--base`. Name the diff command in the prompt instead.
 - **`git diff HEAD` skips untracked files.** Run `git add -N <file>` on each new file first, so the
   diff shows it. The entry stays in the index until you commit or `git reset <file>`.
-- **Keep `-c approval_policy=never`.** Without it, Codex can ask to run a command outside the
-  read-only sandbox, and the user's config can approve that with nobody asked.
+- **Keep `--ignore-user-config` and `--ignore-rules`.** They stop Codex from loading the config and
+  the command rules of the user and of the repo you review, which can both loosen the read-only
+  sandbox. The user's sign-in still works.
+- **Keep `--disable apps`.** Codex turns the user's connected apps on by default, and a review needs
+  none of them.
+- **Keep `-c approval_policy=never`.** Codex then never asks to run a command outside the read-only
+  sandbox.
 - **Outside a git repo,** add `--skip-git-repo-check`.
-- **Pass the model with `-c model=`.** Without it, Codex uses the model in its config file, which
-  can differ from the one the user picked. When the user names another Codex model, such as astra,
-  luna or terra, or a model ID, such as `gpt-6.2-sol`, pass it to `codex-model.sh` in place of
-  `sol`. When `codex-model.sh` fails, skip Codex: count the run as a failure, and go on as
+- **Pass the model with `-c model=`.** Without it, Codex picks its own default, which can differ
+  from the model the user picked. When the user names another Codex model, such as astra, luna or
+  terra, or a model ID, such as `gpt-6.2-sol`, pass it to `codex-model.sh` in place of `sol`. When
+  `codex-model.sh` fails, skip Codex: count the run as a failure, and go on as
   [Who to ask](../SKILL.md#who-to-ask) says.
 - **Run the `codex` CLI itself.** A plugin that wraps Codex inside another agent can default to
   write mode in your working tree.
