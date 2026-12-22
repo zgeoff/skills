@@ -106,8 +106,8 @@ Here a module is one source file, and the unit is the code a test calls.
   test whose code reads it.
 - Declare only imports, `setupTest()` and tests at module level, plus the
   [Docker probe](./references/boundaries.md#containers) in a file whose `skipIf` reads it.
-- Write one `setupTest()` per file, and never share it. Bind its result to one `const ctx`, never
-  destructured.
+- Write at most one `setupTest()` per file, and never share it between files. Bind its result to one
+  `const ctx`, never destructured.
 
 Both helpers below live in `src/test-utils/`.
 
@@ -130,7 +130,8 @@ test('it lists the notes of a user with none as empty', async () => {
 ## Cleanup
 
 - Register `onTestFinished` right after you open a resource, such as a server or a temp folder, so a
-  later throw still closes it.
+  later throw still closes it. Only a
+  [listener that reads a free port](./references/cleanup.md#ordered-cleanup) needs none.
 - Reset state that outlives a test, such as a cache or a changed process setting, as
   [The test preload](./references/cleanup.md#the-test-preload) says. Change an environment variable
   only with `updateEnv` from `@zgeoff/testing`.
@@ -206,8 +207,8 @@ directly only where [Seeding](./references/seeding.md) allows.
   a [real database](./references/database.md).
 - Never stub `fetch`, an HTTP client, or a service from the repo that the unit calls. Stub only an
   SDK client's single `send` method, as [Boundaries](./references/boundaries.md) says, or the vendor
-  client of a queue, a pub/sub or a job service, as [HTTP mocking](./references/http.md) says. Use
-  MSW for any other SDK client.
+  client behind your wrapper of a queue, a pub/sub or a job service, as
+  [HTTP mocking](./references/http.md) says. Use MSW for any other SDK client.
 - Reach a failure branch with a real failure, as
   [Failure branches](./references/boundaries.md#failure-branches) shows.
 - Never call `mock.module` in a test file. It leaks into every later file in the worker.

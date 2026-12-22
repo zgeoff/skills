@@ -3,9 +3,9 @@
 ## Schemas and parsers
 
 Test through the parser's method that returns a result, such as Zod's `safeParse`, in place of the
-method that throws, such as `parse`. The result holds every issue, so you can assert the issue path
-and the output. The examples use Zod's `{ success, data, error }`. Map them onto the result shape of
-your parser.
+method that throws, such as `parse`. The result holds the issues the parser found, so you can assert
+the issue path and the output. The examples use Zod's `{ success, data, error }`. Map them onto the
+result shape of your parser.
 
 - Write each payload as a literal in the test. With a factory's defaults, the reader can't see which
   field the test checks.

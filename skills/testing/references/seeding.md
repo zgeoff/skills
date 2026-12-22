@@ -75,8 +75,8 @@ Inside the seed, call the module's write functions in a straight line:
 - When a transition takes an argument that the create input lacks, such as a cancel reason, pass a
   fixed value in the seed. When a test checks that argument, call the transition in the test.
 - When a write function returns a wider type than the seed promises, narrow it with `invariant()`
-  from `tiny-invariant`, as `seedNote` does below. When the module changes what the function
-  returns, the seed then throws, and never hands a test a record in the wrong state.
+  from `tiny-invariant`, as `seedNote` does below. When the function returns a record in another
+  state, the seed then throws, and never hands it to a test.
 - Take the time from `deps.clock`. When a test needs a fixed timestamp, pass it in the input if the
   create input has the field. Otherwise move the clock in the test before you call the seed. When a
   test needs two different timestamps, such as a creation time and an archive time, call `seedNote`,

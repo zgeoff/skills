@@ -58,7 +58,7 @@ as a build that the test awaits.
 
 When one resource must close before another, put both on an `AsyncDisposableStack`. Register the
 stack's disposal right after you create it. The stack closes the resources in the reverse of the
-order you opened them. It runs every callback, even when one throws.
+order you added them. It runs every callback, even when one throws.
 
 ```ts
 async function setupTest() {
