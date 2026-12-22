@@ -49,9 +49,9 @@ message to `<reply.md>`.
 - **Keep `--ignore-user-config` and `--ignore-rules`.** A repo's own `.codex` folder and the user's
   config can both loosen the read-only sandbox. With these flags, Codex skips the user's config,
   every command rule, and the config of a repo that only the user's config trusts.
-- **Repeat the user's own limits.** Codex skips their config, so when it sets
-  `web_search = "disabled"`, add `-c web_search=disabled`. When it keeps the sign-in in the system
-  keyring, add `-c cli_auth_credentials_store=keyring`.
+- **Repeat the user's own limits.** Codex skips their config, so when they set
+  `web_search = "disabled"` there, add `-c web_search=disabled`. When they keep the sign-in in the
+  system keyring, add `-c cli_auth_credentials_store=keyring`.
 - **Keep `--disable apps`.** Codex turns the user's connected apps on by default, and a review needs
   none of them.
 - **Keep `-c approval_policy=never`.** Codex then never asks to run a command outside the read-only
