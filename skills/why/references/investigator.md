@@ -18,8 +18,8 @@ Other investigators search the other sources. Report each item that bears on the
 subagent, the weigher, decides what the evidence proves.
 
 - **Read in full each item that mentions the target or the anchor, and each item your source's file
-  lists.** The reason can sit in a late comment, a review thread or a follow-up. Skim the rest by
-  title.
+  lists.** For a transcript, read what agent-sessions.md says instead. The reason can sit in a late
+  comment, a review thread or a follow-up. Skim the rest by title.
 - **Quote word for word,** with the exact location: the PR number, ticket ID, commit, file, or
   transcript path and message timestamp.
 - **List every search under Searches,** with its query, the empty ones too. An empty search is a
@@ -43,7 +43,7 @@ reach the source at all, return only the Source and Gaps headings.
 2. Searches: each query, where you ran it, and how many items it found.
 3. Direct evidence: an item that states the reason in words, such as "we cap retries at 3 because
    the provider bills each attempt". Give the quote, the location, the author and the date. In a
-   transcript, the author is whoever said it: the user or the agent.
+   transcript, the author is whoever said it, or the user when they said yes to an agent's proposal.
 4. Indirect evidence: an item that suggests a reason without stating it, such as a fix merged the
    day after an incident. Give what it is, where it is, and each reading it allows, unranked. The
    weigher ranks them.

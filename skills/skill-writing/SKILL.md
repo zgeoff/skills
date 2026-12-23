@@ -135,8 +135,9 @@ Call each thing by one name. The agent reads a second word as a second thing.
 
 Remove the cause:
 
-1. Change the code, a type, a lint rule or an error message so the wrong move fails, in the order
-   that [engineering-principles](../engineering-principles/SKILL.md#repeated-mistakes) gives.
+1. Change the code so the wrong move fails, with the first fix that works from
+   [Repeated mistakes](../engineering-principles/SKILL.md#repeated-mistakes) in
+   engineering-principles.
 2. When you can't change the cause, rewrite the step the agent followed so the right action is the
    instruction: "Pass `--region` to each deploy command. The CLI defaults to your last region."
 

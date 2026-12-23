@@ -14,10 +14,10 @@ say so under Gaps.
 
 1. Reach the logs and the metrics with the tools your session has, such as Grafana's. When you can't
    reach one of them, put it under Gaps with the reason. Go on with the other.
-2. Find the retention window of each. Search the target service's logs for any entry, sorted oldest
-   first, and take its date. For metrics, query the longest range the tool allows, and take the
-   earliest sample. When the tool limits how far back a query reaches, say that the window may be
-   longer.
+2. Find how far back each one goes, and use that as its retention window. Search the target
+   service's logs for any entry, sorted oldest first, and take its date. For metrics, query the
+   longest range the tool allows, and take the earliest sample. When the tool limits how far back a
+   query reaches, say that the window may be longer.
 3. Search the logs for the fixed part of each line the target code writes, such as its error message
    without the IDs in it. Search the whole window, and report:
    - the query and the window;

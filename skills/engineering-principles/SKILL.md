@@ -64,19 +64,19 @@ failure that someone would notice and could put right.
 ## Repeated mistakes
 
 When a mistake happens a second time, or breaks a rule that is already written down, change the repo
-so the next agent can't make it. Try these in order, and use the first one that makes the mistake
-fail the build or a test:
+so the next agent can't make it. Do this even when someone notices the mistake each time, because
+they shouldn't have to keep noticing. Use the first of these that works:
 
 1. **Architecture.** Give each piece of state one owner, and each task one way to do it. Delete the
    old way, because an agent copies it.
 2. **Types.** Make the wrong state impossible to write.
 3. **A lint rule or a CI check,** with an error that says what to use instead.
 4. **A test** of the behaviour the mistake broke.
-5. **A written rule,** only for a judgement no check can make. An agent can skip it and nothing
+5. **A written rule,** last, for a judgement no check can make. An agent can skip it and nothing
    fails.
 
-Put the past mistake back, and see the new check fail on it. Until then, you don't know that it
-catches anything.
+For the first four, try to make the past mistake again, and see that you can't write it or that it
+fails. Until then, you don't know that the fix catches anything.
 
 ## Other skills
 

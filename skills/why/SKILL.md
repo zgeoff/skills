@@ -82,20 +82,22 @@ candidate, and check it like any other.
 
 Search each of these:
 
-- **Commits, pull requests and code comments,** as git.md says.
-- **Decision records and docs,** in `docs/`. Search deleted files too, with
-  `git log --all --oneline -S '<term>' -- docs/`, because a design doc is deleted once its work is
-  built.
-- **Tickets in Linear,** as linear.md says.
-- **boxxy items,** which hold what was asked for and how the work ended. Find the item with
-  `boxxy item list`, then read it with `boxxy item get <item> --result` and
-  `boxxy history pull <item>`.
+- **Commits, pull requests and code comments,** as [git.md](./references/git.md) says.
+- **Decision records and docs,** in `docs/`. Search the current files, then the history with
+  `git log --all --oneline -G '<term>' -- docs/`, because a design doc may have been deleted once
+  its work was built. Read an old version with `git show <hash>`.
+- **Tickets in Linear,** as [linear.md](./references/linear.md) says.
+- **boxxy items,** which hold what was asked for and how the work ended. Start from an item key in
+  the anchor. With none, find likely titles with `boxxy item list`, which searches no text. Read
+  each item with `boxxy item get <item> --result` and `boxxy history pull <item>`.
 - **The owner's decisions in mindbutter,** each with its reason and the options turned down. Search
   with `mindbutter decisions search '<term>' --states current --states replaced`, because old code
   can follow a decision that was replaced since. Read each match with
-  `mindbutter decisions get <decision_id>`.
-- **Agent sessions on this machine,** as agent-sessions.md says.
-- **Logs and metrics,** as logs-metrics.md says, only when the target runs in a live service.
+  `mindbutter decisions get <decision_id>`, and check that it holds for this repo. Quote its latest
+  version, with the date the decision was first recorded.
+- **Agent sessions on this machine,** as [agent-sessions.md](./references/agent-sessions.md) says.
+- **Logs and metrics,** as [logs-metrics.md](./references/logs-metrics.md) says, only when the
+  target runs in a live service.
 
 When your session has a source's MCP tools, use them in place of its command. A source is a gap when
 you can't reach it either way.
@@ -119,8 +121,9 @@ owns one source, and gets:
 
 - the question;
 - the anchor;
-- the path of investigator.md, and of the source's own file when one exists, or else the source's
-  line from [Sources](#sources).
+- the path of investigator.md;
+- the path of the source's own file, or the source's line from [Sources](#sources) when it has no
+  file.
 
 When the target is defensive code, such as a retry, a timeout, a guard, a flag or a limit, tell each
 investigator to look for an incident in the 2 weeks before and after the date its current value
