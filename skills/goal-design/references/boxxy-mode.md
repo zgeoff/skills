@@ -5,7 +5,8 @@ and see each item to its end. boxxy runs each item through the flow of its type,
 review and merge. The flows live in a deployment, which is [hq](https://github.com/zgeoff/hq) for
 the owner's repos.
 
-- [Read boxxy first](#read-boxxy-first): the item types, the limits and the flows, before you write.
+- [Read boxxy first](#read-boxxy-first): the item types, the limits and the session's caller, before
+  you write.
 - [Work and filing](#work-and-filing): batches, item types, keys and dependencies.
 - [While it runs](#while-it-runs): how the session waits, answers and retries.
 - [Authority](#authority): what the goal must grant or refuse.
@@ -17,118 +18,131 @@ the owner's repos.
 - Run `boxxy item types` for the live item types and each one's fields. Read
   [Flows](https://github.com/zgeoff/hq/blob/main/docs/architecture/flows.md) in hq for what each
   type does and how it ends. When a fact here differs from them, follow them.
-- Check that boxxy can run the work. Read
-  [`limits.ts`](https://github.com/zgeoff/hq/blob/main/deployment/src/policy/limits.ts): a limit of
-  0 on agent sessions means boxxy is paused, and nothing the session files will start. Tell the user
-  before you hand over the goal.
+- Check that boxxy isn't paused. With a limit of 0 on `agent-sessions` in
+  [`limits.ts`](https://github.com/zgeoff/hq/blob/main/deployment/src/policy/limits.ts), no triage,
+  design or build starts. The server can run an older version of that file, so when an item already
+  waits, check it with `boxxy why`, which shows each full limit. Tell the user about a pause before
+  you hand over the goal.
 - Check that boxxy manages each repo, in `managedRepos` in
   [`constants.ts`](https://github.com/zgeoff/hq/blob/main/deployment/src/policy/constants.ts). Give
   work in any other repo to a direct-mode lane.
-- Check which caller the session is. hq's flows act on an answer only from the callers `owner` and
-  `lead-agent`. boxxy accepts the same message from another caller, and the flow then skips it with
-  no error. When the session is neither, have it bring every wait to the user.
+- Ask the user which caller the session's boxxy credential names, unless they've said. hq's flows
+  act on an answer only from `owner` and `lead-agent`, and skip one from any other caller with no
+  error. When the session is neither, or you can't tell, have it bring every wait to the user.
 
 ## Work and filing
 
 In **Work**, list batches in the order to file them, in place of lanes. Leave out the most builds at
-once, because boxxy's limits set it. Name the items to mark `urgent`, which boxxy starts before the
-rest.
+once, because boxxy's limits set it. Name each item to mark `urgent`, which puts its runs ahead of
+others in the same queue. An item doesn't pass `urgent` on to the items it files.
 
 In **For each item**, put the filing rules under the label `Filing:`. Leave the build steps out,
-because boxxy's recipes hold them. Tell the session to load the work-items skill, and to file each
+because hq's recipes hold them. Tell the session to load the work-items skill, and to file each
 source item this way:
 
 - **Pick the type.** File rough work as an `idea`: triage picks the type, writes the acceptance
-  lines, splits it or finds the duplicate. File work with clear acceptance lines straight as its
+  lines, splits it, or ends it as a duplicate. File work with clear acceptance lines straight as its
   build type, such as `bug` or `chore`. File each part of a signed-off design as a
-  `designed-feature`, because a `feature` runs a design step of its own first. File one change
-  across several repos as a `rollout`.
-- **Make the key from the source,** such as `tidepool/issue-52`. boxxy files nothing when the key
-  exists, so the session can file again after a compaction without making a second item.
-- **Put the text in `body`,** with the source's link and the path of any design doc. Put the
-  acceptance lines in the `acceptance` field. An `idea` takes none, so write them in its body.
-- **Put each dependency in `waitsFor`,** with the other item's type, key and filing. The item starts
-  once the other one ends, whatever its end. When the other item ends without a merge, have the
-  session check whether the waiting item still makes sense. An `idea` has no `waitsFor`, so file it
-  once the item it needs has merged.
-
-boxxy files items of its own: what an idea becomes, the parts of a design and a rollout's children.
-Their keys start with the key of the item that filed them, such as `tidepool/issue-52/bug`. Tell the
-session to follow those to their end too.
+  `designed-feature`, because a `feature` runs a design step of its own first. File one change that
+  is ready to build in several repos as a `rollout`.
+- **Make the key from the source, under a prefix that only this goal uses,** such as
+  `tidepool-small/issue-52`. boxxy files nothing when the key exists, so the session can file again
+  after a compaction without making a second item. When a first filing answers `filed: false`, read
+  the item that holds the key.
+- **Fill in the type's own fields.** Put the text in `body`, with the source's link and the path of
+  any design doc. A build type takes the `repo` and the `acceptance` lines. An `idea` takes the
+  `repo`, so write its acceptance lines in the body. A `rollout` takes its text and acceptance lines
+  inside `change`.
+- **File an item that needs another one's merge only after that merge.** The `waitsFor` field starts
+  an item once the other one ends, whatever its end, so use it only when any end will do.
 
 ## While it runs
 
 Put these under the label `Watching:`.
 
-- **Wait with a command that ends.** The Stop hook skips its check while a background command runs,
-  so an endless watch keeps the goal open for good. Have the session run
-  `timeout 20m boxxy item watch --ended --since <sequence>` in the background, where `<sequence>` is
-  the last end it handled. The command prints each item that ended, and its finish wakes the
-  session.
-- **Look for stuck items after each wait.** Neither watch shows a held item. Run
+- **Follow the items that boxxy files.** An idea files what it becomes, a rollout files its
+  children, and a `feature` files its design's parts. Their keys start with the key of the item that
+  filed them, such as `tidepool-small/issue-52/bug`. A design's follow-ups and a build's findings
+  become ideas under the same keys. Say in the goal whether the session sees those to their end or
+  lists them for the user.
+- **Wait with a command that ends.** Claude Code skips the goal's check at the end of a turn while a
+  background command runs, so an endless watch keeps the goal open. Have the session run
+  `timeout 20m boxxy item watch --ended --since <sequence>` in the background. Its finish wakes the
+  session. Start from 0, handle this goal's events in `sequence` order, and save the last sequence
+  in the handoff doc.
+- **Look for stuck items after each wait,** because the ended watch shows only ends. Run
   `boxxy item list --live`, then `boxxy why <item>` on each item of this goal: it gives the hold,
-  the message the item waits on and any limit that is full.
-- **Answer a wait** with `boxxy item send`, in the shape that `boxxy why` shows. Say in the goal
-  which waits the session answers, and which go to the user: a triage question, or the go-ahead that
-  a change to a README or a skill needs before its merge. An item in the `attended` design mode
-  waits for a design session with the user, so leave that mode out of an unattended goal.
+  the message the item waits on and any full limit.
+- **Answer a wait** with `boxxy item send`, with the message and the shape that `boxxy why` shows.
+  The session answers a triage question that the source of truth settles, and brings the user any
+  other. Leave the `attended` design mode out of an unattended goal, because the item then waits for
+  a design session with the user.
 - **Fix the cause of a hold, then retry it** with `boxxy run retry`, on the key that `boxxy why`
-  names. To tell the next attempt something, add it to the item's body with `boxxy item edit` first.
-  When the same key holds twice, send a subagent to diagnose it. Bring the user the item when the
-  fix needs their decision, or when it holds a third time. A hold with no key to retry, such as
-  `rounds used up`, goes to the user with its pull request.
-- **Read how each item ended** with `boxxy item get <item> --result`. A `design` or an
-  `investigation` in the default design mode files none of the parts it suggests, so have the
-  session file the parts the user picks. For a `duplicate`, add what the result says is missing to
-  the other item.
+  names. To tell a triage, design or build something, add it to the item's body with
+  `boxxy item edit` before the retry. A review or a merge doesn't read the body. When the same key
+  holds twice, send a subagent to diagnose it. Bring the user an item that holds a third time, one
+  whose fix needs their decision, and one whose hold names no key to retry, such as
+  `rounds used up`.
+- **Read how each item ended** with `boxxy item get <item> --result`. The result of a merged item
+  leaves out its pull request, so take that from the build's entry in `boxxy history pull <item>`. A
+  `design` or an `investigation` files none of the parts it suggests, so have the session file the
+  parts the user picks. For a `duplicate`, add the text the result carries to the other item when
+  that item is live and in this goal. Otherwise bring it to the user.
 - **Update the source** when an item ends: move the ticket to done with the pull request's link
   after a merge, or write the reason on it. After the last part of a design merges, close out the
   design doc as [design-docs](../../design-docs/references/design-doc.md#close-out-a-design-doc)
   says.
 
-boxxy deploys nothing. When the work ships, add the release and deploy steps from
+hq's flows end at the merge. When the work ships, add the release and deploy steps from
 [Direct mode](./direct-mode.md).
 
 ## Authority
 
 Give each of these a place in the three lists:
 
-- file, edit and close this goal's items, and retry or cancel their runs;
+- file this goal's items. Tell the user that filing a build is also a grant to merge it, because hq
+  merges each build that passes review;
+- edit and close those items, and retry or cancel their runs;
 - answer a triage question from the source of truth;
-- give a `goAhead`. Withhold it unless the user grants it, because it merges a change to a file the
-  user keeps for themselves;
-- change hq, such as a limit or a prompt. Withhold it, because it changes every item that boxxy
-  runs.
+- update the tracker;
+- send a `goAhead`, which hq asks for before it merges a change to
+  [a file the owner holds](https://github.com/zgeoff/hq/blob/main/docs/architecture/flows.md#the-go-ahead).
+  Withhold it unless the user grants it. With no grant, the session brings the user the pull
+  request, and sends the answer they give for that head;
+- change hq, such as a limit or a prompt. Withhold it, because the change reaches work outside the
+  goal.
 
 ## Done-when
 
-Judge each item by how it ended. An item that merged a pull request ends `merged`. An `idea` ends as
-soon as it files another item, so judge the item it filed.
+Judge each source item by how the work it led to ended, because an `idea` ends as soon as it files
+other items.
 
-- Every item filed for this goal, and every item those filed, ended `merged`, ended another way with
-  the reason on its source, or waits on the user with the exact action listed.
-- Each source item has its item's key, and each ticket whose item merged is done, with its pull
-  request's link.
+- Each source item has a line in the final table, with the key of each item that came from it, how
+  each ended, and its pull request.
+- Each of those items ended `merged`, ended another way that the goal names as fine, such as a
+  duplicate or a decline with its reason on the ticket, or is blocked on the user with the exact
+  action listed. An item that waits for a blocked one counts as blocked too, filed or not.
+- Each ticket whose work merged is done, with the pull request's link.
 
-Tell the session to print a table in its last turn, with each item's key, its end and its pull
-request, and to leave no background command running, so the Stop hook can judge it.
+Tell the session to print that table in its last turn with no background command running, so the
+goal's check runs.
 
 ## Example
 
-An invented boxxy goal, for an invented notes app:
+A boxxy goal for an invented notes app:
 
 ```text
 /goal Clear every open issue labelled "small" in the Tidepool tracker project through boxxy, and build the signed-off export design in docs/design/export/. Source of truth: the tracker and that design doc.
 
-Work: file in this order. 1. The small issues, one item each; mark the data-loss bug (TP-52) urgent. 2. The export design's parts: the CSV export, then the PDF export, which waits for it.
+Work: file in this order. 1. The small issues, one item each; mark the data-loss bug (TP-52) urgent. 2. The export design's parts: the CSV export, then the PDF export once the CSV export has merged.
 
-Filing: load the work-items skill. File an issue with clear acceptance lines as its build type and any other as an idea. File each design part as a designed-feature. Key each item tidepool/<issue or part>, so a repeat files nothing. Put the text and the issue or doc link in body. Put the PDF export's dependency in waitsFor.
+Filing: load the work-items skill. File an issue with clear acceptance lines as its build type and any other as an idea. File each design part as a designed-feature. Key each item tidepool-small/<issue or part>, so a repeat files nothing. Set repo to the repo the issue names. Put the text and the issue or doc link in body, and the acceptance lines in the acceptance field, or in an idea's body.
 
-Watching: wait with "timeout 20m boxxy item watch --ended --since <last sequence>" in the background, never an endless watch. After each wait, run boxxy item list --live, then boxxy why on each tidepool/ item. Fix the cause of a hold, then boxxy run retry; after two holds on one key, send a subagent to diagnose it. When an item ends, read it with boxxy item get --result, and update its issue.
+Watching: wait with "timeout 20m boxxy item watch --ended --since <last sequence>" in the background, from 0, never an endless watch. After each wait, run boxxy item list --live, then boxxy why on each tidepool-small/ item, those that boxxy filed included. Answer with boxxy item send, in the shape boxxy why shows. Fix the cause of a hold, then boxxy run retry; after two holds on one key, send a subagent to diagnose it. When an item ends, read it with boxxy item get --result, take its pull request from boxxy history pull, and update its issue. List a follow-up idea that boxxy filed for the owner; don't chase it.
 
-Authority: file, edit and close tidepool/ items, retry and cancel their runs, answer a triage question that the issue or the design settles. Not authorised: a goAhead, a change to hq, any item outside tidepool/. Never: a ruleset bypass, printing a secret.
+Authority: file tidepool-small/ items, which boxxy merges once they pass review; edit and close them; retry and cancel their runs; answer a triage question that the issue or the design settles; update the tracker issues. Not authorised: a goAhead the owner hasn't given, a change to hq, any other boxxy item. Never: a ruleset bypass, printing a secret.
 
-Bring the owner only: a goAhead, a triage question the sources don't settle, an item that holds a third time. One at a time, with options and a recommendation, never in the same turn as an explanation. Keep the other items moving.
+Bring the owner only: a goAhead, a triage question the sources don't settle, a hold with no key to retry, a hold whose fix needs a decision, an item that holds a third time. One at a time, with options and a recommendation, never in the same turn as an explanation. Keep the other items moving.
 
 Rules: follow AGENTS.md and the skills it lists; a model on every subagent.
 
@@ -136,7 +150,7 @@ Keep a handoff doc in .handoff/ current at each milestone, with the last sequenc
 
 Report: each morning, what merged with links, what holds and why, and each open question.
 
-Done when: every tidepool/ item, and every item it filed, ended merged, ended another way with the reason on its issue, or waits on the owner with the exact action listed; each issue whose item merged is done with its pull request's link. Print a table of each item's key, end and pull request in the last turn, with no background command running.
+Done when: a table lists every small issue and both export parts, each with its items, how they ended and its pull request; each ended merged, ended duplicate or declined with the reason on its issue, or is blocked on the owner with the exact action listed, a part that waits for a blocked one included; each issue whose work merged is done with the link. Print the table in the last turn, with no background command running.
 
-When stopped: list each item that waits on the owner with the exact action, then give the final report.
+When stopped: list each item blocked on the owner with the exact action, then give the final report.
 ```
