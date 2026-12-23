@@ -96,9 +96,7 @@ export function collectDueReminders(tasks: readonly Task[], nowMs: number): Task
 - Return an expected outcome, such as a miss or bad input from outside, as a value of the return
   type. Throw only what the caller can't plan for.
 - Call `invariant()` from `tiny-invariant` on a state that only a bug can reach.
-- Log failures, state changes and slow calls. A call to the network, a database, a disk or a
-  subprocess is slow past its latency target, or past 1 second without one. Log a slow call's
-  duration and what it called.
+- Log failures and state changes.
 - In per-request or per-item code, put the request or item ID in each log line.
 
 ## Comments
