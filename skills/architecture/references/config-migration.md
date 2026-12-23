@@ -12,13 +12,19 @@ At each load:
 2. In each migration, refuse a file that sets both the old and the new name before you move a value.
    Name the one to delete in the message.
 3. When no migration changed anything, skip the steps below and load the file as usual.
-4. When you can write the file, save the old one beside it under a name made from a hash of its
-   text, so the same old file never gets a second copy. Then replace the file in one rename. Keep
-   the settings you don't know, and the order of the keys.
-5. When you can't write the file, load the migrated settings from memory. Never stop the start for a
+4. Write the file only from a process that reports the change, such as the daemon and the commands
+   that start one. In any other process, load the migrated settings from memory and skip the steps
+   below.
+5. Save the old file beside the new one under a name made from a hash of its text, so the same old
+   file never gets a second copy. Then replace the file in one rename.
+6. When you can't write the file, or another user owns it, load the migrated settings from memory.
+   If you replaced another user's file, you could lock them out of it. Never stop the start for a
    failed write.
-6. Log each setting you renamed or removed. Log nothing when you wrote the file and its copy already
-   existed, because a dotfiles tool may restore the old file on every run.
+7. Log each setting you renamed, removed or dropped. Log nothing when you wrote the file and its
+   copy already existed, because a dotfiles tool may restore the old file on every run.
+
+Keep the order of the keys, and the settings you don't know. When you move an old section, drop each
+field in it that you don't know, because the field could start to act under the new name.
 
 While the old names alone show which migrations to run, leave out the version field that
 [Contracts](../SKILL.md#contracts) asks for. When a name comes back with another meaning, add the
