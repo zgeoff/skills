@@ -3,7 +3,8 @@
 Test a package that calls a remote service over HTTP or RPC by running its real client against MSW
 handlers. The handlers answer from `@msw/data` collections that hold the service's state. Seed that
 state in the test, and let the client's own requests, serialisation, retries and error handling run.
-Add a per-test handler only in the cases that [Per-test handlers](#per-test-handlers) lists.
+Use the service's [shared fake](#shared-fakes) when it has one. Add a per-test handler only in the
+cases that [Per-test handlers](#per-test-handlers) lists.
 
 Never use MSW's `setupServer` under Bun. It intercepts at Node's sockets, which Bun's native `fetch`
 never opens, so its handlers miss every request
@@ -17,6 +18,7 @@ This file covers a client inside the package under test. See
 
 Contents:
 
+- [Shared fakes](#shared-fakes)
 - [The test network](#the-test-network)
 - [Stateful handlers](#stateful-handlers)
 - [Per-test handlers](#per-test-handlers)
@@ -24,6 +26,29 @@ Contents:
 - [RPC contracts](#rpc-contracts)
 - [Queues and other stateful services](#queues-and-other-stateful-services)
 - [Auth tokens](#auth-tokens)
+
+## Shared fakes
+
+Several repos call the same services, so look for a shared fake of the service before you write
+handlers for it:
+
+- For an outside service, look for `@zgeoff/testing/<service>` in the `exports` of
+  [`@zgeoff/testing`](https://github.com/zgeoff/tools/tree/main/packages/testing), such as
+  `@zgeoff/testing/github`. Find its guide in that repo's `docs/guides/`.
+- For a service of the owner's own, look for a `testing` entry in the `exports` of the package its
+  clients install, such as `@zgeoff/mcp-auth/testing`.
+
+When the shared fake lacks a route, a field or a refusal you need, add it there with a test, in a
+pull request to the repo that owns the fake. Check the service's real answer first, in its docs or
+with a recorded response. Until that change is released, cover the gap with a small per-test
+handler. Never copy the fake into your repo: the copy drifts from the service, and no other repo
+gets its fixes.
+
+To prove that the code wrote nothing, assert on the requests it sent, such as the `requests` of the
+GitHub fake. A stateful fake can refuse a write, so unchanged records don't show that the code sent
+none.
+
+When no shared fake exists, write [stateful handlers](#stateful-handlers) in your repo.
 
 ## The test network
 

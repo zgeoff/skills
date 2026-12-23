@@ -203,8 +203,9 @@ directly only where [Seeding](./references/seeding.md) allows.
 
 ## Boundaries
 
-- Answer a remote service's requests with [MSW](./references/http.md), and run database code against
-  a [real database](./references/database.md).
+- Answer a remote service's requests with its [shared fake](./references/http.md#shared-fakes) or
+  your own [MSW handlers](./references/http.md), and run database code against a
+  [real database](./references/database.md).
 - Never stub `fetch`, an HTTP client, or a service from the repo that the unit calls. Stub only an
   SDK client's single `send` method, as [Boundaries](./references/boundaries.md) says, or the vendor
   client behind your wrapper of a queue, a pub/sub or a job service, as
