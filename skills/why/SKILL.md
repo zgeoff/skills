@@ -85,11 +85,13 @@ Search each of these:
 - **Commits, pull requests and code comments,** as [git.md](./references/git.md) says.
 - **Decision records and docs,** in `docs/`. Search the current files, then the history with
   `git log --all --oneline -G '<term>' -- docs/`, because a design doc may have been deleted once
-  its work was built. Read an old version with `git show <hash>`.
+  its work was built. Read the whole old file with `git show <hash>:<path>`, or `<hash>^:<path>`
+  when that commit deleted it.
 - **Tickets in Linear,** as [linear.md](./references/linear.md) says.
 - **boxxy items,** which hold what was asked for and how the work ended. Start from an item key in
   the anchor. With none, find likely titles with `boxxy item list`, which searches no text. Read
-  each item with `boxxy item get <item> --result` and `boxxy history pull <item>`.
+  each item with `boxxy item get <item>`. When how it ended matters, add `--result`, and read
+  `boxxy history pull <item>`.
 - **The owner's decisions in mindbutter,** each with its reason and the options turned down. Search
   with `mindbutter decisions search '<term>' --states current --states replaced`, because old code
   can follow a decision that was replaced since. Read each match with

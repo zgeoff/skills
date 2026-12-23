@@ -8,8 +8,8 @@ Linear tickets hold the product side of the reason: what someone asked for, and 
 Report any other reason a ticket gives too, such as a provider's rate limit. A commit can name a
 sub-issue that says only how to do the work. Then look higher up: in a parent ticket or its project.
 
-Reach Linear with the tools your session has. Search every team you can reach, and include closed,
-cancelled and archived tickets in every search.
+Reach Linear with the tools your session has. When you search, cover every team you can reach, and
+include closed, cancelled and archived tickets.
 
 1. List the ticket IDs in the anchor. When the anchor has none, search for the anchor's terms by
    keyword, and list each ticket that mentions the target in its title, body or comments.

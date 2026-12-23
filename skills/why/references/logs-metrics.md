@@ -8,16 +8,16 @@ Logs and metrics show whether something still happens, and how often. For defens
 retry or a guard, find out whether the retry still fires and whether the error the guard catches
 still occurs. For other code, the event is the target's own log line or metric.
 
-The logging system deletes old entries, so a search covers only its retention window. The incident
-that led someone to write the code can be older than that. When the code is older than the window,
-say so under Gaps.
+The logging system deletes old entries, so a search covers only the window it still holds. The
+incident that led someone to write the code can be older than that. When the code is older than the
+window, say so under Gaps.
 
 1. Reach the logs and the metrics with the tools your session has, such as Grafana's. When you can't
    reach one of them, put it under Gaps with the reason. Go on with the other.
-2. Find how far back each one goes, and use that as its retention window. Search the target
-   service's logs for any entry, sorted oldest first, and take its date. For metrics, query the
-   longest range the tool allows, and take the earliest sample. When the tool limits how far back a
-   query reaches, say that the window may be longer.
+2. Find the window: how far back you can find data in each one. Search the target service's logs for
+   any entry, sorted oldest first, and take its date. For metrics, query the longest range the tool
+   allows, and take the earliest sample. When the tool limits how far back a query reaches, say that
+   older data may exist.
 3. Search the logs for the fixed part of each line the target code writes, such as its error message
    without the IDs in it. Search the whole window, and report:
    - the query and the window;

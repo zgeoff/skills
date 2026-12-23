@@ -138,8 +138,9 @@ Remove the cause:
 1. Change the code so the wrong move fails, with the first fix that works from
    [Repeated mistakes](../engineering-principles/SKILL.md#repeated-mistakes) in
    engineering-principles.
-2. When you can't change the cause, rewrite the step the agent followed so the right action is the
-   instruction: "Pass `--region` to each deploy command. The CLI defaults to your last region."
+2. When no change to the code can make it fail, rewrite the step the agent followed so the right
+   action is the instruction: "Pass `--region` to each deploy command. The CLI defaults to your last
+   region."
 
 Never write a list of mistakes or a warning about one. The agent still follows the wrong step. Edit
 the rule that covers the mistake, or add one. In a doc that one agent writes for another, such as a
