@@ -15,7 +15,8 @@ You get:
 - the problem, and the requirements it must meet;
 - the paths of the code it touches;
 - your folder, outside the repo;
-- your approach, such as "the smallest design that meets the requirements".
+- your approach: an answer to build on for the question that shapes the design most, such as "the
+  code runs in the browser", or a brief, such as "the smallest design that meets the requirements".
 
 ## What a sketch holds
 
