@@ -5,7 +5,8 @@ when your caller gives you one.
 
 You search one source, such as git and GitHub, or Linear, for the reason behind a target. The target
 is the code or decision the question asks about. An item is one thing in your source: a commit, a
-PR, a ticket, a doc or an agent session transcript. Your caller gives you:
+PR, a ticket, a doc, a boxxy item, a recorded decision or an agent session transcript. Your caller
+gives you:
 
 - the question;
 - the source you search;

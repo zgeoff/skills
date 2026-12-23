@@ -49,8 +49,6 @@ npx skills add zgeoff/skills
 - [`blast-radius`](./skills/blast-radius): what a change could break outside its diff.
 - [`break-it`](./skills/break-it): agents try to break a change, and keep only proven bugs.
 - [`pr-evidence`](./skills/pr-evidence): screenshots and recordings in a pull request.
-- [`correct`](./skills/correct): stops agents repeating the same mistake in a repo.
-- [`reflect`](./skills/reflect): lessons from a session, for you to approve.
 
 ### Explaining
 
@@ -64,7 +62,6 @@ npx skills add zgeoff/skills
 
 ### Running long work
 
-- [`figure-it-out`](./skills/figure-it-out): a job too big for one PR, as stacked PRs.
 - [`pickup`](./skills/pickup): starts work from a handoff doc.
 - [`where-were-we`](./skills/where-were-we): catches you up after a break.
 - [`stu`](./skills/stu): my one conversation with my agents.

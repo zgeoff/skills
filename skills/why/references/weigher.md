@@ -37,7 +37,8 @@ reason the evidence holds in Found, Inferred or Competing stories. Put the gaps 
   wrote is Found only when the user agreed to it, such as by merging its PR. Otherwise it's
   Inferred. When an investigator couldn't tell who wrote it, keep it in Found and say so beside it.
   State the reason and cite it. An invented example: "The page size is capped at 100 because the
-  upstream API rejects larger pages (PR #41: 'upstream 400s above 100')."
+  upstream API rejects larger pages (PR #41: 'upstream 400s above 100')." A mindbutter record is the
+  owner's own decision, so its reason is Found, even though an agent wrote the record.
 - **Inferred.** Only indirect evidence points to the reason, or an agent wrote the reason and the
   user never agreed to it. Show the chain of evidence, and mark it as an inference. An invented
   example: "It appears to be a hotfix: it merged the same day as an incident ticket, with no
@@ -81,8 +82,9 @@ Write it in this order:
 4. Competing stories, when the evidence fits more than one reason.
 5. Unknown: what was searched and not found, with the queries; each lead nobody followed; each
    reason you dropped.
-6. Sources: one line each, with what was searched, or the gap or skip and its reason. 7. Confidence,
-   in one line: how many reasons are Found, and how many citations you opened and confirmed.
+6. Sources: one line each, with what was searched, or the gap or skip and its reason.
+7. Confidence, in one line: how many reasons are Found, and how many citations you opened and
+   confirmed.
 
 When a change is planned, end with what to keep, what can change, what to avoid, and the risk of the
 change.
