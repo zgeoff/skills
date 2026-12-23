@@ -32,7 +32,7 @@ next step.
 - [Workspace and package](#workspace-and-package): Bun pinned twice, the gates in `bunfig.toml`, and
   a workspace with one catalog, even for one package.
 - [Checks and hooks](#checks-and-hooks): the shared configs from zgeoff/tools, the six scripts CI
-  runs, and the chex baseline.
+  runs, the chex baseline, and a first unit test.
 - [Agent files and docs](#agent-files-and-docs): `AGENTS.md` and `CLAUDE.md` from the template, and
   a README by the docs-writing rules.
 - [Push the first commit](#push-the-first-commit): every check passes on your machine first.
@@ -130,13 +130,12 @@ Then:
    baseline holds no commit-msg hook and no pre-commit fixer, so keep the ones your `lefthook.yml`
    already runs.
 3. Set up the tests with `bun x rig init`, as the [testing](../testing/SKILL.md) skill says.
-4. Load testing, write the package's first unit test, and `git add` it. `bun run test` fails until
-   git tracks a unit test, so commit this one with the scaffold.
+4. When git tracks no unit test, load testing and write the first one. Then `git add` it. In CI,
+   `bun run test` fails until git tracks a unit test.
 
 Check: `bun run format:check`, `bun run lint:full`, `bun run typecheck`, `bun run deadcode` and
-`bun run test <file>` pass. Pass the first test's path as `<file>`, because rig refuses to run the
-whole suite outside CI, where it can be slow. `bun run test` passes in CI once the repo's CI
-workflow runs it.
+`bun run test <file>` pass, where `<file>` is the path of a unit test. `bun run test` passes in CI
+once the repo's CI workflow runs it.
 
 ## Agent files and docs
 
@@ -151,7 +150,8 @@ Check: `bun run check:docs` passes, and `bun x @zgeoff/chex prose AGENTS.md` pas
 
 ## Push the first commit
 
-Commit the scaffold as `chore: set up the workspace`. The commit-msg hook runs commitlint.
+Commit the scaffold and its first unit test as `chore: set up the workspace`. The commit-msg hook
+runs commitlint.
 
 The pre-push hook can't pass on an empty remote: `chex commits` and `chex local-paths` find no
 branch on the remote to compare with. Run each check from [Checks and hooks](#checks-and-hooks) and
