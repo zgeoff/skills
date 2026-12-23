@@ -5,8 +5,9 @@ description:
   adapters, the composition root, config and start-up, background work, contracts, agent-first CLIs
   and MCP tools, expected failures, data and state, and where fakes and test servers plug in. Load
   it before you design, build or review a change that adds a package, a dependency between packages,
-  an outside system, a contract, a CLI command, a table or a background loop. Load code-style beside
-  it for code inside a file, and the repo's project skills for its departures."
+  an outside system, a contract, a CLI command, a table or a background loop, or that renames or
+  removes a config setting. Load code-style beside it for code inside a file, and the repo's project
+  skills for its departures."
 metadata:
   kind: rule-set
 ---
@@ -16,6 +17,7 @@ metadata:
 ## References
 
 - [Event in a transaction](./references/event-in-transaction.md): writing an event.
+- [Config migration](./references/config-migration.md): renaming or removing a config setting.
 
 ## Layout
 
@@ -64,8 +66,9 @@ is another. In `testing/`, you may skip the port.
 - Declare a port as an interface in the module that calls it, never in a shared lib. Type the clock
   as `Clock` from `@zgeoff/std`, the one port that a shared package declares.
 - Put each real adapter in its own package under `adapters/`. Put the port's fake in the owning
-  module's `src/test-utils/`. When no [shared fake](../testing/references/http.md#shared-fakes)
-  exists, put MSW handlers in the adapter's `src/test-utils/`.
+  module's `src/test-utils/`, even when shared. When no
+  [shared fake](../testing/references/http.md#shared-fakes) exists, put MSW handlers in the
+  adapter's `src/test-utils/`.
 - Make an adapter report the outside system's real outcomes as values, never a boolean. Report
   `{ kind: 'unknown' }` when the request may have gone out and no reply came.
 - Wire `systemClock` from `@zgeoff/std` in the composition root, and take every wait and timer from
@@ -106,22 +109,16 @@ is another. In `testing/`, you may skip the port.
   front door.
 - Commit a snapshot of each contract, such as its OpenAPI document, and fail CI when the snapshot
   differs from the code.
-- Never keep backwards compatibility. Treat every contract as one that other people depend on: mark
-  each break with `!` in the PR title, so release-please releases it as a breaking version, and
-  remove the old shape in the same change. A project at version 99 is fine. Make one exception, for
-  a renamed or removed setting in a config file that a user keeps.
-- When you rename or remove a setting in a config file that a user keeps, migrate the file
-  automatically, so an upgrade needs no step by hand. At each load, run an ordered list of small
-  migrations on the raw file before you validate it. Write the new form back, keep the old file
-  beside it, and log each change. When you can't write the file, use the migrated copy in memory.
-  Refuse a file that sets both the old and the new name, and say which one to delete.
+- Never keep backwards compatibility: remove the old shape in the same change. Version 99 is fine.
+  Make one exception: migrate a config file that a user keeps, as
+  [Config migration](./references/config-migration.md) says.
+- Treat every contract as one others depend on. Mark each break with `!` in the PR title, so
+  release-please releases it as a breaking version.
 - When a release ships images, migrations or a config schema for a deployment, attach a
   `release.json` that validates against
   [`@zgeoff/release-manifest`](https://github.com/zgeoff/tools/tree/main/packages/release-manifest).
 - Version a stored or wire format with an explicit field, such as `v: 1`. When two languages read
-  it, generate both sides from one schema file, and test both against one golden fixture. Leave the
-  field out of a config file that a user keeps while no old name is also a current one, because the
-  names alone show which migrations to run.
+  it, generate both sides from one schema file, and test both against one golden fixture.
 
 ## CLIs and MCP tools
 
@@ -173,8 +170,6 @@ is another. In `testing/`, you may skip the port.
 - Build the test app on the same composition root, through a helper such as `startTestServer`. Pass
   in a fake for each port whose system can't run in a test, and keep the real database and the
   adapters that MSW answers, as the [testing](../testing/SKILL.md) skill says.
-- In an app repo, put a shared harness under `testing/`, and keep a port's fake in its module's
-  `src/test-utils/`, even when shared.
 - Give each port one shared contract suite in the owning module's `src/test-utils/`, and run it
   against both the fake and every real adapter.
 - Never import a test helper from production code. Enforce this with `zgeoff/import-zones` edges
