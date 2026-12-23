@@ -108,12 +108,19 @@ is another. In `testing/`, you may skip the port.
   differs from the code.
 - Never keep backwards compatibility. Treat every contract as one that other people depend on: mark
   each break with `!` in the PR title, so release-please releases it as a breaking version, and
-  remove the old shape in the same change. A project at version 99 is fine.
+  remove the old shape in the same change. A project at version 99 is fine. The next bullet holds
+  the one exception.
+- When you rename or remove a setting in a config file that a user keeps, migrate the file
+  automatically, so an upgrade needs no step by hand. At each load, run an ordered list of small
+  migrations on the raw file before you validate it. Write the new form back, keep the old file
+  beside it, and log each change. When you can't write the file, use the migrated copy in memory.
+  Refuse a file that sets both the old and the new name, and say which one to delete.
 - When a release ships images, migrations or a config schema for a deployment, attach a
   `release.json` that validates against
   [`@zgeoff/release-manifest`](https://github.com/zgeoff/tools/tree/main/packages/release-manifest).
-- Version a stored or wire format with an explicit field, such as `v: 1`. When two languages read
-  it, generate both sides from one schema file, and test both against one golden fixture.
+- Version a stored or wire format with an explicit field, such as `v: 1`. A config file that a user
+  keeps needs none while its old names differ from its current ones. When two languages read it,
+  generate both sides from one schema file, and test both against one golden fixture.
 
 ## CLIs and MCP tools
 
