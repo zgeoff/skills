@@ -86,7 +86,7 @@ Give each one:
   behaviour only, the same for every subagent;
 - the paths of the code it touches;
 - its own folder in your scratch directory;
-- its approach: its answer to the question, or its usual brief.
+- its approach, which is its answer to the question or one of the usual briefs.
 
 ## Compare
 
