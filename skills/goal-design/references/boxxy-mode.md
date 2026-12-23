@@ -26,7 +26,7 @@ the owner's repos.
 - Check that boxxy manages each repo, in `managedRepos` in
   [`constants.ts`](https://github.com/zgeoff/hq/blob/main/deployment/src/policy/constants.ts). Give
   work in any other repo to a direct-mode lane.
-- Ask the user which caller the session's boxxy credential names, unless they've said. hq's flows
+- Ask the user which boxxy caller the session's credential is for, unless they've said. hq's flows
   act on an answer only from `owner` and `lead-agent`, and skip one from any other caller with no
   error. When the session is neither, or you can't tell, have it bring every wait to the user.
 
@@ -67,27 +67,26 @@ Put these under the label `Watching:`.
   lists them for the user.
 - **Wait with a command that ends.** Claude Code skips the goal's check at the end of a turn while a
   background command runs, so an endless watch keeps the goal open. Have the session run
-  `timeout 20m boxxy item watch --ended --since <sequence>` in the background. Its finish wakes the
-  session. Start from 0, handle this goal's events in `sequence` order, and save the last sequence
-  in the handoff doc.
+  `timeout 20m boxxy item watch --ended --since <sequence>` in the background. The session wakes
+  when the command ends. Start from 0, handle this goal's events in `sequence` order, and save the
+  last sequence in the handoff doc.
 - **Look for stuck items after each wait,** because the ended watch shows only ends. Run
   `boxxy item list --live`, then `boxxy why <item>` on each item of this goal: it gives the hold,
   the message the item waits on and any full limit.
 - **Answer a wait** with `boxxy item send`, with the message and the shape that `boxxy why` shows.
-  The session answers a triage question that the source of truth settles, and brings the user any
-  other. Leave the `attended` design mode out of an unattended goal, because the item then waits for
-  a design session with the user.
+  Have the session answer a triage question that the source of truth settles, and bring the user any
+  other. Leave the `attended` design mode out of an unattended goal, because an item in that mode
+  waits for a design session with the user.
 - **Fix the cause of a hold, then retry it** with `boxxy run retry`, on the key that `boxxy why`
   names. To tell a triage, design or build something, add it to the item's body with
   `boxxy item edit` before the retry. A review or a merge doesn't read the body. When the same key
   holds twice, send a subagent to diagnose it. Bring the user an item that holds a third time, one
-  whose fix needs their decision, and one whose hold names no key to retry, such as
-  `rounds used up`.
+  whose fix needs their decision, and one whose hold has no key to retry, such as `rounds used up`.
 - **Read how each item ended** with `boxxy item get <item> --result`. The result of a merged item
   leaves out its pull request, so take that from the build's entry in `boxxy history pull <item>`. A
   `design` or an `investigation` files none of the parts it suggests, so have the session file the
-  parts the user picks. For a `duplicate`, add the text the result carries to the other item when
-  that item is live and in this goal. Otherwise bring it to the user.
+  parts the user picks. For a `duplicate`, add the text in its result to the other item when that
+  item is live and in this goal. Otherwise bring it to the user.
 - **Update the source** when an item ends: move the ticket to done with the pull request's link
   after a merge, or write the reason on it. After the last part of a design merges, close out the
   design doc as [design-docs](../../design-docs/references/design-doc.md#close-out-a-design-doc)
@@ -107,8 +106,8 @@ Give each of these a place in the three lists:
 - update the tracker;
 - send a `goAhead`, which hq asks for before it merges a change to
   [a file the owner holds](https://github.com/zgeoff/hq/blob/main/docs/architecture/flows.md#the-go-ahead).
-  Withhold it unless the user grants it. With no grant, the session brings the user the pull
-  request, and sends the answer they give for that head;
+  Withhold it unless the user grants it. With no grant, have the session bring the user the pull
+  request, and send the answer they give for that head;
 - change hq, such as a limit or a prompt. Withhold it, because the change reaches work outside the
   goal.
 
