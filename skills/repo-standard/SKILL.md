@@ -134,8 +134,9 @@ Then:
    git tracks a unit test, so commit this one with the scaffold.
 
 Check: `bun run format:check`, `bun run lint:full`, `bun run typecheck`, `bun run deadcode` and
-`bun run test <file>` pass, where `<file>` is the first test. `bun run test` with no file runs only
-in CI, and passes there once the repo's CI workflow runs it.
+`bun run test <file>` pass. Pass the first test's path as `<file>`, because rig refuses to run the
+whole suite outside CI, where it can be slow. `bun run test` passes in CI once the repo's CI
+workflow runs it.
 
 ## Agent files and docs
 
