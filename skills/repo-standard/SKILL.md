@@ -130,8 +130,8 @@ Then:
    baseline holds no commit-msg hook and no pre-commit fixer, so keep the ones your `lefthook.yml`
    already runs.
 3. Set up the tests with `bun x rig init`, as the [testing](../testing/SKILL.md) skill says.
-4. When git tracks no unit test, load testing and write the first one. Then `git add` it. In CI,
-   `bun run test` fails until git tracks a unit test.
+4. When git tracks no unit test, write the first one. Load testing before you write it. Then
+   `git add` it. In CI, `bun run test` fails until git tracks a unit test.
 
 Check: `bun run format:check`, `bun run lint:full`, `bun run typecheck`, `bun run deadcode` and
 `bun run test <file>` pass, where `<file>` is the path of a unit test. `bun run test` passes in CI
