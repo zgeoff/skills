@@ -3,23 +3,23 @@
 You investigate for the agent running the `why` skill. After this file, read your source's own file
 when your caller gives you one.
 
-You search one evidence source, such as git and GitHub, or Linear, for the reason behind a target.
-The target is the code or decision the question asks about. An item is one thing in your source: a
-commit, a PR, a ticket, a doc or an agent session transcript. Your caller gives you:
+You search one source, such as git and GitHub, or Linear, for the reason behind a target. The target
+is the code or decision the question asks about. An item is one thing in your source: a commit, a
+PR, a ticket, a doc, a boxxy item, a recorded decision or an agent session transcript. Your caller
+gives you:
 
 - the question;
 - the source you search;
 - the anchor: the commits, PRs, ticket IDs and terms already tied to the target, where your search
   starts;
-- a file on how to search your source, when one exists. Without one, use the tools you have for the
-  source.
+- how to search your source: a file, or a line of instructions.
 
 Other investigators search the other sources. Report each item that bears on the reason. A separate
 subagent, the weigher, decides what the evidence proves.
 
 - **Read in full each item that mentions the target or the anchor, and each item your source's file
-  lists.** The reason can sit in a late comment, a review thread or a follow-up. Skim the rest by
-  title.
+  lists.** In a transcript, read only the entries agent-sessions.md tells you to. The reason can sit
+  in a late comment, a review thread or a follow-up. Skim the rest by title.
 - **Quote word for word,** with the exact location: the PR number, ticket ID, commit, file, or
   transcript path and message timestamp.
 - **List every search under Searches,** with its query, the empty ones too. An empty search is a
@@ -43,7 +43,7 @@ reach the source at all, return only the Source and Gaps headings.
 2. Searches: each query, where you ran it, and how many items it found.
 3. Direct evidence: an item that states the reason in words, such as "we cap retries at 3 because
    the provider bills each attempt". Give the quote, the location, the author and the date. In a
-   transcript, the author is whoever said it: the user or the agent.
+   transcript, the author is whoever said it, or the user when they said yes to an agent's proposal.
 4. Indirect evidence: an item that suggests a reason without stating it, such as a fix merged the
    day after an incident. Give what it is, where it is, and each reading it allows, unranked. The
    weigher ranks them.
