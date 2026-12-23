@@ -1,10 +1,10 @@
 # HTTP mocking
 
 Test a package that calls a remote service over HTTP or RPC by running its real client against MSW
-handlers. The handlers answer from `@msw/data` collections that hold the service's state. Seed that
-state in the test, and let the client's own requests, serialisation, retries and error handling run.
-Use the service's [shared fake](#shared-fakes) when it has one. Add a per-test handler only in the
-cases that [Per-test handlers](#per-test-handlers) lists.
+handlers that hold the service's state. Take the handlers from the service's
+[shared fake](#shared-fakes) when it has one, and write your own when it has none. Seed the state in
+the test, and let the client's own requests, serialisation, retries and error handling run. Add a
+per-test handler only in the cases that [Per-test handlers](#per-test-handlers) lists.
 
 Never use MSW's `setupServer` under Bun. It intercepts at Node's sockets, which Bun's native `fetch`
 never opens, so its handlers miss every request
@@ -29,26 +29,31 @@ Contents:
 
 ## Shared fakes
 
-Several repos call the same services, so look for a shared fake of the service before you write
-handlers for it:
+Before you write handlers for a service, look for a shared fake of it:
 
-- For an outside service, look for `@zgeoff/testing/<service>` in the `exports` of
-  [`@zgeoff/testing`](https://github.com/zgeoff/tools/tree/main/packages/testing), such as
-  `@zgeoff/testing/github`. Find its guide in that repo's `docs/guides/`.
-- For a service of the owner's own, look for a `testing` entry in the `exports` of the package its
-  clients install, such as `@zgeoff/mcp-auth/testing`.
+- For an outside service, look for a `./<service>` entry in the `exports` of
+  [`@zgeoff/testing`](https://github.com/zgeoff/tools/tree/main/packages/testing). GitHub has one:
+  import `@zgeoff/testing/github`, and set it up and reset it as
+  [its guide](https://github.com/zgeoff/tools/blob/main/docs/guides/github-fake.md) shows.
+- For a service of the owner's own, look for a `./testing` entry in the `exports` of each package
+  the service publishes.
 
-When the shared fake lacks a route, a field or a refusal you need, add it there with a test, in a
-pull request to the repo that owns the fake. Check the service's real answer first, in its docs or
-with a recorded response. Until that change is released, cover the gap with a
-[per-test handler](#per-test-handlers). Never copy the fake into your repo: the copy drifts from the
-service, and no other repo gets its fixes.
+When you find one, use it. When you find none, write [stateful handlers](#stateful-handlers) in your
+repo.
 
-To prove that the code wrote nothing, assert on the requests it sent, such as the `requests` of the
-GitHub fake. A stateful fake can refuse a write, so the code may have sent one even when no record
-changed.
+When the shared fake lacks a route, a field or a refusal you need:
 
-When no shared fake exists, write [stateful handlers](#stateful-handlers) in your repo.
+1. Check the service's real answer, in its docs or with a recorded response.
+2. Add the behaviour to the fake, with a test, in a pull request to the repo that owns the fake.
+3. Until your repo installs a version with that change, cover the gap with a
+   [per-test handler](#per-test-handlers).
+
+Never copy the fake into your repo: the copy drifts from the service, and no other repo gets its
+fixes.
+
+To prove that the code sent no write, assert on the requests the fake received, which the GitHub
+fake lists in `requests`. The fake can refuse a write, so the code may have sent one even when no
+record changed. The list leaves out a request that a per-test handler answered.
 
 ## The test network
 
@@ -145,7 +150,7 @@ runtime that can't import `bun:test`.
 Add a handler with `network.use(...)` in a test only for one of these:
 
 - an outcome the collections can't reach, such as a 503, a transport failure or a malformed payload;
-- a gap in a [shared fake](#shared-fakes), until a release of the fake closes it;
+- a gap in a [shared fake](#shared-fakes), until your repo installs a version that closes it;
 - a sequence, such as a 503 and then a success;
 - input you capture: create a `mock()` in the test, call it from a handler you write in the test
   file, and assert it with the mock matchers.
@@ -178,10 +183,10 @@ expect(received).toHaveBeenCalledExactlyOnceWith({ email: 'sam@example.test' });
 
 ## A mock API shared across packages
 
-When several packages in one repo call the same service, put its collections and its handlers in one
-workspace package. Give that package no test-runner dependency, so a dev server or a story can load
-it too. Add its handler array to the one network of each test process that uses it, and call its
-`reset()` from that process's test preload.
+When several packages in one repo call a service that has no [shared fake](#shared-fakes), put its
+collections and its handlers in one workspace package. Give that package no test-runner dependency,
+so a dev server or a story can load it too. Add its handler array to the one network of each test
+process that uses it, and call its `reset()` from that process's test preload.
 
 ## RPC contracts
 

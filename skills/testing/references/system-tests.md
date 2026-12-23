@@ -205,7 +205,9 @@ server on a real socket only when MSW can't intercept the call, such as:
 - a call on a Unix socket whose options MSW drops;
 - a request from a child process, a container or a VM.
 
-Try MSW on the call first, with the version the repo installs. In a stand-in server:
+Try MSW on the call first, with the version the repo installs. Before you write a server, check
+whether the service's [shared fake](./http.md#shared-fakes) can serve on a socket, as the GitHub
+fake can. In a stand-in server:
 
 - Route each request by its method and path, as the real service does.
 - Encode each response in the real service's format, such as JSON with its field names.
