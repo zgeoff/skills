@@ -129,11 +129,13 @@ Then:
    in the tools runbook. It adds the baseline to your `lefthook.yml`, and adds `check:docs`. The
    baseline holds no commit-msg hook and no pre-commit fixer, so keep the ones your `lefthook.yml`
    already runs.
-3. Set up the tests with `bun x rig init`, as the [testing](../testing/SKILL.md) skill says. Load
-   testing before you write the first test.
+3. Set up the tests with `bun x rig init`, as the [testing](../testing/SKILL.md) skill says.
+4. Load testing, write the package's first unit test, and `git add` it. `bun run test` fails until
+   git tracks a unit test, so commit this one with the scaffold.
 
-Check: `bun run format:check`, `bun run lint:full`, `bun run typecheck` and `bun run deadcode` pass,
-and `bun run test` passes in CI once the repo's CI workflow runs it.
+Check: `bun run format:check`, `bun run lint:full`, `bun run typecheck`, `bun run deadcode` and
+`bun run test <file>` pass, where `<file>` is the first test. `bun run test` with no file runs only
+in CI, and passes there once the repo's CI workflow runs it.
 
 ## Agent files and docs
 
