@@ -1,11 +1,12 @@
 ---
 name: bake-off
 description:
-  'Gets three independent sketches of a design before the agent commits to one: each subagent
-  sketches it from a different approach, a model from another family scores the sketches against
-  criteria the subagents never saw, and the agent picks one and borrows from the rest. Load it for a
-  design that will be costly to change later, such as a public API, a schema or a boundary several
-  modules depend on, when more than one design could work.'
+  'Gets three independent sketches of a design before the agent commits to one: each subagent builds
+  on a different answer to the question that shapes the design most, or on one of three usual briefs
+  when no question stands out, a model from another family scores the sketches against criteria the
+  subagents never saw, and the agent picks one and borrows from the rest. Load it for a design that
+  will be costly to change later, such as a public API, a schema or a boundary several modules
+  depend on, when more than one design could work.'
 ---
 
 # Bake-off
@@ -36,12 +37,14 @@ the plan on the pick. When the user decides, wait for their answer first.
 ## Key rules
 
 - [Criteria](#criteria): 3 to 6, from what the problem needs, kept from the subagents.
-- [Sketches](#sketches): 3 subagents, one per approach.
+- [Sketches](#sketches): 3 subagents, each building on a different answer to the question that
+  shapes the design most, or on one of the three usual briefs when no question stands out.
 - [Compare](#compare): when the sketches read the problem differently, report that and don't pick.
 - [Score](#score): the other model scores the sketch files blind, and you score the same files
   against the same criteria.
 - [Pick](#pick): the highest total, with at most one or two ideas borrowed and reworked.
-- [Report](#report): the sketches, the scores, the pick and why, and what you borrowed.
+- [Report](#report): the question you picked or that none stood out, the sketches, the scores, the
+  pick and why, and what you borrowed.
 - [When the user decides](#when-the-user-decides): each option drawn on a diagram of the current
   system, through the show-me skill.
 
@@ -63,8 +66,17 @@ criterion slips in as a requirement.
 
 ## Sketches
 
+Write down the one question that shapes this design most, such as where the code runs. Give each
+subagent a different answer to build on. If no question stands out, use the three usual briefs.
+
+The three usual briefs are:
+
+1. the smallest design that meets the requirements;
+2. the design that follows the nearest existing pattern in the repo;
+3. the design easiest to extend for the next likely need.
+
 Start 3 subagents in one message. Use your harness's general agent type for each, which is
-`general-purpose` in Claude Code. A fourth adds nothing the three approaches below don't cover.
+`general-purpose` in Claude Code.
 
 Give each one:
 
@@ -74,15 +86,13 @@ Give each one:
   behaviour only, the same for every subagent;
 - the paths of the code it touches;
 - its own folder in your scratch directory;
-- one approach, a different one each:
-  1. the smallest design that meets the requirements;
-  2. the design that follows the nearest existing pattern in the repo;
-  3. the design easiest to extend for the next likely need.
+- its approach, which is its answer to the question or one of the usual briefs.
 
 ## Compare
 
 When every subagent has returned, read each sketch's reply, and compare what each one takes the
-problem to be: which requirements it meets, and how it reads each one.
+problem to be, and how it reads each requirement. When a sketch reads a requirement as the others do
+but can't meet it, the sketches still read the problem the same way.
 
 - **The sketches read the problem differently,** such as one treating a requirement as a hard limit
   and another as a preference: the problem isn't clear yet. Skip scoring, and report what they
@@ -97,9 +107,12 @@ folder in your scratch directory named A, B or C, in shuffled order, and note wh
 approach. Delete any comment about the approach. Send the other model:
 
 - the three folders, with none of the subagents' replies;
-- your criteria, and red-flags.md;
+- your criteria, and [red-flags.md](./references/red-flags.md);
 - the ask: a score from 1 to 5 per criterion per sketch, with any red flag it found, a pick, and a
   reason for each score.
+
+Leave the question you picked, its answers and the usual briefs out of everything you send, the
+problem statement included. The other model then scores each sketch without knowing its approach.
 
 While it works, score the sketches yourself. You know which approach wrote each one, so the other
 model's score is the blind one. Read every sketch's files whole. Score each sketch against the same
@@ -117,6 +130,8 @@ Borrow at most one or two ideas from the other sketches, and rewrite each one to
 
 ## Report
 
+- **The question:** the question you picked and the answer each sketch built on, or that none stood
+  out and you used the three usual briefs.
 - **The sketches:** every file of each sketch, in full, in a `<details>` block per sketch. The
   report is the only copy once you delete the scratch folders.
 - **The scores:** a table with a row per criterion, a column per sketch, and a totals row. Each cell
@@ -125,8 +140,8 @@ Borrow at most one or two ideas from the other sketches, and rewrite each one to
 - **The sketches you didn't pick,** and why.
 - **Who scored:** the other model's name, or why you scored alone.
 
-When the sketches read the problem differently, put the sketches and what they disagree about in the
-report, with no scores and no pick.
+When the sketches read the problem differently, put the question or that none stood out, the
+sketches, and what they disagree about in the report, with no scores and no pick.
 
 Once the report holds every sketch, delete the folders you made in your scratch directory.
 
