@@ -58,13 +58,14 @@ metadata:
 ## Ports and adapters
 
 Reach every outside system through a port, whether a database, an HTTP API, the file system, a
-subprocess such as `git`, the clock or a model API. Do it even with one real adapter. The fake you
-write for tests is the second adapter. In `testing/`, you may skip the port.
+subprocess such as `git`, the clock or a model API. Do it even with one real adapter: a test's fake
+is another. In `testing/`, you may skip the port.
 
 - Declare a port as an interface in the module that calls it, never in a shared lib. Type the clock
   as `Clock` from `@zgeoff/std`, the one port that a shared package declares.
-- Put each real adapter in its own package under `adapters/`. Put its fake in the owning module's
-  `src/test-utils/`, and its MSW handlers in the adapter's `src/test-utils/`.
+- Put each real adapter in its own package under `adapters/`. Put the port's fake in the owning
+  module's `src/test-utils/`. When no [shared fake](../testing/references/http.md#shared-fakes)
+  exists, put MSW handlers in the adapter's `src/test-utils/`.
 - Make an adapter report the outside system's real outcomes as values, never a boolean. Report
   `{ kind: 'unknown' }` when the request may have gone out and no reply came.
 - Wire `systemClock` from `@zgeoff/std` in the composition root, and take every wait and timer from
