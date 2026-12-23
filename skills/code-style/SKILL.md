@@ -60,6 +60,8 @@ metadata:
 - Never write a type assertion, except `as const`: the compiler doesn't check that the type is
   right. Use a type guard, an annotation, `satisfies` or a schema parse. When none of those works,
   call or add a helper in `@zgeoff/std`, in a folder whose lint config allows an assertion.
+- Never let `any` reach a typed value. Make it `unknown` and narrow it, or parse it. `JSON.parse`
+  returns `any`.
 
 ## Structure
 
