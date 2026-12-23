@@ -67,13 +67,12 @@ When a mistake happens a second time, or breaks a rule that is already written d
 so the next agent can't make it. Do this even when someone notices the mistake each time, because
 they shouldn't have to keep noticing. Use the first of these that works:
 
-1. **Architecture.** Give each piece of state one owner, and each task one way to do it. Delete the
-   old way, because an agent copies it.
-2. **Types.** Make the wrong state impossible to write.
-3. **A lint rule or a CI check,** with an error that says what to use instead.
-4. **A test** of the behaviour the mistake broke.
-5. **A written rule,** last, for a judgement no check can make. An agent can skip it and nothing
-   fails.
+1. **Change the architecture.** Give each piece of state one owner, and each task one way to do it.
+   Delete the old way, because an agent copies it.
+2. **Change the types** to make the wrong state impossible to write.
+3. **Add a lint rule or a CI check** with an error that says what to use instead.
+4. **Add a test** of the behaviour the mistake broke.
+5. **Write a rule** last, for a judgement no check can make. An agent can skip it and nothing fails.
 
 For the first four, try to make the past mistake again, and see that you can't write it or that it
 fails. Until then, you don't know that the fix catches anything.

@@ -18,8 +18,8 @@ Other investigators search the other sources. Report each item that bears on the
 subagent, the weigher, decides what the evidence proves.
 
 - **Read in full each item that mentions the target or the anchor, and each item your source's file
-  lists.** For a transcript, read what agent-sessions.md says instead. The reason can sit in a late
-  comment, a review thread or a follow-up. Skim the rest by title.
+  lists.** In a transcript, read only the entries agent-sessions.md tells you to. The reason can sit
+  in a late comment, a review thread or a follow-up. Skim the rest by title.
 - **Quote word for word,** with the exact location: the PR number, ticket ID, commit, file, or
   transcript path and message timestamp.
 - **List every search under Searches,** with its query, the empty ones too. An empty search is a
