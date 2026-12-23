@@ -36,7 +36,7 @@ Before you write handlers for a service, look for a shared fake of it:
   import `@zgeoff/testing/github`, and set it up and reset it as
   [its guide](https://github.com/zgeoff/tools/blob/main/docs/guides/github-fake.md) shows.
 - For a service of the owner's own, look for a `./testing` entry in the `exports` of each package
-  the service publishes.
+  the service publishes. Check that the entry exports a fake: it can hold other test helpers.
 
 When you find one, use it. When you find none, write [stateful handlers](#stateful-handlers) in your
 repo.
@@ -53,7 +53,8 @@ fixes.
 
 To prove that the code sent no write, assert on the requests the fake received, which the GitHub
 fake lists in `requests`. The fake can refuse a write, so the code may have sent one even when no
-record changed. The list leaves out a request that a per-test handler answered.
+record changed. The list leaves out a request that a per-test handler answered, so capture that
+request in the handler and assert on it too.
 
 ## The test network
 
