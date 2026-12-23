@@ -64,8 +64,8 @@ write for tests is the second adapter. In `testing/`, you may skip the port.
 - Declare a port as an interface in the module that calls it, never in a shared lib. Type the clock
   as `Clock` from `@zgeoff/std`, the one port that a shared package declares.
 - Put each real adapter in its own package under `adapters/`. Put its fake in the owning module's
-  `src/test-utils/`, and its MSW handlers in the adapter's `src/test-utils/`, unless a
-  [shared fake](../testing/references/http.md#shared-fakes) exists.
+  `src/test-utils/`. Without a [shared fake](../testing/references/http.md#shared-fakes), put MSW
+  handlers in the adapter's.
 - Make an adapter report the outside system's real outcomes as values, never a boolean. Report
   `{ kind: 'unknown' }` when the request may have gone out and no reply came.
 - Wire `systemClock` from `@zgeoff/std` in the composition root, and take every wait and timer from
