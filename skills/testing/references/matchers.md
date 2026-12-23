@@ -57,9 +57,9 @@ Pick a matcher by the kind of value it checks. The jest-extended matchers reach 
 
 When you assert on a field of a value that may be missing:
 
-- With `toBeUndefined`, `toBeFalsy`, `toBeNil` or a `.not` matcher, write `invariant(value)` first,
-  then assert on `value.field`. These matchers pass on `undefined`, so `value?.field` hides a
-  missing value.
+- With a matcher that passes on `undefined`, such as `toBeUndefined`, `toBeFalsy`, `toBeNil` or
+  `.not.toBe('paid')`, write `invariant(value)` first, then assert on `value.field`. Otherwise the
+  matcher passes, so `value?.field` hides a missing value.
 - With any other matcher, assert on `value?.field`. A missing value fails that matcher.
 
 To check that the value is absent, assert on it, with no `invariant`.

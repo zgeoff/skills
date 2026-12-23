@@ -43,8 +43,9 @@ seed, build the input with these factories.
   such as `seedArchivedNote` in [Seeding](./seeding.md). In the seed, reach the state through the
   module's own functions, and never set a field such as `archivedAt` by hand.
 - In a package with a golden test, default every field of the package's own factories to a literal
-  value. A golden test pins output in an inline snapshot or a committed file. Faker's values follow
-  the order of its calls in the run, so one new faker call in any test file changes them.
+  value. A golden test pins output in an inline snapshot or a committed file. Faker draws its values
+  in the order of the calls, so one new faker call can change every later value from the same
+  generator.
 - Outside a package with a golden test, default a field to a `@faker-js/faker` value when no test
   depends on its value. The reader then sees that the value doesn't matter. When the package has no
   `@faker-js/faker` dev dependency, add it.

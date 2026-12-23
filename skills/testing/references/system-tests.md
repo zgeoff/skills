@@ -3,8 +3,8 @@
 Never sleep to let a service settle. Wait on a condition. Never overwrite, truncate, mount or delete
 a host resource that this run didn't create. Never put `#[ignore]` on a Rust test that needs a real
 system: give it the module and the nextest profile from
-[Rust tests that need a real system](#rust-tests-that-need-a-real-system). Every profile skips an
-ignored test, and nothing reports that the test stopped running.
+[Rust tests that need a real system](#rust-tests-that-need-a-real-system). The lane's command skips
+an ignored test and still passes.
 
 These rules add to the [testing skill](../SKILL.md). They cover where each kind of test lives, a
 test that runs a whole program, a browser or a VM, and a test that touches something the whole host
@@ -91,11 +91,12 @@ program from outside. Start each file name with a prefix from [E2e prefixes](#e2
    lacks the script, `git add` your first `e2e/` test file, then run `bun x rig init`. It adds the
    script only once git tracks a test file for it. `rig e2e` builds each program once, and
    `resolveProgram` gives the command that runs the built file. When you run one `e2e/` file with
-   `bun test` on your machine, `resolveProgram` gives the command that runs the source. In CI,
-   `resolveProgram` throws when nothing built the program.
+   `bun test` on your machine, `resolveProgram` gives the command that runs the source, unless the
+   variable that names a built file is set. In CI, `resolveProgram` throws when nothing built the
+   program.
 
 This test needs no `setupTest`, because `await using` stops the program when the test ends. After an
-explicit `stop`, the disposal finds no running process and does nothing:
+explicit `stop`, the disposal finds no running process to signal:
 
 ```ts
 // packages/ledger/e2e/stop-on-signal.test.ts, in a made-up repo
@@ -379,8 +380,9 @@ in an `e2e/` test, where you may chain acts.
   them from a tested helper that cleans up inside the case, on success and on failure.
   `onTestFinished` runs once, after the whole Bun test, so it can't keep the generated cases apart.
 - When a property fails, fast-check prints the seed, the path and the shrunk counterexample. Replay
-  the failure by passing that `seed` and `path` to `fc.assert`. When the counterexample shows
-  behaviour the suite must keep, add a fixed test with it.
+  the failure by passing that `seed` and `path` to `fc.assert`. For a property over `fc.commands`,
+  also pass the printed `replayPath` to `fc.commands`. When the counterexample shows behaviour the
+  suite must keep, add a fixed test with it.
 - Never cut generated cases to make a suite faster. Fix the cause from
   [the cause table](./slow-tests.md#causes-and-fixes).
 

@@ -41,12 +41,11 @@ metadata:
 ## Principles
 
 - Write each test so a reader understands it from its body alone.
-- Make each test pass alone and in any order.
-- Test each behaviour you add or change. Call the function that the unit's callers call. Check that
-  the test fails when you revert the change, or when you break the code it covers.
-- Test the behaviour, so a refactor that keeps it leaves every test green.
+- Test each behaviour you add or change through the function that the unit's callers call, so a
+  refactor that keeps the behaviour leaves the test green. Check that the test fails when you revert
+  the change, or when you break the code it covers.
 - Bring each test you edit in line with these rules.
-- Never cut a test that checks behaviour. Never add one that checks nothing.
+- Never cut a test that checks behaviour.
 - Write no test for a branch that only a huge input reaches, and cut one you find, as
   [Huge inputs](./references/slow-tests.md#huge-inputs) says. Only this rule overrides the others
   here.
@@ -83,13 +82,13 @@ Here a module is one source file, and the unit is the code a test calls.
 - Name the behaviour a caller sees in each title, as verb, outcome, condition:
   `it rejects a title longer than 120 characters`. In a file that tests several units, write `#` and
   the unit's name in place of `it`: `#archiveNote rejects …`.
-- Arrange, act, assert, with no phase comments. Write one act per test, except in an `e2e/` test, as
-  [Files and shared hosts](./references/system-tests.md#files-and-shared-hosts) says, and in a test
-  of [several failed calls](./references/boundaries.md#failure-branches). Treat an earlier act the
-  test depends on as arrangement, and don't assert on it.
+- Arrange, act, assert. Write one act per test, except in an `e2e/` test, as
+  [Files and shared hosts](./references/system-tests.md#files-and-shared-hosts) says, in a test of
+  [several failed calls](./references/boundaries.md#failure-branches), and in a
+  [property test](./references/system-tests.md#property-tests). Treat an earlier act the test
+  depends on as arrangement, and don't assert on it.
 - Use `test.each` only for cases that differ in values, with rows of plain data or
-  [seed functions](./references/seeding.md#table-driven-tests). Put the value that varies in the
-  title.
+  [seed functions](./references/seeding.md#table-driven-tests).
 - Never loop over assertions, beyond the cases
   [Property tests](./references/system-tests.md#property-tests) allows: you can't tell which case
   failed. Use `test.each`, or one collection matcher, such as `toSatisfyAll`.
@@ -97,8 +96,7 @@ Here a module is one source file, and the unit is the code a test calls.
 ## setupTest
 
 - Put per-test setup in one local `setupTest()` that each test calls, never a hook such as
-  `beforeEach`. Skip it only in a test that needs nothing but a program it starts with
-  `await using`.
+  `beforeEach`. Skip it when a test needs no setup, such as a test of a pure function.
 - In `setupTest()`, wire the unit and what it needs, such as the test's temp folder, the database,
   the clock and the [seeder](./references/seeding.md#buildseeder-and-setuptest). Leave the MSW
   network to the [test preload](./references/http.md#the-test-network).
@@ -106,11 +104,10 @@ Here a module is one source file, and the unit is the code a test calls.
   The reader must see that in the test.
 - Create each test's data in the test, even when every test needs the same. Set the time in each
   test whose code reads it.
-- Declare only imports, `setupTest()` and tests at module level.
-- Make each function that `setupTest()` returns, other than the seeder, only call production code,
-  such as `readNotes: () => listNotes(db)`.
-- Write one `setupTest()` per file, and never share it. Bind its result to one `const ctx`, never
-  destructured.
+- Declare only imports, `setupTest()` and tests at module level, plus the
+  [Docker probe](./references/boundaries.md#containers) in a file whose `skipIf` reads it.
+- Write at most one `setupTest()` per file, and never share it between files. Bind its result to one
+  `const ctx`, never destructured.
 
 Both helpers below live in `src/test-utils/`.
 
@@ -133,20 +130,20 @@ test('it lists the notes of a user with none as empty', async () => {
 ## Cleanup
 
 - Register `onTestFinished` right after you open a resource, such as a server or a temp folder, so a
-  later throw still closes it. No `try`/`finally` in a test.
+  later throw still closes it. Only a
+  [listener that reads a free port](./references/cleanup.md#ordered-cleanup) needs none.
 - Reset state that outlives a test, such as a cache or a changed process setting, as
   [The test preload](./references/cleanup.md#the-test-preload) says. Change an environment variable
   only with `updateEnv` from `@zgeoff/testing`.
-- Keep tests apart with the repo's [test-database helper](./references/database.md) and a temp
-  folder per test, never with random IDs: a list query still returns the other test's rows.
+- Give each test its own temp folder, and keep its rows apart with the repo's
+  [test-database helper](./references/database.md).
 
 ## Test data
 
 - Keep plain inputs inline: write the literal again in the next test, never a shared fixture or a
   named constant.
 - For a type that crosses a module boundary, such as an SDK result, write a tested `buildMock<Type>`
-  [factory](./references/factories.md) in `src/test-utils/`. It builds only plain data, and is no
-  stand-in.
+  [factory](./references/factories.md) in `src/test-utils/`.
 
 ## Stored state
 
@@ -169,9 +166,7 @@ directly only where [Seeding](./references/seeding.md) allows.
   - a parsed log line or workflow file, with `toMatchObject` on the fields you check: the rest
     changes on every run, or belongs to another test;
   - the read-back state, with one `toBe` on the changed field.
-- Assert the return value and the read-back state in separate `expect` calls.
 - Assert the parts of one result in one `expect`, such as a command's exit code, stdout and stderr.
-- Derive the expected value from the contract, never with the unit's own calculation.
 - Test a type with `expectTypeOf` from `bun:test`, such as
   `expectTypeOf<Draft>().not.toExtend<Order>()`, and run the type check, because the test run
   doesn't check types.
@@ -184,17 +179,14 @@ directly only where [Seeding](./references/seeding.md) allows.
   `toThrowWithMessage(Error, /…/)`, or `toMatchObject({ code })`.
 - Test each error that the unit throws or returns on purpose. For a throw that can't happen in
   production, delete the branch, or write `invariant()` from `tiny-invariant`.
-- Never assert in a `try`/`catch`: when nothing throws, nothing is asserted.
-- Always `await` `.rejects`, `.resolves`, `toResolve()`, `toReject()`, and `toThrow()` on an async
-  function: each returns a promise.
 
 ## Narrowing
 
-- Never branch in a test body. Give each path its own test.
-- Copy a value out of a callback, and assert after the call returns. An assertion in a callback that
-  never runs passes.
-- Narrow a [value that may be missing](./references/matchers.md#a-value-that-may-be-missing) before
-  you assert on its field.
+- Never branch in a test body, beyond the cases
+  [Property tests](./references/system-tests.md#property-tests) allows. Give each path its own test.
+- Assert on `value?.field` when the value may be missing. With a matcher that passes on `undefined`,
+  call `invariant(value)` first, as [Matchers](./references/matchers.md#a-value-that-may-be-missing)
+  says.
 
 ## Time and waiting
 
@@ -204,19 +196,19 @@ directly only where [Seeding](./references/seeding.md) allows.
   3. fake timers, to move time forward in code the repo doesn't own, restored in `onTestFinished`.
 - When you can't pass in a time the code records, assert a range around `Date.now()`, such as
   `toBeWithin`.
-- Wait on a condition with `waitFor` from `@zgeoff/testing`, never a sleep. When the code has
+- Wait on a condition with `waitFor` from `@zgeoff/testing`. Never sleep to wait for one. A delay
+  that is part of the scenario follows
+  [Delays in a scenario](./references/system-tests.md#delays-in-a-scenario). When the code has
   nothing to wait on, add a signal, such as an event.
 
 ## Boundaries
 
-- Pass plain values to code that does no I/O. Answer a remote service's requests with
-  [MSW](./references/http.md), and run database code against a
-  [real database](./references/database.md).
+- Answer a remote service's requests with [MSW](./references/http.md), and run database code against
+  a [real database](./references/database.md).
 - Never stub `fetch`, an HTTP client, or a service from the repo that the unit calls. Stub only an
-  SDK client's single `send` method, as [Boundaries](./references/boundaries.md) says, and use MSW
-  for any other SDK client.
-- Pass every path in from the test's temp folder. Never let a module find a path through
-  `process.cwd()` or a `HOME` changed after the module loads.
+  SDK client's single `send` method, as [Boundaries](./references/boundaries.md) says, or the vendor
+  client behind your wrapper of a queue, a pub/sub or a job service, as
+  [HTTP mocking](./references/http.md) says. Use MSW for any other SDK client.
 - Reach a failure branch with a real failure, as
   [Failure branches](./references/boundaries.md#failure-branches) shows.
 - Never call `mock.module` in a test file. It leaks into every later file in the worker.
