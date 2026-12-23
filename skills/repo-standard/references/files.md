@@ -144,7 +144,7 @@ Write `tsconfig.base.json` at the root:
 ```
 
 Write a `tsconfig.json` beside it that includes the whole repo, so `typecheck` checks a new folder
-with no config change:
+with no config change. When you add a folder whose name starts with a dot, name it in `include` too:
 
 ```json
 {
