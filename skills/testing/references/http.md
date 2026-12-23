@@ -45,8 +45,8 @@ with a recorded response. Until that change is released, cover the gap with a
 service, and no other repo gets its fixes.
 
 To prove that the code wrote nothing, assert on the requests it sent, such as the `requests` of the
-GitHub fake. A stateful fake can refuse a write, so unchanged records don't show that the code sent
-none.
+GitHub fake. A stateful fake can refuse a write, so the code may have sent one even when no record
+changed.
 
 When no shared fake exists, write [stateful handlers](#stateful-handlers) in your repo.
 

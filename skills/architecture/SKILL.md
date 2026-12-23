@@ -59,7 +59,7 @@ metadata:
 
 Reach every outside system through a port, whether a database, an HTTP API, the file system, a
 subprocess such as `git`, the clock or a model API. Do it even with one real adapter: the fake for
-tests is the second. In `testing/`, you may skip the port.
+tests is the second adapter. In `testing/`, you may skip the port.
 
 - Declare a port as an interface in the module that calls it, never in a shared lib. Type the clock
   as `Clock` from `@zgeoff/std`, the one port that a shared package declares.
