@@ -40,9 +40,9 @@ handlers for it:
 
 When the shared fake lacks a route, a field or a refusal you need, add it there with a test, in a
 pull request to the repo that owns the fake. Check the service's real answer first, in its docs or
-with a recorded response. Until that change is released, cover the gap with a small per-test
-handler. Never copy the fake into your repo: the copy drifts from the service, and no other repo
-gets its fixes.
+with a recorded response. Until that change is released, cover the gap with a
+[per-test handler](#per-test-handlers). Never copy the fake into your repo: the copy drifts from the
+service, and no other repo gets its fixes.
 
 To prove that the code wrote nothing, assert on the requests it sent, such as the `requests` of the
 GitHub fake. A stateful fake can refuse a write, so unchanged records don't show that the code sent
@@ -145,6 +145,7 @@ runtime that can't import `bun:test`.
 Add a handler with `network.use(...)` in a test only for one of these:
 
 - an outcome the collections can't reach, such as a 503, a transport failure or a malformed payload;
+- a gap in a [shared fake](#shared-fakes), until a release of the fake closes it;
 - a sequence, such as a 503 and then a success;
 - input you capture: create a `mock()` in the test, call it from a handler you write in the test
   file, and assert it with the mock matchers.
