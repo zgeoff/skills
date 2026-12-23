@@ -110,9 +110,8 @@ export function collectDueReminders(tasks: readonly Task[], nowMs: number): Task
 - Write a `//` comment only to give the reason for an inline disable of any other rule or for a
   config exemption, or to say why the obvious alternative is wrong when the cause sits outside the
   file: a library bug, a runtime quirk, a measured number. Put it beside the code it explains. In a
-  comment on a config exemption, give the PR's link, and the expiry date that the
-  [correct](../correct/SKILL.md) skill sets. Leave the date out only when the exemption can never
-  end.
+  comment on a config exemption, give the PR's link, and an expiry date 90 days out, as
+  `YYYY-MM-DD`. Leave the date out only when the exemption can never end.
 - Put what callers rely on in a test name, such as `it returns null for an unknown ID`. When code in
   another package depends on an invariant of yours, also state it in the doc under `docs/` for that
   part of the system.

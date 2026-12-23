@@ -2,17 +2,17 @@
 name: why
 description:
   "Finds out why code or a decision is the way it is, from what people wrote at the time: commits,
-  PRs, tickets, docs, agent sessions, logs. Sends one investigator to each evidence source the
-  project has, has a separate subagent weigh what they found, and returns a cited answer that keeps
-  what was found apart from what was inferred. Load it for 'why does X work this way' or 'why did we
-  pick Y', and before you remove or change code you don't understand."
+  PRs, tickets, decision records, boxxy items, the owner's recorded decisions, agent sessions, logs.
+  Sends one investigator to each source, has a separate subagent weigh what they found, and returns
+  a cited answer that keeps what was found apart from what was inferred. Load it for 'why does X
+  work this way' or 'why did we pick Y', and before you remove or change code you don't understand."
 ---
 
 # Why
 
 Find out why code or a decision is the way it is, from what people wrote at the time: code comments,
-commit messages, PRs, tickets, docs and agent sessions. Each place that holds such writing is an
-evidence source.
+commit messages, PRs, tickets, decision records, boxxy items, the owner's recorded decisions and
+agent sessions. Each place that holds such writing is a source.
 
 Trace past the latest commit. Code gets its shape from many decisions. Write "because" only for a
 reason someone wrote down. Report a source you couldn't reach as a gap in the search, and say what
@@ -26,8 +26,8 @@ target. When the user asked the question, give the report the form
 ## Key rules
 
 - [Anchor](#anchor): pin the target to its commits, PRs and tickets before the fan-out.
-- [Sources](#sources): the sources the repo's AGENTS.md declares, or else every source the project
-  may have, with each one you can't reach reported as a gap.
+- [Sources](#sources): the same list for every repo, with each source you can't reach reported as a
+  gap.
 - [Fan out](#fan-out): one investigator per source, a reason for each gap and skip, and a short path
   when the anchor already states the reason and the caller plans no change.
 - [Weigh](#weigh): a separate subagent sorts the reasons and writes the report.
@@ -46,8 +46,8 @@ Give each subagent the absolute path of each file it needs, and tell it to read 
 - [agent-sessions.md](./references/agent-sessions.md): the investigator for agent sessions.
 - [logs-metrics.md](./references/logs-metrics.md): the investigator for logs and metrics.
 
-A source with no file of its own, such as docs or another ticket tracker, still gets an
-investigator, with investigator.md alone.
+A source with no file of its own, such as boxxy, still gets an investigator, with investigator.md
+and the source's line from [Sources](#sources).
 
 ## Anchor
 
@@ -80,33 +80,25 @@ candidate, and check it like any other.
 
 ## Sources
 
-Read the `## Evidence sources` section of the repo's AGENTS.md. It lists each source the project has
-and how to reach it. An invented example:
+Search each of these:
 
-```markdown
-## Evidence sources
+- **Commits, pull requests and code comments,** as git.md says.
+- **Decision records and docs,** in `docs/`. Search deleted files too, with
+  `git log --all --oneline -S '<term>' -- docs/`, because a design doc is deleted once its work is
+  built.
+- **Tickets in Linear,** as linear.md says.
+- **boxxy items,** which hold what was asked for and how the work ended. Find the item with
+  `boxxy item list`, then read it with `boxxy item get <item> --result` and
+  `boxxy history pull <item>`.
+- **The owner's decisions in mindbutter,** each with its reason and the options turned down. Search
+  with `mindbutter decisions search '<term>' --states current --states replaced`, because old code
+  can follow a decision that was replaced since. Read each match with
+  `mindbutter decisions get <decision_id>`.
+- **Agent sessions on this machine,** as agent-sessions.md says.
+- **Logs and metrics,** as logs-metrics.md says, only when the target runs in a live service.
 
-- Code and PRs: git, `gh`.
-- Tickets: Linear, team WID.
-- Docs: `docs/`.
-- Agent sessions: the user's machine only, through the `why` skill's reference.
-- Logs and metrics: Loki and Prometheus through Grafana, on the tailnet. Logs are kept 7 days.
-- Errors: none. Analytics: none.
-```
-
-When the repo has no such section, tell the weigher so, and treat each of these as a source the
-project may have:
-
-- code, its comments, and PRs;
-- tickets;
-- docs and decision records;
-- agent sessions;
-- logs and metrics;
-- errors;
-- analytics.
-
-Either way, a source is reachable when your session has a tool or command for it. Each source you
-can't reach is a gap.
+When your session has a source's MCP tools, use them in place of its command. A source is a gap when
+you can't reach it either way.
 
 ## Fan out
 
@@ -127,7 +119,8 @@ owns one source, and gets:
 
 - the question;
 - the anchor;
-- the path of investigator.md, and of the source's own file when one exists.
+- the path of investigator.md, and of the source's own file when one exists, or else the source's
+  line from [Sources](#sources).
 
 When the target is defensive code, such as a retry, a timeout, a guard, a flag or a limit, tell each
 investigator to look for an incident in the 2 weeks before and after the date its current value
@@ -145,7 +138,7 @@ Start one more subagent, the weigher, to sort the reasons and write the report. 
 - the question, with any guess in it;
 - the anchor;
 - every investigator's report;
-- each gap and skip, with its reason, and whether the repo declared its sources;
+- each gap and skip, with its reason;
 - the path of weigher.md;
 - when a change is planned, what the change is.
 

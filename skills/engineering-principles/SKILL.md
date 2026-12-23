@@ -3,9 +3,9 @@ name: engineering-principles
 description:
   'Broad engineering principles for designing, building or reviewing a change. They include fixing
   the defects found along the way, deciding without asking, making a mistake cheap to undo, making a
-  refusal say how to get past it, and building systems that keep themselves running. An agent loads
-  it before a design, a plan, a build or a review, in any repo, beside the domain skill for the
-  work, such as code-style, testing or ci-design.'
+  refusal say how to get past it, building systems that keep themselves running, and stopping a
+  mistake that keeps coming back. An agent loads it before a design, a plan, a build or a review, in
+  any repo, beside the domain skill for the work, such as code-style, testing or ci-design.'
 metadata:
   kind: rule-set
 ---
@@ -60,6 +60,23 @@ failure that someone would notice and could put right.
   use. Then say whether to accept it and write it down, or to prevent it.
 - When the work has no design, apply the same test to each risk yourself, and write down the ones
   you accept.
+
+## Repeated mistakes
+
+When a mistake happens a second time, or breaks a rule that is already written down, change the repo
+so the next agent can't make it. Try these in order, and use the first one that makes the mistake
+fail the build or a test:
+
+1. **Architecture.** Give each piece of state one owner, and each task one way to do it. Delete the
+   old way, because an agent copies it.
+2. **Types.** Make the wrong state impossible to write.
+3. **A lint rule or a CI check,** with an error that says what to use instead.
+4. **A test** of the behaviour the mistake broke.
+5. **A written rule,** only for a judgement no check can make. An agent can skip it and nothing
+   fails.
+
+Put the past mistake back, and see the new check fail on it. Until then, you don't know that it
+catches anything.
 
 ## Other skills
 

@@ -12,13 +12,12 @@ The logging system deletes old entries, so a search covers only its retention wi
 that led someone to write the code can be older than that. When the code is older than the window,
 say so under Gaps.
 
-1. Find how to reach the logs and the metrics in the `## Evidence sources` section of the repo's
-   AGENTS.md. When you can't reach one of them, put it under Gaps with the reason. Go on with the
-   other.
-2. Find the retention window of each. Use the figure in `## Evidence sources` when it gives one.
-   Otherwise, search the target service's logs for any entry, sorted oldest first, and take its
-   date. For metrics, query the longest range the tool allows, and take the earliest sample. When
-   the tool limits how far back a query reaches, say that the window may be longer.
+1. Reach the logs and the metrics with the tools your session has, such as Grafana's. When you can't
+   reach one of them, put it under Gaps with the reason. Go on with the other.
+2. Find the retention window of each. Search the target service's logs for any entry, sorted oldest
+   first, and take its date. For metrics, query the longest range the tool allows, and take the
+   earliest sample. When the tool limits how far back a query reaches, say that the window may be
+   longer.
 3. Search the logs for the fixed part of each line the target code writes, such as its error message
    without the IDs in it. Search the whole window, and report:
    - the query and the window;

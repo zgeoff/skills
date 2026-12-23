@@ -18,9 +18,8 @@ Your caller, the agent that runs the `why` skill, gives you:
 - the question, with any guess in it;
 - the anchor: the commits, PRs and tickets tied to the target, and the terms the investigators
   searched for, such as the names the code and the tickets use for it;
-- one report from each investigator, a subagent that searched one evidence source;
-- each source the caller didn't search, with the reason, and whether the repo's AGENTS.md has an
-  `## Evidence sources` section;
+- one report from each investigator, a subagent that searched one source;
+- each source the caller didn't search, with the reason;
 - when a change is planned, what the change is.
 
 Each investigator's report lists its searches, then its evidence. Direct evidence is an item that
@@ -82,10 +81,8 @@ Write it in this order:
 4. Competing stories, when the evidence fits more than one reason.
 5. Unknown: what was searched and not found, with the queries; each lead nobody followed; each
    reason you dropped.
-6. Sources: one line each, with what was searched, or the gap or skip and its reason. When the repo
-   has no `## Evidence sources` section, say so here.
-7. Confidence, in one line: how many reasons are Found, and how many citations you opened and
-   confirmed.
+6. Sources: one line each, with what was searched, or the gap or skip and its reason. 7. Confidence,
+   in one line: how many reasons are Found, and how many citations you opened and confirmed.
 
 When a change is planned, end with what to keep, what can change, what to avoid, and the risk of the
 change.

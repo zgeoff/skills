@@ -18,10 +18,9 @@ A transcript is a `.jsonl` file with one entry per line. The transcripts live on
   turned into `-`.
 - Codex: `~/.codex/sessions/<year>/<month>/<day>/rollout-*.jsonl`. Each file's first entry, of type
   `session_meta`, holds the session's working directory.
-- Any other store the `## Evidence sources` section of the repo's AGENTS.md lists.
 
-When none of these stores exists, you are on a machine without them. Put this source under Gaps in
-your return.
+When neither store exists, you are on a machine without them. Put this source under Gaps in your
+return.
 
 1. Search with `grep -rn`, which gives each hit's file and line. Search for the anchor's ticket IDs,
    its PR numbers as `#123\b` or `pull/123`, and its terms. Search every folder for the ticket IDs
