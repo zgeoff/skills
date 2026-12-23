@@ -23,6 +23,6 @@ restored a cache skips work, so its times come out short.
    with a larger `--limit`.
 
 3. For each run you kept, run `gh run view <run-id> --json jobs`. Expect: each job and each of its
-   steps with a `startedAt` and a `completedAt`. Take each job's time and each step's time as its
-   `completedAt` minus its `startedAt`.
-4. Take the median of each time across the 20 runs.
+   steps with a `startedAt` and a `completedAt`.
+4. Subtract `startedAt` from `completedAt` for each job and each step, and take the median of each
+   across the 20 runs.

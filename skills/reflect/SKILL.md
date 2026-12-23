@@ -49,8 +49,9 @@ folder named after the working directory where the session started, with each `/
 by `-`. In Codex, it's a `rollout-*.jsonl` file somewhere under `~/.codex/sessions/`; search it
 recursively. Find the file that holds a short phrase from this session's first user message with
 `grep -l`, which prints file names and nothing else. When several match, take the newest. Pass its
-path to the reviewers, and don't read it yourself. It can be longer than your context holds, and
-each reviewer reads it whole. Open only that file. The others hold the user's other conversations.
+path to the reviewers, and don't read it yourself: it can be longer than your context holds, and
+each reviewer reads it whole. Open no other transcript there, because the others hold the user's
+other conversations.
 
 When you can't find it, write a summary of this session as a numbered list: each correction from the
 user, each mistake, and each tool or command that cost time. Paste it into each reviewer's
@@ -77,8 +78,8 @@ the numbers to apply, and may change where a lesson goes or move it to another l
 the user approved. Then, for each approved lesson:
 
 - **A small edit,** such as one line, a corrected fact or a skill's `description`: make it in the
-  file in the lesson, following that repo's rules for changing files. When that repo copies the
-  skill from another repo, make the edit in the source repo, or ask the user which repo that is.
+  file in the lesson, following that repo's rules for changing files. When the skill is an installed
+  copy, make the edit in the repo that publishes it, or ask the user which repo that is.
 - **A larger edit, or a new skill:** load the [skill-writing](../skill-writing/SKILL.md) skill
   first. For a description, write it so the skill would have loaded in this session, and run
   `bun x @zgeoff/chex skill` on it.

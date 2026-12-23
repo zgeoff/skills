@@ -119,10 +119,10 @@ Install each shared config with the line in its README in zgeoff/tools, and writ
 
 Then:
 
-1. Define the scripts that CI runs: `audit`, `deadcode`, `format:check`, `lint`, `lint:full`,
-   `typecheck` and `test`. `lint:full` is the type-aware lint, which CI runs once `.github/ci.yml`
-   lists it, in the [GitHub settings](#github-settings) step.
-   [Files](./references/files.md#packagejson) gives each command.
+1. Define the scripts that CI runs: `audit`, `deadcode`, `format:check`, `lint:full`, `typecheck`
+   and `test`. Define `lint` too, for a quick lint with no type check. CI runs `lint:full`, the
+   type-aware lint, once `.github/ci.yml` lists it, in [Sync and updates](#sync-and-updates). Take
+   each command from [Files](./references/files.md#packagejson).
 2. Take the pre-push baseline from chex with
    [Taking the baseline from chex](https://github.com/zgeoff/tools/blob/main/docs/runbooks/downstream-repo-setup.md#take-the-chex-baseline)
    in the tools runbook. It adds the baseline to your `lefthook.yml`, and adds `check:docs`. The
@@ -169,21 +169,22 @@ Check: the command's output shows each setting.
 
 ## Sync and updates
 
-1. Do every step of
-   [Wiring up a downstream repo](https://github.com/zgeoff/tools/blob/main/docs/runbooks/downstream-repo-setup.md)
-   in the tools runbook. Set its two secrets with the guarded commands in
-   [GitHub](./references/github.md#repo-sync-secrets). In the `include` list of `repo-sync.yml`, opt
-   in to `workflow-pr`, `workflow-audit-fix`, `knip-runner` and `hook-start`. The sync pull request
-   brings `pr.yml`, the PR template, `socket.yml` and `.editorconfig`. Add `.github/ci.yml` holding
+1. Follow
+   [Setting up a downstream repo](https://github.com/zgeoff/tools/blob/main/docs/runbooks/downstream-repo-setup.md)
+   in the tools runbook, on the path the owner chose: central sync, or a caller workflow in the
+   repo. For a caller workflow, set the repo's two secrets with the guarded commands in
+   [GitHub](./references/github.md#repo-sync-secrets). In the `include` list of that path, opt in to
+   `workflow-pr`, `workflow-audit-fix`, `knip-runner` and `hook-start`. The sync pull request brings
+   `pr.yml`, the PR template, `socket.yml` and `.editorconfig`. Add `.github/ci.yml` holding
    `scripts: [deadcode, format:check, lint:full, typecheck, test]`.
 
-2. Opt in to the agent hooks and the knip runner with the two sections that follow it in the
-   runbook.
+2. Opt in to the agent hooks and the knip runner with the runbook's "Enable agent hooks" and "Enable
+   the knip runner" sections.
 3. Add `renovate.json` with only `{ "extends": ["github>zgeoff/tools"] }`, and ask the owner to
    install the Renovate GitHub App on the repo. Renovate skips a repo without both.
 
-A pull request opened before `pr.yml` reached `main` gets no `pr / checks` until its branch moves.
-Run `gh pr update-branch <number> -R <owner>/<repo>` on each one.
+An open pull request that predates `pr.yml` on `main` can lack `pr / checks`. Run
+`gh pr update-branch <number> -R <owner>/<repo>` on each one that does.
 
 Check: the sync pull request merged, and `pr / checks` passed on it.
 

@@ -45,9 +45,9 @@ the Seen once list. The user reviews and merges each PR. Hand back what the **Re
 
 Find where the last run of this skill ended: the newest PR, in any state, with "correct pass" in its
 description. From the repo, with `gh` signed in, run
-`gh pr list --state all --search "correct pass"`. When no such PR exists, start 30 days back. Read
-its Seen once list, in its description or in its `correct-pass.md`, then what went wrong since it
-was opened:
+`gh pr list --state all --limit 1 --search '"correct pass" in:body sort:created-desc'`. When no such
+PR exists, start 30 days back. Read its Seen once list, in its description or in its
+`correct-pass.md`, then what went wrong since it was opened:
 
 - review comments on every PR updated since then, open, merged or closed, from people and from
   review bots, and the replies to them;
@@ -72,10 +72,9 @@ For each repeated mistake, search the repo's skills, AGENTS.md and docs for a ru
 - **A rule with a check:** the check misses a case. Find the case it let through, and extend the
   check to cover it.
 
-Some repos hold a copy of a skill that a sync workflow writes from another repo. When the rule lives
-in such a copy, change the rule in a PR to the repo the sync workflow lists as its source, and put
-any check in this repo. Link both PRs in your report. A change to the local copy is lost at the next
-sync.
+When the rule lives in a shared skill, change it in a PR to the repo that publishes the skill, never
+in an installed copy, which the next update overwrites. Put any check in this repo, and link each PR
+you opened in your report.
 
 ## Pick the fix
 
