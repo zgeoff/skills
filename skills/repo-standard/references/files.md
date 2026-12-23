@@ -91,7 +91,7 @@ Give it these scripts. `chex init` writes `check:docs`, and `rig init` writes `t
 | `format:check` | `oxfmt --check . && format-codemod --check --quiet .`                                            |
 | `lint`         | `oxlint`                                                                                         |
 | `lint:full`    | `TSRS_FAST=1 oxlint --type-aware --type-check --report-unused-disable-directives-severity error` |
-| `typecheck`    | `bun run --filter '*' typecheck && tsrs --fast -p .`                                             |
+| `typecheck`    | `tsrs --fast -p tsconfig.json --noEmit`                                                          |
 | `test`         | `rig unit`                                                                                       |
 | `check:docs`   | `chex prose length links readmes skill`                                                          |
 
@@ -114,8 +114,7 @@ Give the package's `package.json`, in `packages/<name>/`, these fields:
     "directory": "packages/<name>"
   },
   "homepage": "https://github.com/<owner>/<repo>#readme",
-  "bugs": "https://github.com/<owner>/<repo>/issues",
-  "scripts": { "typecheck": "tsrs --fast" }
+  "bugs": "https://github.com/<owner>/<repo>/issues"
 }
 ```
 
@@ -144,10 +143,27 @@ Write `tsconfig.base.json` at the root:
 }
 ```
 
-Write a `tsconfig.json` beside it that extends `./tsconfig.base.json` and includes the root's own
-TypeScript, such as `*.ts` and `scripts/**/*.ts`. Write one in `packages/<name>/` that extends
-`../../tsconfig.base.json` and includes `src`. Add no strictness option of your own:
+Write a `tsconfig.json` beside it that includes the whole repo, so `typecheck` checks a new folder
+with no config change:
+
+```json
+{
+  "extends": "./tsconfig.base.json",
+  // a wildcard skips a dot-named folder
+  "include": ["**/*", ".claude/hooks/**/*.ts"],
+  // git ignores build output
+  "exclude": ["**/dist"]
+}
+```
+
+Write one in `packages/<name>/` that extends `../../tsconfig.base.json` and includes `src`. When
+`scripts/` holds TypeScript, write one there that extends `../tsconfig.base.json` and includes
+`**/*`. Your editor and `lint:full` read these two. Add no strictness option of your own:
 `@tsconfig/strictest` sets them all.
+
+When the repo has browser code, a generated SDK or a package that publishes built types, follow
+[Type-checking a repo in one pass](https://github.com/zgeoff/tools/blob/main/docs/guides/typecheck.md)
+in zgeoff/tools.
 
 ## lefthook.yml
 

@@ -90,8 +90,9 @@ of shape. Put the package in `packages/<name>/`.
 4. Ship the CLI as TypeScript source: point `bin` at `src/cli.ts`, and start that file with
    `#!/usr/bin/env bun`. Build to `dist` only when the CLI must run under Node, with a `build`
    script that bundles with `--target node`.
-5. Write `tsconfig.base.json` and `tsconfig.json` as [Files](./references/files.md#tsconfig) gives.
-   Type-check with `tsrs --fast`.
+5. Write `tsconfig.base.json`, the root `tsconfig.json` and the package's `tsconfig.json` as
+   [Files](./references/files.md#tsconfig) gives. Define `typecheck` only in the root
+   `package.json`: it checks the whole repo in one run of `tsrs --fast`.
 6. Write `lefthook.yml` as [Files](./references/files.md#lefthookyml) gives, before the first
    `bun install`. The install runs lefthook, which writes a sample `lefthook.yml` when the repo has
    none.
