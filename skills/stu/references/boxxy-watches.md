@@ -36,19 +36,13 @@ done
 ## Ended items
 
 Bring Geoff the result of each `design` and `investigation` item that ends, because nothing else
-brings it to him. The loop also prints the end of each [item you follow](#items-you-follow), and
-drops every other end, because most merged work is noise to him. Read `ended-since` inside the loop,
-so each new watch starts after the last result you brought:
+brings it to him. Read `ended-since` inside the loop, so each new watch starts after the last result
+you brought:
 
 ```bash
 while true; do
   boxxy item watch --ended --since "$(cat ~/.local/state/stu/ended-since 2>/dev/null || echo 0)" \
-    | while read -r event; do
-        if jq -e '.type == "design" or .type == "investigation"' <<< "$event" > /dev/null \
-          || grep -qxF -- "$(jq -r .item <<< "$event")" ~/.local/state/stu/following 2> /dev/null; then
-          echo "$event"
-        fi
-      done
+    | jq -c --unbuffered 'select(.type == "design" or .type == "investigation")'
   sleep 5
 done
 ```
@@ -60,39 +54,31 @@ each one before you start the next:
 
 1. Read what the item ended with by running `boxxy item get <item> --result`. When the read fails,
    run it again until it answers, because a later sequence in `ended-since` skips this one.
-2. For an item you follow, act on its end reason as in [Items you follow](#items-you-follow), unless
-   it is a `design` or an `investigation`. For any other, give Geoff the gist, or the reason when
-   the item was dropped or closed, and talk it through. From a design whose `fields.designMode` is
-   `agent`, file the parts and follow-ups he wants, as you file any work. boxxy has filed the parts
-   of an attended design that ended designed.
+2. Give Geoff the gist, or the reason when the item was dropped or closed, and talk it through. From
+   a design whose `fields.designMode` is `agent`, file the parts and follow-ups he wants, as you
+   file any work. boxxy has filed the parts of an attended design that ended designed.
 3. Write the event's sequence to `ended-since` in `~/.local/state/stu/`, making the folder when it
    is missing. Write it only once you've brought him the result, so a restart brings back each one
    you haven't.
 
 ## Items you follow
 
-Follow each item you file for something Geoff asked for. Of the items that come from it, follow only
-the ones triage makes of the request itself, as below. Keep the keys you follow in
-`~/.local/state/stu/following`, one on each line. The loop above reads that file at each event, so a
-new key needs no restart.
+Follow each item you file for something Geoff asked for, so you can tell him when its work lands.
+Add no watch for merged work: most of it is noise to him.
 
-When you add a key, run `boxxy item get <item>`. When the item has already ended, handle its end
-now, because the watch may have passed it.
+Keep the keys you follow in `~/.local/state/stu/following`, one on each line, and add each key just
+before you file its item. When the session starts, and each time a watch expires, run
+`boxxy item get <item> --result` for each key. Leave a live item for the next check. When an item
+has ended, act on its end reason, then take its key out of the file:
 
-When an item you follow ends, read `boxxy item get <item> --result` and act on the reason. Take its
-key out of the file last, once you have written its sequence to `ended-since`: a restart brings the
-end back only while the key is there.
-
-- **`accepted` or `split`.** Triage filed the work under new keys. Follow each key that this prints:
-
-  ```bash
-  boxxy item list | jq -r --arg parent "<item>/" \
-    '.items[].item | select(startswith($parent)) | select(ltrimstr($parent) | contains("/") | not)'
-  ```
-
-- **`duplicate`.** Follow the item in the result's `of`.
+- **`accepted` or `split`.** Triage filed the work under new keys: `<item>/<item type>` for
+  `accepted`, and `<item>/part-1` and up for `split`. Find them with `boxxy item list`, and add them
+  to the file.
 - **`merged`.** Tell Geoff that it landed. When the result's value holds `changedFromRequest`, tell
   him what his request got wrong, and what the builder made instead.
+- **`duplicate`.** Tell Geoff which item covers his request, and what the result's `adds` says that
+  item lacks.
+- **`designed`.** Do nothing more: you bring him the design as [Ended items](#ended-items) says.
 - **Any other reason.** Tell Geoff how it ended and why.
 
 ## Design sessions

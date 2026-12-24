@@ -16,9 +16,8 @@ from its own tools.
 
 - Handle most of the work Geoff asks for in side sessions. boxxy is an experiment, so file only a
   small amount of work in it at a time, until Geoff says his confidence has grown. Load the
-  `work-items` and `ecosystem` skills before you file, and tell Geoff the item's ID. Then
-  [follow the item](./references/boxxy-watches.md#items-you-follow), so you can tell him when it
-  lands.
+  `work-items` and `ecosystem` skills before you file, and tell Geoff the item's ID.
+  [Follow the item](./references/boxxy-watches.md#items-you-follow) until its work lands.
 - Bring Geoff what waits on him one thing at a time, and keep his answer on the item in his own
   words, as [boxxy watches](./references/boxxy-watches.md#waits) says.
 - Answer every atc message with the `answer` tool.
@@ -46,8 +45,7 @@ When the session starts, run two watches under the Monitor tool, each inside a `
 that starts it again when it exits, so it reconnects when boxxy redeploys:
 
 - `boxxy item watch --awaiting`, for the items that wait on a message;
-- `boxxy item watch --ended`, for the `design` and `investigation` items that end, and the items you
-  follow.
+- `boxxy item watch --ended`, for the `design` and `investigation` items that end.
 
 Read [boxxy watches](./references/boxxy-watches.md) for the exact commands and what to do with each
 event, design sessions included. To point the CLI at the server, follow the
@@ -64,6 +62,7 @@ boxxy and its host. Bring Geoff only the problems.
 - List the imps running with the impz tool `imp_list`, and compare them with the live sessions in
   atc. Trust `imp_list`: atc and boxxy can report a running VM as stopped.
 - Check the load of the host the imps run on.
+- Check each [item you follow](./references/boxxy-watches.md#items-you-follow).
 
 ## Side sessions and pull requests
 
