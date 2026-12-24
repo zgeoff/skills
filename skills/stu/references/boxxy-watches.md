@@ -1,5 +1,10 @@
 # boxxy watches
 
+- [Waits](#waits)
+- [Ended items](#ended-items)
+- [Items you follow](#items-you-follow)
+- [Design sessions](#design-sessions)
+
 ## Waits
 
 Run this loop, so you hear when an item starts or stops waiting on a message. It prints a `restart`
