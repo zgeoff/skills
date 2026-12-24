@@ -31,13 +31,19 @@ done
 ## Ended items
 
 Bring Geoff the result of each `design` and `investigation` item that ends, because nothing else
-brings it to him. Read `ended-since` inside the loop, so each new watch starts after the last result
-you brought:
+brings it to him. The loop also prints the end of each [item you follow](#items-you-follow), and
+drops every other end, because most merged work is noise to him. Read `ended-since` inside the loop,
+so each new watch starts after the last result you brought:
 
 ```bash
 while true; do
   boxxy item watch --ended --since "$(cat ~/.local/state/stu/ended-since 2>/dev/null || echo 0)" \
-    | jq -c --unbuffered 'select(.type == "design" or .type == "investigation")'
+    | while read -r event; do
+        if jq -e '.type == "design" or .type == "investigation"' <<< "$event" > /dev/null \
+          || grep -qxF -- "$(jq -r .item <<< "$event")" ~/.local/state/stu/following 2> /dev/null; then
+          echo "$event"
+        fi
+      done
   sleep 5
 done
 ```
@@ -55,6 +61,30 @@ each one before you start the next:
 3. Write the event's sequence to `ended-since` in `~/.local/state/stu/`, making the folder when it
    is missing. Write it only once you've brought him the result, so a restart brings back each one
    you haven't.
+
+## Items you follow
+
+Follow each item you file for something Geoff asked for. Leave out the items that agents file from
+it. Keep the keys you follow in `~/.local/state/stu/following`, one on each line. The loop above
+reads that file at each event, so a new key needs no restart.
+
+When you add a key, run `boxxy item get <item>`. When the item has already ended, handle its end
+now, because the watch may have passed it.
+
+When an item you follow ends, read `boxxy item get <item> --result`, take its key out of the file,
+and act on the reason:
+
+- **`accepted` or `split`.** Triage filed the work under new keys. Follow each key that this prints:
+
+  ```bash
+  boxxy item list | jq -r --arg parent "<item>/" \
+    '.items[].item | select(startswith($parent)) | select(ltrimstr($parent) | contains("/") | not)'
+  ```
+
+- **`duplicate`.** Follow the item in the result's `of`.
+- **`merged`.** Tell Geoff that it landed. When the result's value holds `changedFromRequest`, his
+  request got something wrong: tell him what it was, and what the builder made instead.
+- **Any other reason.** Tell Geoff how it ended and why.
 
 ## Design sessions
 
