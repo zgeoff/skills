@@ -1,5 +1,10 @@
 # boxxy watches
 
+- [Waits](#waits)
+- [Ended items](#ended-items)
+- [Items you follow](#items-you-follow)
+- [Design sessions](#design-sessions)
+
 ## Waits
 
 Run this loop, so you hear when an item starts or stops waiting on a message. It prints a `restart`
@@ -55,6 +60,28 @@ each one before you start the next:
 3. Write the event's sequence to `ended-since` in `~/.local/state/stu/`, making the folder when it
    is missing. Write it only once you've brought him the result, so a restart brings back each one
    you haven't.
+
+## Items you follow
+
+Follow each item you file for something Geoff asked for, so you can tell him when its work lands.
+Add no watch for merged work: most of it is noise to him.
+
+Keep the keys you follow in `~/.local/state/stu/following`, one on each line, and add each key just
+before you file its item. When the session starts, and each time a watch expires, run
+`boxxy item get <item> --result` for each key. Leave a live item for the next check. When boxxy has
+no such item, the filing never went through: file it again, or take its key out if Geoff no longer
+wants it. When an item has ended, act on its end reason, then take its key out of the file:
+
+- **`accepted` or `split`.** Triage filed the work under new keys: `<item>/<item type>` for
+  `accepted`, and `<item>/part-1` and up for `split`. Find them with `boxxy item list`, and add them
+  to the file. When you find none, keep the old key for the next check.
+- **`merged`.** Tell Geoff that it landed. When the result's value holds `changedFromRequest`, tell
+  him what his request got wrong, and what the builder made instead.
+- **`duplicate`.** Tell Geoff which item covers his request, and what the result's `adds` says that
+  item lacks.
+- **Any reason, for a `design` or `investigation` item.** Do nothing more: you bring him its result
+  under [Ended items](#ended-items).
+- **Any other reason.** Tell Geoff how it ended and why.
 
 ## Design sessions
 
