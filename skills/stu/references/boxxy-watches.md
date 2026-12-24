@@ -68,17 +68,19 @@ Add no watch for merged work: most of it is noise to him.
 
 Keep the keys you follow in `~/.local/state/stu/following`, one on each line, and add each key just
 before you file its item. When the session starts, and each time a watch expires, run
-`boxxy item get <item> --result` for each key. Leave a live item for the next check. When an item
-has ended, act on its end reason, then take its key out of the file:
+`boxxy item get <item> --result` for each key. Leave a live item for the next check. When boxxy has
+no such item, the filing never went through: file it again, or take its key out if Geoff no longer
+wants it. When an item has ended, act on its end reason, then take its key out of the file:
 
 - **`accepted` or `split`.** Triage filed the work under new keys: `<item>/<item type>` for
   `accepted`, and `<item>/part-1` and up for `split`. Find them with `boxxy item list`, and add them
-  to the file.
+  to the file. When you find none, keep the old key for the next check.
 - **`merged`.** Tell Geoff that it landed. When the result's value holds `changedFromRequest`, tell
   him what his request got wrong, and what the builder made instead.
 - **`duplicate`.** Tell Geoff which item covers his request, and what the result's `adds` says that
   item lacks.
-- **`designed`.** Do nothing more: you bring him the design as [Ended items](#ended-items) says.
+- **Any reason, for a `design` or `investigation` item.** Do nothing more: you bring him its result
+  under [Ended items](#ended-items).
 - **Any other reason.** Tell Geoff how it ended and why.
 
 ## Design sessions
