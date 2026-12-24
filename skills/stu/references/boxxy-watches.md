@@ -55,10 +55,11 @@ each one before you start the next:
 
 1. Read what the item ended with by running `boxxy item get <item> --result`. When the read fails,
    run it again until it answers, because a later sequence in `ended-since` skips this one.
-2. For an item you follow, do what [Items you follow](#items-you-follow) says for its end reason.
-   For any other, give Geoff the gist, or the reason when the item was dropped or closed, and talk
-   it through. From a design whose `fields.designMode` is `agent`, file the parts and follow-ups he
-   wants, as you file any work. boxxy has filed the parts of an attended design that ended designed.
+2. For an item you follow, act on its end reason as in [Items you follow](#items-you-follow), unless
+   it is a `design` or an `investigation`. For any other, give Geoff the gist, or the reason when
+   the item was dropped or closed, and talk it through. From a design whose `fields.designMode` is
+   `agent`, file the parts and follow-ups he wants, as you file any work. boxxy has filed the parts
+   of an attended design that ended designed.
 3. Write the event's sequence to `ended-since` in `~/.local/state/stu/`, making the folder when it
    is missing. Write it only once you've brought him the result, so a restart brings back each one
    you haven't.
@@ -73,8 +74,9 @@ new key needs no restart.
 When you add a key, run `boxxy item get <item>`. When the item has already ended, handle its end
 now, because the watch may have passed it.
 
-When an item you follow ends, read `boxxy item get <item> --result`, take its key out of the file,
-and act on the reason:
+When an item you follow ends, read `boxxy item get <item> --result` and act on the reason. Take its
+key out of the file last, once you have written its sequence to `ended-since`: a restart brings the
+end back only while the key is there.
 
 - **`accepted` or `split`.** Triage filed the work under new keys. Follow each key that this prints:
 
@@ -84,8 +86,8 @@ and act on the reason:
   ```
 
 - **`duplicate`.** Follow the item in the result's `of`.
-- **`merged`.** Tell Geoff that it landed. When the result's value holds `changedFromRequest`, his
-  request got something wrong: tell him what it was, and what the builder made instead.
+- **`merged`.** Tell Geoff that it landed. When the result's value holds `changedFromRequest`, tell
+  him what his request got wrong, and what the builder made instead.
 - **Any other reason.** Tell Geoff how it ended and why.
 
 ## Design sessions
