@@ -55,18 +55,20 @@ each one before you start the next:
 
 1. Read what the item ended with by running `boxxy item get <item> --result`. When the read fails,
    run it again until it answers, because a later sequence in `ended-since` skips this one.
-2. Give Geoff the gist, or the reason when the item was dropped or closed, and talk it through. From
-   a design whose `fields.designMode` is `agent`, file the parts and follow-ups he wants, as you
-   file any work. boxxy has filed the parts of an attended design that ended designed.
+2. For an item you follow, do what [Items you follow](#items-you-follow) says for its end reason.
+   For any other, give Geoff the gist, or the reason when the item was dropped or closed, and talk
+   it through. From a design whose `fields.designMode` is `agent`, file the parts and follow-ups he
+   wants, as you file any work. boxxy has filed the parts of an attended design that ended designed.
 3. Write the event's sequence to `ended-since` in `~/.local/state/stu/`, making the folder when it
    is missing. Write it only once you've brought him the result, so a restart brings back each one
    you haven't.
 
 ## Items you follow
 
-Follow each item you file for something Geoff asked for. Leave out the items that agents file from
-it. Keep the keys you follow in `~/.local/state/stu/following`, one on each line. The loop above
-reads that file at each event, so a new key needs no restart.
+Follow each item you file for something Geoff asked for. Of the items that come from it, follow only
+the ones triage makes of the request itself, as below. Keep the keys you follow in
+`~/.local/state/stu/following`, one on each line. The loop above reads that file at each event, so a
+new key needs no restart.
 
 When you add a key, run `boxxy item get <item>`. When the item has already ended, handle its end
 now, because the watch may have passed it.
