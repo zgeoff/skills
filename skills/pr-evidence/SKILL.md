@@ -22,36 +22,40 @@ every token, secret and piece of personal data out of it.
   it shows.
 - [Upload it](#upload-it): with a label and a 30-day expiry, and check the file host's response.
 - [Put it in the PR](#put-it-in-the-pr): the label as the alt text, under the entry it proves.
-- [Publish a verify report](#publish-a-verify-report): set the raw token for that command only.
+- [Publish a verify report](#publish-a-verify-report): set the token for that command only.
 
 ## Pick the upload path
 
-The user sets two variables on the machine:
+The user sets `CLOUD_FILES_URL` on the machine, with one or both of the token variables:
 
 - `CLOUD_FILES_URL`: the file host's upload address, such as `https://files.example.com/api/files`.
+- `CLOUD_FILES_TOKEN`: the token to send. On a machine whose proxy adds the real token to each
+  upload, it holds a placeholder. Send it as it is.
 - `CLOUD_FILES_TOKEN_REF`: where 1Password keeps the upload token, as a full
   `op://<vault>/<item>/<field>` reference.
 
-Never set either variable yourself. Never write the value of either one in a file you commit.
+Never export any of these variables yourself. Never write the value of any of them in a file you
+commit.
 
-Keep the raw token out of the machine's environment. Read it with `op read` inside the command that
-needs it. Never export it. When a command reads the token only from its environment, set the token
-for that command only, as [Publish a verify report](#publish-a-verify-report) does.
+The commands below send `CLOUD_FILES_TOKEN` when it is set, and otherwise read the token with
+`op read`. Keep a token that you read with `op read` inside the command that needs it. When a
+command reads the token only from its environment, set the token for that command only, as
+[Publish a verify report](#publish-a-verify-report) does.
 
 Run every command in this skill from the root of the checkout. Pick the path before you capture
 anything. Take the first row that matches:
 
-| Check                                                                    | Path                                        |
-| ------------------------------------------------------------------------ | ------------------------------------------- |
-| `command -v cloud` prints a path                                         | the `cloud` CLI, the file host's own client |
-| `test -n "$CLOUD_FILES_URL" && test -n "$CLOUD_FILES_TOKEN_REF"` is true | `curl`                                      |
-| neither                                                                  | none: stop and tell the user                |
+| Check                                                                                      | Path                                        |
+| ------------------------------------------------------------------------------------------ | ------------------------------------------- |
+| `command -v cloud` prints a path                                                           | the `cloud` CLI, the file host's own client |
+| `test -n "$CLOUD_FILES_URL" && test -n "$CLOUD_FILES_TOKEN$CLOUD_FILES_TOKEN_REF"` is true | `curl`                                      |
+| neither                                                                                    | none: stop and tell the user                |
 
-The `curl` path also needs the 1Password `op` CLI, signed in. Run this check, and when it fails,
-stop and give the user `op`'s error:
+When `CLOUD_FILES_TOKEN` is empty, the `curl` path also needs the 1Password `op` CLI, signed in. Run
+this check, and when it fails, stop and give the user `op`'s error:
 
 ```bash
-op read "$CLOUD_FILES_TOKEN_REF" > /dev/null
+test -n "$CLOUD_FILES_TOKEN" || op read "$CLOUD_FILES_TOKEN_REF" > /dev/null
 ```
 
 ## Save and capture
@@ -117,7 +121,7 @@ days, which breaks the image in a PR that stays open longer than a week. Never s
 - With `curl`, pass the label with `--form-string`. `-F` cuts a label at a `;`.
 
   ```bash
-  (token="$(op read "$CLOUD_FILES_TOKEN_REF")" && curl -sS -w '\nHTTP %{http_code}\n' --oauth2-bearer "$token" -F file=@.scratch/settings-page-layout.png --form-string 'label=Settings page with the new layout' -F expires=30d "$CLOUD_FILES_URL")
+  (token="${CLOUD_FILES_TOKEN:-$(op read "$CLOUD_FILES_TOKEN_REF")}" && curl -sS -w '\nHTTP %{http_code}\n' --oauth2-bearer "$token" -F file=@.scratch/settings-page-layout.png --form-string 'label=Settings page with the new layout' -F expires=30d "$CLOUD_FILES_URL")
   ```
 
   The subshell keeps the token out of your shell. When `op read` fails, `curl` never runs and no
@@ -159,15 +163,16 @@ report. Its `bun verify publish` command uploads that report and writes it into 
 report, skip [Save and capture](#save-and-capture), [Upload it](#upload-it) and
 [Put it in the PR](#put-it-in-the-pr).
 
-The command needs both variables set, even on a machine with the `cloud` CLI. Run the `test -n`
-check and the `op read` check from [Pick the upload path](#pick-the-upload-path) first.
+The command needs `CLOUD_FILES_URL` and one of the token variables, even on a machine with the
+`cloud` CLI. Run the `curl` row's check and the `op read` check from
+[Pick the upload path](#pick-the-upload-path) first.
 
 Push the branch and open the PR first: without an open PR, the command fails. The command reads the
-address from `CLOUD_FILES_URL` and the raw token from `CLOUD_FILES_TOKEN`. Set the token from
-1Password for this command only:
+address from `CLOUD_FILES_URL` and the token from `CLOUD_FILES_TOKEN`. Set the token for this
+command only:
 
 ```bash
-(token="$(op read "$CLOUD_FILES_TOKEN_REF")" && CLOUD_FILES_TOKEN="$token" bun verify publish --pr <n>)
+(token="${CLOUD_FILES_TOKEN:-$(op read "$CLOUD_FILES_TOKEN_REF")}" && CLOUD_FILES_TOKEN="$token" bun verify publish --pr <n>)
 ```
 
 Expect `ok: true` and the PR's URL in the output. When `op read` fails, `publish` never runs: stop,
