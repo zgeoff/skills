@@ -51,8 +51,8 @@ anything. Take the first row that matches:
 | `test -n "$CLOUD_FILES_URL" && test -n "$CLOUD_FILES_TOKEN$CLOUD_FILES_TOKEN_REF"` is true | `curl`                                      |
 | neither                                                                                    | none: stop and tell the user                |
 
-When `CLOUD_FILES_TOKEN` is empty, the `curl` path also needs the 1Password `op` CLI, signed in. Run
-this check, and when it fails, stop and give the user `op`'s error:
+When `CLOUD_FILES_TOKEN` is empty, you also need the 1Password `op` CLI, signed in, for the `curl`
+path. Run this check, and when it fails, stop and give the user `op`'s error:
 
 ```bash
 test -n "$CLOUD_FILES_TOKEN" || op read "$CLOUD_FILES_TOKEN_REF" > /dev/null
@@ -163,8 +163,8 @@ report. Its `bun verify publish` command uploads that report and writes it into 
 report, skip [Save and capture](#save-and-capture), [Upload it](#upload-it) and
 [Put it in the PR](#put-it-in-the-pr).
 
-The command needs `CLOUD_FILES_URL` and one of the token variables, even on a machine with the
-`cloud` CLI. Run the `curl` row's check and the `op read` check from
+You need `CLOUD_FILES_URL` and one of the token variables for this command, even on a machine with
+the `cloud` CLI. Run the `curl` row's check and the `op read` check from
 [Pick the upload path](#pick-the-upload-path) first.
 
 Push the branch and open the PR first: without an open PR, the command fails. The command reads the
