@@ -21,17 +21,21 @@ The release App's token opens the release pull request, so no job needs that per
 
 ## Repo-sync secrets
 
-Set the two repo-sync secrets with these commands in place of the runbook's. A pipe from `op read`
-into `gh secret set` sets an empty secret when the read fails, and `&&` stops before the set:
+Set the two repo-sync secrets with these commands in place of the runbook's. They go in an
+environment that only `main` can use, because a workflow on any branch can read a repository secret,
+and this key writes to every repo with the app. A pipe from `op read` into `gh secret set` sets an
+empty secret when the read fails, and `&&` stops before the set:
 
 ```bash
-id=$(op read 'op://agents/repo-sync-github-app/client-id') && gh secret set REPO_SYNC_APP_CLIENT_ID -R <owner>/<repo> --body "$id"
-key=$(op read 'op://agents/repo-sync-github-app/private-key') && gh secret set REPO_SYNC_APP_PRIVATE_KEY -R <owner>/<repo> --body "$key"
+gh api -X PUT repos/<owner>/<repo>/environments/repo-sync -F 'deployment_branch_policy[protected_branches]=false' -F 'deployment_branch_policy[custom_branch_policies]=true'
+gh api -X POST repos/<owner>/<repo>/environments/repo-sync/deployment-branch-policies -f name=main -f type=branch
+id=$(op read 'op://agents/repo-sync-github-app/client-id') && gh secret set REPO_SYNC_APP_CLIENT_ID -R <owner>/<repo> --env repo-sync --body "$id"
+key=$(op read 'op://agents/repo-sync-github-app/private-key') && gh secret set REPO_SYNC_APP_PRIVATE_KEY -R <owner>/<repo> --env repo-sync --body "$key"
 ```
 
-Expect: `gh secret list -R <owner>/<repo>` lists both names. When `op read` fails because its
-service-account token expired, mint a new one with `op-mint global`, the profile that reads the
-`agents` vault, then run the commands again.
+Expect: `gh secret list -R <owner>/<repo> --env repo-sync` lists both names. When `op read` fails
+because its service-account token expired, mint a new one with `op-mint global`, the profile that
+reads the `agents` vault, then run the commands again.
 
 ## The ruleset
 
