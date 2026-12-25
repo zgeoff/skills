@@ -34,8 +34,10 @@ bash <skill_dir>/scripts/codex-model.sh sol
 Then run Codex, with that ID as `<model>`:
 
 ```bash
+otel=$(sed -n '/^\[otel\]/,/^\[/s/^exporter *= *//p' "${CODEX_HOME:-$HOME/.codex}/config.toml" 2> /dev/null)
 codex exec -s read-only --ignore-user-config --ignore-rules --disable apps \
   -c approval_policy=never -c model=<model> -c model_reasoning_effort=medium \
+  ${otel:+-c} ${otel:+"otel.exporter=$otel"} \
   -o <reply.md> - < <prompt.md>
 ```
 
@@ -52,6 +54,9 @@ message to `<reply.md>`.
 - **Repeat the user's own limits.** Codex skips their config, so when they set
   `web_search = "disabled"` there, add `-c web_search=disabled`. When they keep the sign-in in the
   system keyring, add `-c cli_auth_credentials_store=keyring`.
+- **Keep the `otel` parts.** They pass on the user's telemetry exporter, so their usage records
+  count the review. They miss an exporter split over several lines: tell the user when theirs is.
+  Never print the exporter, because its headers can hold a token.
 - **Keep `--disable apps`.** Codex turns the user's connected apps on by default, and a review needs
   none of them.
 - **Keep `-c approval_policy=never`.** Codex then never asks to run a command outside the read-only
