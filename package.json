@@ -15,10 +15,10 @@
     "@commitlint/cli": "21.3.0",
     "@zgeoff/chex": "0.10.12",
     "@zgeoff/commitlint-config": "0.1.2",
-    "@zgeoff/diet": "0.3.13",
+    "@zgeoff/diet": "0.3.23",
     "@zgeoff/rig": "0.3.21",
-    "@zgeoff/skill-gate": "0.2.60",
-    "@zgeoff/testing": "0.5.8",
+    "@zgeoff/skill-gate": "0.2.70",
+    "@zgeoff/testing": "0.5.17",
     "lefthook": "2.3.2",
     "oxfmt": "0.82.0"
   },
