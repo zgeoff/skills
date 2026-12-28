@@ -111,7 +111,12 @@ slow-tests:
 - Publish and deploy only in the `release` job at the end of `main.yml`, in the `release`
   environment, which admits `main` alone. Keep every production credential in that environment.
   Write the job and the environment from
-  [Workflow files](./references/workflow-files.md#the-release-job).
+  [Workflow files](./references/workflow-files.md#the-release-job). Call a reusable workflow that
+  publishes from a job of its own, because GitHub runs it only as a whole job, and set the
+  environment inside it.
+- Ship the current version from any push run that passes, when it isn't out yet. Never ship it only
+  from the run of the release commit: GitHub can replace that run in the queue, and one failure then
+  blocks every later release.
 - Ship the bytes a slow-test job built and the run tested. Never build them again in the release.
 - Never restore a cache in a release job: a branch can write the cache it would read.
 
