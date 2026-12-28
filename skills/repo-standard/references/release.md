@@ -6,8 +6,9 @@ trusted publisher.
 
 A release takes two push runs of `main.yml`. The first opens or updates the release pull request,
 and with `merge: true` and the release App's token, merges it once its checks pass. The push run of
-that merge normally tags the release and publishes the tarball it packed. When only a later run can
-tag it, that run publishes nothing, because the tag points at the merge commit.
+that merge tags the release and publishes the tarball it packed. When GitHub replaces that run in
+the queue, or it fails, the next push run that passes tags the merge commit, if no run has, and
+publishes the version from the commit it runs on.
 
 ## The release config
 
@@ -53,11 +54,11 @@ the shared workflows from another repo as yours does:
 - In `publish`, after `release` and `pack` succeed, call
   [`npm-publish.yml`](https://github.com/zgeoff/tools/blob/main/.github/workflows/npm-publish.yml)
   at a pinned commit, with the `artifact` name and the `packed` list from `pack`. Grant the job
-  `id-token: write`. The job runs in the `release` environment, and publishes a version only when
-  its release tag points at the run's commit. Keep this job apart from `release`, where ci-design
-  tells you to put every other publish, because GitHub runs a shared workflow only as a job of its
-  own. Above each job, copy the `chex-allow` comment that hq's file has there. Each one exempts that
-  job from one rule of `chex workflows`, with the reason.
+  `id-token: write`. The job runs in the `release` environment, and publishes each version that npm
+  lacks. Keep this job apart from `release`, where ci-design tells you to put every other publish,
+  because GitHub runs a shared workflow only as a job of its own. Above each job, copy the
+  `chex-allow` comment that hq's file has there. Each one exempts that job from one rule of
+  `chex workflows`, with the reason.
 
 Load [ci-design](../../ci-design/SKILL.md) before you write the file, for the concurrency groups,
 timeouts and step scripts. Then run `bun x @zgeoff/chex workflows`.
@@ -99,5 +100,5 @@ one still running. Without auto-merge, the next push run tries the merge again.
 
 When the publish fails, fix the cause as
 [What goes wrong](../../npm-publish/SKILL.md#what-goes-wrong) in npm-publish says, then rerun the
-failed jobs of that run. A later run publishes nothing for the release, because the release tag
-points at the first run's commit.
+failed jobs of that run. The next push run that passes also publishes the version, unless a newer
+release merged first.
