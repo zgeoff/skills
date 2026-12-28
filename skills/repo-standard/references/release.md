@@ -100,5 +100,5 @@ one still running. Without auto-merge, the next push run tries the merge again.
 
 When the publish fails, fix the cause as
 [What goes wrong](../../npm-publish/SKILL.md#what-goes-wrong) in npm-publish says, then rerun the
-failed jobs of that run. The next push run that passes publishes the version too, if npm still lacks
-it.
+failed jobs of that run. The next push run that passes also publishes the version, unless a newer
+release merged first.
