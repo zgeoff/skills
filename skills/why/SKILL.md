@@ -2,17 +2,17 @@
 name: why
 description:
   "Finds out why code or a decision is the way it is, from what people wrote at the time: commits,
-  PRs, tickets, decision records, boxxy items, the owner's recorded decisions, agent sessions, logs.
-  Sends one investigator to each source, has a separate subagent weigh what they found, and returns
-  a cited answer that keeps what was found apart from what was inferred. Load it for 'why does X
-  work this way' or 'why did we pick Y', and before you remove or change code you don't understand."
+  PRs, tickets, decision records, boxxy items, agent sessions, logs. Sends one investigator to each
+  source, has a separate subagent weigh what they found, and returns a cited answer that keeps what
+  was found apart from what was inferred. Load it for 'why does X work this way' or 'why did we pick
+  Y', and before you remove or change code you don't understand."
 ---
 
 # Why
 
 Find out why code or a decision is the way it is, from what people wrote at the time: code comments,
-commit messages, PRs, tickets, decision records, boxxy items, the owner's recorded decisions and
-agent sessions. Each place that holds such writing is a source.
+commit messages, PRs, tickets, decision records, boxxy items and agent sessions. Each place that
+holds such writing is a source.
 
 Trace past the latest commit. Code gets its shape from many decisions. Write "because" only for a
 reason someone wrote down. Report a source you couldn't reach as a gap in the search, and say what
@@ -92,11 +92,6 @@ Search each of these:
   the anchor. With none, find likely titles with `boxxy item list`, which searches no text. Read
   each item with `boxxy item get <item>`. When how it ended matters, add `--result`, and read
   `boxxy history pull <item>`.
-- **The owner's decisions in mindbutter,** each with its reason and the options turned down. Search
-  with `mindbutter decisions search '<term>' --states current --states replaced`, because old code
-  can follow a decision that was replaced since. Read each match with
-  `mindbutter decisions get <decision_id>`, and check that it holds for this repo. Quote its latest
-  version, with the date the decision was first recorded.
 - **Agent sessions on this machine,** as [agent-sessions.md](./references/agent-sessions.md) says.
 - **Logs and metrics,** as [logs-metrics.md](./references/logs-metrics.md) says, only when the
   target runs in a live service.
