@@ -33,10 +33,10 @@ A reason is one answer to the question, such as "the cap protects a rate-limited
 reason the evidence holds in Found, Inferred or Competing stories. Put the gaps in Unknown.
 
 - **Found.** Direct evidence states the reason: a PR body, a review comment, a ticket, a code
-  comment, a decision record, or an agent session where the user made the call. A reason an agent
-  wrote is Found only when the user agreed to it, such as by merging its PR. Otherwise it's
-  Inferred. When an investigator couldn't tell who wrote it, keep it in Found and say so beside it.
-  State the reason and cite it. An invented example: "The page size is capped at 100 because the
+  comment, a decision record, or an agent session where the user made the call. Put a reason an
+  agent wrote in Found only when the user agreed to it, such as by merging its PR. Otherwise, put it
+  in Inferred. When an investigator couldn't tell who wrote it, keep it in Found and say so beside
+  it. State the reason and cite it. An invented example: "The page size is capped at 100 because the
   upstream API rejects larger pages (PR #41: 'upstream 400s above 100')."
 - **Inferred.** Only indirect evidence points to the reason, or an agent wrote the reason and the
   user never agreed to it. Show the chain of evidence, and mark it as an inference. An invented

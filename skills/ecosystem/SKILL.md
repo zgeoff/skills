@@ -84,9 +84,9 @@ and brings it to him. For a design, Stu starts one design session at a time, whi
 research, asks the owner its own questions and sends boxxy the design with its acceptance lines. The
 [stu skill](https://github.com/zgeoff/skills/blob/main/skills/stu/SKILL.md) holds the rest.
 
-cloud installs the servers of boxxy, pepys, nixie and the atc gateway, so make a change to their
-deployment or infrastructure in cloud. hq holds the flows, recipes and policy that the boxxy server
-runs, so make a change to how boxxy works for the owner in hq.
+Change the deployment or infrastructure of the boxxy, pepys, nixie and atc gateway servers in cloud,
+because cloud installs them. Change how boxxy works for the owner in hq, because hq holds the flows,
+recipes and policy that the boxxy server runs.
 
 ## Find what owns a thing
 
