@@ -70,9 +70,8 @@ End with one line: would you ship this as it stands, yes or no, and why.
   the code against the code.
 - Fix each finding that leads to something on the must-never-happen list: it's a defect.
 - Run the risk test on each other finding, as [After the answer](../SKILL.md#after-the-answer) says.
-  A secret that leaks, or data that another account reads, can't be undone. When the person it
-  reaches would notice and could put it right, such as a lockout an admin can lift, accept it, and
-  record it in the design's accepted risks, or in the PR description when there's no design.
+  A secret that leaks, or data that another account reads, can't be undone. Record each risk you
+  accept in the design's accepted risks, or in the PR description when there's no design.
 - For each finding you fix or prevent, take the smallest change that closes it. When the reviewer's
   change adds a new part, such as a new store or a new service, check first whether a smaller one
   closes the same steps.
