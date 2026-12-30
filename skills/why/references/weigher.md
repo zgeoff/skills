@@ -33,13 +33,11 @@ A reason is one answer to the question, such as "the cap protects a rate-limited
 reason the evidence holds in Found, Inferred or Competing stories. Put the gaps in Unknown.
 
 - **Found.** Direct evidence states the reason: a PR body, a review comment, a ticket, a code
-  comment, a decision record, or an agent session where the user made the call. A reason an agent
-  wrote is Found only when the user agreed to it, such as by merging its PR. Otherwise it's
-  Inferred. When an investigator couldn't tell who wrote it, keep it in Found and say so beside it.
-  State the reason and cite it. An invented example: "The page size is capped at 100 because the
-  upstream API rejects larger pages (PR #41: 'upstream 400s above 100')." Count a mindbutter record
-  that holds for this repo as the owner's own decision, even though an agent wrote it. Leave out a
-  retracted one.
+  comment, a decision record, or an agent session where the user made the call. When an agent wrote
+  the reason, put it in Found only if the user agreed to it, such as by merging its PR. Otherwise,
+  put it in Inferred. When an investigator couldn't tell who wrote it, keep it in Found and say so
+  beside it. State the reason and cite it. An invented example: "The page size is capped at 100
+  because the upstream API rejects larger pages (PR #41: 'upstream 400s above 100')."
 - **Inferred.** Only indirect evidence points to the reason, or an agent wrote the reason and the
   user never agreed to it. Show the chain of evidence, and mark it as an inference. An invented
   example: "It appears to be a hotfix: it merged the same day as an incident ticket, with no
