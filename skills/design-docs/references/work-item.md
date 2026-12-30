@@ -80,7 +80,7 @@ function send(input: SendEmail): Promise<QueuedEmail | UnknownTemplate>; // the 
 
 ## Accepted risks
 
-<!-- List each failure the design lets happen, with whom it reaches, how they notice, and how it's put right. -->
+<!-- List each failure the design lets happen, with whom it reaches, how they notice, and how it's put right, or that you can name nobody it reaches. -->
 
 - **An email goes out twice when the sender stops after the provider takes it.** The person it's for
   sees two copies and can delete one.
