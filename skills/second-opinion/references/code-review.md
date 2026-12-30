@@ -56,9 +56,9 @@ Raise one of these again only when the change alters whom it reaches, or whether
 3. The input or sequence of events that triggers it.
 4. What happens then.
 5. The check that shows it: the command and its output when you ran it. When the check has to write a file, give the command, and I'll run it.
-6. For a risk: whom the failure reaches, whether they would notice, whether it can be undone, and whether to accept it or prevent it.
+6. For a risk, who would meet it and how you know, whether they would notice, whether it can be undone, what its fix would add to everyday use, and whether to accept it or close it.
 
-Report every finding. Leave out wording and style that no rule above covers. Zero findings is a valid answer.
+Report every finding. Leave out a risk when you can name nobody who would meet it. Leave out wording and style that no rule above covers. Zero findings is a valid answer.
 
 End with one line: would you merge this change as it stands, yes or no, and why.
 ```
@@ -67,7 +67,7 @@ End with one line: would you merge this change as it stands, yes or no, and why.
 
 - Reproduce each defect with the check it gives, or with a test that fails, then fix it.
 - Run the risk test on each risk, as [After the answer](../SKILL.md#after-the-answer) says. When you
-  prevent one, add a test that fails without the fix. When you accept one, record it in the PR
+  close one, add a test that fails without the fix. When you accept one, record it in the PR
   description, with whom it reaches.
 - Cut each unneeded part, or answer the finding with why the purpose needs it.
 

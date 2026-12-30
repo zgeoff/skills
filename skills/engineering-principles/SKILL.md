@@ -22,7 +22,8 @@ the other way only for a reason you write down.
 3. Say what you know, how you know it, and what you're taking on trust.
 4. Choose a simple, complete solution over a clever or minimal one.
 5. Make the next feature easy to add, but don't build it yet.
-6. Prevent only the failures that reach someone unnoticed, or that can't be undone.
+6. Close each hole that matters, in the simplest way that does the whole job, and build nothing for
+   the rest.
 7. Make a mistake cheap to undo, instead of asking before every action.
 8. Let a failure show, instead of hiding it behind a quiet fallback.
 9. Make a refusal say how to get past it.
@@ -34,32 +35,55 @@ the other way only for a reason you write down.
 
 ## Risks
 
-Fix a failure that breaks what the work was asked to do, however visible it is: it's a defect, not a
-risk. For every other failure that could happen, even one you can reproduce, ask whom it reaches,
-whether they would notice, and whether it can be undone. When they would notice and could put it
-right, accept the risk. Make that recovery cheap, and let the system do it when it can. Prevent the
-rest. When you fix a rare path by adding code, you give the next review new code to find faults in.
+No design covers every case, so a reviewer can always find a hole. When a hole comes up, settle it
+with the risk test: ask whether it matters, and what the owner would do about it. Never file it for
+later.
 
-Before you prevent a failure, ask whether something outside your work already stops it, such as a
-provider's quota, a database constraint or a card's limit. When something does, rely on it, and
-build no guard of your own. Add a limit on your side only when it does a job the outside one can't,
-such as a budget for one task under a quota for the whole account. Treat that limit as a
-convenience. Build it from the numbers you're given, and accept that it may be a little wrong. Don't
-estimate, cross-check or guard those numbers.
+### Does it matter?
 
-Count each step a prevention adds to everyday use. Don't add a step to every use to stop a rare
-failure that someone would notice and could put right.
+Fix a failure that breaks what the work was asked to do: that's a defect, and it matters. Fix a
+mistake in the code you're changing too, when a small edit puts it right. Ask these about every
+other hole, even one you can reproduce:
 
-- When you design, list each risk the design accepts, with whom it reaches and why they would notice
-  and could put it right.
-- When you build, leave alone a risk the design lists as accepted. An accepted risk isn't a defect.
-  When what you build changes whom the failure reaches, whether they would notice, or whether it can
-  be undone, apply the test again.
-- When you review, report each risk with whom it reaches, whether they would notice, whether it can
-  be undone, what outside the work already stops it, and the steps its fix would add to everyday
-  use. Then say whether to accept it and write it down, or to prevent it.
-- When the work has no design, apply the same test to each risk yourself, and write down the ones
-  you accept.
+- **Who is in it?** Name the person or the event, from the data, the logs or everyday life. "Someone
+  could" names nobody. When you can name nobody, it doesn't matter.
+- **Would they notice, and could they put it right?** When they would and could, let it happen, and
+  make putting it right cheap. When it would reach them unnoticed, or can't be undone, it matters.
+- **What stops it already?** Rely on a provider's quota, a database constraint or a card's limit,
+  and build no second copy.
+- **Is it their own setting?** Give it a good default, and don't cap it.
+
+For a security hole, name the attacker. An agent that uses the access its owner gave it, in a system
+the owner runs, isn't one. A stranger who gets that access is, such as through text that the agent
+reads. So is one user who gets at what belongs to another. Close that way in, and leave the agent
+what its job needs.
+
+### What would the owner do about it?
+
+When the hole doesn't matter, accept it: build nothing, and say why in a line. When it matters,
+close it now, with the first of these that does the whole job:
+
+1. Delete what causes it, such as a rule that protects nothing or code that nothing uses.
+2. Move the thing to where it belongs, so the hole goes away.
+3. Tell the model, with a sentence in its prompt.
+4. Fix it in the code that is already there.
+5. Build a new part.
+
+Prove that the fix works. Before you build a new part, look for a smaller fix that closes the same
+hole. Count what each fix adds to everyday use, and never count its lines.
+
+### At each step
+
+- When you design, list each hole you leave open as an accepted risk, with whom it reaches, how they
+  would notice and how they put it right, or that you can name nobody in it.
+- When you build, leave alone a hole that the design lists. Run the risk test again when your work
+  changes who is in it or what it costs them.
+- When you review, say for each hole who is in it, how you know, whether they would notice, whether
+  it can be undone, and what its fix would add. Leave out a hole when you can name nobody in it. No
+  findings is a good review.
+- When a limit on your side does a job that an outside one can't, such as a budget for one task
+  under a quota for the whole account, treat it as a convenience. Build it from the numbers you're
+  given, and accept that it may be a little wrong.
 
 ## Repeated mistakes
 

@@ -105,7 +105,7 @@ interface QueuedEmail {
 
 ## Accepted risks
 
-<!-- List each failure the design lets happen and builds nothing to prevent: the failure in bold, then whom it reaches, how they notice, and how it's put right. For a failure that would go unnoticed, or can't be put right, write a constraint instead. -->
+<!-- List each failure the design lets happen and builds nothing to prevent: the failure in bold, then whom it reaches, how they notice, and how it's put right, or that you can name nobody it reaches. For a failure that matters under the risk test in engineering-principles, write a constraint instead. -->
 
 - **An email goes out twice when the sender stops after the provider takes it.** It reaches the
   person the email is for, who sees two copies and can delete one.

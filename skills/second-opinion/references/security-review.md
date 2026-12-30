@@ -56,10 +56,10 @@ Raise one of these again only when the work changes whom it reaches, or whether 
 3. The steps, as exact inputs or a sequence of events.
 4. What happens, from the list above, or what else happens.
 5. The check that shows it: the command and its output when you ran it. When the check has to write a file or reach the network, give the command, and I'll run it.
-6. Whom it reaches, whether they would notice, and whether it can be undone.
+6. Whom it reaches and how you know, whether they would notice, and whether it can be undone.
 7. The smallest change that prevents it.
 
-Report every finding. Leave out a finding that needs a trusted actor to attack the system on purpose. Zero findings is a valid answer.
+Report every finding. Leave out one that needs a trusted actor to attack the system on purpose, and one when you can name nobody who would set it off. Zero findings is a valid answer.
 
 End with one line: would you ship this as it stands, yes or no, and why.
 ```
@@ -70,9 +70,8 @@ End with one line: would you ship this as it stands, yes or no, and why.
   the code against the code.
 - Fix each finding that leads to something on the must-never-happen list: it's a defect.
 - Run the risk test on each other finding, as [After the answer](../SKILL.md#after-the-answer) says.
-  A secret that leaks, or data that another account reads, can't be undone. When the person it
-  reaches would notice and could put it right, such as a lockout an admin can lift, accept it, and
-  record it in the design's accepted risks, or in the PR description when there's no design.
+  A secret that leaks, or data that another account reads, can't be undone. Record each risk you
+  accept in the design's accepted risks, or in the PR description when there's no design.
 - For each finding you fix or prevent, take the smallest change that closes it. When the reviewer's
   change adds a new part, such as a new store or a new service, check first whether a smaller one
   closes the same steps.

@@ -58,7 +58,7 @@ Give:
 1. Where it is in the design.
 2. Which of the five it is.
 3. What happens, or what would be better, in plain words.
-4. For a risk, whom the failure reaches, whether they would notice, and whether it could be undone. When it would be noticed and put right, say that the design should accept the risk and write it down. When it would reach someone unnoticed, or can't be undone, say what the design should do to prevent it.
+4. For a risk, who would meet it and how you know, whether they would notice, and whether it could be undone. Then say whether the design should accept it or close it.
 5. What acting on the finding would add to the design or remove from it.
 6. For a wrong claim, the file and line that show it.
 
@@ -71,11 +71,11 @@ End with one line: would you build from this design as it stands, yes or no, and
 
 - Fix each defect and each wrong claim in the design. Check a wrong claim against the code first.
   When the code shows the design was right, answer the finding with the file and line that show it.
-- For a risk the reviewer says to accept, add it to the design's list of accepted risks, with whom
-  it reaches and why that person would notice and could put it right. Build nothing for it.
-- For a risk the reviewer says to prevent, change the design to prevent it.
+- Run the risk test in [engineering-principles](../../engineering-principles/SKILL.md#risks) on each
+  risk. Add one you accept to the design's accepted risks, and build nothing for it. Change the
+  design to close one that matters.
 - When you disagree with the reviewer on whom a risk reaches, whether they would notice, or whether
-  it can be undone, write the test that shows which answer is right. Then accept or prevent the risk
+  it can be undone, write the test that shows which answer is right. Then accept or close the risk
   as the test shows.
 - For a better approach, take it, or record why you didn't, where
   [design-docs](../../design-docs/SKILL.md#write-only-the-design) puts a rejected option.

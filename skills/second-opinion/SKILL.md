@@ -82,9 +82,8 @@ Act on each kind of finding as its template says. These rules hold for every job
   write a test that fails. For a claim about a doc or a design, check it against the source the
   finding cites. Report a finding you can't confirm as not confirmed, with what you tried.
 - **Fix each defect.** For each risk, run the risk test in
-  [engineering-principles](../engineering-principles/SKILL.md#risks): accept a risk that the person
-  it reaches would notice and could put right, record it, and fix nothing for it. Prevent one that
-  reaches someone unnoticed, or can't be undone.
+  [engineering-principles](../engineering-principles/SKILL.md#risks). Accept one that doesn't
+  matter, record it, and fix nothing for it. Close one that does.
 - **Settle a disagreement with a test** whose result shows which answer is right. Don't ask again
   until you get the answer you want.
 - **Re-check the fixes once,** with the [Re-check](./references/recheck.md) template, after a review

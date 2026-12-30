@@ -15,8 +15,8 @@ Find out what a change could break somewhere else. When you think it breaks noth
 what you find for whoever reads it:
 
 - **Your own change:** in the PR description, for the reviewer, as
-  [Write it into the PR](#write-it-into-the-pr) says. You're done when every real risk is fixed or
-  waits on the user's decision, and the PR section is written.
+  [Write it into the PR](#write-it-into-the-pr) says. You're done when every real risk is fixed,
+  accepted or waiting on the user's decision, and the PR section is written.
 - **The user asks what a change could break:** in chat, as
   [When the user asks what it could break](#when-the-user-asks-what-it-could-break) says. When it's
   your own change, write the PR section too.
@@ -119,10 +119,12 @@ For each real risk, give:
 - **Cost:** what goes wrong for a user when it happens;
 - **Check:** the cheapest test that would catch it.
 
-When the change is yours, fix each real risk before review, add its test, and run the proof again.
-Then move the risk to Ruled out, with the fix as the reason. Leave a real risk under Real only when
-its fix needs the user's decision, and say so. When the user asked about someone else's change,
-report the risks and stop.
+When the change is yours, run the risk test in
+[engineering-principles](../engineering-principles/SKILL.md#risks) on each real risk. Before review,
+fix each one that matters, add its test, and run the proof again. Then move the risk to Ruled out,
+with the fix as the reason. Leave a real risk under Real only when you accept it, with why it
+doesn't matter, or when its fix needs the user's decision, and say so. When the user asked about
+someone else's change, report the risks and stop.
 
 ## Write it into the PR
 
@@ -134,9 +136,9 @@ yourself.
 
 - Give the fact that makes the change safe one of the Description's bullets, within the template's
   bullet limit. End it with how far you got: "Ran it", "Found the line", "Traced it" or "Unproven".
-- Put the proof, each other fact, each risk you ruled out and each open one in a `<details>` block
-  at the end of the Description, after any contract code block. A script in it counts toward the
-  template's limit on a code block, so link a longer one.
+- Put the proof, each other fact, each risk you ruled out, each one you accepted and each open one
+  in a `<details>` block at the end of the Description, after any contract code block. A script in
+  it counts toward the template's limit on a code block, so link a longer one.
 - Put each real risk that waits on the user under **Needs the owner** in Next steps, as a checkbox
   that asks for the decision. Add what the risk costs a user and the test that would show it.
 
