@@ -35,14 +35,14 @@ check output and what the cold read found.
   decisions, your calls, your assumptions and the risks you accept; make a call on each question you
   can answer from the outcome.
 - [Write only the design](#write-only-the-design): present tense, with no dates or names, and no
-  losing options but one a designer's call turned down.
+  losing options except one you turned down in a designer's call.
 - [Keep it short](#keep-it-short): one design doc per set of work items that share contracts, one
   diagram, under about 10 open questions.
 - [Write a decision record](#write-a-decision-record): when a newcomer would undo the choice,
   reversing it is costly, and the rejected option was real.
 - [Check it](#check-it): the skim test and the builder test, by fresh subagents, and a cut of each
-  part a review added that the outcome doesn't need, when the risk test says its risk doesn't
-  matter.
+  part a review added that the outcome doesn't need, when its risk doesn't matter under the risk
+  test.
 
 ## References
 
@@ -123,10 +123,10 @@ Put each line under one heading, so the owner and a reviewer see what rests on y
   as [work-items](../work-items/SKILL.md#keep-the-owners-words) says. Then say what the code does
   until then.
 - Put each failure the design lets happen under "Accepted risks", with whom it reaches, how they
-  notice and how it's put right. Accept a risk only when the risk test in
-  [engineering-principles](../engineering-principles/SKILL.md#risks) says that it doesn't matter.
-  The builder builds nothing for an accepted risk, and tests it again when the build changes whom it
-  reaches, whether they'd notice or whether it can be undone.
+  notice and how it's put right, or that you can name nobody it reaches. Run the risk test in
+  [engineering-principles](../engineering-principles/SKILL.md#risks) on each one, and accept only a
+  risk that doesn't matter. The builder builds nothing for an accepted risk, and tests it again when
+  the build changes whom it reaches, whether they'd notice or whether it can be undone.
 
 ## Write only the design
 

@@ -56,7 +56,7 @@ Raise one of these again only when the change alters whom it reaches, or whether
 3. The input or sequence of events that triggers it.
 4. What happens then.
 5. The check that shows it: the command and its output when you ran it. When the check has to write a file, give the command, and I'll run it.
-6. For a risk: who would meet it and how you know, whether they would notice, whether it can be undone, what its fix would add to everyday use, and whether to accept it or close it.
+6. For a risk, who would meet it and how you know, whether they would notice, whether it can be undone, what its fix would add to everyday use, and whether to accept it or close it.
 
 Report every finding. Leave out a risk when you can name nobody who would meet it. Leave out wording and style that no rule above covers. Zero findings is a valid answer.
 

@@ -35,9 +35,9 @@ the other way only for a reason you write down.
 
 ## Risks
 
-No design covers every case, so a reviewer can always find a hole. Settle each hole when it comes up
-with the risk test, which asks two questions: does it matter, and what would the owner do about it?
-Never file it for later.
+No design covers every case, so a reviewer can always find a hole. When a hole comes up, settle it
+with the risk test: ask whether it matters, and what the owner would do about it. Never file it for
+later.
 
 ### Does it matter?
 
