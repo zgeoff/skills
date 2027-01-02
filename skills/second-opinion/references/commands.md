@@ -77,13 +77,16 @@ Family: Anthropic.
 
 ```bash
 claude -p --model claude-opus-5-5 --effort medium --permission-mode plan \
-  --setting-sources user < <prompt.md> > <reply.md>
+  --setting-sources user --strict-mcp-config < <prompt.md> > <reply.md>
 ```
 
 - **Plan mode keeps Claude read-only.** It reads files and runs commands that only read, and refuses
   to change a file.
-- **Keep `--setting-sources user`.** Without it, Claude runs the hooks and the MCP servers that the
-  repo you review sets up, and plan mode doesn't stop them.
+- **Keep `--setting-sources user`.** Without it, Claude runs the hooks that the repo you review sets
+  up, and plan mode doesn't stop them.
+- **Keep `--strict-mcp-config`.** Claude then starts none of the configured MCP servers, which a
+  review doesn't need. Without it, a run in a sandbox that can't write to `~/.claude` can refresh an
+  MCP sign-in and lose the new token, which signs the user out of that server in every session.
 - **Pass the full model ID.** The alias `opus` moves to each new Opus model when it ships. When the
   user names another model, put its ID in place of `claude-opus-5-5`.
 
